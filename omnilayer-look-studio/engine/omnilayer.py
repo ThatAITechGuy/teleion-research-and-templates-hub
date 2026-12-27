@@ -33,13 +33,12 @@ import numpy as np
 import cv2
 from PIL import Image, ImageDraw, ImageFont
 
-STUDIO_ROOT = Path(os.environ.get("OMNILAYER_STUDIO_ROOT", str(Path(__file__).resolve().parent.parent)))
-_NSL_ROOT = Path(os.environ.get("NEURAL_SCENE_LAB_DIR", str(Path.home() / "Neural-Scene-Lab")))
-MODEL_PARTS = _NSL_ROOT / "observatory/human/model/parts.tflite"
-MODEL_FACE = _NSL_ROOT / "observatory/human/model/face.task"
-MODEL_DEPTH = _NSL_ROOT / "observatory/human/model/depth.onnx"
-MODEL_POSE = _NSL_ROOT / "observatory/dance/models/pose_landmarker_full.task"
-MODEL_HAND = _NSL_ROOT / "observatory/dance/models/hand_landmarker.task"
+STUDIO_ROOT = Path("<WORKSPACE>/projects/omnilayer-studio")
+MODEL_PARTS = Path("<WORKSPACE>/Neural-Scene-Lab/observatory/human/model/parts.tflite")
+MODEL_FACE = Path("<WORKSPACE>/Neural-Scene-Lab/observatory/human/model/face.task")
+MODEL_DEPTH = Path("<WORKSPACE>/Neural-Scene-Lab/observatory/human/model/depth.onnx")
+MODEL_POSE = Path("<WORKSPACE>/Neural-Scene-Lab/observatory/dance/models/pose_landmarker_full.task")
+MODEL_HAND = Path("<WORKSPACE>/Neural-Scene-Lab/observatory/dance/models/hand_landmarker.task")
 
 # Exact MediaPipe FaceMesh V2 polygon landmark indices
 LIPS_OUTER = [61, 146, 91, 181, 84, 17, 314, 405, 321, 375, 291, 409, 270, 269, 267, 0, 37, 39, 40, 185]

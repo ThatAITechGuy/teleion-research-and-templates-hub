@@ -6,9 +6,9 @@ Verified Apache 2.0 Commercial-Safe Checkpoints:
   - depth-anything/DA3-BASE     (Apache 2.0) — high-precision temporal metric/relative depth
 
 Run headlessly with ADC auth (auto-releases VM when finished):
-  $HOME/Neural-Scene-Lab/observatory/gpu/tooling/cli/bin/colab --auth=adc \
+  <WORKSPACE>/Neural-Scene-Lab/observatory/gpu/tooling/cli/bin/colab --auth=adc \
     --config /tmp/omnilayer-colab.json run --gpu L4 \
-    $HOME/projects/omnilayer-studio/colab/run_colab_gpu_sam2_pilot.py
+    <WORKSPACE>/projects/omnilayer-studio/colab/run_colab_gpu_sam2_pilot.py
 
 Note: Colab limits simultaneous active assignments (typically 2). If `colab --auth=adc sessions`
 shows active T4/TPU sessions you no longer need, stop one before requesting L4/A100/H100.

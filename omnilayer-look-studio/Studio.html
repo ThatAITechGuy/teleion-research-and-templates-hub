@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OmniLayer Studio v2.0 — Multi-Layer Video, Fluid/Gel FX, OpenPose, 360° 3D &amp; AI VTuber</title>
+<style>
+  :root {
+    --bg: #060d15; --panel: #0d1826; --panel-hi: #122336; --border: #1e354d;
+    --accent: #3bf0c2; --violet: #b668ff; --amber: #ffba49; --text: #eef6fb; --muted: #8fb2c9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 26px 32px 64px;
+    background: radial-gradient(circle at top right, #142740 0%, var(--bg) 52%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 18px; border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 24px;
+  }
+  h1 { margin: 0; font-size: 30px; letter-spacing: -0.02em; }
+  .brand-accent { background: linear-gradient(90deg, var(--accent), var(--violet)); -webkit-background-clip: text; color: transparent; }
+  .sub { color: var(--muted); font-size: 14px; margin-top: 6px; max-width: 820px; }
+  .action-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .cta {
+    display: inline-block; text-decoration: none; font-weight: 700; font-size: 13.5px;
+    padding: 9px 16px; border-radius: 10px; color: #041019;
+    background: linear-gradient(90deg, var(--accent), #78a8ff);
+    box-shadow: 0 6px 20px rgba(59, 240, 194, 0.25);
+  }
+  .pill {
+    font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 999px;
+    background: rgba(59, 240, 194, 0.11); border: 1px solid rgba(59, 240, 194, 0.35); color: var(--accent);
+  }
+  .pill.violet { background: rgba(182, 104, 255, 0.13); border-color: rgba(182, 104, 255, 0.42); color: #d5a8ff; }
+  .pill.amber { background: rgba(255, 186, 73, 0.12); border-color: rgba(255, 186, 73, 0.40); color: var(--amber); }
+
+  h2 {
+    margin: 34px 0 12px; font-size: 20px; display: flex; align-items: center; gap: 10px;
+    border-left: 4px solid var(--accent); padding-left: 12px;
+  }
+  .section-note { color: var(--muted); font-size: 13.5px; margin: -4px 0 16px 16px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(260px, 350px) 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(410px, 1fr)); gap: 20px; }
+  .image-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px; }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  }
+  .card-hd {
+    padding: 11px 15px; background: var(--panel-hi); border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .card-title { font-weight: 700; font-size: 14.5px; }
+  .card-tag { font-size: 11.5px; color: var(--accent); font-family: ui-monospace, Menlo, monospace; }
+  .card-body { padding: 12px 14px 14px; }
+  .card-desc { color: var(--muted); font-size: 12.8px; margin-top: 8px; }
+  video, img.grid-img { width: 100%; display: block; border-radius: 8px; background: #000; }
+  video.portrait { max-height: 580px; object-fit: contain; }
+  img.grid-img { cursor: zoom-in; border: 1px solid #1a2d42; }
+  .code-box {
+    background: #040910; border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; font-family: ui-monospace, Menlo, monospace; font-size: 12.2px;
+    color: #c5e8ff; overflow-x: auto; white-space: pre; line-height: 1.55;
+  }
+  #lightbox {
+    position: fixed; inset: 0; background: rgba(3, 8, 14, 0.94); display: none;
+    align-items: center; justify-content: center; z-index: 9999; padding: 24px; cursor: zoom-out;
+  }
+  #lightbox img { max-width: 96vw; max-height: 94vh; border-radius: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1><span class="brand-accent">OmniLayer Studio v2.0</span> · Multi-Layer Video, FX, 360° 3D &amp; AI VTuber</h1>
+    <div class="sub">
+      Standardized JSON-driven creative studio: <strong>Near-Pixel-Perfect Enhancement</strong> (#08 Emerald Silk + Violet Hair PRO) + <strong>Wild Creative Mutations</strong> (Wet Hair, Water Drips, Glowing Bioluminescent Gel, Celestial Gold / Avatar Blue / Liquid Chrome Skin, Custom Eye/Lip Colors, Full Custom Backgrounds &amp; Animated Borders) + <strong>OpenPose 3D Skeleton</strong> + <strong>Live AI VTuber Clip Commentator</strong> + <strong>360° Interactive Three.js Studio</strong>.
+    </div>
+  </div>
+  <div class="action-row">
+    <a class="cta" href="Studio3D.html" target="_blank">Launch Interactive 360° 3D Rig &amp; VTuber Studio &rarr;</a>
+    <span class="pill">13 JSON Presets</span>
+    <span class="pill violet">10 Rendered Videos · 9 Grids</span>
+    <span class="pill amber">Colab CLI ADC Verified (3,341 CU)</span>
+  </div>
+</header>
+
+<h2>1. Flagship Posting-Ready Reel &amp; AI VTuber Clip Commentator</h2>
+<div class="section-note">Unmute players below! Left: posting-ready 9:16 Emerald Silk + Violet Hair PRO with Phonk beat-sync. Right: live-voiced AI VTuber commenting &amp; joking over the clip with real audio-driven lip-sync!</div>
+<div class="hero-grid">
+  <div class="card">
+    <div class="card-hd">
+      <span class="card-title">Posting-Ready Vertical 9:16 (#08 PRO)</span>
+      <span class="card-tag">Phonk Beat-Sync</span>
+    </div>
+    <div class="card-body">
+      <video class="portrait" controls loop playsinline preload="metadata" src="outputs/videos/01_dance_FFHwECc_G3w_EmeraldSilk_VioletHair_PRO_POSTING.mp4"></video>
+      <div class="card-desc">Emerald silk dress + violet hair + 478pt surgical iris catchlights &amp; rose-gloss lips + frequency-separation micro-skin + beat-reactive aura.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">
+      <span class="card-title">AI VTuber Clip Commentator (Voice + Lip-Sync + Jokes + Live Chat)</span>
+      <span class="card-tag">vtuber_studio.py</span>
+    </div>
+    <div class="card-body">
+      <video controls loop playsinline preload="metadata" src="outputs/videos/09_vtuber_commentator_lipsync_demo.mp4"></video>
+      <div class="card-desc">Working local AI VTuber prototype: neural TTS voiceover, audio-driven mouth open/wide viseme lip-sync, natural blinking, eyebrow lifts, live chat feed, auto-captions &amp; ducked Phonk beat!</div>
+    </div>
+  </div>
+</div>
+
+<h2>2. Wild v2.0 Creative Mutations (Glowing Gel, Water Drips, Wet Hair, Fantasy Skin, Custom BG &amp; Borders)</h2>
+<div class="section-note">Creative mutation mode unlocks custom procedural backgrounds (Cyber Tokyo, Synthwave 3D Grid, Volcanic Ember Forge, Nebula), dripping water &amp; bioluminescent gel, wet hair gloss, custom eye/lip colors, and animated borders!</div>
+<div class="video-grid">
+  <div class="card">
+    <div class="card-hd"><span class="card-title">Glowing Neon Gel Dripping + Synthwave 3D Grid BG + Neon Border</span><span class="card-tag">Preset #10</span></div>
+    <div class="card-body">
+      <video controls loop playsinline preload="metadata" src="outputs/videos/03_dance_GlowingGel_SynthGrid_SideBySide.mp4"></video>
+      <div class="card-desc">Bioluminescent cyan/emerald liquid gel dripping down the body + wet magenta hair + glowing violet eyes + teal lips + animated Synthwave laser grid background!</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd"><span class="card-title">Wet Glossy Hair + Water Dripping + Cyber Tokyo BG + HUD Border</span><span class="card-tag">Preset #09</span></div>
+    <div class="card-body">
+      <video controls loop playsinline preload="metadata" src="outputs/videos/04_dance_WetHair_WaterDrips_CyberTokyo_SideBySide.mp4"></video>
+      <div class="card-desc">Anisotropic wet-hair gloss + downward gravity water droplets + electric cyan eyes + sapphire-violet lips + full Cyber Tokyo neon bokeh background + HUD brackets!</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd"><span class="card-title">2nd YouTube Dancer · Metallic Celestial Gold Skin + Ember Forge BG</span><span class="card-tag">Preset #11 · kl4WYzjf7Uk</span></div>
+    <div class="card-body">
+      <video controls loop playsinline preload="metadata" src="outputs/videos/05_dance2_CelestialGold_EmberForge_SideBySide.mp4"></video>
+      <div class="card-desc">Metallic celestial gold skin mutation preserving 3D facial shading + molten gold eyes + gold gel drips + Volcanic Ember Forge background + ornate gold cinema border!</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd"><span class="card-title">Side-by-Side Flagship: Original vs. #08 Emerald Silk + Violet Hair PRO</span><span class="card-tag">Preset #01</span></div>
+    <div class="card-body">
+      <video controls loop playsinline preload="metadata" src="outputs/videos/02_dance_FFHwECc_G3w_EmeraldSilk_PRO_SideBySide.mp4"></video>
+      <div class="card-desc">Direct frame-for-frame comparison of Track A (Near-Pixel-Perfect Enhancement) preserving natural skin/lighting while transforming clothes, hair, eyes, lips &amp; aura.</div>
+    </div>
+  </div>
+</div>
+
+<h2>3. OpenPose 3D Motion Extraction &amp; Universal Non-Human Demos (Spartan, Dog, Drive TikTok 3D)</h2>
+<div class="video-grid">
+  <div class="card">
+    <div class="card-hd"><span class="card-title">OpenPose 33-Joint Body + 42-Hand + 478-Face Skeleton Extractor</span><span class="card-tag">Drives Studio3D.html!</span></div>
+    <div class="card-body">
+      <video controls loop playsinline preload="metadata" src="outputs/videos/08_openpose_3d_skeleton_FFHwECc_G3w.mp4"></video>
+      <div class="card-desc">Real-time OpenPose neon skeleton + exported <code>outputs/openpose_motion.json</code> that directly animates the 360° 3D avatar rig inside <a href="Studio3D.html" style="color:var(--accent)">Studio3D.html</a>!</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd"><span class="card-title">UE5 / Blender 3D Spartan Warrior · Burnished Bronze &amp; Ember</span><span class="card-tag">universal_depth · #06</span></div>
+    <div class="card-body">
+      <video controls loop playsinline preload="metadata" src="outputs/videos/06_spartan_ue5_warrior_BronzeEmber_SideBySide.mp4"></video>
+      <div class="card-desc">Depth Anything V2 + metallic bronze armor boost + crimson cape + rising embers &amp; epic beat rim glow.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd"><span class="card-title">Running Dog Slow-Mo · Golden Retriever Sunlit Cinema</span><span class="card-tag">universal_depth · #07</span></div>
+    <div class="card-body">
+      <video controls loop playsinline preload="metadata" src="outputs/videos/07_dog_running_GoldenCinema_SideBySide.mp4"></video>
+      <div class="card-desc">Zero-shot depth matte isolates fur down to ears &amp; tail, adding fur clarity, sunlit bokeh &amp; golden rim light.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd"><span class="card-title">Your Google Drive TikTok 3D Show · Cyber-Anime Cel Hybrid</span><span class="card-tag">Drive: Real or AI #1</span></div>
+    <div class="card-body">
+      <video controls loop playsinline preload="metadata" src="outputs/videos/10_drive_tiktok_3d_show_CyberCel_SideBySide.mp4"></video>
+      <div class="card-desc">Pulled from your Drive (<code>Claude Opus 5.6 Videos / 12 TikTok films</code>) and stylized with cel shading + neon rim outline.</div>
+    </div>
+  </div>
+</div>
+
+<h2>4. High-Resolution Multi-Preset Comparison Grids (Click Any Grid to Zoom Fullscreen)</h2>
+<div class="image-grid">
+  <div class="card">
+    <div class="card-hd"><span class="card-title">v2.0 Wild Mutations (Wet Hair, Gel/Water Drips, Gold/Avatar/Chrome Skin, Custom BG)</span><span class="card-tag">grid_08</span></div>
+    <div class="card-body"><img class="grid-img" src="outputs/grids/grid_08_wild_mutations_v2.jpg" alt="Wild Mutations Grid 1"></div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><span class="card-title">v2.0 Wild Mutations on 2nd YouTube Dancer (kl4WYzjf7Uk)</span><span class="card-tag">grid_09</span></div>
+    <div class="card-body"><img class="grid-img" src="outputs/grids/grid_09_wild_mutations_kl4WYzjf7Uk.jpg" alt="Wild Mutations Grid 2"></div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><span class="card-title">YouTube Dance #1 (FFHwECc_G3w) · 5 Human PRO Presets</span><span class="card-tag">grid_01</span></div>
+    <div class="card-body"><img class="grid-img" src="outputs/grids/grid_01_dance_FFHwECc_G3w.jpg" alt="Dance 1 Grid"></div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><span class="card-title">YouTube Dance #2 (kl4WYzjf7Uk) · 5 Human PRO Presets</span><span class="card-tag">grid_02</span></div>
+    <div class="card-body"><img class="grid-img" src="outputs/grids/grid_02_dance_kl4WYzjf7Uk.jpg" alt="Dance 2 Grid"></div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><span class="card-title">YouTube Shorts Dance #3 (5ecP3uQUxbc) · 5 Human PRO Presets</span><span class="card-tag">grid_03</span></div>
+    <div class="card-body"><img class="grid-img" src="outputs/grids/grid_03_dance_5ecP3uQUxbc.jpg" alt="Dance 3 Grid"></div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><span class="card-title">UE5 3D Spartan Warrior · Universal Depth Presets</span><span class="card-tag">grid_06</span></div>
+    <div class="card-body"><img class="grid-img" src="outputs/grids/grid_06_spartan_ue5_warrior.jpg" alt="UE5 Spartan Grid"></div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><span class="card-title">Running Dog Slow-Mo · Universal Depth Presets</span><span class="card-tag">grid_05</span></div>
+    <div class="card-body"><img class="grid-img" src="outputs/grids/grid_05_dog_running_cinema.jpg" alt="Dog Grid"></div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><span class="card-title">Google Drive TikTok 3D Show · Universal Multi-Layer</span><span class="card-tag">grid_07</span></div>
+    <div class="card-body"><img class="grid-img" src="outputs/grids/grid_07_drive_tiktok_3d_show.jpg" alt="Drive TikTok 3D Grid"></div>
+  </div>
+</div>
+
+<h2>5. Colab CLI GPU (Verified ADC) &amp; Copyable Commands</h2>
+<div class="card">
+  <div class="card-hd"><span class="card-title">Colab CLI (`<YOUR_GOOGLE_ACCOUNT>` · 3,341.32 CU) &amp; OmniLayer v2.0 CLI</span><span class="card-tag">Terminal Ready</span></div>
+  <div class="card-body">
+    <div class="code-box"># Colab CLI (ADC authenticated — 2 browser runtimes T4 + V5E1 currently active @ 4.75 CU/hr)
+COLAB=<WORKSPACE>/Neural-Scene-Lab/observatory/gpu/tooling/cli/bin/colab
+$COLAB --auth=adc usage &amp;&amp; $COLAB --auth=adc sessions
+# Free a slot if desired, then launch auto-cleaning L4/A100/H100 GPU run:
+$COLAB --auth=adc --config /tmp/omnilayer-colab.json run --gpu L4 <WORKSPACE>/projects/omnilayer-studio/colab/run_colab_gpu_sam2_pilot.py
+
+# Render ANY video with Glowing Gel / Wet Hair / Fantasy Skin / Custom BG / Borders:
+PY=<WORKSPACE>/Neural-Scene-Lab/observatory/.venv/bin/python3
+$PY <WORKSPACE>/projects/omnilayer-studio/engine/omnilayer.py render \
+  --input /path/to/video.mp4 \
+  --preset <WORKSPACE>/projects/omnilayer-studio/presets/10_glowing_neon_gel_drip_synth_grid.json \
+  --audio <WORKSPACE>/projects/phonk-studio/cinema/music/afterlight.mp3 --crop center_9x16 --out /tmp/out.mp4</div>
+  </div>
+</div>
+
+<div id="lightbox" onclick="this.style.display='none'"><img id="lb-img" src="" alt="Zoomed"></div>
+<script>
+  document.querySelectorAll('img.grid-img').forEach(img => {
+    img.addEventListener('click', () => {
+      document.getElementById('lb-img').src = img.src;
+      document.getElementById('lightbox').style.display = 'flex';
+    });
+  });
+</script>
+</body>
+</html>

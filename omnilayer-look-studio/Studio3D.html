@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OmniLayer 3D Studio — 360° Rigged Avatar, Wet/Gel FX, Custom BG &amp; Talking VTuber</title>
+<style>
+  :root {
+    --bg: #050a12; --panel: rgba(10, 19, 31, 0.92); --border: #1e3550;
+    --accent: #3bf0c2; --violet: #b86bff; --text: #eef6fc; --muted: #8eb3cc;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; }
+  #viewport { position: fixed; inset: 0; }
+  #sidebar {
+    position: fixed; top: 14px; left: 14px; bottom: 14px; width: 325px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    backdrop-filter: blur(12px); padding: 14px 15px; overflow-y: auto; z-index: 10;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.55);
+  }
+  h1 { margin: 0 0 2px; font-size: 18px; letter-spacing: -0.02em; }
+  .grad { background: linear-gradient(90deg, var(--accent), var(--violet)); -webkit-background-clip: text; color: transparent; }
+  .sub { font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+  .sec { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(30, 53, 80, 0.8); }
+  .sec-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; font-size: 12.5px; }
+  .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 7px; }
+  button, select, input[type="text"] {
+    background: #0e1d30; color: var(--text); border: 1px solid #264463; border-radius: 8px;
+    padding: 6px 9px; font-size: 12px; font-family: inherit;
+  }
+  button { cursor: pointer; font-weight: 600; transition: all 0.15s; }
+  button:hover { border-color: var(--accent); background: #142a44; }
+  button.active { background: linear-gradient(90deg, rgba(59,240,194,0.22), rgba(184,107,255,0.22)); border-color: var(--accent); color: #fff; }
+  button.primary { width: 100%; background: linear-gradient(90deg, #1aa88a, #7d3ce8); border: none; padding: 8px; font-size: 12.5px; }
+  input[type="color"] { width: 34px; height: 24px; border: 1px solid #2a4a6a; background: none; border-radius: 5px; cursor: pointer; padding: 0; }
+  input[type="range"] { width: 125px; accent-color: var(--accent); }
+  input[type="checkbox"] { accent-color: var(--accent); transform: scale(1.1); }
+  #hud {
+    position: fixed; top: 14px; right: 16px; z-index: 10; text-align: right; pointer-events: none;
+  }
+  .badge {
+    display: inline-block; background: rgba(8,16,26,0.82); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; color: var(--accent); margin-left: 6px;
+  }
+  #caption-bar {
+    position: fixed; bottom: 20px; left: 356px; right: 24px; z-index: 10;
+    background: rgba(7, 13, 22, 0.86); border: 1px solid var(--accent); border-radius: 12px;
+    padding: 10px 16px; font-size: 14px; font-weight: 600; color: #fff; display: none;
+    text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  }
+  .hint { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div id="viewport"></div>
+
+<div id="hud">
+  <span class="badge" id="fps-badge">360° WebGL Three.js r180</span>
+  <span class="badge" style="color:#d6a4ff">Drag = Orbit 360° · Scroll = Zoom</span>
+</div>
+
+<div id="sidebar">
+  <h1><span class="grad">OmniLayer 3D Studio</span></h1>
+  <div class="sub">360° Camera · Rigged Male/Female/Spartan Merger · Wet Hair &amp; Glowing Gel · Live Talking VTuber</div>
+
+  <div class="sec">
+    <div class="sec-title">1. Base 3D Rig &amp; Asset Merger</div>
+    <div class="btn-grid">
+      <button id="rig-female" class="active" onclick="setRig('female')">Female Dancer</button>
+      <button id="rig-male" onclick="setRig('male')">Male Cyber</button>
+      <button id="rig-spartan" onclick="setRig('spartan')">Merged Spartan</button>
+      <button id="rig-vtuber" onclick="setRig('vtuber')">Cyber VTuber</button>
+    </div>
+    <div class="row"><span>360° Turntable Spin</span><input type="checkbox" id="chk-spin" checked></div>
+    <div class="btn-grid">
+      <button onclick="snapCam('front')">Front</button>
+      <button onclick="snapCam('face')">Face Close-Up</button>
+      <button onclick="snapCam('side')">Side 90°</button>
+      <button onclick="snapCam('back')">Back 180°</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title">2. Quick Mutation Presets</div>
+    <div class="btn-grid">
+      <button onclick="applyLook('emerald')">Emerald + Violet</button>
+      <button onclick="applyLook('gel')">Glowing Neon Gel</button>
+      <button onclick="applyLook('gold')">Celestial Gold</button>
+      <button onclick="applyLook('avatar')">Avatar Biolum</button>
+      <button onclick="applyLook('chrome')">Liquid Chrome</button>
+      <button onclick="applyLook('spartan')">Spartan Bronze</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title">3. Skin, Hair, Outfit, Eyes &amp; Lips</div>
+    <div class="row"><span>Skin Color</span><input type="color" id="col-skin" value="#f0c4a8" oninput="updateMaterials()"></div>
+    <div class="row"><span>Skin Metallic</span><input type="range" id="rng-metal" min="0" max="1" step="0.05" value="0.05" oninput="updateMaterials()"></div>
+    <div class="row"><span>Outfit Silk Color</span><input type="color" id="col-clothes" value="#18bc76" oninput="updateMaterials()"></div>
+    <div class="row"><span>Hair Color</span><input type="color" id="col-hair" value="#ac4af5" oninput="updateMaterials()"></div>
+    <div class="row"><span>Wet Hair Gloss</span><input type="checkbox" id="chk-wethair" onchange="updateMaterials()"></div>
+    <div class="row"><span>Eye Iris Color</span><input type="color" id="col-eyes" value="#3ef5c5" oninput="updateMaterials()"></div>
+    <div class="row"><span>Lip Color</span><input type="color" id="col-lips" value="#d4265c" oninput="updateMaterials()"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title">4. 3D Fluid FX &amp; Custom Stage BG</div>
+    <div class="row"><span>Water Dripping Off Body</span><input type="checkbox" id="chk-water" onchange="updateFX()"></div>
+    <div class="row"><span>Glowing Gel Dripping</span><input type="checkbox" id="chk-gel" checked onchange="updateFX()"></div>
+    <div class="row"><span>Gel Glow Color</span><input type="color" id="col-gel" value="#2affcd" oninput="updateFX()"></div>
+    <div class="row">
+      <span>3D Background</span>
+      <select id="sel-bg" onchange="updateStage()">
+        <option value="cyber_tokyo">Cyber Tokyo Neon</option>
+        <option value="synth_grid" selected>Synthwave 3D Grid</option>
+        <option value="ember_forge">Volcanic Ember Forge</option>
+        <option value="nebula">Deep Space Nebula</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title">5. Motion &amp; Live AI VTuber Lip-Sync</div>
+    <div class="row">
+      <span>Motion Mode</span>
+      <select id="sel-motion">
+        <option value="openpose" selected>Real YouTube OpenPose Capture!</option>
+        <option value="dance">Phonk Dance Groove</option>
+        <option value="idle">VTuber Stream Idle</option>
+        <option value="hero">Spartan Combat Stance</option>
+        <option value="tpose">Rigging T-Pose Inspect</option>
+      </select>
+    </div>
+    <input type="text" id="vt-script" style="width:100%;margin-bottom:7px;" value="Yo chat! Check out this 360 degree OmniLayer 3D rig with glowing neon gel and live lip sync!">
+    <button class="primary" onclick="speakVTuber()">Speak &amp; Lip-Sync Live (TTS)</button>
+    <div class="hint">Uses your browser's real speech voice + live jaw/lip animation, eye blinks, and head tilt. Orbit 360° while speaking!</div>
+  </div>
+</div>
+
+<div id="caption-bar"></div>
+
+<script src="vendor/three.js"></script>
+<script src="outputs/openpose_motion_js.js"></script>
+<script>
+const THREE = window.THREE;
+const container = document.getElementById('viewport');
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x070d18, 0.045);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+container.appendChild(renderer.domElement);
+
+// 360° Custom Orbit Camera Controller (Zero external dependencies!)
+let camYaw = 0.25, camPitch = 0.14, camDist = 4.6, camTargetY = 1.25;
+let dragging = false, lastX = 0, lastY = 0;
+renderer.domElement.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; document.getElementById('chk-spin').checked = false; });
+window.addEventListener('pointerup', () => dragging = false);
+window.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  camYaw -= (e.clientX - lastX) * 0.008;
+  camPitch = Math.max(-0.5, Math.min(1.1, camPitch + (e.clientY - lastY) * 0.006));
+  lastX = e.clientX; lastY = e.clientY;
+});
+renderer.domElement.addEventListener('wheel', e => {
+  camDist = Math.max(1.5, Math.min(9.5, camDist + e.deltaY * 0.003));
+});
+function snapCam(view) {
+  document.getElementById('chk-spin').checked = false;
+  if (view === 'front') { camYaw = 0; camPitch = 0.10; camDist = 4.5; camTargetY = 1.25; }
+  if (view === 'face')  { camYaw = 0; camPitch = 0.06; camDist = 1.85; camTargetY = 2.02; }
+  if (view === 'side')  { camYaw = Math.PI / 2; camPitch = 0.12; camDist = 4.4; camTargetY = 1.25; }
+  if (view === 'back')  { camYaw = Math.PI; camPitch = 0.14; camDist = 4.5; camTargetY = 1.25; }
+}
+
+// Cinematic 3-point + Neon Rim Lighting
+const hemi = new THREE.HemisphereLight(0x8fd6ff, 0x1c1230, 0.9);
+scene.add(hemi);
+const keyLight = new THREE.DirectionalLight(0xfff5e8, 2.2);
+keyLight.position.set(3, 6, 4);
+scene.add(keyLight);
+const rimCyan = new THREE.PointLight(0x30f5d0, 4.5, 16);
+rimCyan.position.set(-3.2, 2.8, -2.5);
+scene.add(rimCyan);
+const rimMagenta = new THREE.PointLight(0xd24dff, 4.5, 16);
+rimMagenta.position.set(3.2, 2.2, -2.2);
+scene.add(rimMagenta);
+
+// Shared PBR Materials
+const matSkin = new THREE.MeshStandardMaterial({ color: 0xf0c4a8, roughness: 0.42, metalness: 0.05 });
+const matClothes = new THREE.MeshStandardMaterial({ color: 0x18bc76, roughness: 0.30, metalness: 0.22 });
+const matHair = new THREE.MeshStandardMaterial({ color: 0xac4af5, roughness: 0.35, metalness: 0.18 });
+const matEye = new THREE.MeshStandardMaterial({ color: 0x3ef5c5, emissive: 0x188868, emissiveIntensity: 0.9, roughness: 0.1 });
+const matSclera = new THREE.MeshStandardMaterial({ color: 0xfafcff, roughness: 0.15 });
+const matLips = new THREE.MeshStandardMaterial({ color: 0xd4265c, roughness: 0.18, metalness: 0.15 });
+const matArmor = new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: 0.25, metalness: 0.88 });
+const matCape = new THREE.MeshStandardMaterial({ color: 0xb81828, roughness: 0.65, side: THREE.DoubleSide });
+
+// Build Articulated 3D Humanoid Rig (Supports Female / Male / Merged Spartan / Cyber VTuber!)
+const avatarRoot = new THREE.Group();
+scene.add(avatarRoot);
+
+const pelvis = new THREE.Group(); pelvis.position.y = 1.05; avatarRoot.add(pelvis);
+const torso = new THREE.Group(); torso.position.y = 0.18; pelvis.add(torso);
+const headGrp = new THREE.Group(); headGrp.position.y = 0.72; torso.add(headGrp);
+
+// Torso & Dress/Jacket Meshes
+const hipMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.24, 0.22, 24), matClothes);
+pelvis.add(hipMesh);
+const chestMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.18, 0.56, 24), matClothes);
+chestMesh.position.y = 0.28; torso.add(chestMesh);
+const skirtMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.38, 0.42, 28, 1, true), matClothes);
+skirtMesh.material.side = THREE.DoubleSide;
+skirtMesh.position.y = -0.18; pelvis.add(skirtMesh);
+const neckMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.085, 0.16, 16), matSkin);
+neckMesh.position.y = 0.60; torso.add(neckMesh);
+
+// Head, Eyes, Irises, Animated Jaw/Lips, Hair
+const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.205, 32, 32), matSkin);
+headMesh.scale.set(0.92, 1.08, 0.95);
+headGrp.add(headMesh);
+
+// Eyes + Glowing Irises + Catchlights
+const leftEyeGrp = new THREE.Group(), rightEyeGrp = new THREE.Group();
+[-1, 1].forEach((s, idx) => {
+  const g = idx === 0 ? leftEyeGrp : rightEyeGrp;
+  g.position.set(s * 0.068, 0.025, 0.172);
+  const sc = new THREE.Mesh(new THREE.SphereGeometry(0.032, 16, 16), matSclera);
+  sc.scale.set(1.15, 0.85, 0.55);
+  const ir = new THREE.Mesh(new THREE.SphereGeometry(0.020, 16, 16), matEye);
+  ir.position.z = 0.014; ir.scale.set(1, 1, 0.45);
+  const pu = new THREE.Mesh(new THREE.SphereGeometry(0.009, 12, 12), new THREE.MeshBasicMaterial({ color: 0x05050a }));
+  pu.position.z = 0.021;
+  const glint = new THREE.Mesh(new THREE.SphereGeometry(0.005, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  glint.position.set(-0.007, 0.007, 0.024);
+  g.add(sc, ir, pu, glint);
+  headGrp.add(g);
+});
+
+// Animated Talking Lips (Upper + Lower Jaw Lip!)
+const upperLip = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.011, 10, 20, Math.PI), matLips);
+upperLip.position.set(0, -0.072, 0.178); upperLip.rotation.z = Math.PI; upperLip.scale.set(1.0, 0.45, 0.8);
+const lowerLip = new THREE.Mesh(new THREE.TorusGeometry(0.040, 0.012, 10, 20, Math.PI), matLips);
+lowerLip.position.set(0, -0.078, 0.176); lowerLip.scale.set(1.0, 0.55, 0.8);
+const mouthCav = new THREE.Mesh(new THREE.SphereGeometry(0.032, 14, 14), new THREE.MeshBasicMaterial({ color: 0x260814 }));
+mouthCav.position.set(0, -0.078, 0.162); mouthCav.scale.set(1.1, 0.2, 0.5);
+headGrp.add(upperLip, lowerLip, mouthCav);
+
+// Hair Cap + Flowing Strands
+const hairGrp = new THREE.Group(); headGrp.add(hairGrp);
+const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.222, 28, 28, 0, Math.PI * 2, 0, Math.PI * 0.62), matHair);
+hairCap.position.set(0, 0.018, -0.012); hairCap.scale.set(0.97, 1.09, 1.02);
+hairGrp.add(hairCap);
+for (let i = -3; i <= 3; i++) {
+  const strand = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.46, 12), matHair);
+  const ang = i * 0.34;
+  strand.position.set(Math.sin(ang) * 0.17, -0.14, -Math.cos(ang) * 0.16 - 0.02);
+  strand.rotation.x = Math.PI + 0.15;
+  strand.rotation.z = -Math.sin(ang) * 0.18;
+  hairGrp.add(strand);
+}
+
+// Spartan Merged Armor & Helmet + Cyber VTuber Headset Attachments (Toggleable!)
+const spartanGrp = new THREE.Group();
+const helm = new THREE.Mesh(new THREE.SphereGeometry(0.23, 24, 24, 0, Math.PI * 2, 0, Math.PI * 0.58), matArmor);
+helm.position.y = 0.03;
+const plume = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.045, 10, 24, Math.PI), matCape);
+plume.position.set(0, 0.07, -0.02); plume.rotation.y = Math.PI / 2;
+spartanGrp.add(helm, plume);
+spartanGrp.visible = false;
+headGrp.add(spartanGrp);
+
+const spartanBodyGrp = new THREE.Group();
+const cuirass = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.21, 0.52, 20), matArmor);
+cuirass.position.y = 0.28;
+const capeMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 1.25, 6, 8), matCape);
+capeMesh.position.set(0, -0.05, -0.25); capeMesh.rotation.x = 0.18;
+spartanBodyGrp.add(cuirass, capeMesh);
+spartanBodyGrp.visible = false;
+torso.add(spartanBodyGrp);
+
+const vtuberHeadset = new THREE.Group();
+[-1, 1].forEach(s => {
+  const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.04, 16), new THREE.MeshStandardMaterial({ color: 0x1e1830, metalness: 0.7, roughness: 0.2 }));
+  ear.rotation.z = Math.PI / 2; ear.position.set(s * 0.21, 0.01, 0);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.008, 8, 20), matEye);
+  ring.rotation.y = Math.PI / 2; ring.position.set(s * 0.235, 0.01, 0);
+  vtuberHeadset.add(ear, ring);
+});
+vtuberHeadset.visible = false;
+headGrp.add(vtuberHeadset);
+
+// Articulated Limbs (Shoulders, Elbows, Hips, Knees)
+function makeLimb(rTop, rBot, len, mat) {
+  const g = new THREE.Group();
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, len, 16), mat);
+  m.position.y = -len / 2;
+  g.add(m);
+  return g;
+}
+const lShoulder = makeLimb(0.068, 0.055, 0.34, matSkin); lShoulder.position.set(-0.29, 0.50, 0); torso.add(lShoulder);
+const lElbow = makeLimb(0.052, 0.040, 0.32, matSkin); lElbow.position.y = -0.34; lShoulder.add(lElbow);
+const rShoulder = makeLimb(0.068, 0.055, 0.34, matSkin); rShoulder.position.set(0.29, 0.50, 0); torso.add(rShoulder);
+const rElbow = makeLimb(0.052, 0.040, 0.32, matSkin); rElbow.position.y = -0.34; rShoulder.add(rElbow);
+const lHip = makeLimb(0.095, 0.075, 0.48, matSkin); lHip.position.set(-0.12, -0.05, 0); pelvis.add(lHip);
+const lKnee = makeLimb(0.072, 0.052, 0.48, matSkin); lKnee.position.y = -0.48; lHip.add(lKnee);
+const rHip = makeLimb(0.095, 0.075, 0.48, matSkin); rHip.position.set(0.12, -0.05, 0); pelvis.add(rHip);
+const rKnee = makeLimb(0.072, 0.052, 0.48, matSkin); rKnee.position.y = -0.48; rHip.add(rKnee);
+
+// Spartan Shield on Left Forearm!
+const shield = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.035, 28), matArmor);
+shield.rotation.z = Math.PI / 2; shield.position.set(-0.07, -0.22, 0.04); shield.visible = false;
+lElbow.add(shield);
+
+// 3D Animated Water Droplets & Glowing Dripping Gel Particles clinging to the Avatar Body!
+const dripsGroup = new THREE.Group();
+avatarRoot.add(dripsGroup);
+const dripDrops = [];
+const matWaterDrop = new THREE.MeshPhysicalMaterial({ color: 0xe2f6ff, roughness: 0.05, metalness: 0.1, transmission: 0.75, transparent: true, opacity: 0.85 });
+const matGelDrop = new THREE.MeshStandardMaterial({ color: 0x2affcd, emissive: 0x2affcd, emissiveIntensity: 1.8, roughness: 0.08, metalness: 0.25, transparent: true, opacity: 0.92 });
+for (let i = 0; i < 65; i++) {
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.017, 10, 10), matGelDrop);
+  mesh.scale.set(0.75, 2.2, 0.75);
+  const angle = Math.random() * Math.PI * 2;
+  const radius = 0.19 + Math.random() * 0.11;
+  const yStart = 0.5 + Math.random() * 1.45;
+  mesh.userData = { angle, radius, y: yStart, speed: 0.35 + Math.random() * 0.65 };
+  dripsGroup.add(mesh);
+  dripDrops.push(mesh);
+}
+
+// Stage / Custom 3D Background Worlds
+const stageGrp = new THREE.Group(); scene.add(stageGrp);
+const gridHelper = new THREE.GridHelper(28, 36, 0x3bf0c2, 0x2a1448);
+stageGrp.add(gridHelper);
+const floorDisc = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.25, 0.08, 40), new THREE.MeshStandardMaterial({ color: 0x101c2d, roughness: 0.2, metalness: 0.8 }));
+floorDisc.position.y = -0.04; stageGrp.add(floorDisc);
+const pedRing = new THREE.Mesh(new THREE.TorusGeometry(1.12, 0.02, 12, 48), new THREE.MeshBasicMaterial({ color: 0x3bf0c2 }));
+pedRing.rotation.x = Math.PI / 2; pedRing.position.y = 0.01; stageGrp.add(pedRing);
+
+// Floating ambient embers / stars / city pillars
+const bgProps = new THREE.Group(); scene.add(bgProps);
+function updateStage() {
+  const mode = document.getElementById('sel-bg').value;
+  while (bgProps.children.length) bgProps.remove(bgProps.children[0]);
+  if (mode === 'synth_grid') {
+    scene.background = new THREE.Color(0x09061a); scene.fog.color.setHex(0x09061a);
+    const sun = new THREE.Mesh(new THREE.CircleGeometry(4.2, 40), new THREE.MeshBasicMaterial({ color: 0xff6b8b }));
+    sun.position.set(0, 3.8, -14); bgProps.add(sun);
+    rimCyan.color.setHex(0x2affcd); rimMagenta.color.setHex(0xff35d0);
+  } else if (mode === 'cyber_tokyo') {
+    scene.background = new THREE.Color(0x050b16); scene.fog.color.setHex(0x050b16);
+    for (let i = 0; i < 20; i++) {
+      const ang = (i / 20) * Math.PI * 2;
+      const dist = 6.5 + (i % 3) * 2.2;
+      const h = 3.5 + (i % 5) * 1.6;
+      const b = new THREE.Mesh(new THREE.BoxGeometry(0.9, h, 0.9), new THREE.MeshStandardMaterial({ color: 0x0b1526, roughness: 0.4, metalness: 0.7 }));
+      b.position.set(Math.cos(ang) * dist, h / 2, Math.sin(ang) * dist);
+      const neon = new THREE.Mesh(new THREE.BoxGeometry(0.08, h * 0.85, 0.08), new THREE.MeshBasicMaterial({ color: i % 2 ? 0x35f0ff : 0xe045ff }));
+      neon.position.set(Math.cos(ang) * (dist - 0.48), h / 2, Math.sin(ang) * (dist - 0.48));
+      bgProps.add(b, neon);
+    }
+    rimCyan.color.setHex(0x30e8ff); rimMagenta.color.setHex(0xd845ff);
+  } else if (mode === 'ember_forge') {
+    scene.background = new THREE.Color(0x140704); scene.fog.color.setHex(0x140704);
+    for (let i = 0; i < 70; i++) {
+      const sp = new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 6), new THREE.MeshBasicMaterial({ color: 0xff8c22 }));
+      sp.position.set((Math.random() - 0.5) * 9, Math.random() * 5, (Math.random() - 0.5) * 9);
+      bgProps.add(sp);
+    }
+    rimCyan.color.setHex(0xff8a20); rimMagenta.color.setHex(0xff3818);
+  } else {
+    scene.background = new THREE.Color(0x040714); scene.fog.color.setHex(0x040714);
+    for (let i = 0; i < 140; i++) {
+      const st = new THREE.Mesh(new THREE.SphereGeometry(0.028, 6, 6), new THREE.MeshBasicMaterial({ color: i % 3 ? 0xcceeff : 0xa58bff }));
+      const r = 8 + Math.random() * 8, th = Math.random() * Math.PI * 2, ph = Math.random() * Math.PI;
+      st.position.set(r * Math.sin(ph) * Math.cos(th), Math.abs(r * Math.cos(ph)) + 0.5, r * Math.sin(ph) * Math.sin(th));
+      bgProps.add(st);
+    }
+    rimCyan.color.setHex(0x55aaff); rimMagenta.color.setHex(0x9a55ff);
+  }
+}
+
+// Base Rig Switcher (Male / Female / Merged Spartan / Cyber VTuber)
+function setRig(type) {
+  ['female','male','spartan','vtuber'].forEach(k => document.getElementById('rig-' + k).classList.toggle('active', k === type));
+  const isMale = (type === 'male' || type === 'spartan');
+  chestMesh.scale.set(isMale ? 1.24 : 1.0, 1.0, isMale ? 1.15 : 1.0);
+  hipMesh.scale.set(isMale ? 0.96 : 1.12, 1.0, 1.0);
+  skirtMesh.visible = (type === 'female' || type === 'vtuber');
+  spartanGrp.visible = (type === 'spartan');
+  spartanBodyGrp.visible = (type === 'spartan');
+  shield.visible = (type === 'spartan');
+  vtuberHeadset.visible = (type === 'vtuber');
+  if (type === 'spartan') { document.getElementById('sel-motion').value = 'hero'; document.getElementById('sel-bg').value = 'ember_forge'; updateStage(); }
+  if (type === 'vtuber')  { document.getElementById('sel-motion').value = 'idle'; snapCam('face'); }
+}
+
+function updateMaterials() {
+  matSkin.color.set(document.getElementById('col-skin').value);
+  const metal = parseFloat(document.getElementById('rng-metal').value);
+  matSkin.metalness = metal;
+  matSkin.roughness = Math.max(0.10, 0.46 - metal * 0.34);
+  matClothes.color.set(document.getElementById('col-clothes').value);
+  matHair.color.set(document.getElementById('col-hair').value);
+  const wet = document.getElementById('chk-wethair').checked;
+  matHair.roughness = wet ? 0.08 : 0.42;
+  matHair.metalness = wet ? 0.45 : 0.12;
+  matEye.color.set(document.getElementById('col-eyes').value);
+  matEye.emissive.set(document.getElementById('col-eyes').value);
+  matLips.color.set(document.getElementById('col-lips').value);
+}
+
+function updateFX() {
+  const showWater = document.getElementById('chk-water').checked;
+  const showGel = document.getElementById('chk-gel').checked;
+  const gelCol = document.getElementById('col-gel').value;
+  matGelDrop.color.set(gelCol); matGelDrop.emissive.set(gelCol);
+  dripsGroup.visible = showWater || showGel;
+  dripDrops.forEach((d, idx) => {
+    d.material = (showGel && (!showWater || idx % 2 === 0)) ? matGelDrop : matWaterDrop;
+    d.scale.set(showGel ? 0.95 : 0.65, showGel ? 2.5 : 1.9, showGel ? 0.95 : 0.65);
+  });
+}
+
+function applyLook(name) {
+  const set = (id, v) => { const el = document.getElementById(id); if (el.type === 'checkbox') el.checked = v; else el.value = v; };
+  if (name === 'emerald') { set('col-skin','#f0c4a8'); set('rng-metal',0.05); set('col-clothes','#18bc76'); set('col-hair','#ac4af5'); set('chk-wethair',false); set('col-eyes','#3ef5c5'); set('col-lips','#d4265c'); set('chk-gel',false); set('chk-water',false); set('sel-bg','cyber_tokyo'); }
+  if (name === 'gel')     { set('col-skin','#ebc0a6'); set('rng-metal',0.10); set('col-clothes','#a520eb'); set('col-hair','#f537c3'); set('chk-wethair',true);  set('col-eyes','#c34bff'); set('col-lips','#16d7b2'); set('chk-gel',true);  set('col-gel','#2affcd'); set('chk-water',false); set('sel-bg','synth_grid'); }
+  if (name === 'gold')    { set('col-skin','#f5c65c'); set('rng-metal',0.88); set('col-clothes','#2b212a'); set('col-hair','#f8b93e'); set('chk-wethair',true);  set('col-eyes','#ffbe2d'); set('col-lips','#cd162a'); set('chk-gel',true);  set('col-gel','#ffc337'); set('chk-water',false); set('sel-bg','ember_forge'); }
+  if (name === 'avatar')  { set('col-skin','#3ea8f8'); set('rng-metal',0.28); set('col-clothes','#19d7a5'); set('col-hair','#5f41f5'); set('chk-wethair',true);  set('col-eyes','#ffd230'); set('col-lips','#185ce1'); set('chk-gel',true);  set('col-gel','#48eeff'); set('chk-water',false); set('sel-bg','nebula'); }
+  if (name === 'chrome')  { set('col-skin','#d2e2f6'); set('rng-metal',0.95); set('col-clothes','#d2163a'); set('col-hair','#dae6f8'); set('chk-wethair',true);  set('col-eyes','#ff203e'); set('col-lips','#260c34'); set('chk-gel',false); set('chk-water',true);  set('sel-bg','cyber_tokyo'); }
+  if (name === 'spartan') { setRig('spartan'); set('col-skin','#deb08c'); set('rng-metal',0.12); set('col-clothes','#8c1824'); set('col-hair','#3a241a'); set('chk-wethair',false); set('col-eyes','#ffaa30'); set('col-lips','#a84848'); set('chk-gel',true); set('col-gel','#ff8c24'); set('sel-bg','ember_forge'); }
+  updateMaterials(); updateFX(); updateStage();
+}
+
+// Live Browser Web Speech TTS + Real-Time Jaw/Lip-Sync!
+let speaking = false;
+function speakVTuber() {
+  const txt = document.getElementById('vt-script').value.trim();
+  if (!txt) return;
+  const bar = document.getElementById('caption-bar');
+  bar.textContent = 'LIVE VTUBER: "' + txt + '"';
+  bar.style.display = 'block';
+  snapCam('face');
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.rate = 1.05; u.pitch = 1.08;
+    u.onstart = () => { speaking = true; };
+    u.onend = () => { speaking = false; setTimeout(() => { if (!speaking) bar.style.display = 'none'; }, 1200); };
+    u.onerror = () => { speaking = false; };
+    window.speechSynthesis.speak(u);
+  } else {
+    speaking = true;
+    setTimeout(() => { speaking = false; bar.style.display = 'none'; }, 5500);
+  }
+}
+
+updateMaterials(); updateFX(); updateStage();
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(0.05, clock.getDelta());
+  const t = clock.elapsedTime;
+
+  if (document.getElementById('chk-spin').checked) camYaw += dt * 0.45;
+  camera.position.set(
+    Math.sin(camYaw) * Math.cos(camPitch) * camDist,
+    camTargetY + Math.sin(camPitch) * camDist,
+    Math.cos(camYaw) * Math.cos(camPitch) * camDist
+  );
+  camera.lookAt(0, camTargetY, 0);
+
+  // Motion Articulation (Real OpenPose Capture / Dance / VTuber Idle / Hero / T-Pose)
+  const m = document.getElementById('sel-motion').value;
+  if (m === 'openpose' && window.OPENPOSE_MOTION && window.OPENPOSE_MOTION.frames.length > 0) {
+    const frames = window.OPENPOSE_MOTION.frames;
+    const fIdx = Math.floor(t * (window.OPENPOSE_MOTION.fps || 24)) % frames.length;
+    const p = frames[fIdx].pose;
+    if (p && p.length >= 29) {
+      // Drive 3D rig directly from real extracted YouTube dance keypoints!
+      const shMidX = (p[11][0] + p[12][0]) * 0.5;
+      const shMidY = (p[11][1] + p[12][1]) * 0.5;
+      const lArmAng = Math.atan2(p[13][0] - p[11][0], p[13][1] - p[11][1]);
+      const rArmAng = Math.atan2(p[14][0] - p[12][0], p[14][1] - p[12][1]);
+      const lForeAng = Math.atan2(p[15][0] - p[13][0], p[15][1] - p[13][1]);
+      const rForeAng = Math.atan2(p[16][0] - p[14][0], p[16][1] - p[14][1]);
+      pelvis.position.y = 1.05 + (0.45 - shMidY) * 0.35;
+      pelvis.rotation.y = (0.5 - shMidX) * 1.4;
+      torso.rotation.z = (p[12][1] - p[11][1]) * 1.8;
+      headGrp.rotation.y = (p[0][0] - shMidX) * 2.5;
+      headGrp.rotation.x = speaking ? Math.sin(t * 7.5) * 0.06 : (p[0][1] - (shMidY - 0.14)) * 1.4;
+      lShoulder.rotation.set(0.25, 0, Math.max(-2.6, Math.min(0.6, -lArmAng * 1.15)));
+      lElbow.rotation.set(-0.35, 0, Math.max(-1.8, Math.min(1.8, -(lForeAng - lArmAng) * 0.9)));
+      rShoulder.rotation.set(0.25, 0, Math.max(-0.6, Math.min(2.6, -rArmAng * 1.15)));
+      rElbow.rotation.set(-0.35, 0, Math.max(-1.8, Math.min(1.8, -(rForeAng - rArmAng) * 0.9)));
+      lHip.rotation.x = Math.sin(t * 4.4) * 0.16; rHip.rotation.x = -Math.sin(t * 4.4) * 0.16;
+      lKnee.rotation.x = 0.08; rKnee.rotation.x = 0.08;
+    }
+  } else if (m === 'dance' || m === 'openpose') {
+    pelvis.position.y = 1.05 + Math.abs(Math.sin(t * 4.4)) * 0.06;
+    pelvis.rotation.y = Math.sin(t * 2.2) * 0.24;
+    torso.rotation.z = Math.sin(t * 2.2) * 0.12;
+    headGrp.rotation.y = Math.sin(t * 2.2 - 0.4) * 0.18;
+    lShoulder.rotation.z = -0.35 - Math.sin(t * 4.4) * 0.45;
+    lShoulder.rotation.x = Math.cos(t * 2.2) * 0.45;
+    lElbow.rotation.x = -0.55 - Math.abs(Math.sin(t * 4.4)) * 0.45;
+    rShoulder.rotation.z = 0.35 + Math.cos(t * 4.4) * 0.45;
+    rShoulder.rotation.x = -Math.sin(t * 2.2) * 0.45;
+    rElbow.rotation.x = -0.55 - Math.abs(Math.cos(t * 4.4)) * 0.45;
+    lHip.rotation.x = Math.sin(t * 4.4) * 0.22; lKnee.rotation.x = Math.max(0, -Math.sin(t * 4.4) * 0.35);
+    rHip.rotation.x = -Math.sin(t * 4.4) * 0.22; rKnee.rotation.x = Math.max(0, Math.sin(t * 4.4) * 0.35);
+  } else if (m === 'idle') {
+    pelvis.position.y = 1.05 + Math.sin(t * 2.2) * 0.02;
+    pelvis.rotation.y = Math.sin(t * 0.9) * 0.08;
+    torso.rotation.z = Math.sin(t * 1.4) * 0.04;
+    headGrp.rotation.y = Math.sin(t * 1.3) * 0.14;
+    headGrp.rotation.x = speaking ? Math.sin(t * 7.5) * 0.06 : Math.sin(t * 1.1) * 0.03;
+    lShoulder.rotation.set(0.1, 0, -0.18); lElbow.rotation.set(-0.35, 0, 0);
+    rShoulder.rotation.set(0.1, 0, 0.18); rElbow.rotation.set(-0.35, 0, 0);
+    lHip.rotation.set(0,0,0); rHip.rotation.set(0,0,0); lKnee.rotation.set(0,0,0); rKnee.rotation.set(0,0,0);
+  } else if (m === 'hero') {
+    pelvis.position.y = 1.02; pelvis.rotation.y = -0.25; torso.rotation.z = 0.04;
+    lShoulder.rotation.set(-0.45, 0, -0.35); lElbow.rotation.set(-0.85, 0, 0);
+    rShoulder.rotation.set(-0.25, 0, 0.55); rElbow.rotation.set(-0.5, 0, 0);
+    lHip.rotation.set(-0.18, 0, -0.10); rHip.rotation.set(0.18, 0, 0.10);
+  } else {
+    pelvis.position.y = 1.05; pelvis.rotation.set(0,0,0); torso.rotation.set(0,0,0); headGrp.rotation.set(0,0,0);
+    lShoulder.rotation.set(0,0,-1.45); rShoulder.rotation.set(0,0,1.45); lElbow.rotation.set(0,0,0); rElbow.rotation.set(0,0,0);
+    lHip.rotation.set(0,0,0); rHip.rotation.set(0,0,0); lKnee.rotation.set(0,0,0); rKnee.rotation.set(0,0,0);
+  }
+
+  // Natural Blink + Audio/Speaking Lip-Sync!
+  const blink = (t % 3.4) > 3.24 ? 0.12 : 1.0;
+  leftEyeGrp.scale.y = blink; rightEyeGrp.scale.y = blink;
+  const jaw = speaking ? (0.35 + 0.65 * Math.abs(Math.sin(t * 15.0) * Math.cos(t * 7.3))) : 0.0;
+  lowerLip.position.y = -0.078 - jaw * 0.026;
+  mouthCav.scale.y = 0.18 + jaw * 1.15;
+
+  // Animate 3D Dripping Water / Glowing Gel Droplets down the Avatar!
+  if (dripsGroup.visible) {
+    dripDrops.forEach(d => {
+      d.userData.y -= dt * d.userData.speed;
+      if (d.userData.y < 0.22) d.userData.y = 1.85 + Math.random() * 0.3;
+      const r = d.userData.radius * (d.userData.y > 1.7 ? 0.72 : 1.0);
+      d.position.set(Math.cos(d.userData.angle) * r, d.userData.y, Math.sin(d.userData.angle) * r);
+    });
+  }
+
+  renderer.render(scene, camera);
+}
+animate();
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>

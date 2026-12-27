@@ -1,0 +1,32 @@
+﻿repo,branch,sha,commit_date,source_batch,status,url,files_checked
+apple-aiml-research/ml-depth-pro-2,default,aa389cbb0b74341664ed663a0966c859905cd6c0,2026-11-20,moreModelRuntime,Verified HEAD,https://github.com/apple-aiml-research/ml-depth-pro-2/tree/aa389cbb0b74341664ed663a0966c859905cd6c0,2
+Binyr/NormalCrafter,default,75af9887a2cb14cd1ce3883c5773bc296565777c,2025-07-10,moreModelRuntime,Verified HEAD,https://github.com/Binyr/NormalCrafter/tree/75af9887a2cb14cd1ce3883c5773bc296565777c,2
+Comfy-Org/ComfyUI,default,3640a9fa3db75e9cfc47a5f6f80e20f0ed6008ed,2026-12-27,moreModelRuntime,Verified HEAD,https://github.com/Comfy-Org/ComfyUI/tree/3640a9fa3db75e9cfc47a5f6f80e20f0ed6008ed,2
+Comfy-Org/wheels,default,5fa6c8695a866df82492ac468c80223bc1de65c6,2026-04-22,meshRuntime,Verified HEAD,https://github.com/Comfy-Org/wheels/tree/5fa6c8695a866df82492ac468c80223bc1de65c6,1
+DepthAnything/Video-Depth-Anything,default,4f5ae23172ba60fd7bc11ef671cca678842c7072,2025-10-07,meshRuntime,Verified HEAD,https://github.com/DepthAnything/Video-Depth-Anything/tree/4f5ae23172ba60fd7bc11ef671cca678842c7072,2
+DiffusionLight/DiffusionLight,default,7130ec43739d6c9fe1e70cf5f0389b8f72f5ddbc,2024-12-18,meshRuntime,Verified HEAD,https://github.com/DiffusionLight/DiffusionLight/tree/7130ec43739d6c9fe1e70cf5f0389b8f72f5ddbc,2
+DiffusionLight/DiffusionLight-Turbo,default,6e8b0f1ad664f5e11281d80482ae19a490927cc4,2025-07-03,moreModelRuntime,Verified HEAD,https://github.com/DiffusionLight/DiffusionLight-Turbo/tree/6e8b0f1ad664f5e11281d80482ae19a490927cc4,2
+DiffusionLight/DiffusionLight-Turbo-diffusers,main,ef7a372e54d5cfeeb47ae5900a5531dbc0628b56,2026-12-27 checked,trailing-4-w3,Verified HEAD (W3 completion),https://github.com/DiffusionLight/DiffusionLight-Turbo-diffusers/tree/ef7a372e54d5cfeeb47ae5900a5531dbc0628b56,1
+ebruneton/precomputed_atmospheric_scattering,default,34f14e745cff948f4ca3157d1b62a445ffa7286f,2025-10-05,meshRuntime,Verified HEAD,https://github.com/ebruneton/precomputed_atmospheric_scattering/tree/34f14e745cff948f4ca3157d1b62a445ffa7286f,1
+facebookresearch/metadepth,default,810b77c3e56712813a0de42a130cfbe6f5b19b90,2026-05-20,moreModelRuntime,Verified HEAD,https://github.com/facebookresearch/metadepth/tree/810b77c3e56712813a0de42a130cfbe6f5b19b90,2
+facebookresearch/sam-3d-objects,default,f91db411c50efee93d8db7aeb323885650f6f722,2026-06-02,meshRuntime,Verified HEAD,https://github.com/facebookresearch/sam-3d-objects/tree/f91db411c50efee93d8db7aeb323885650f6f722,2
+huawei-bayerlab/marigold-v2,default,9926d93b0780de5f64bee20895b25a56a98ffbf8,2026-10-05,meshRuntime,Verified HEAD,https://github.com/huawei-bayerlab/marigold-v2/tree/9926d93b0780de5f64bee20895b25a56a98ffbf8,2
+Invoke-ai/InvokeAI,default,31b07797fd6973dcba9629df2ada554d042ed11f,2026-12-27,moreModelRuntime,Verified HEAD,https://github.com/Invoke-ai/InvokeAI/tree/31b07797fd6973dcba9629df2ada554d042ed11f,2
+longxiang-ai/TransNormal-2,default,4ca4d0a238cca84da36c7886b69a11ceadc11039,2026-09-09,meshRuntime,Verified HEAD,https://github.com/longxiang-ai/TransNormal-2/tree/4ca4d0a238cca84da36c7886b69a11ceadc11039,2
+microsoft/TRELLIS,default,193e0502b5cb3eb5997ec457d5340e95d09b158e,2026-10-27,meshRuntime,Verified HEAD,https://github.com/microsoft/TRELLIS/tree/193e0502b5cb3eb5997ec457d5340e95d09b158e,3
+microsoft/TRELLIS.2,default,75fbf0183001ed9876c8dbb35de6b68552ee08bd,2026-06-05,meshRuntime,Verified HEAD,https://github.com/microsoft/TRELLIS.2/tree/75fbf0183001ed9876c8dbb35de6b68552ee08bd,6
+NVIDIA-RTX/RTXNTC,default,8311b54b4ae6ff54e488799f18ffd12b40e7742d,2026-11-04,meshRuntime,Verified HEAD,https://github.com/NVIDIA-RTX/RTXNTC/tree/8311b54b4ae6ff54e488799f18ffd12b40e7742d,1
+pq-yang/MatAnyone2,default,0079197acd6d16a741f71558809c06c586c579e0,2026-07-28,meshRuntime,Verified HEAD,https://github.com/pq-yang/MatAnyone2/tree/0079197acd6d16a741f71558809c06c586c579e0,1
+prs-eth/Marigold,default,2bfbdeae5d10a50b71f1ba20c865d46e480f6010,2026-09-06,meshRuntime,Verified HEAD,https://github.com/prs-eth/Marigold/tree/2bfbdeae5d10a50b71f1ba20c865d46e480f6010,1
+sebh/UnrealEngineSkyAtmosphere,default,183ead5bdacc701b3b626347a680a2f3cd3d4fbd,2022-09-11,meshRuntime,Verified HEAD,https://github.com/sebh/UnrealEngineSkyAtmosphere/tree/183ead5bdacc701b3b626347a680a2f3cd3d4fbd,1
+Stability-AI/stable-fast-3d,default,ff21fc491b4dc5314bf6734c7c0dabd86b5f5bb2,2025-01-22,meshRuntime,Verified HEAD,https://github.com/Stability-AI/stable-fast-3d/tree/ff21fc491b4dc5314bf6734c7c0dabd86b5f5bb2,1
+Supra-3D/SUPRA-Tex,default,9aa9b3589fd33dfb6ef34230321d4f33ddaa2ab7,2026-12-26,moreModelRuntime,Verified HEAD,https://github.com/Supra-3D/SUPRA-Tex/tree/9aa9b3589fd33dfb6ef34230321d4f33ddaa2ab7,2
+Tencent-Hunyuan/Hunyuan3D-2,default,f8db63096c8282cb27354314d896feba5ba6ff8a,2025-10-28,meshRuntime,Verified HEAD,https://github.com/Tencent-Hunyuan/Hunyuan3D-2/tree/f8db63096c8282cb27354314d896feba5ba6ff8a,2
+Tencent-Hunyuan/Hunyuan3D-2.1,default,cb8965df64dd1b462fd77cbe86d7728e6b2e23ef,2026-12-22,meshRuntime,Verified HEAD,https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/tree/cb8965df64dd1b462fd77cbe86d7728e6b2e23ef,3
+TencentARC/InstantMesh,default,08822c52fdc399b93ea00e4fa9e596344ed52ccc,2025-01-03,meshRuntime,Verified HEAD,https://github.com/TencentARC/InstantMesh/tree/08822c52fdc399b93ea00e4fa9e596344ed52ccc,2
+TencentARC/Pixal3D,default,f7cf38429b0bd264f1995f0f8743a88b1c728b94,2026-09-01,moreModelRuntime,Verified HEAD,https://github.com/TencentARC/Pixal3D/tree/f7cf38429b0bd264f1995f0f8743a88b1c728b94,3
+TencentARC/Pixal3D,paper,ecca45f82e81a5f3b426dded6f2c3df401c6331e,2026-05-24,moreModelRuntime,Verified HEAD,https://github.com/TencentARC/Pixal3D/tree/ecca45f82e81a5f3b426dded6f2c3df401c6331e,2
+VAST-AI-Research/TripoSG,default,a2fce33522cebc080247ad35ab811aeeedc19581,2026-12-24,meshRuntime,Verified HEAD,https://github.com/VAST-AI-Research/TripoSG/tree/a2fce33522cebc080247ad35ab811aeeedc19581,2
+VAST-AI-Research/TripoSR,default,107cefdc244c39106fa830359024f6a2f1c78871,2026-06-04,meshRuntime,Verified HEAD,https://github.com/VAST-AI-Research/TripoSR/tree/107cefdc244c39106fa830359024f6a2f1c78871,2
+voyager-so/voyager-trellis,main,65cd9b1dda384b03476b88f3f07a1370cec4afd8,2026-12-27 checked,trailing-4-w3,Verified HEAD (W3 completion),https://github.com/voyager-so/voyager-trellis/tree/65cd9b1dda384b03476b88f3f07a1370cec4afd8,1
+yiboz2001/UltraTex,default,a726678f3f3631fe2c5e3d1fb4597114784c7a8b,2026-10-07,meshRuntime,Verified HEAD,https://github.com/yiboz2001/UltraTex/tree/a726678f3f3631fe2c5e3d1fb4597114784c7a8b,2

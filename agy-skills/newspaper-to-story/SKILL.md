@@ -14,8 +14,6 @@ description: >-
 Use this skill to transform digitized newspaper OCR text or Library of Congress
 Chronicling America JSON payloads into archival broadcast storyboards.
 
-- **Repository:** `https://github.com/ThatAITechGuy/teleion-public-data-and-story-lab`
-
 ## Workflow
 
 1. Run the harness against an OCR `.txt` file or metadata `.json` payload:
@@ -27,7 +25,7 @@ Chronicling America JSON payloads into archival broadcast storyboards.
    ```
    Or invoke directly:
    ```bash
-   python3 "$HOME/projects/story-harnesses/story_cli.py" newspaper-to-story \
+   python3 <WORKSPACE>/projects/story-harnesses/story_cli.py newspaper-to-story \
      --input <ocr.txt-or-json> --out <output-dir>
    ```
 2. What the harness enforces:

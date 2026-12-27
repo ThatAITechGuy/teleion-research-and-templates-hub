@@ -1,0 +1,49 @@
+﻿project,status,tag,name,published,asset_count,asset_total_mb,url
+Comfy-Org/ComfyUI,Binary release,v0.50.0,v0.50.0,2026-12-23,5,8626.71,https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0
+Comfy-Org/wheels,Binary release,torch_generic_nms-latest,torch_generic_nms CUDA Wheels,2026-04-17,174,73.55,https://github.com/Comfy-Org/wheels/releases/tag/torch_generic_nms-latest
+Comfy-Org/desktop,Tagged release (source only),v0.9.4,v0.9.4,2026-05-28,0,0.0,https://github.com/Comfy-Org/desktop/releases/tag/v0.9.4
+alicevision/Meshroom,Binary release,v2026.1.0,Meshroom 2026.1.0 (2026/12/24),2026-12-24,4,1863.8,https://github.com/alicevision/Meshroom/releases/tag/v2026.1.0
+isl-org/Open3D,Binary release,v0.20.0,v0.20 release,2026-09-16,50,6285.3,https://github.com/isl-org/Open3D/releases/tag/v0.20.0
+cnr-isti-vclab/meshlab,Binary release,MeshLab-2025.07,MeshLab-2025.07,2025-07-22,16,1031.6,https://github.com/cnr-isti-vclab/meshlab/releases/tag/MeshLab-2025.07
+zeux/meshoptimizer,Binary release,v1.3,v1.3,2026-09-25,4,5.55,https://github.com/zeux/meshoptimizer/releases/tag/v1.3
+KhronosGroup/KTX-Software,Binary release,v4.4.2,v4.4.2,2025-10-04,32,82.8,https://github.com/KhronosGroup/KTX-Software/releases/tag/v4.4.2
+KhronosGroup/glTF-Sample-Viewer,Tagged release (source only),v1.0.10,1.0.10 Release,2023-03-08,0,0.0,https://github.com/KhronosGroup/glTF-Sample-Viewer/releases/tag/v1.0.10
+google/draco,Tagged release (source only),1.5.9,Draco 1.5.9 release,2026-10-16,0,0.0,https://github.com/google/draco/releases/tag/1.5.9
+playcanvas/supersplat,Tagged release (source only),v3.10.2,v3.10.2,2026-12-04,0,0.0,https://github.com/playcanvas/supersplat/releases/tag/v3.10.2
+playcanvas/supersplat-viewer,Tagged release (source only),v1.44.0,v1.44.0,2026-11-26,0,0.0,https://github.com/playcanvas/supersplat-viewer/releases/tag/v1.44.0
+playcanvas/splat-transform,Tagged release (source only),v3.13.1,v3.13.1,2026-12-02,0,0.0,https://github.com/playcanvas/splat-transform/releases/tag/v3.13.1
+NVIDIA-RTX/RTXNTC,Binary release,v0.10.1-beta,Update v0.10.1 Beta,2026-11-04,1,183.62,https://github.com/NVIDIA-RTX/RTXNTC/releases/tag/v0.10.1-beta
+upscayl/upscayl,Binary release,v2.15.0,2.15 New Year Update,2024-12-25,14,2444.25,https://github.com/upscayl/upscayl/releases/tag/v2.15.0
+nihui/waifu2x-ncnn-vulkan,Binary release,20250915,Release 20250915,2025-09-15,3,113.86,https://github.com/nihui/waifu2x-ncnn-vulkan/releases/tag/20250915
+xinntao/Real-ESRGAN,Tagged release (source only),v0.3.0,Real-ESRGAN v0.3.0 Release Note,2022-09-20,0,0.0,https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.3.0
+nihui/rife-ncnn-vulkan,Binary release,20221029,Release 20221029,2022-10-29,3,1299.38,https://github.com/nihui/rife-ncnn-vulkan/releases/tag/20221029
+RodZill4/material-maker,Binary release,1.8,Material Maker 1.8,2026-10-25,3,346.27,https://github.com/RodZill4/material-maker/releases/tag/1.8
+godotengine/godot,Binary release,4.8-stable,4.8-stable,2026-12-10,34,6079.68,https://github.com/godotengine/godot/releases/tag/4.8-stable
+bevyengine/bevy,Tagged release (source only),v0.20.1,,2026-10-28,0,0.0,https://github.com/bevyengine/bevy/releases/tag/v0.20.1
+PixarAnimationStudios/OpenSubdiv,Tagged release (source only),v3_8_0,Version 3.8.0,2026-10-23,0,0.0,https://github.com/PixarAnimationStudios/OpenSubdiv/releases/tag/v3_8_0
+assimp/assimp,Binary release,v6.0.6,The Assimp 6.0.6 Bugfix Release,2026-11-09,5,79.71,https://github.com/assimp/assimp/releases/tag/v6.0.6
+AcademySoftwareFoundation/OpenImageIO,Binary release,v3.2.3.0,v3.2.3.0,2026-12-01,2,58.62,https://github.com/AcademySoftwareFoundation/OpenImageIO/releases/tag/v3.2.3.0
+AcademySoftwareFoundation/openexr,Binary release,v3.5.5,v3.5.5,2026-11-23,2,26.51,https://github.com/AcademySoftwareFoundation/openexr/releases/tag/v3.5.5
+microsoft/DirectXTex,Binary release,dec2026,"December 14, 2026",2026-12-15,7,3.12,https://github.com/microsoft/DirectXTex/releases/tag/dec2026
+GPUOpen-Tools/compressonator,Binary release,V4.6.0,Compressonator V4.6.0 Features,2026-10-20,8,255.72,https://github.com/GPUOpen-Tools/compressonator/releases/tag/V4.6.0
+pq-yang/MatAnyone2,Binary release,v1.0.0,MatAnyone 2,2026-03-06,1,141.43,https://github.com/pq-yang/MatAnyone2/releases/tag/v1.0.0
+microsoft/TRELLIS,Source repo (no latest release),,No latest release returned,,0,0.0,https://github.com/microsoft/TRELLIS
+microsoft/TRELLIS.2,Source repo (no latest release),,No latest release returned,,0,0.0,https://github.com/microsoft/TRELLIS.2
+TencentARC/Pixal3D,Source repo (no latest release),,No latest release returned,,0,0.0,https://github.com/TencentARC/Pixal3D
+Tencent-Hunyuan/Hunyuan3D-2.1,Source repo (no latest release),,No latest release returned,,0,0.0,https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1
+stability-ai/stable-fast-3d,Source repo (no latest release),,No latest release returned,,0,0.0,https://github.com/stability-ai/stable-fast-3d
+VAST-AI-Research/TripoSR,Source repo (no latest release),,No latest release returned,,0,0.0,https://github.com/VAST-AI-Research/TripoSR
+VAST-AI-Research/TripoSG,Source repo (no latest release),,No latest release returned,,0,0.0,https://github.com/VAST-AI-Research/TripoSG
+open-source-labs/meshroom,Source repo (no latest release),,No latest release returned,,0,0.0,https://github.com/open-source-labs/meshroom
+KhronosGroup/glTF-Validator,Source repo (no latest release),,No latest release returned,,0,0.0,https://github.com/KhronosGroup/glTF-Validator
+jpcy/xatlas,Source repo (no latest release),,No latest release returned,,0,0.0,https://github.com/jpcy/xatlas
+tavianator/inspector,Source repo (no latest release),,No latest release returned,,0,0.0,https://github.com/tavianator/inspector
+wjakob/instant-meshes,Source repo (no latest release),,No latest release returned,,0,0.0,https://github.com/wjakob/instant-meshes
+meshy-dev/meshy-blender-plugin,Source repo (no latest release),,No latest release returned,,0,0.0,https://github.com/meshy-dev/meshy-blender-plugin
+blender/blender,Source repo (no latest release),,No latest release returned,,0,0.0,https://github.com/blender/blender
+pbrtoolbox/Material-Maker,Source repo (no latest release),,No latest release returned,,0,0.0,https://github.com/pbrtoolbox/Material-Maker
+meshula/OpenSubdiv,Source repo (no latest release),,No latest release returned,,0,0.0,https://github.com/meshula/OpenSubdiv
+InteractiveComputerGraphics/Fast-Quadric-Mesh-Simplification,Source repo (no latest release),,No latest release returned,,0,0.0,https://github.com/InteractiveComputerGraphics/Fast-Quadric-Mesh-Simplification
+facebookresearch/sam-3d-objects,Source repo (no latest release),,No latest release returned,,0,0.0,https://github.com/facebookresearch/sam-3d-objects
+OpenImageDenoise/oidn,Source repo (no latest release),,Missing metadata,,0,0.0,https://github.com/OpenImageDenoise/oidn
+OpenImageDenoise/oidn-denoiser,Source repo (no latest release),,No latest release returned,,0,0.0,https://github.com/OpenImageDenoise/oidn-denoiser
