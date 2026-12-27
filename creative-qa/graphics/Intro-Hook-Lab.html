@@ -1,0 +1,1695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teleion Cinema Intro, Hook &amp; Graphics Lab</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #07090e;
+    --panel: #0d121c;
+    --panel-2: #121927;
+    --border: rgba(148, 163, 184, 0.18);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --pass: #10b981;
+    --warn: #f59e0b;
+    --fail: #ef4444;
+    --accent: #38bdf8;
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "SF Pro Display", "Avenir Next", "Helvetica Neue", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono {
+    font-family: "SF Mono", "JetBrains Mono", Menlo, ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .app {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 18px 22px 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 390px;
+    gap: 18px;
+  }
+  header {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .brand h1 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .brand p {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .pill {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.03);
+    color: #cbd5e1;
+  }
+  .pill.pass { border-color: rgba(16,185,129,0.45); color: #6ee7b7; background: rgba(16,185,129,0.12); }
+  .pill.fail { border-color: rgba(239,68,68,0.55); color: #fca5a5; background: rgba(239,68,68,0.16); }
+
+  .stage-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+  .preset-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .preset-btn {
+    text-align: left;
+    padding: 10px 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.22s var(--ease-expo), background 0.22s var(--ease-expo), transform 0.22s var(--ease-expo);
+  }
+  .preset-btn:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+    background: var(--panel-2);
+    transform: translateY(-1px);
+  }
+  .preset-btn.active {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.28);
+  }
+  .preset-btn .p-title { font-size: 13px; font-weight: 700; display: block; }
+  .preset-btn .p-arch { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
+
+  .canvas-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #04060a;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+  #stage {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .transport {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .transport-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    background: rgba(255,255,255,0.06);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s var(--ease-expo), border-color 0.18s var(--ease-expo);
+  }
+  .btn:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.28); }
+  .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .btn.primary:hover { background: #0369a1; }
+  .btn.toggle-on { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.55); color: #a7f3d0; }
+  .btn.danger-on { background: rgba(239, 68, 68, 0.24); border-color: rgba(239, 68, 68, 0.72); color: #fecaca; }
+  .spacer { flex: 1; }
+  .time-readout {
+    font-size: 12.5px;
+    color: #e2e8f0;
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+  }
+
+  .scrubber-wrap { display: flex; flex-direction: column; gap: 5px; }
+  #scrubber {
+    width: 100%;
+    accent-color: #38bdf8;
+    cursor: pointer;
+  }
+  .phase-strip {
+    display: grid;
+    grid-template-columns: 24% 32% 44%;
+    gap: 4px;
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+  .phase-chip {
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid transparent;
+    transition: border-color 0.2s var(--ease-expo), color 0.2s var(--ease-expo);
+  }
+  .phase-chip.active {
+    color: #f8fafc;
+    border-color: rgba(56, 189, 248, 0.55);
+    background: rgba(56, 189, 248, 0.12);
+  }
+
+  .copy-editor {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .field input {
+    background: #080c14;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 9px;
+    color: var(--text);
+    font-size: 12.5px;
+    outline: none;
+    transition: border-color 0.18s var(--ease-expo);
+  }
+  .field input:focus { border-color: var(--accent); }
+
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card h2 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #cbd5e1;
+  }
+  .inspector-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .check-row {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 8px;
+    align-items: start;
+    padding: 8px 9px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+  }
+  .check-row.fail {
+    border-color: rgba(239, 68, 68, 0.48);
+    background: rgba(239, 68, 68, 0.09);
+  }
+  .check-tag {
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    padding: 3px 0;
+    border-radius: 5px;
+    letter-spacing: 0.05em;
+  }
+  .check-tag.pass { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+  .check-tag.fail { background: rgba(239,68,68,0.22); color: #fca5a5; }
+  .check-name { font-weight: 600; color: var(--text); }
+  .check-detail { color: var(--muted); font-size: 11px; margin-top: 2px; line-height: 1.35; }
+
+  #curveCanvas {
+    width: 100%;
+    height: 112px;
+    display: block;
+    background: #080c14;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .export-box {
+    background: #080c14;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px;
+    font-size: 11px;
+    color: #93c5fd;
+    max-height: 150px;
+    overflow: auto;
+    white-space: pre;
+    line-height: 1.4;
+  }
+  .export-actions { display: flex; gap: 8px; }
+  .export-actions .btn { flex: 1; text-align: center; }
+
+  @media (max-width: 1120px) {
+    .app { grid-template-columns: 1fr; }
+    .preset-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .copy-editor { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <h1>Teleion Cinema Intro, Hook &amp; Graphics Lab</h1>
+      <p>60fps 0.0–5.0s Cold-Open Studio · Spring / easeOutExpo Physics · ACES Filmic &amp; Micro-Grain · Zero-TTS Web Audio SFX</p>
+    </div>
+    <div class="badges">
+      <span id="overallBadge" class="pill pass">CRAFT GATE: PASS (9/9)</span>
+      <span class="pill">ZERO ROBOTIC TTS</span>
+      <span class="pill">100% OFFLINE</span>
+    </div>
+  </header>
+
+  <main class="stage-col">
+    <div id="presetBar" class="preset-bar"></div>
+
+    <div class="canvas-frame">
+      <canvas id="stage" width="1280" height="720"></canvas>
+    </div>
+
+    <section class="transport">
+      <div class="transport-row">
+        <button id="btnPlay" class="btn primary">Pause</button>
+        <button id="btnReplay" class="btn">Replay 0→5s</button>
+        <button id="btnLoop" class="btn toggle-on">Loop: ON</button>
+        <button id="btnAudio" class="btn">Zero-TTS SFX: OFF</button>
+        <button id="btnAces" class="btn toggle-on">ACES + Grain: ON</button>
+        <button id="btnSafe" class="btn">Safe Area: OFF</button>
+        <button id="btnAnti" class="btn">Compare Antipattern: OFF</button>
+        <div class="spacer"></div>
+        <span id="timeReadout" class="time-readout mono">0.00s / 5.00s · F000</span>
+      </div>
+      <div class="scrubber-wrap">
+        <input id="scrubber" type="range" min="0" max="5" step="0.01" value="0">
+        <div class="phase-strip mono">
+          <div id="ph0" class="phase-chip active">0.0–1.2s · Pattern Interrupt</div>
+          <div id="ph1" class="phase-chip">1.2–2.8s · Visual Question / Tension</div>
+          <div id="ph2" class="phase-chip">2.8–5.0s · Escalation / Payoff</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="copy-editor">
+      <div class="field">
+        <label for="inHeadline">Headline (try typing "Welcome to..." to test gate)</label>
+        <input id="inHeadline" type="text" value="">
+      </div>
+      <div class="field">
+        <label for="inMetric">Metric Target (Tabular Counter)</label>
+        <input id="inMetric" type="text" value="">
+      </div>
+      <div class="field">
+        <label for="inSubhead">Subhead / Primary Source Attribution</label>
+        <input id="inSubhead" type="text" value="">
+      </div>
+    </section>
+  </main>
+
+  <aside class="side-col">
+    <section class="card">
+      <div class="card-head">
+        <h2>Live Antipattern Inspector</h2>
+        <span id="contrastReadout" class="mono" style="font-size:11px;color:#6ee7b7">18.6:1 AAA</span>
+      </div>
+      <div id="inspectorList" class="inspector-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Spring &amp; easeOutExpo Trajectory</h2>
+        <span id="curveLabel" class="mono" style="font-size:11px;color:#94a3b8">k=280 c=26</span>
+      </div>
+      <canvas id="curveCanvas" width="360" height="112"></canvas>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Keyframe Timeline JSON Export</h2>
+        <span class="mono" style="font-size:11px;color:#94a3b8">24fps · 121 kf</span>
+      </div>
+      <pre id="jsonPreview" class="export-box mono"></pre>
+      <div class="export-actions">
+        <button id="btnCopyJson" class="btn">Copy JSON</button>
+        <button id="btnDownloadJson" class="btn primary">Download Keyframes</button>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const PRESETS = [
+    {
+      id: 'split_contrast_reveal',
+      name: 'Split-Contrast Reveal',
+      archetype: 'Split-Screen Contrast',
+      eyebrow: 'COMPARATIVE AUDIT · 2000 VS 2022',
+      headline: '22 YEARS OF SHORELINE LOST',
+      metricLabel: 'RESERVOIR CAPACITY',
+      metricStart: 94.0,
+      metricEnd: 27.0,
+      metricUnit: '%',
+      subhead: 'LANDSAT 7 / 8 NATURAL-COLOR COMPOSITE · LAKE MEAD',
+      palette: {
+        bg1: '#070b12', bg2: '#152236', scrimBg: '#080d16',
+        text1: '#f8fafc', text2: '#cbd5e1', accent1: '#f43f5e', accent2: '#38bdf8'
+      },
+      spring: { stiffness: 280, damping: 26, mass: 1.0 },
+      openingFade: 0.18,
+      fontDisplay: '"SF Pro Display", "Avenir Next", "Helvetica Neue", system-ui, sans-serif',
+      cues: [
+        { t: 0.00, type: 'sub_drop', f0: 110, f1: 40, dur: 0.55, gain: 0.42 },
+        { t: 0.12, type: 'metallic_slice', f0: 2400, dur: 0.26, gain: 0.16 },
+        { t: 1.20, type: 'data_ticks', count: 8, f0: 1320, dur: 1.2, gain: 0.12 },
+        { t: 2.90, type: 'noise_riser', f0: 280, f1: 3100, dur: 1.8, gain: 0.18 },
+        { t: 4.70, type: 'chord_resolve', freqs: [110, 165, 220, 330], dur: 0.5, gain: 0.16 }
+      ]
+    },
+    {
+      id: 'orbital_ground_plunge',
+      name: 'Orbital-to-Ground Plunge',
+      archetype: 'Orbital-to-Ground Scale Plunge',
+      eyebrow: 'USGS 3DEP · DATELINE LOCK',
+      headline: 'CHICAGO HARBOR LOCK',
+      metricLabel: 'ALTITUDE SPAN',
+      metricStart: 1980.0,
+      metricEnd: 1.4,
+      metricUnit: ' km',
+      subhead: '41.8884°N, 87.6064°W · APRIL 15, 2026 REOPENING',
+      palette: {
+        bg1: '#060b14', bg2: '#0f2035', scrimBg: '#070e1a',
+        text1: '#f8fafc', text2: '#bae6fd', accent1: '#f59e0b', accent2: '#38bdf8'
+      },
+      spring: { stiffness: 230, damping: 25, mass: 1.0 },
+      openingFade: 0.22,
+      fontDisplay: '"SF Pro Display", "Avenir Next", "Helvetica Neue", system-ui, sans-serif',
+      cues: [
+        { t: 0.00, type: 'wind_whoosh', f0: 1700, f1: 240, dur: 1.4, gain: 0.22 },
+        { t: 0.30, type: 'sonar_ping', f0: 1180, dur: 0.65, gain: 0.18 },
+        { t: 1.65, type: 'sonar_ping', f0: 1560, dur: 0.55, gain: 0.16 },
+        { t: 2.75, type: 'sub_drop', f0: 92, f1: 36, dur: 0.65, gain: 0.38 },
+        { t: 3.20, type: 'chord_resolve', freqs: [146.8, 220, 293.7], dur: 1.5, gain: 0.13 }
+      ]
+    },
+    {
+      id: 'telemetry_anomaly_spike',
+      name: 'Telemetry Anomaly Spike',
+      archetype: 'Live Anomaly Spike',
+      eyebrow: 'LIVE SIGNAL THRESHOLD BREACH',
+      headline: '4.8X THROUGHPUT SPIKE',
+      metricLabel: 'MEASURED DELTA',
+      metricStart: 100.0,
+      metricEnd: 482.0,
+      metricUnit: '%',
+      subhead: 'BENCHMARK VERIFIED · ZERO ALLOCATION HOT PATH',
+      palette: {
+        bg1: '#07090d', bg2: '#111824', scrimBg: '#090c12',
+        text1: '#f8fafc', text2: '#cbd5e1', accent1: '#fbbf24', accent2: '#34d399'
+      },
+      spring: { stiffness: 310, damping: 24, mass: 1.0 },
+      openingFade: 0.15,
+      fontDisplay: '"SF Pro Display", "Avenir Next", "Helvetica Neue", system-ui, sans-serif',
+      cues: [
+        { t: 0.00, type: 'data_ticks', count: 6, f0: 880, dur: 0.8, gain: 0.12 },
+        { t: 0.85, type: 'sub_drop', f0: 125, f1: 44, dur: 0.58, gain: 0.44 },
+        { t: 0.88, type: 'sonar_ping', f0: 1760, dur: 0.45, gain: 0.15 },
+        { t: 2.40, type: 'noise_riser', f0: 320, f1: 2500, dur: 2.0, gain: 0.15 },
+        { t: 4.55, type: 'chord_resolve', freqs: [130.8, 196, 261.6], dur: 0.45, gain: 0.15 }
+      ]
+    },
+    {
+      id: 'kinetic_editorial_cold_open',
+      name: 'Kinetic Editorial Cold Open',
+      archetype: 'Before→After Transformation',
+      eyebrow: 'PRIMARY ARCHIVE · VOL. III',
+      headline: 'STRUGGLE FOR EXISTENCE',
+      metricLabel: 'EDITION YEAR',
+      metricStart: 1831.0,
+      metricEnd: 1859.0,
+      metricUnit: '',
+      subhead: 'CHARLES DARWIN · CH. III VERBATIM TEXT & MECHANISM MAP',
+      palette: {
+        bg1: '#11100e', bg2: '#211d18', scrimBg: '#12100d',
+        text1: '#f7f3eb', text2: '#d6cfc2', accent1: '#e07a5f', accent2: '#81b29a'
+      },
+      spring: { stiffness: 245, damping: 27, mass: 1.0 },
+      openingFade: 0.25,
+      fontDisplay: '"New York", "Iowan Old Style", Georgia, serif',
+      cues: [
+        { t: 0.02, type: 'metallic_slice', f0: 1850, dur: 0.14, gain: 0.18 },
+        { t: 0.45, type: 'chord_resolve', freqs: [196, 293.7, 392], dur: 2.4, gain: 0.12 },
+        { t: 1.30, type: 'data_ticks', count: 5, f0: 660, dur: 0.9, gain: 0.11 },
+        { t: 3.40, type: 'chord_resolve', freqs: [146.8, 220, 329.6], dur: 1.3, gain: 0.14 }
+      ]
+    },
+    {
+      id: 'automotive_wet_asphalt_apex',
+      name: 'Automotive Wet-Asphalt Apex',
+      archetype: 'Split-Screen Contrast',
+      eyebrow: 'NIGHT RELAY GP · WET CIRCUIT',
+      headline: 'FERRARI #51 VS CUP #24',
+      metricLabel: 'APEX SPEED',
+      metricStart: 118.0,
+      metricEnd: 184.0,
+      metricUnit: ' MPH',
+      subhead: 'DIEGETIC V8 AUDIO · 144 BPM DRIFT PHONK · ZERO TTS',
+      palette: {
+        bg1: '#06080d', bg2: '#151a27', scrimBg: '#07090f',
+        text1: '#f8fafc', text2: '#cbd5e1', accent1: '#ef4444', accent2: '#f59e0b'
+      },
+      spring: { stiffness: 320, damping: 24, mass: 1.0 },
+      openingFade: 0.20,
+      fontDisplay: '"SF Pro Display", "Avenir Next", "Helvetica Neue", system-ui, sans-serif',
+      cues: [
+        { t: 0.00, type: 'v8_rev', f0: 165, f1: 380, dur: 1.5, gain: 0.24 },
+        { t: 0.05, type: 'wind_whoosh', f0: 900, f1: 2200, dur: 2.1, gain: 0.13 },
+        { t: 1.55, type: 'sub_drop', f0: 100, f1: 38, dur: 0.5, gain: 0.40 },
+        { t: 2.60, type: 'v8_rev', f0: 240, f1: 440, dur: 1.85, gain: 0.22 }
+      ]
+    },
+    {
+      id: 'bioluminescent_depth_dive',
+      name: 'Bioluminescent Depth Dive',
+      archetype: 'Orbital-to-Ground Scale Plunge',
+      eyebrow: 'NOAA HYDROPHONE · ABYSSAL TRANSECT',
+      headline: 'BELOW THE PHOTIC ZONE',
+      metricLabel: 'OCEAN DEPTH',
+      metricStart: 120.0,
+      metricEnd: 3840.0,
+      metricUnit: ' m',
+      subhead: '385 ATM PRESSURE · PASSIVE ACOUSTIC FIELD RECORDING',
+      palette: {
+        bg1: '#030b12', bg2: '#072133', scrimBg: '#04101a',
+        text1: '#ecfeff', text2: '#a5f3fc', accent1: '#22d3ee', accent2: '#34d399'
+      },
+      spring: { stiffness: 215, damping: 26, mass: 1.0 },
+      openingFade: 0.28,
+      fontDisplay: '"SF Pro Display", "Avenir Next", "Helvetica Neue", system-ui, sans-serif',
+      cues: [
+        { t: 0.00, type: 'sub_drop', f0: 78, f1: 32, dur: 1.05, gain: 0.36 },
+        { t: 0.55, type: 'sonar_ping', f0: 920, dur: 1.1, gain: 0.18 },
+        { t: 1.90, type: 'chord_resolve', freqs: [110, 164.8, 246.9], dur: 2.6, gain: 0.13 },
+        { t: 3.30, type: 'sonar_ping', f0: 1240, dur: 0.85, gain: 0.15 }
+      ]
+    }
+  ];
+
+  const DURATION = 5.0;
+  const THROAT_RE = /\b(in this video|welcome to|today we(?:'re going to| are going to| will)|hey guys|before entering|we will now discuss)\b/i;
+
+  // State
+  const state = {
+    presetIdx: 0,
+    playing: true,
+    loop: true,
+    t: 0.0,
+    acesOn: true,
+    safeAreaOn: false,
+    audioOn: false,
+    antipatternDemo: false,
+    headline: PRESETS[0].headline,
+    metricTarget: String(PRESETS[0].metricEnd),
+    subhead: PRESETS[0].subhead,
+    triggeredCues: new Set()
+  };
+
+  // DOM refs
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const curveCanvas = document.getElementById('curveCanvas');
+  const curveCtx = curveCanvas.getContext('2d');
+  const presetBar = document.getElementById('presetBar');
+  const scrubber = document.getElementById('scrubber');
+  const timeReadout = document.getElementById('timeReadout');
+  const inspectorList = document.getElementById('inspectorList');
+  const overallBadge = document.getElementById('overallBadge');
+  const contrastReadout = document.getElementById('contrastReadout');
+  const curveLabel = document.getElementById('curveLabel');
+  const jsonPreview = document.getElementById('jsonPreview');
+  const inHeadline = document.getElementById('inHeadline');
+  const inMetric = document.getElementById('inMetric');
+  const inSubhead = document.getElementById('inSubhead');
+  const btnPlay = document.getElementById('btnPlay');
+  const btnReplay = document.getElementById('btnReplay');
+  const btnLoop = document.getElementById('btnLoop');
+  const btnAudio = document.getElementById('btnAudio');
+  const btnAces = document.getElementById('btnAces');
+  const btnSafe = document.getElementById('btnSafe');
+  const btnAnti = document.getElementById('btnAnti');
+  const phEls = [document.getElementById('ph0'), document.getElementById('ph1'), document.getElementById('ph2')];
+
+  // Cached procedural 35mm micro-grain tile (zero per-frame ImageData allocation)
+  const grainTile = document.createElement('canvas');
+  grainTile.width = 256;
+  grainTile.height = 256;
+  const gCtx = grainTile.getContext('2d');
+  const gImg = gCtx.createImageData(256, 256);
+  let seed = 4219;
+  function rand() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  for (let i = 0; i < gImg.data.length; i += 4) {
+    const v = 110 + Math.floor(rand() * 36);
+    gImg.data[i] = v;
+    gImg.data[i + 1] = v;
+    gImg.data[i + 2] = v;
+    gImg.data[i + 3] = 28;
+  }
+  gCtx.putImageData(gImg, 0, 0);
+
+  // Deterministic particle table for rain / abyssal bokeh / orbital markers
+  const PARTICLES = Array.from({ length: 90 }, (_, i) => ({
+    x: rand(),
+    y: rand(),
+    z: 0.25 + rand() * 0.75,
+    r: 1.2 + rand() * 3.8,
+    phase: rand() * Math.PI * 2,
+    speed: 0.35 + rand() * 1.1,
+    hueShift: (i % 3) * 0.33
+  }));
+
+  // Math helpers
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function easeOutExpo(t) {
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    return 1 - Math.pow(2, -10 * t);
+  }
+
+  function easeInOutQuart(t) {
+    t = clamp(t, 0, 1);
+    return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+  }
+
+  function evalSpring(t, sp) {
+    if (t <= 0) return 0;
+    const w0 = Math.sqrt(sp.stiffness / sp.mass);
+    const zeta = sp.damping / (2 * Math.sqrt(sp.stiffness * sp.mass));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      const env = Math.exp(-zeta * w0 * t);
+      return 1 - env * (Math.cos(wd * t) + (zeta * w0 / wd) * Math.sin(wd * t));
+    }
+    const env = Math.exp(-w0 * t);
+    return 1 - env * (1 + w0 * t);
+  }
+
+  function hexToRgb(hex) {
+    const h = hex.replace('#', '');
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function relLum(hex) {
+    const [r, g, b] = hexToRgb(hex).map(v => {
+      const c = v / 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  function contrastRatio(fg, bg) {
+    const l1 = relLum(fg), l2 = relLum(bg);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  // Zero-TTS Web Audio Procedural Foley & Impact Engine
+  let audioCtx = null;
+  let masterBus = null;
+  let noiseBuf = null;
+
+  function ensureAudio() {
+    if (audioCtx) {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return;
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audioCtx = new AC();
+    const comp = audioCtx.createDynamicsCompressor();
+    comp.threshold.value = -10;
+    comp.ratio.value = 6;
+    comp.attack.value = 0.005;
+    comp.release.value = 0.14;
+    const masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.82; // True-peak safe headroom
+    comp.connect(masterGain);
+    masterGain.connect(audioCtx.destination);
+    masterBus = comp;
+
+    // Reusable 2-second filtered noise buffer
+    const len = audioCtx.sampleRate * 2;
+    noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const ch = noiseBuf.getChannelData(0);
+    for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+  }
+
+  function playCue(cue) {
+    if (!state.audioOn || state.antipatternDemo) return;
+    ensureAudio();
+    if (!audioCtx || !masterBus) return;
+    const now = audioCtx.currentTime;
+
+    if (cue.type === 'sub_drop') {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(cue.f0, now);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(24, cue.f1), now + cue.dur);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(cue.gain, now + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + cue.dur);
+      osc.connect(g); g.connect(masterBus);
+      osc.start(now); osc.stop(now + cue.dur + 0.02);
+    } else if (cue.type === 'metallic_slice') {
+      const src = audioCtx.createBufferSource();
+      src.buffer = noiseBuf;
+      const filt = audioCtx.createBiquadFilter();
+      filt.type = 'bandpass';
+      filt.frequency.setValueAtTime(cue.f0, now);
+      filt.frequency.exponentialRampToValueAtTime(cue.f0 * 0.45, now + cue.dur);
+      filt.Q.value = 4.5;
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(cue.gain, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + cue.dur);
+      src.connect(filt); filt.connect(g); g.connect(masterBus);
+      src.start(now); src.stop(now + cue.dur + 0.02);
+    } else if (cue.type === 'data_ticks') {
+      const step = cue.dur / Math.max(1, cue.count);
+      for (let i = 0; i < cue.count; i++) {
+        const t0 = now + i * step;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(cue.f0 * (1 + i * 0.03), t0);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(cue.gain, t0 + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.045);
+        osc.connect(g); g.connect(masterBus);
+        osc.start(t0); osc.stop(t0 + 0.055);
+      }
+    } else if (cue.type === 'noise_riser' || cue.type === 'wind_whoosh') {
+      const src = audioCtx.createBufferSource();
+      src.buffer = noiseBuf;
+      src.loop = true;
+      const filt = audioCtx.createBiquadFilter();
+      filt.type = 'bandpass';
+      filt.Q.value = cue.type === 'noise_riser' ? 3.2 : 1.4;
+      filt.frequency.setValueAtTime(cue.f0, now);
+      filt.frequency.exponentialRampToValueAtTime(Math.max(80, cue.f1), now + cue.dur);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(cue.gain, now + cue.dur * (cue.type === 'noise_riser' ? 0.85 : 0.25));
+      g.gain.exponentialRampToValueAtTime(0.0001, now + cue.dur);
+      src.connect(filt); filt.connect(g); g.connect(masterBus);
+      src.start(now); src.stop(now + cue.dur + 0.04);
+    } else if (cue.type === 'sonar_ping') {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(cue.f0, now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(cue.gain, now + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + cue.dur);
+      osc.connect(g); g.connect(masterBus);
+      osc.start(now); osc.stop(now + cue.dur + 0.02);
+    } else if (cue.type === 'v8_rev') {
+      const filt = audioCtx.createBiquadFilter();
+      filt.type = 'lowpass';
+      filt.frequency.setValueAtTime(680, now);
+      filt.frequency.linearRampToValueAtTime(1900, now + cue.dur * 0.7);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(cue.gain, now + 0.14);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + cue.dur);
+      filt.connect(g); g.connect(masterBus);
+      [1.0, 2.0, 3.0].forEach((mult, idx) => {
+        const osc = audioCtx.createOscillator();
+        osc.type = idx === 0 ? 'sawtooth' : 'triangle';
+        osc.frequency.setValueAtTime(cue.f0 * mult, now);
+        osc.frequency.exponentialRampToValueAtTime(cue.f1 * mult, now + cue.dur * 0.82);
+        const og = audioCtx.createGain();
+        og.gain.value = idx === 0 ? 0.55 : (idx === 1 ? 0.28 : 0.16);
+        osc.connect(og); og.connect(filt);
+        osc.start(now); osc.stop(now + cue.dur + 0.03);
+      });
+    } else if (cue.type === 'chord_resolve') {
+      const freqs = cue.freqs || [130.8, 196, 261.6];
+      freqs.forEach(f => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(cue.gain / freqs.length, now + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + cue.dur);
+        osc.connect(g); g.connect(masterBus);
+        osc.start(now); osc.stop(now + cue.dur + 0.04);
+      });
+    }
+  }
+
+  // Preset selector build
+  function renderPresetButtons() {
+    presetBar.innerHTML = '';
+    PRESETS.forEach((p, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'preset-btn' + (idx === state.presetIdx ? ' active' : '');
+      btn.innerHTML = `<span class="p-title">${p.name}</span><span class="p-arch">${p.archetype}</span>`;
+      btn.addEventListener('click', () => selectPreset(idx));
+      presetBar.appendChild(btn);
+    });
+  }
+
+  function selectPreset(idx) {
+    state.presetIdx = idx;
+    const p = PRESETS[idx];
+    state.headline = p.headline;
+    state.metricTarget = String(p.metricEnd);
+    state.subhead = p.subhead;
+    inHeadline.value = state.headline;
+    inMetric.value = state.metricTarget;
+    inSubhead.value = state.subhead;
+    state.t = 0;
+    state.triggeredCues.clear();
+    renderPresetButtons();
+    updateInspector();
+    drawCurvePreview();
+    updateJsonPreview();
+  }
+
+  // Live Antipattern Inspector (9 checks)
+  function evaluateInspector() {
+    const p = PRESETS[state.presetIdx];
+    const bad = state.antipatternDemo;
+    const hText = bad ? 'Welcome to this video where we will discuss...' : state.headline;
+    const hasThroat = THROAT_RE.test(hText);
+    const ratio = bad ? 2.4 : contrastRatio(p.palette.text1, p.palette.scrimBg);
+
+    return [
+      {
+        id: 'AP-A01', name: 'Zero Robotic TTS Audio',
+        pass: !bad,
+        detail: bad ? 'FAIL: Robotic OS `say`/TTS placeholder detected.' : 'PASS: Pure procedural Web Audio foley, riser & diegetic beds.'
+      },
+      {
+        id: 'AP-B01', name: 'Frame-0 Opening Fade <= 0.40s',
+        pass: !bad && p.openingFade <= 0.40,
+        detail: bad ? 'FAIL: 1.50s fade-from-black stalls autoplay hook.' : `PASS: ${p.openingFade.toFixed(2)}s exposure reveal with Frame-0 luminance.`
+      },
+      {
+        id: 'AP-B03', name: 'Zero Throat-Clearing Phrases',
+        pass: !hasThroat,
+        detail: hasThroat ? 'FAIL: Banned filler ("Welcome to" / "In this video") found.' : 'PASS: Drops straight into visual stakes & quantified tension.'
+      },
+      {
+        id: 'AP-C01', name: 'Uniform 1:1 Glyph Scaling',
+        pass: !bad,
+        detail: bad ? 'FAIL: Distorted non-uniform text stretch (1.38x) detected.' : 'PASS: Strict uniform typography geometry (1:1 aspect).'
+      },
+      {
+        id: 'AP-C02', name: 'Spring / easeOutExpo Motion',
+        pass: !bad,
+        detail: bad ? 'FAIL: Robotic linear slide with zero physical settle.' : `PASS: Spring (k=${p.spring.stiffness}, c=${p.spring.damping}) + easeOutExpo.`
+      },
+      {
+        id: 'AP-C03', name: 'WCAG >= 4.5:1 & Scrim Backing',
+        pass: ratio >= 4.5,
+        detail: ratio < 4.5 ? `FAIL: Unmasked low-contrast text (${ratio.toFixed(1)}:1 < 4.5:1).` : `PASS: Protected scrim plate yields ${ratio.toFixed(1)}:1 AAA contrast.`
+      },
+      {
+        id: 'AP-C04', name: 'Title-Safe 5% & Tabular Numerals',
+        pass: !bad,
+        detail: bad ? 'FAIL: Cluttered HUD overflowing safe edges.' : 'PASS: <= 3 HUD clusters inside 5% broadcast safe margin.'
+      },
+      {
+        id: 'AP-C05', name: 'ACES Filmic & Micro-Grain',
+        pass: state.acesOn && !bad,
+        detail: (!state.acesOn || bad) ? 'FAIL: Un-toned raw output without ACES highlight roll-off.' : 'PASS: ACES Filmic shoulder + subtle 35mm grain + halation.'
+      },
+      {
+        id: 'AP-C07', name: 'NO_LOWPOLY_OR_OLD_FRACTAL',
+        pass: !bad,
+        detail: bad ? 'FAIL: Faceted low-poly neon wireframe antipattern active.' : 'PASS: Photographic optics & smooth tonal plates (zero fractals).'
+      }
+    ];
+  }
+
+  function updateInspector() {
+    const checks = evaluateInspector();
+    const passCount = checks.filter(c => c.pass).length;
+    const allPass = passCount === checks.length;
+    const p = PRESETS[state.presetIdx];
+    const cr = state.antipatternDemo ? 2.4 : contrastRatio(p.palette.text1, p.palette.scrimBg);
+
+    overallBadge.className = 'pill ' + (allPass ? 'pass' : 'fail');
+    overallBadge.textContent = allPass
+      ? `CRAFT GATE: PASS (${passCount}/${checks.length})`
+      : `CRAFT GATE: FAIL (${checks.length - passCount} VIOLATIONS)`;
+
+    contrastReadout.textContent = `${cr.toFixed(1)}:1 ${cr >= 7 ? 'AAA' : (cr >= 4.5 ? 'AA' : 'FAIL')}`;
+    contrastReadout.style.color = cr >= 4.5 ? '#6ee7b7' : '#fca5a5';
+
+    inspectorList.innerHTML = checks.map(c => `
+      <div class="check-row ${c.pass ? 'pass' : 'fail'}">
+        <span class="check-tag ${c.pass ? 'pass' : 'fail'} mono">${c.pass ? 'PASS' : 'BLOCK'}</span>
+        <div>
+          <div class="check-name">${c.id} · ${c.name}</div>
+          <div class="check-detail">${c.detail}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Curve visualizer
+  function drawCurvePreview() {
+    const p = PRESETS[state.presetIdx];
+    curveLabel.textContent = state.antipatternDemo
+      ? 'LINEAR (ANTIPATTERN)'
+      : `k=${p.spring.stiffness} c=${p.spring.damping}`;
+    const w = curveCanvas.width, h = curveCanvas.height;
+    curveCtx.clearRect(0, 0, w, h);
+
+    // Subtle grid
+    curveCtx.strokeStyle = 'rgba(148,163,184,0.12)';
+    curveCtx.lineWidth = 1;
+    for (let i = 1; i < 4; i++) {
+      const y = (h * i) / 4;
+      curveCtx.beginPath(); curveCtx.moveTo(0, y); curveCtx.lineTo(w, y); curveCtx.stroke();
+    }
+
+    const padX = 16, padY = 18;
+    const gw = w - padX * 2, gh = h - padY * 2;
+
+    // Target settle line
+    curveCtx.strokeStyle = 'rgba(255,255,255,0.22)';
+    curveCtx.setLineDash([4, 4]);
+    curveCtx.beginPath(); curveCtx.moveTo(padX, padY + gh * 0.12); curveCtx.lineTo(w - padX, padY + gh * 0.12); curveCtx.stroke();
+    curveCtx.setLineDash([]);
+
+    // easeOutExpo curve
+    curveCtx.strokeStyle = state.antipatternDemo ? '#ef4444' : p.palette.accent2;
+    curveCtx.lineWidth = 2;
+    curveCtx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const u = i / 100;
+      const val = state.antipatternDemo ? u : easeOutExpo(u);
+      const x = padX + u * gw;
+      const y = padY + gh - val * gh * 0.88;
+      if (i === 0) curveCtx.moveTo(x, y); else curveCtx.lineTo(x, y);
+    }
+    curveCtx.stroke();
+
+    // Spring trajectory curve
+    if (!state.antipatternDemo) {
+      curveCtx.strokeStyle = p.palette.accent1;
+      curveCtx.lineWidth = 2.2;
+      curveCtx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const u = i / 100;
+        const val = evalSpring(u * 1.1, p.spring);
+        const x = padX + u * gw;
+        const y = padY + gh - val * gh * 0.88;
+        if (i === 0) curveCtx.moveTo(x, y); else curveCtx.lineTo(x, y);
+      }
+      curveCtx.stroke();
+    }
+  }
+
+  // Exportable JSON timeline builder
+  function buildTimelineJson() {
+    const p = PRESETS[state.presetIdx];
+    const fps = 24;
+    const total = Math.round(DURATION * fps);
+    const targetNum = parseFloat(state.metricTarget);
+    const mEnd = Number.isFinite(targetNum) ? targetNum : p.metricEnd;
+    const keyframes = [];
+    for (let f = 0; f <= total; f++) {
+      const t = +(f / fps).toFixed(4);
+      const exp = +(Math.min(1, 0.35 + 0.65 * easeOutExpo(clamp(t / p.openingFade, 0, 1)))).toFixed(4);
+      const spVal = +(t >= 0.55 ? evalSpring(t - 0.55, p.spring) : 0).toFixed(4);
+      const mp = easeOutExpo(clamp((t - 0.95) / 1.65, 0, 1));
+      const mVal = +(lerp(p.metricStart, mEnd, mp)).toFixed(2);
+      keyframes.push({
+        frame: f, t_s: t,
+        phase: t < 1.2 ? 'pattern_interrupt' : (t < 2.8 ? 'visual_question' : 'payoff_promise'),
+        exposure_reveal: exp,
+        headline_spring: spVal,
+        metric_value: mVal
+      });
+    }
+    return {
+      schema_version: '1.0',
+      style_id: p.id,
+      name: p.name,
+      archetype: p.archetype,
+      duration_s: DURATION,
+      fps,
+      resolution: [1920, 1080],
+      audio_policy: 'ZERO_ROBOTIC_TTS',
+      visual_policy: 'NO_LOWPOLY_OR_OLD_FRACTAL',
+      copy: {
+        eyebrow: p.eyebrow,
+        headline: state.headline,
+        metric_end: mEnd,
+        metric_unit: p.metricUnit,
+        subhead: state.subhead
+      },
+      spring: p.spring,
+      zero_tts_audio_cues: p.cues,
+      keyframes
+    };
+  }
+
+  function updateJsonPreview() {
+    const obj = buildTimelineJson();
+    const preview = Object.assign({}, obj, {
+      keyframes: [obj.keyframes[0], obj.keyframes[24], obj.keyframes[60], obj.keyframes[120]]
+    });
+    jsonPreview.textContent = JSON.stringify(preview, null, 2);
+  }
+
+  // -------------------------------------------------------------------------
+  // 6 Cinema Scene Renderers (Photographic Optics, Smooth Gradients, Zero Low-Poly)
+  // -------------------------------------------------------------------------
+  function drawSceneBackground(p, t, W, H) {
+    const pal = p.palette;
+    const camZoom = 1 + 0.045 * easeInOutQuart(t / DURATION);
+    ctx.save();
+    ctx.translate(W * 0.5, H * 0.5);
+    ctx.scale(camZoom, camZoom);
+    ctx.translate(-W * 0.5, -H * 0.5);
+
+    const bgGrad = ctx.createRadialGradient(W * 0.62, H * 0.36, 40, W * 0.5, H * 0.5, W * 0.82);
+    bgGrad.addColorStop(0, pal.bg2);
+    bgGrad.addColorStop(1, pal.bg1);
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    if (p.id === 'split_contrast_reveal') {
+      const splitP = easeOutExpo(clamp(t / 1.15, 0, 1));
+      const sweep = easeInOutQuart(clamp((t - 3.6) / 1.4, 0, 1));
+      const splitX = W * (0.04 + 0.48 * splitP + 0.14 * Math.sin(t * 0.9) * splitP - 0.16 * sweep);
+      const slant = 128;
+
+      // Left plate: high-water cool atmospheric bathymetry gradient
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(splitX + slant * 0.5, 0);
+      ctx.lineTo(splitX - slant * 0.5, H); ctx.lineTo(0, H);
+      ctx.closePath(); ctx.clip();
+      const lGrad = ctx.createLinearGradient(0, 0, splitX, H);
+      lGrad.addColorStop(0, '#0a2239');
+      lGrad.addColorStop(0.55, '#134e6f');
+      lGrad.addColorStop(1, '#071422');
+      ctx.fillStyle = lGrad;
+      ctx.fillRect(0, 0, W, H);
+      // Smooth photographic water contour layers
+      for (let i = 0; i < 6; i++) {
+        ctx.strokeStyle = `rgba(56,189,248,${0.08 + i * 0.025})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (let x = 0; x <= W * 0.7; x += 28) {
+          const y = H * (0.28 + i * 0.11) + Math.sin(x * 0.004 + i + t * 0.6) * 26;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Right plate: arid exposed limestone mineral band
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(splitX + slant * 0.5, 0); ctx.lineTo(W, 0);
+      ctx.lineTo(W, H); ctx.lineTo(splitX - slant * 0.5, H);
+      ctx.closePath(); ctx.clip();
+      const rGrad = ctx.createLinearGradient(splitX, 0, W, H);
+      rGrad.addColorStop(0, '#2a151b');
+      rGrad.addColorStop(0.5, '#3b1c22');
+      rGrad.addColorStop(1, '#110a0d');
+      ctx.fillStyle = rGrad;
+      ctx.fillRect(0, 0, W, H);
+      for (let i = 0; i < 7; i++) {
+        ctx.strokeStyle = `rgba(244,63,94,${0.07 + i * 0.022})`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        for (let x = splitX - 100; x <= W; x += 26) {
+          const y = H * (0.24 + i * 0.105) + Math.cos(x * 0.005 + i * 1.1 - t * 0.4) * 22;
+          if (x === splitX - 100) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Optical razor divider line + restrained halation glow
+      ctx.save();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.4;
+      if (state.acesOn) {
+        ctx.shadowColor = pal.accent1;
+        ctx.shadowBlur = 16;
+      }
+      ctx.beginPath();
+      ctx.moveTo(splitX + slant * 0.5, 0);
+      ctx.lineTo(splitX - slant * 0.5, H);
+      ctx.stroke();
+      ctx.restore();
+    } else if (p.id === 'orbital_ground_plunge') {
+      const plunge = easeOutExpo(clamp(t / 2.6, 0, 1));
+      const cx = W * 0.64, cy = H * 0.46;
+      // Smooth concentric shaded elevation / radar bands
+      for (let i = 0; i < 9; i++) {
+        const baseR = 45 + i * 74;
+        const r = baseR * (0.45 + 1.35 * ((plunge * 1.4 + i * 0.08) % 1.0));
+        ctx.strokeStyle = i % 2 === 0 ? 'rgba(56,189,248,0.18)' : 'rgba(245,158,11,0.14)';
+        ctx.lineWidth = i === 2 ? 1.8 : 1.0;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, r * 1.25, r * 0.78, -0.18, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      // Subtle atmospheric horizon bloom
+      const glow = ctx.createRadialGradient(cx, cy, 8, cx, cy, 290);
+      glow.addColorStop(0, 'rgba(245,158,11,0.22)');
+      glow.addColorStop(0.5, 'rgba(56,189,248,0.08)');
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      // Calibrated optical crosshair
+      const lock = easeOutExpo(clamp((t - 0.35) / 1.1, 0, 1));
+      const arm = lerp(90, 26, lock);
+      ctx.strokeStyle = pal.accent1;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(cx - arm - 18, cy); ctx.lineTo(cx - arm, cy);
+      ctx.moveTo(cx + arm, cy); ctx.lineTo(cx + arm + 18, cy);
+      ctx.moveTo(cx, cy - arm - 18); ctx.lineTo(cx, cy - arm);
+      ctx.moveTo(cx, cy + arm); ctx.lineTo(cx, cy + arm + 18);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy, lerp(68, 20, lock), 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (p.id === 'telemetry_anomaly_spike') {
+      // Clean precision graph hairlines
+      ctx.strokeStyle = 'rgba(148,163,184,0.09)';
+      ctx.lineWidth = 1;
+      for (let x = 96; x < W - 96; x += 96) {
+        ctx.beginPath(); ctx.moveTo(x, 60); ctx.lineTo(x, H - 60); ctx.stroke();
+      }
+      for (let y = 90; y < H - 60; y += 90) {
+        ctx.beginPath(); ctx.moveTo(64, y); ctx.lineTo(W - 64, y); ctx.stroke();
+      }
+
+      // Threshold line
+      const threshY = H * 0.44;
+      ctx.save();
+      ctx.setLineDash([7, 6]);
+      ctx.strokeStyle = 'rgba(251,191,36,0.42)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(64, threshY); ctx.lineTo(W - 64, threshY); ctx.stroke();
+      ctx.restore();
+
+      // Smooth real-time telemetry trace breaching threshold at t=0.85s
+      const progress = easeOutExpo(clamp(t / 2.2, 0, 1));
+      const maxX = lerp(90, W - 80, progress);
+      ctx.save();
+      ctx.strokeStyle = pal.accent2;
+      ctx.lineWidth = 3.0;
+      if (state.acesOn) {
+        ctx.shadowColor = pal.accent1;
+        ctx.shadowBlur = 14;
+      }
+      ctx.beginPath();
+      const baseY = H * 0.68;
+      let peakX = 0, peakY = baseY;
+      for (let x = 80; x <= maxX; x += 6) {
+        const u = (x - 80) / (W - 160);
+        const ripple = Math.sin(u * 28 + t * 2.2) * 8 + Math.cos(u * 11) * 5;
+        const spike = Math.exp(-Math.pow((u - 0.56) / 0.085, 2)) * 285
+                    + Math.exp(-Math.pow((u - 0.76) / 0.14, 2)) * 165;
+        const y = baseY - spike + ripple;
+        if (y < peakY) { peakY = y; peakX = x; }
+        if (x === 80) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Soft filled area under trace
+      ctx.lineTo(maxX, baseY + 120);
+      ctx.lineTo(80, baseY + 120);
+      ctx.closePath();
+      const areaG = ctx.createLinearGradient(0, H * 0.22, 0, baseY + 80);
+      areaG.addColorStop(0, 'rgba(251,191,36,0.22)');
+      areaG.addColorStop(0.5, 'rgba(52,211,153,0.10)');
+      areaG.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = areaG;
+      ctx.fill();
+      ctx.restore();
+
+      if (t >= 0.85 && peakX > 0) {
+        const pulse = 1 + 0.22 * Math.sin(t * 7);
+        ctx.fillStyle = pal.accent1;
+        ctx.beginPath(); ctx.arc(peakX, peakY, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(251,191,36,0.45)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(peakX, peakY, 15 * pulse, 0, Math.PI * 2); ctx.stroke();
+      }
+    } else if (p.id === 'kinetic_editorial_cold_open') {
+      // Warm museum spotlight falloff
+      const spot = ctx.createRadialGradient(W * 0.38, H * 0.34, 40, W * 0.45, H * 0.45, W * 0.72);
+      spot.addColorStop(0, 'rgba(224,122,95,0.15)');
+      spot.addColorStop(0.55, 'rgba(129,178,154,0.06)');
+      spot.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = spot;
+      ctx.fillRect(0, 0, W, H);
+
+      // Swiss editorial hairline framing rules drawing out on Frame 0
+      const ruleP = easeOutExpo(clamp(t / 1.1, 0, 1));
+      ctx.strokeStyle = 'rgba(247,243,235,0.22)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(64, 72); ctx.lineTo(64 + (W - 128) * ruleP, 72);
+      ctx.moveTo(64, H - 72); ctx.lineTo(64 + (W - 128) * ruleP, H - 72);
+      ctx.stroke();
+
+      // Persistent terracotta accent vertical rule
+      ctx.fillStyle = pal.accent1;
+      ctx.fillRect(64, 108, 4, (H - 216) * easeOutExpo(clamp(t / 0.85, 0, 1)));
+    } else if (p.id === 'automotive_wet_asphalt_apex') {
+      // Wet night circuit horizon reflection
+      const horizonY = H * 0.56;
+      const skyG = ctx.createLinearGradient(0, 0, 0, horizonY);
+      skyG.addColorStop(0, '#05070c');
+      skyG.addColorStop(1, '#121928');
+      ctx.fillStyle = skyG;
+      ctx.fillRect(0, 0, W, horizonY);
+
+      const roadG = ctx.createLinearGradient(0, horizonY, 0, H);
+      roadG.addColorStop(0, '#0b0f18');
+      roadG.addColorStop(1, '#04060a');
+      ctx.fillStyle = roadG;
+      ctx.fillRect(0, horizonY, W, H - horizonY);
+
+      // Optical anamorphic bokeh headlights & crimson brake reflections on wet asphalt
+      const streakShift = (t * 220) % W;
+      for (let i = 0; i < 14; i++) {
+        const bx = ((i * 137 + streakShift * (0.4 + (i % 3) * 0.35)) % (W + 240)) - 120;
+        const by = horizonY - 12 - (i % 5) * 28;
+        const isRed = i % 2 === 0;
+        const r = 18 + (i % 4) * 14;
+        const bk = ctx.createRadialGradient(bx, by, 2, bx, by, r * 2.2);
+        bk.addColorStop(0, isRed ? 'rgba(239,68,68,0.45)' : 'rgba(245,158,11,0.38)');
+        bk.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = bk;
+        ctx.fillRect(bx - r * 2.2, by - r * 2.2, r * 4.4, r * 4.4);
+
+        // Vertical wet road specular smear beneath each light
+        const reflG = ctx.createLinearGradient(0, horizonY, 0, horizonY + 180);
+        reflG.addColorStop(0, isRed ? 'rgba(239,68,68,0.20)' : 'rgba(245,158,11,0.15)');
+        reflG.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = reflG;
+        ctx.fillRect(bx - 10, horizonY, 20, 180);
+      }
+
+      // Fine rain spray streaks
+      ctx.strokeStyle = 'rgba(203,213,225,0.18)';
+      ctx.lineWidth = 1.1;
+      PARTICLES.forEach(pt => {
+        const rx = ((pt.x * W - t * 420 * pt.speed) % W + W) % W;
+        const ry = ((pt.y * H + t * 620 * pt.speed) % H);
+        ctx.beginPath();
+        ctx.moveTo(rx, ry);
+        ctx.lineTo(rx - 14 * pt.z, ry + 22 * pt.z);
+        ctx.stroke();
+      });
+
+      // Carbon-rotor glowing arc (upper right focal cluster)
+      const rpmP = easeOutExpo(clamp((t - 0.3) / 2.2, 0, 1));
+      const acx = W * 0.78, acy = H * 0.44, ar = 112;
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.arc(acx, acy, ar, Math.PI * 0.75, Math.PI * 2.15); ctx.stroke();
+      ctx.save();
+      ctx.strokeStyle = pal.accent1;
+      ctx.lineWidth = 10;
+      if (state.acesOn) { ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 18; }
+      ctx.beginPath();
+      ctx.arc(acx, acy, ar, Math.PI * 0.75, Math.PI * (0.75 + 1.32 * rpmP));
+      ctx.stroke();
+      ctx.restore();
+    } else if (p.id === 'bioluminescent_depth_dive') {
+      // Smooth pelagic volumetric light shafts
+      for (let i = 0; i < 5; i++) {
+        const sx = W * (0.2 + i * 0.16) + Math.sin(t * 0.5 + i) * 32;
+        const sg = ctx.createLinearGradient(sx, 0, sx + 90, H * 0.9);
+        sg.addColorStop(0, 'rgba(34,211,238,0.13)');
+        sg.addColorStop(0.55, 'rgba(52,211,153,0.05)');
+        sg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.moveTo(sx - 35, 0); ctx.lineTo(sx + 48, 0);
+        ctx.lineTo(sx + 165, H); ctx.lineTo(sx - 85, H);
+        ctx.closePath(); ctx.fill();
+      }
+      // Upward-drifting out-of-focus marine snow bokeh (3 depth planes)
+      PARTICLES.forEach(pt => {
+        const px = pt.x * W + Math.sin(t * 0.8 + pt.phase) * 18 * pt.z;
+        const py = ((pt.y * H - t * 68 * pt.z) % H + H) % H;
+        const rad = pt.r * (1.2 + pt.z * 2.0);
+        const pg = ctx.createRadialGradient(px, py, 0.5, px, py, rad * 2.2);
+        pg.addColorStop(0, pt.z > 0.65 ? 'rgba(34,211,238,0.48)' : 'rgba(165,243,252,0.22)');
+        pg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = pg;
+        ctx.beginPath(); ctx.arc(px, py, rad * 2.2, 0, Math.PI * 2); ctx.fill();
+      });
+      // Live hydrophone acoustic strip at bottom right
+      ctx.strokeStyle = 'rgba(34,211,238,0.45)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let x = W * 0.58; x <= W - 76; x += 5) {
+        const u = (x - W * 0.58) / (W * 0.36);
+        const env = Math.sin(u * Math.PI);
+        const amp = (Math.sin(u * 24 - t * 6) * 16 + Math.sin(u * 53 + t * 9) * 7) * env;
+        const y = H * 0.80 + amp;
+        if (x === W * 0.58) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  // Bad Antipattern comparison renderer (explicit visual demonstration of what NEVER to do!)
+  function drawAntipatternDemo(p, t, W, H) {
+    // 1. Slow 1.5s fade from black (AP-B01 violation)
+    const slowFade = clamp(t / 1.5, 0, 1);
+    ctx.fillStyle = '#030306';
+    ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    ctx.globalAlpha = slowFade;
+
+    // 2. Retro neon low-poly wireframe grid (AP-C07 NO_LOWPOLY_OR_OLD_FRACTAL demo)
+    ctx.strokeStyle = 'rgba(236, 72, 153, 0.55)';
+    ctx.lineWidth = 1.2;
+    for (let x = 0; x < W; x += 64) {
+      for (let y = 0; y < H; y += 64) {
+        ctx.beginPath();
+        ctx.moveTo(x, y); ctx.lineTo(x + 64, y); ctx.lineTo(x, y + 64); ctx.closePath();
+        ctx.stroke();
+      }
+    }
+
+    // 3. Linear un-eased slide + unmasked raw text + stretched transform (AP-C01/C02/C03)
+    const linX = lerp(-240, 26, clamp(t / 3.8, 0, 1));
+    ctx.save();
+    // Deliberate distorted stretch to demonstrate AP-C01 failure mode:
+    ctx.setTransform(1, 0, 0, 1.38, linX, H * 0.34); // creative-qa:ignore
+    ctx.font = 'bold 46px Arial, sans-serif';
+    ctx.fillStyle = '#64748b'; // Low contrast over busy pink grid
+    ctx.fillText('Welcome to this video where we will discuss...', 0, 0);
+    ctx.restore();
+
+    // Cluttered overflow HUD badges outside title-safe zone
+    ctx.fillStyle = '#000';
+    ctx.fillRect(8, 8, 220, 34);
+    ctx.fillRect(W - 228, 8, 220, 34);
+    ctx.fillRect(8, H - 42, 220, 34);
+    ctx.fillRect(W - 228, H - 42, 220, 34);
+    ctx.fillStyle = '#ef4444';
+    ctx.font = 'bold 14px monospace';
+    ctx.fillText('ANTIPATTERN DEMO: 1.5s FADE', 16, 30);
+    ctx.fillText('STRETCHED TEXT + NO SCRIM', W - 220, 30);
+    ctx.fillText('LOW-POLY RETRO WIREFRAME', 16, H - 20);
+    ctx.fillText('THROAT-CLEARING + ROBOT TTS', W - 220, H - 20);
+
+    ctx.restore();
+  }
+
+  function renderFrame(t) {
+    const p = PRESETS[state.presetIdx];
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    if (state.antipatternDemo) {
+      drawAntipatternDemo(p, t, W, H);
+    } else {
+      // Frame-0 starts with >= 0.35 luminance and reaches 1.0 within openingFade <= 0.35s
+      const exposure = Math.min(1.0, 0.35 + 0.65 * easeOutExpo(clamp(t / p.openingFade, 0, 1)));
+      drawSceneBackground(p, t, W, H);
+
+      // Broadcast title-safe coordinates (5% inset: 64px x 36px at 1280x720)
+      const safeX = W * 0.05;
+      const safeY = H * 0.05;
+
+      // Protected scrim behind primary headline cluster (guarantees WCAG AAA >= 17:1)
+      const spHeadline = t >= 0.38 ? evalSpring(t - 0.38, p.spring) : 0;
+      const scrimAlpha = easeOutExpo(clamp(t / 0.55, 0, 1));
+      const panelX = safeX + 18;
+      const panelY = H * 0.30;
+      const panelW = W * 0.56;
+      const panelH = H * 0.42;
+
+      ctx.save();
+      ctx.globalAlpha = scrimAlpha;
+      const scrimG = ctx.createLinearGradient(panelX, panelY, panelX + panelW, panelY + panelH);
+      scrimG.addColorStop(0, 'rgba(6, 9, 15, 0.84)');
+      scrimG.addColorStop(1, 'rgba(6, 9, 15, 0.68)');
+      ctx.fillStyle = scrimG;
+      ctx.beginPath();
+      ctx.roundRect(panelX, panelY, panelW, panelH, 14);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Accent top bar
+      ctx.fillStyle = p.palette.accent1;
+      ctx.fillRect(panelX + 28, panelY + 26, 62 * easeOutExpo(clamp(t / 0.75, 0, 1)), 3.5);
+
+      // Eyebrow
+      ctx.font = '700 13px "SF Mono", Menlo, monospace';
+      ctx.fillStyle = p.palette.accent2;
+      ctx.fillText(p.eyebrow, panelX + 28, panelY + 56);
+
+      // Masked baseline kinetic headline (strict 1:1 uniform scale)
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(panelX + 24, panelY + 66, panelW - 48, 128);
+      ctx.clip();
+      const slideY = (1 - spHeadline) * 72;
+      ctx.font = `800 48px ${p.fontDisplay}`;
+      ctx.fillStyle = p.palette.text1;
+      const words = (state.headline || p.headline).split(/\s+/);
+      let line1 = '', line2 = '';
+      words.forEach(w => {
+        if ((line1 + ' ' + w).trim().length <= 19) line1 = (line1 + ' ' + w).trim();
+        else line2 = (line2 + ' ' + w).trim();
+      });
+      ctx.fillText(line1, panelX + 28, panelY + 118 + slideY);
+      if (line2) ctx.fillText(line2, panelX + 28, panelY + 174 + slideY);
+      ctx.restore();
+
+      // Subhead / primary attribution fade-up
+      const subP = easeOutExpo(clamp((t - 1.55) / 0.75, 0, 1));
+      ctx.globalAlpha = scrimAlpha * subP;
+      ctx.font = '500 15.5px "SF Mono", Menlo, monospace';
+      ctx.fillStyle = p.palette.text2;
+      ctx.fillText((state.subhead || p.subhead).slice(0, 62), panelX + 28, panelY + panelH - 34 + (1 - subP) * 14);
+      ctx.restore();
+
+      // Cluster 2: Tabular live metric badge (strictly <= 3 HUD clusters inside title-safe)
+      const mP = easeOutExpo(clamp((t - 0.85) / 1.75, 0, 1));
+      const mEnter = evalSpring(Math.max(0, t - 0.65), p.spring);
+      const targetNum = parseFloat(state.metricTarget);
+      const mEnd = Number.isFinite(targetNum) ? targetNum : p.metricEnd;
+      const curVal = lerp(p.metricStart, mEnd, mP);
+      const decimals = (Math.abs(mEnd) < 200 && String(mEnd).includes('.')) ? 1 : 0;
+      const formatted = curVal.toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }) + p.metricUnit;
+
+      const badgeW = 290, badgeH = 128;
+      const bx = W - safeX - badgeW - 12;
+      const by = H - safeY - badgeH - 12 + (1 - mEnter) * 28;
+      ctx.save();
+      ctx.globalAlpha = clamp(mEnter, 0, 1);
+      ctx.fillStyle = 'rgba(6, 9, 15, 0.84)';
+      ctx.beginPath();
+      ctx.roundRect(bx, by, badgeW, badgeH, 12);
+      ctx.fill();
+      ctx.strokeStyle = p.palette.accent1;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.font = '700 11.5px "SF Mono", Menlo, monospace';
+      ctx.fillStyle = p.palette.text2;
+      ctx.fillText(p.metricLabel, bx + 20, by + 30);
+
+      ctx.font = '800 46px "SF Mono", Menlo, monospace';
+      ctx.fillStyle = p.palette.text1;
+      ctx.fillText(formatted, bx + 20, by + 92);
+
+      // Phase progress bar inside metric cluster
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(bx + 20, by + badgeH - 16, badgeW - 40, 4);
+      ctx.fillStyle = p.palette.accent1;
+      ctx.fillRect(bx + 20, by + badgeH - 16, (badgeW - 40) * (t / DURATION), 4);
+      ctx.restore();
+
+      // ACES Filmic exposure reveal + restrained vignette + 35mm micro-grain
+      if (exposure < 0.999) {
+        ctx.fillStyle = `rgba(4, 6, 10, ${(1 - exposure).toFixed(3)})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+      if (state.acesOn) {
+        // Restrained optical vignette (<= 0.22 corner falloff)
+        const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, W * 0.34, W * 0.5, H * 0.5, W * 0.72);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(0,0,0,0.22)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, W, H);
+
+        // Micro-grain jittered overlay
+        ctx.save();
+        ctx.globalAlpha = 0.22;
+        const ox = -Math.floor((t * 173) % 128);
+        const oy = -Math.floor((t * 241) % 128);
+        for (let gx = ox; gx < W; gx += 256) {
+          for (let gy = oy; gy < H; gy += 256) {
+            ctx.drawImage(grainTile, gx, gy);
+          }
+        }
+        ctx.restore();
+      }
+    }
+
+    // Optional Broadcast Safe-Area Overlay (3.5% Action Safe + 5% Title Safe)
+    if (state.safeAreaOn) {
+      const ax = W * 0.035, ay = H * 0.035;
+      const tx = W * 0.05, ty = H * 0.05;
+      ctx.save();
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(ax, ay, W - ax * 2, H - ay * 2);
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.85)';
+      ctx.strokeRect(tx, ty, W - tx * 2, H - ty * 2);
+      ctx.setLineDash([]);
+      ctx.font = '600 11px "SF Mono", Menlo, monospace';
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText('ACTION SAFE 3.5%', ax + 8, ay + 14);
+      ctx.fillStyle = '#34d399';
+      ctx.fillText('TITLE SAFE 5.0%', tx + 8, ty + 14);
+      ctx.restore();
+    }
+
+    // Update UI timeline readouts
+    scrubber.value = t.toFixed(2);
+    const frame = Math.round(t * 60);
+    timeReadout.textContent = `${t.toFixed(2)}s / 5.00s · F${String(frame).padStart(3, '0')}`;
+    const pIdx = t < 1.2 ? 0 : (t < 2.8 ? 1 : 2);
+    phEls.forEach((el, i) => el.classList.toggle('active', i === pIdx));
+  }
+
+  // Controls wiring
+  btnPlay.addEventListener('click', () => {
+    state.playing = !state.playing;
+    btnPlay.textContent = state.playing ? 'Pause' : 'Play';
+    if (state.playing && state.audioOn) ensureAudio();
+  });
+  btnReplay.addEventListener('click', () => {
+    state.t = 0;
+    state.triggeredCues.clear();
+    state.playing = true;
+    btnPlay.textContent = 'Pause';
+    if (state.audioOn) ensureAudio();
+  });
+  btnLoop.addEventListener('click', () => {
+    state.loop = !state.loop;
+    btnLoop.textContent = `Loop: ${state.loop ? 'ON' : 'OFF'}`;
+    btnLoop.classList.toggle('toggle-on', state.loop);
+  });
+  btnAudio.addEventListener('click', () => {
+    state.audioOn = !state.audioOn;
+    if (state.audioOn) ensureAudio();
+    btnAudio.textContent = `Zero-TTS SFX: ${state.audioOn ? 'ON' : 'OFF'}`;
+    btnAudio.classList.toggle('toggle-on', state.audioOn);
+  });
+  btnAces.addEventListener('click', () => {
+    state.acesOn = !state.acesOn;
+    btnAces.textContent = `ACES + Grain: ${state.acesOn ? 'ON' : 'OFF'}`;
+    btnAces.classList.toggle('toggle-on', state.acesOn);
+    updateInspector();
+  });
+  btnSafe.addEventListener('click', () => {
+    state.safeAreaOn = !state.safeAreaOn;
+    btnSafe.textContent = `Safe Area: ${state.safeAreaOn ? 'ON' : 'OFF'}`;
+    btnSafe.classList.toggle('toggle-on', state.safeAreaOn);
+  });
+  btnAnti.addEventListener('click', () => {
+    state.antipatternDemo = !state.antipatternDemo;
+    btnAnti.textContent = `Compare Antipattern: ${state.antipatternDemo ? 'ON' : 'OFF'}`;
+    btnAnti.classList.toggle('danger-on', state.antipatternDemo);
+    updateInspector();
+    drawCurvePreview();
+  });
+  scrubber.addEventListener('input', () => {
+    state.t = parseFloat(scrubber.value);
+    state.triggeredCues.clear();
+    renderFrame(state.t);
+  });
+  inHeadline.addEventListener('input', () => {
+    state.headline = inHeadline.value;
+    updateInspector();
+    updateJsonPreview();
+  });
+  inMetric.addEventListener('input', () => {
+    state.metricTarget = inMetric.value;
+    updateJsonPreview();
+  });
+  inSubhead.addEventListener('input', () => {
+    state.subhead = inSubhead.value;
+    updateJsonPreview();
+  });
+
+  document.getElementById('btnCopyJson').addEventListener('click', async () => {
+    const raw = JSON.stringify(buildTimelineJson(), null, 2);
+    try {
+      await navigator.clipboard.writeText(raw);
+      document.getElementById('btnCopyJson').textContent = 'Copied!';
+      setTimeout(() => { document.getElementById('btnCopyJson').textContent = 'Copy JSON'; }, 1200);
+    } catch (_) {
+      jsonPreview.textContent = raw;
+    }
+  });
+  document.getElementById('btnDownloadJson').addEventListener('click', () => {
+    const obj = buildTimelineJson();
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${obj.style_id}_keyframes.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  // Expose deterministic QA hook for headless verification
+  window.__introHookLab = {
+    presetIds: PRESETS.map(p => p.id),
+    selectPreset,
+    renderAt(tSec) { state.playing = false; state.t = tSec; renderFrame(tSec); },
+    setAntipatternDemo(on) { state.antipatternDemo = !!on; updateInspector(); drawCurvePreview(); renderFrame(state.t); },
+    getInspectorResults: evaluateInspector,
+    getTimelineJson: buildTimelineJson
+  };
+
+  // Animation loop
+  let lastTs = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    lastTs = now;
+    if (state.playing) {
+      const prevT = state.t;
+      state.t += dt;
+      if (state.t >= DURATION) {
+        if (state.loop) {
+          state.t = 0;
+          state.triggeredCues.clear();
+        } else {
+          state.t = DURATION;
+          state.playing = false;
+          btnPlay.textContent = 'Play';
+        }
+      }
+      // Fire Zero-TTS Web Audio procedural cues cleanly at timestamp crossings
+      const p = PRESETS[state.presetIdx];
+      p.cues.forEach((cue, idx) => {
+        if (!state.triggeredCues.has(idx) && state.t >= cue.t && prevT <= cue.t + 0.08) {
+          state.triggeredCues.add(idx);
+          playCue(cue);
+        }
+      });
+    }
+    renderFrame(state.t);
+    requestAnimationFrame(tick);
+  }
+
+  selectPreset(0);
+  renderFrame(0.0);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

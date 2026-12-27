@@ -1,0 +1,680 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-27T18:35:30+00:00",
+  "gate_tool": "engine/antipattern_gate.py",
+  "craft_spec": "docs/CREATIVE_ANTIPATTERNS_AND_CRAFT_SPEC.md",
+  "remediation_verified": {
+    "target": "phonk-studio/cinema/continuous/race/render_showcase.py",
+    "before_upgrade": {
+      "block_count": 1,
+      "warn_count": 2,
+      "findings": [
+        {
+          "rule_id": "AP-A01",
+          "code": "AUDIO_ROBOTIC_TTS",
+          "severity": "BLOCK",
+          "domain": "audio",
+          "target": "phonk-studio/cinema/continuous/race/render_showcase.py",
+          "message": "Forbidden robotic TTS detected: macOS `say` CLI invocation.",
+          "fix": "Remove robotic TTS; default to diegetic sound + procedural foley/music + kinetic typography, archival public-domain audio, or real human narration WAV (--audio-mode human-wav).",
+          "line": 65,
+          "evidence": "[\"say\", \"-v\", \"Daniel (English (UK))\", \"-r\", \"188\", \"-o\", str(aiff), text],"
+        },
+        {
+          "rule_id": "AP-B01",
+          "code": "INTRO_SLOW_FADE_IN",
+          "severity": "WARN",
+          "domain": "intro",
+          "target": "phonk-studio/cinema/continuous/race/render_showcase.py",
+          "message": "Slow opening fade-in (0.80s > 0.40s threshold) delays Frame-0 visual impact.",
+          "fix": "Reduce opening fade-from-black to <= 0.35s (or use a Frame-0 hard cut / pattern interrupt).",
+          "line": 174,
+          "evidence": "fade = np.minimum(1.0, t / 0.8) * np.clip((DURATION - t) / 1.2, 0.0, 1.0)"
+        },
+        {
+          "rule_id": "AP-B01",
+          "code": "INTRO_SLOW_FADE_IN",
+          "severity": "WARN",
+          "domain": "intro",
+          "target": "phonk-studio/cinema/continuous/race/render_showcase.py",
+          "message": "Slow opening fade-in (0.70s > 0.40s threshold) delays Frame-0 visual impact.",
+          "fix": "Reduce opening fade-from-black to <= 0.35s (or use a Frame-0 hard cut / pattern interrupt).",
+          "line": 214,
+          "evidence": "const fade = Math.min(1.0, t / 0.7, (totalFrames / fps - t) / 1.0)"
+        }
+      ]
+    },
+    "after_upgrade": {
+      "status": "PASS",
+      "default_audio_mode": "diegetic (Ferrari/NASCAR V8 + wet spray + 144 BPM Drift Phonk, zero robotic TTS)",
+      "optional_human_voice_flag": "--audio-mode human-wav --narration-wav <human_voice.wav>",
+      "block_count": 0,
+      "warn_count": 0,
+      "findings": []
+    }
+  },
+  "workspace_live_audit": {
+    "status": "FAIL",
+    "ok": false,
+    "targets_scanned_count": 12,
+    "targets_scanned": [
+      "phonk-studio/cinema/continuous/race/render_showcase.py",
+      "phonk-studio/cinema/continuous/race/Open.html",
+      "phonk-studio/race-broadcast/race_commentary.py",
+      "teleion-generation/atlas/week/story_harnesses/outputs/article_lake_mead/story.json",
+      "teleion-generation/atlas/week/story_harnesses/outputs/article_lake_mead/captions.en.srt",
+      "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/story.json",
+      "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/captions.en.srt",
+      "teleion-generation/atlas/week/story_harnesses/outputs/github_fastnoiselite/story.json",
+      "teleion-generation/atlas/week/story_harnesses/outputs/github_fastnoiselite/captions.en.srt",
+      "teleion-generation/atlas/week/story_harnesses/outputs/newspaper_chicago_lock/story.json",
+      "teleion-generation/atlas/week/story_harnesses/outputs/newspaper_chicago_lock/captions.en.srt",
+      "phonk-studio/cinema/continuous/race/Full-Race-Prototype.mp4"
+    ],
+    "block_count": 25,
+    "warn_count": 34,
+    "total_findings": 59,
+    "findings_by_domain": {
+      "audio": 2,
+      "graphics": 4,
+      "intro": 18,
+      "pipeline": 4,
+      "storyboard": 31
+    },
+    "findings_by_code": {
+      "AUDIO_ROBOTIC_TTS": 2,
+      "CAPTION_TOO_MANY_LINES": 4,
+      "CAPTION_WPM_TOO_FAST": 4,
+      "MEDIA_FRAME0_BLACK": 1,
+      "NO_LOWPOLY_OR_OLD_FRACTAL": 4,
+      "SCRIPT_THROAT_CLEARING_PHRASE": 1,
+      "STORY_CAPTION_WPM_HIGH": 16,
+      "STORY_DECAYING_TENSION_CURVE": 1,
+      "STORY_DUPLICATE_HOOKS": 1,
+      "STORY_LOCAL_PATH_LEAK": 4,
+      "STORY_MISSING_SILENT_AUTOPLAY_TEXT": 4,
+      "STORY_REPEATED_BEAT_NARRATION": 2,
+      "STORY_SLOW_HOOK_OPENING": 4,
+      "STORY_STATIC_HOLD_TOO_LONG": 4,
+      "STORY_THROAT_CLEARING_INTRO": 7
+    },
+    "findings": [
+      {
+        "rule_id": "AP-C07",
+        "code": "NO_LOWPOLY_OR_OLD_FRACTAL",
+        "severity": "BLOCK",
+        "domain": "graphics",
+        "target": "phonk-studio/cinema/continuous/race/Open.html",
+        "message": "Low-segment CylinderGeometry (8 < 16 radial segments) produces faceted low-poly edges.",
+        "fix": "Use >= 24-32 radial segments (or scanned/photogrammetry meshes) with smooth normals.",
+        "line": 331,
+        "evidence": "const poleGeo = new T.CylinderGeometry(0.16, 0.28, 15.0, 8)"
+      },
+      {
+        "rule_id": "AP-C07",
+        "code": "NO_LOWPOLY_OR_OLD_FRACTAL",
+        "severity": "BLOCK",
+        "domain": "graphics",
+        "target": "phonk-studio/cinema/continuous/race/Open.html",
+        "message": "Low-segment ConeGeometry (7 < 16 radial segments) produces faceted low-poly edges.",
+        "fix": "Use >= 24-32 radial segments (or scanned/photogrammetry meshes) with smooth normals.",
+        "line": 370,
+        "evidence": "const coneGeo = new T.ConeGeometry(3.2, 16, 7)"
+      },
+      {
+        "rule_id": "AP-C07",
+        "code": "NO_LOWPOLY_OR_OLD_FRACTAL",
+        "severity": "BLOCK",
+        "domain": "graphics",
+        "target": "phonk-studio/cinema/continuous/race/Open.html",
+        "message": "Low-segment CylinderGeometry (12 < 16 radial segments) produces faceted low-poly edges.",
+        "fix": "Use >= 24-32 radial segments (or scanned/photogrammetry meshes) with smooth normals.",
+        "line": 564,
+        "evidence": "const rimGeo = new T.CylinderGeometry(0.24, 0.24, 0.33, 12)"
+      },
+      {
+        "rule_id": "AP-C07",
+        "code": "NO_LOWPOLY_OR_OLD_FRACTAL",
+        "severity": "BLOCK",
+        "domain": "graphics",
+        "target": "phonk-studio/cinema/continuous/race/Open.html",
+        "message": "Low-segment ConeGeometry (14 < 16 radial segments) produces faceted low-poly edges.",
+        "fix": "Use >= 24-32 radial segments (or scanned/photogrammetry meshes) with smooth normals.",
+        "line": 593,
+        "evidence": "const coneGeo = new T.ConeGeometry(2.4, 14.5, 14, 1, true)"
+      },
+      {
+        "rule_id": "AP-B03",
+        "code": "SCRIPT_THROAT_CLEARING_PHRASE",
+        "severity": "WARN",
+        "domain": "intro",
+        "target": "phonk-studio/race-broadcast/race_commentary.py",
+        "message": "Throat-clearing intro phrase detected in script literal (Welcome to).",
+        "fix": "Cut filler preamble and open immediately on live stakes, contrast, or a concrete metric.",
+        "line": 30,
+        "evidence": "\"Welcome to Night Relay Motorsport! Green flag waves as NASCAR Cup stock cars and Ferrari prototypes thunder side by si…"
+      },
+      {
+        "rule_id": "AP-A01",
+        "code": "AUDIO_ROBOTIC_TTS",
+        "severity": "BLOCK",
+        "domain": "audio",
+        "target": "phonk-studio/race-broadcast/race_commentary.py",
+        "message": "Forbidden robotic TTS detected: macOS `say` CLI invocation.",
+        "fix": "Remove robotic TTS; default to diegetic sound + procedural foley/music + kinetic typography, archival public-domain audio, or real human narration WAV (--audio-mode human-wav).",
+        "line": 60,
+        "evidence": "cmd = [\"say\", \"-v\", voice, \"-r\", str(rate), \"-o\", str(aiff), text]"
+      },
+      {
+        "rule_id": "AP-A01",
+        "code": "AUDIO_ROBOTIC_TTS",
+        "severity": "BLOCK",
+        "domain": "audio",
+        "target": "phonk-studio/race-broadcast/race_commentary.py",
+        "message": "Forbidden robotic TTS detected: macOS `say` CLI invocation.",
+        "fix": "Remove robotic TTS; default to diegetic sound + procedural foley/music + kinetic typography, archival public-domain audio, or real human narration WAV (--audio-mode human-wav).",
+        "line": 64,
+        "evidence": "subprocess.run([\"say\", \"-r\", str(rate), \"-o\", str(aiff), text], check=True)"
+      },
+      {
+        "rule_id": "AP-B02",
+        "code": "STORY_SLOW_HOOK_OPENING",
+        "severity": "BLOCK",
+        "domain": "intro",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/article_lake_mead/story.json",
+        "message": "Beat 1 hook duration is 6.5s (> 3.5s maximum for high-retention cold opens).",
+        "fix": "Split Beat 1 into a tight <= 3.0s cold open (0.0-1.2s Pattern Interrupt + 1.2-2.8s Visual Question) using hook_and_intro_architect.py."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "STORY_CAPTION_WPM_HIGH",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/article_lake_mead/story.json",
+        "message": "Beat 3 narration runs at 224 WPM (28 words in 7.5s, limit 165 WPM).",
+        "fix": "Trim narration copy or add visual breathing room so pacing stays <= 165 WPM."
+      },
+      {
+        "rule_id": "AP-E05",
+        "code": "STORY_REPEATED_BEAT_NARRATION",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/article_lake_mead/story.json",
+        "message": "Beat 4 repeats narration verbatim from Beat 1.",
+        "fix": "Advance each beat with new evidence, mechanism details, or a distinct primary quote.",
+        "evidence": "As of July 18, 2022, Lake Mead was filled to just 27 percent of capacity."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "STORY_CAPTION_WPM_HIGH",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/article_lake_mead/story.json",
+        "message": "Beat 6 narration runs at 222 WPM (24 words in 6.5s, limit 165 WPM).",
+        "fix": "Trim narration copy or add visual breathing room so pacing stays <= 165 WPM."
+      },
+      {
+        "rule_id": "AP-E01",
+        "code": "STORY_STATIC_HOLD_TOO_LONG",
+        "severity": "BLOCK",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/article_lake_mead/story.json",
+        "message": "4 beat(s) exceed 6.5s max shot hold: beat 2 (7.0s), beat 3 (7.5s), beat 4 (7.5s), beat 5 (7.0s).",
+        "fix": "Keep beats <= 6.0s or subdivide long explanations with mid-shot graphic callouts / camera cuts every <= 3.5s."
+      },
+      {
+        "rule_id": "AP-B04",
+        "code": "STORY_MISSING_SILENT_AUTOPLAY_TEXT",
+        "severity": "WARN",
+        "domain": "intro",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/article_lake_mead/story.json",
+        "message": "All beats have empty `on_screen_text`; story loses comprehension under silent autoplay.",
+        "fix": "Populate concise 3-7 word kinetic `on_screen_text` callouts on Beat 1 and key metric beats."
+      },
+      {
+        "rule_id": "AP-E06",
+        "code": "STORY_LOCAL_PATH_LEAK",
+        "severity": "BLOCK",
+        "domain": "pipeline",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/article_lake_mead/story.json",
+        "message": "Hardcoded machine-local home path found in source_ref, beat[1].source_attribution, beat[3].source_attribution, beat[6].source_attribution.",
+        "fix": "Replace local `/Users/<name>/` paths with canonical public URLs, archive IDs, or repo-relative paths."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "CAPTION_TOO_MANY_LINES",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/article_lake_mead/captions.en.srt",
+        "message": "3 caption cue(s) exceed the broadcast 2-line maximum: cue #3 (4 lines), cue #5 (3 lines), cue #6 (3 lines).",
+        "fix": "Split long cues into <= 2 lines (<= 42 chars/line) timed cleanly across shorter 2.0-3.5s subtitle intervals."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "CAPTION_WPM_TOO_FAST",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/article_lake_mead/captions.en.srt",
+        "message": "2 caption cue(s) exceed 165 WPM (peak cue #3: 224 WPM).",
+        "fix": "Tighten narration wording or extend beat duration so reading pace stays within 135-165 WPM."
+      },
+      {
+        "rule_id": "AP-B05",
+        "code": "STORY_DUPLICATE_HOOKS",
+        "severity": "WARN",
+        "domain": "intro",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/story.json",
+        "message": "Duplicate hook variants detected (1 unique out of 3).",
+        "fix": "Differentiate each hook variant with a distinct opening angle, visual metaphor, or quantitative stake."
+      },
+      {
+        "rule_id": "AP-B03",
+        "code": "STORY_THROAT_CLEARING_INTRO",
+        "severity": "BLOCK",
+        "domain": "intro",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/story.json",
+        "message": "Banned throat-clearing opening phrase (Before entering on the subject / Before we begin) in hook[1].",
+        "fix": "Replace preamble with a Frame-0 visual pattern interrupt, concrete metric, or dramatic tension point.",
+        "evidence": "Before entering on the subject of this chapter, I must make a few preliminary remarks, to show how the struggle for exi…"
+      },
+      {
+        "rule_id": "AP-B03",
+        "code": "STORY_THROAT_CLEARING_INTRO",
+        "severity": "BLOCK",
+        "domain": "intro",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/story.json",
+        "message": "Banned throat-clearing opening phrase (Before entering on the subject / Before we begin) in hook[2].",
+        "fix": "Replace preamble with a Frame-0 visual pattern interrupt, concrete metric, or dramatic tension point.",
+        "evidence": "Before entering on the subject of this chapter, I must make a few preliminary remarks, to show how the struggle for exi…"
+      },
+      {
+        "rule_id": "AP-B03",
+        "code": "STORY_THROAT_CLEARING_INTRO",
+        "severity": "BLOCK",
+        "domain": "intro",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/story.json",
+        "message": "Banned throat-clearing opening phrase (Before entering on the subject / Before we begin) in hook[3].",
+        "fix": "Replace preamble with a Frame-0 visual pattern interrupt, concrete metric, or dramatic tension point.",
+        "evidence": "Before entering on the subject of this chapter, I must make a few preliminary remarks, to show how the struggle for exi…"
+      },
+      {
+        "rule_id": "AP-B03",
+        "code": "STORY_THROAT_CLEARING_INTRO",
+        "severity": "BLOCK",
+        "domain": "intro",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/story.json",
+        "message": "Banned throat-clearing opening phrase (Before entering on the subject / Before we begin) in beat 1.headline.",
+        "fix": "Replace preamble with a Frame-0 visual pattern interrupt, concrete metric, or dramatic tension point.",
+        "evidence": "Before entering on the subject of…"
+      },
+      {
+        "rule_id": "AP-B03",
+        "code": "STORY_THROAT_CLEARING_INTRO",
+        "severity": "BLOCK",
+        "domain": "intro",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/story.json",
+        "message": "Banned throat-clearing opening phrase (Before entering on the subject / Before we begin) in beat 1.narration.",
+        "fix": "Replace preamble with a Frame-0 visual pattern interrupt, concrete metric, or dramatic tension point.",
+        "evidence": "Before entering on the subject of this chapter, I must make a few preliminary remarks, to show how the struggle for exi…"
+      },
+      {
+        "rule_id": "AP-B03",
+        "code": "STORY_THROAT_CLEARING_INTRO",
+        "severity": "BLOCK",
+        "domain": "intro",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/story.json",
+        "message": "Banned throat-clearing opening phrase (We will now discuss) in beat 2.headline.",
+        "fix": "Replace preamble with a Frame-0 visual pattern interrupt, concrete metric, or dramatic tension point.",
+        "evidence": "We will now discuss in a…"
+      },
+      {
+        "rule_id": "AP-B03",
+        "code": "STORY_THROAT_CLEARING_INTRO",
+        "severity": "BLOCK",
+        "domain": "intro",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/story.json",
+        "message": "Banned throat-clearing opening phrase (We will now discuss) in beat 2.narration.",
+        "fix": "Replace preamble with a Frame-0 visual pattern interrupt, concrete metric, or dramatic tension point.",
+        "evidence": "We will now discuss in a little more detail the struggle for existence."
+      },
+      {
+        "rule_id": "AP-B02",
+        "code": "STORY_SLOW_HOOK_OPENING",
+        "severity": "BLOCK",
+        "domain": "intro",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/story.json",
+        "message": "Beat 1 hook duration is 7.5s (> 3.5s maximum for high-retention cold opens).",
+        "fix": "Split Beat 1 into a tight <= 3.0s cold open (0.0-1.2s Pattern Interrupt + 1.2-2.8s Visual Question) using hook_and_intro_architect.py."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "STORY_CAPTION_WPM_HIGH",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/story.json",
+        "message": "Beat 1 narration runs at 208 WPM (26 words in 7.5s, limit 165 WPM).",
+        "fix": "Trim narration copy or add visual breathing room so pacing stays <= 165 WPM."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "STORY_CAPTION_WPM_HIGH",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/story.json",
+        "message": "Beat 4 narration runs at 224 WPM (28 words in 7.5s, limit 165 WPM).",
+        "fix": "Trim narration copy or add visual breathing room so pacing stays <= 165 WPM."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "STORY_CAPTION_WPM_HIGH",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/story.json",
+        "message": "Beat 5 narration runs at 232 WPM (29 words in 7.5s, limit 165 WPM).",
+        "fix": "Trim narration copy or add visual breathing room so pacing stays <= 165 WPM."
+      },
+      {
+        "rule_id": "AP-E01",
+        "code": "STORY_STATIC_HOLD_TOO_LONG",
+        "severity": "BLOCK",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/story.json",
+        "message": "6 beat(s) exceed 6.5s max shot hold: beat 1 (7.5s), beat 2 (7.5s), beat 3 (7.5s), beat 4 (7.5s), beat 5 (7.5s), beat 6 (7.5s).",
+        "fix": "Keep beats <= 6.0s or subdivide long explanations with mid-shot graphic callouts / camera cuts every <= 3.5s."
+      },
+      {
+        "rule_id": "AP-B04",
+        "code": "STORY_MISSING_SILENT_AUTOPLAY_TEXT",
+        "severity": "WARN",
+        "domain": "intro",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/story.json",
+        "message": "All beats have empty `on_screen_text`; story loses comprehension under silent autoplay.",
+        "fix": "Populate concise 3-7 word kinetic `on_screen_text` callouts on Beat 1 and key metric beats."
+      },
+      {
+        "rule_id": "AP-E04",
+        "code": "STORY_DECAYING_TENSION_CURVE",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/story.json",
+        "message": "Tension peaks on Beat 1 (0.45) and decays across middle beats ([0.45, 0.38, 0.32, 0.28, 0.29, 0.3]).",
+        "fix": "Escalate stakes through Beats 2-4 so the climax surpasses the opening hook."
+      },
+      {
+        "rule_id": "AP-E06",
+        "code": "STORY_LOCAL_PATH_LEAK",
+        "severity": "BLOCK",
+        "domain": "pipeline",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/story.json",
+        "message": "Hardcoded machine-local home path found in source_ref.",
+        "fix": "Replace local `/Users/<name>/` paths with canonical public URLs, archive IDs, or repo-relative paths."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "CAPTION_TOO_MANY_LINES",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/captions.en.srt",
+        "message": "4 caption cue(s) exceed the broadcast 2-line maximum: cue #1 (4 lines), cue #3 (3 lines), cue #4 (5 lines), cue #5 (5 lines).",
+        "fix": "Split long cues into <= 2 lines (<= 42 chars/line) timed cleanly across shorter 2.0-3.5s subtitle intervals."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "CAPTION_WPM_TOO_FAST",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/captions.en.srt",
+        "message": "3 caption cue(s) exceed 165 WPM (peak cue #5: 232 WPM).",
+        "fix": "Tighten narration wording or extend beat duration so reading pace stays within 135-165 WPM."
+      },
+      {
+        "rule_id": "AP-B02",
+        "code": "STORY_SLOW_HOOK_OPENING",
+        "severity": "BLOCK",
+        "domain": "intro",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/github_fastnoiselite/story.json",
+        "message": "Beat 1 hook duration is 6.5s (> 3.5s maximum for high-retention cold opens).",
+        "fix": "Split Beat 1 into a tight <= 3.0s cold open (0.0-1.2s Pattern Interrupt + 1.2-2.8s Visual Question) using hook_and_intro_architect.py."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "STORY_CAPTION_WPM_HIGH",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/github_fastnoiselite/story.json",
+        "message": "Beat 1 narration runs at 240 WPM (26 words in 6.5s, limit 165 WPM).",
+        "fix": "Trim narration copy or add visual breathing room so pacing stays <= 165 WPM."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "STORY_CAPTION_WPM_HIGH",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/github_fastnoiselite/story.json",
+        "message": "Beat 2 narration runs at 224 WPM (28 words in 7.5s, limit 165 WPM).",
+        "fix": "Trim narration copy or add visual breathing room so pacing stays <= 165 WPM."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "STORY_CAPTION_WPM_HIGH",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/github_fastnoiselite/story.json",
+        "message": "Beat 3 narration runs at 184 WPM (23 words in 7.5s, limit 165 WPM).",
+        "fix": "Trim narration copy or add visual breathing room so pacing stays <= 165 WPM."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "STORY_CAPTION_WPM_HIGH",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/github_fastnoiselite/story.json",
+        "message": "Beat 4 narration runs at 224 WPM (28 words in 7.5s, limit 165 WPM).",
+        "fix": "Trim narration copy or add visual breathing room so pacing stays <= 165 WPM."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "STORY_CAPTION_WPM_HIGH",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/github_fastnoiselite/story.json",
+        "message": "Beat 6 narration runs at 207 WPM (19 words in 5.5s, limit 165 WPM).",
+        "fix": "Trim narration copy or add visual breathing room so pacing stays <= 165 WPM."
+      },
+      {
+        "rule_id": "AP-E01",
+        "code": "STORY_STATIC_HOLD_TOO_LONG",
+        "severity": "BLOCK",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/github_fastnoiselite/story.json",
+        "message": "4 beat(s) exceed 6.5s max shot hold: beat 2 (7.5s), beat 3 (7.5s), beat 4 (7.5s), beat 5 (7.5s).",
+        "fix": "Keep beats <= 6.0s or subdivide long explanations with mid-shot graphic callouts / camera cuts every <= 3.5s."
+      },
+      {
+        "rule_id": "AP-B04",
+        "code": "STORY_MISSING_SILENT_AUTOPLAY_TEXT",
+        "severity": "WARN",
+        "domain": "intro",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/github_fastnoiselite/story.json",
+        "message": "All beats have empty `on_screen_text`; story loses comprehension under silent autoplay.",
+        "fix": "Populate concise 3-7 word kinetic `on_screen_text` callouts on Beat 1 and key metric beats."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "STORY_CAPTION_WPM_HIGH",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/github_fastnoiselite/story.json",
+        "message": "audio_plan specifies 172 WPM (> 165 WPM ceiling).",
+        "fix": "Lower target vocal/caption pace to 140-160 WPM for broadcast comprehension."
+      },
+      {
+        "rule_id": "AP-E06",
+        "code": "STORY_LOCAL_PATH_LEAK",
+        "severity": "BLOCK",
+        "domain": "pipeline",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/github_fastnoiselite/story.json",
+        "message": "Hardcoded machine-local home path found in source_ref, beat[1].source_attribution, beat[3].source_attribution, beat[6].source_attribution.",
+        "fix": "Replace local `/Users/<name>/` paths with canonical public URLs, archive IDs, or repo-relative paths."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "CAPTION_TOO_MANY_LINES",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/github_fastnoiselite/captions.en.srt",
+        "message": "6 caption cue(s) exceed the broadcast 2-line maximum: cue #1 (5 lines), cue #2 (4 lines), cue #3 (3 lines), cue #4 (4 lines), cue #5 (4 lines).",
+        "fix": "Split long cues into <= 2 lines (<= 42 chars/line) timed cleanly across shorter 2.0-3.5s subtitle intervals."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "CAPTION_WPM_TOO_FAST",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/github_fastnoiselite/captions.en.srt",
+        "message": "5 caption cue(s) exceed 165 WPM (peak cue #1: 240 WPM).",
+        "fix": "Tighten narration wording or extend beat duration so reading pace stays within 135-165 WPM."
+      },
+      {
+        "rule_id": "AP-B02",
+        "code": "STORY_SLOW_HOOK_OPENING",
+        "severity": "BLOCK",
+        "domain": "intro",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/newspaper_chicago_lock/story.json",
+        "message": "Beat 1 hook duration is 6.5s (> 3.5s maximum for high-retention cold opens).",
+        "fix": "Split Beat 1 into a tight <= 3.0s cold open (0.0-1.2s Pattern Interrupt + 1.2-2.8s Visual Question) using hook_and_intro_architect.py."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "STORY_CAPTION_WPM_HIGH",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/newspaper_chicago_lock/story.json",
+        "message": "Beat 1 narration runs at 258 WPM (28 words in 6.5s, limit 165 WPM).",
+        "fix": "Trim narration copy or add visual breathing room so pacing stays <= 165 WPM."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "STORY_CAPTION_WPM_HIGH",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/newspaper_chicago_lock/story.json",
+        "message": "Beat 3 narration runs at 202 WPM (27 words in 8.0s, limit 165 WPM).",
+        "fix": "Trim narration copy or add visual breathing room so pacing stays <= 165 WPM."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "STORY_CAPTION_WPM_HIGH",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/newspaper_chicago_lock/story.json",
+        "message": "Beat 4 narration runs at 216 WPM (27 words in 7.5s, limit 165 WPM).",
+        "fix": "Trim narration copy or add visual breathing room so pacing stays <= 165 WPM."
+      },
+      {
+        "rule_id": "AP-E05",
+        "code": "STORY_REPEATED_BEAT_NARRATION",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/newspaper_chicago_lock/story.json",
+        "message": "Beat 4 repeats narration verbatim from Beat 3.",
+        "fix": "Advance each beat with new evidence, mechanism details, or a distinct primary quote.",
+        "evidence": "This work, Chicago Harbor Lock Opening Day 2026 , by Emily Helton , identified by DVIDS , must comply with the restrict…"
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "STORY_CAPTION_WPM_HIGH",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/newspaper_chicago_lock/story.json",
+        "message": "Beat 5 narration runs at 185 WPM (20 words in 6.5s, limit 165 WPM).",
+        "fix": "Trim narration copy or add visual breathing room so pacing stays <= 165 WPM."
+      },
+      {
+        "rule_id": "AP-E01",
+        "code": "STORY_STATIC_HOLD_TOO_LONG",
+        "severity": "BLOCK",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/newspaper_chicago_lock/story.json",
+        "message": "3 beat(s) exceed 6.5s max shot hold: beat 2 (7.5s), beat 3 (8.0s), beat 4 (7.5s).",
+        "fix": "Keep beats <= 6.0s or subdivide long explanations with mid-shot graphic callouts / camera cuts every <= 3.5s."
+      },
+      {
+        "rule_id": "AP-B04",
+        "code": "STORY_MISSING_SILENT_AUTOPLAY_TEXT",
+        "severity": "WARN",
+        "domain": "intro",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/newspaper_chicago_lock/story.json",
+        "message": "All beats have empty `on_screen_text`; story loses comprehension under silent autoplay.",
+        "fix": "Populate concise 3-7 word kinetic `on_screen_text` callouts on Beat 1 and key metric beats."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "STORY_CAPTION_WPM_HIGH",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/newspaper_chicago_lock/story.json",
+        "message": "audio_plan specifies 170 WPM (> 165 WPM ceiling).",
+        "fix": "Lower target vocal/caption pace to 140-160 WPM for broadcast comprehension."
+      },
+      {
+        "rule_id": "AP-E06",
+        "code": "STORY_LOCAL_PATH_LEAK",
+        "severity": "BLOCK",
+        "domain": "pipeline",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/newspaper_chicago_lock/story.json",
+        "message": "Hardcoded machine-local home path found in source_ref, beat[5].source_attribution.",
+        "fix": "Replace local `/Users/<name>/` paths with canonical public URLs, archive IDs, or repo-relative paths."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "CAPTION_TOO_MANY_LINES",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/newspaper_chicago_lock/captions.en.srt",
+        "message": "5 caption cue(s) exceed the broadcast 2-line maximum: cue #1 (4 lines), cue #2 (3 lines), cue #3 (4 lines), cue #4 (4 lines), cue #5 (3 lines).",
+        "fix": "Split long cues into <= 2 lines (<= 42 chars/line) timed cleanly across shorter 2.0-3.5s subtitle intervals."
+      },
+      {
+        "rule_id": "AP-E02",
+        "code": "CAPTION_WPM_TOO_FAST",
+        "severity": "WARN",
+        "domain": "storyboard",
+        "target": "teleion-generation/atlas/week/story_harnesses/outputs/newspaper_chicago_lock/captions.en.srt",
+        "message": "4 caption cue(s) exceed 165 WPM (peak cue #1: 258 WPM).",
+        "fix": "Tighten narration wording or extend beat duration so reading pace stays within 135-165 WPM."
+      },
+      {
+        "rule_id": "AP-B01",
+        "code": "MEDIA_FRAME0_BLACK",
+        "severity": "WARN",
+        "domain": "intro",
+        "target": "phonk-studio/cinema/continuous/race/Full-Race-Prototype.mp4",
+        "message": "Frame 0 opens on pure black (YAVG=16.0) before fading up to 67.1 at 0.5s.",
+        "fix": "Start Frame 0 with partial/full exposure (or fade >= 0.25 at frame 0) for instant thumbnail & autoplay punch."
+      }
+    ],
+    "media_telemetry": [
+      {
+        "target": "phonk-studio/cinema/continuous/race/Full-Race-Prototype.mp4",
+        "size_mb": 28.95,
+        "faststart_moov_first": true,
+        "duration_s": 45.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 24.0,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "sar": "1:1",
+        "audio_codec": "aac",
+        "audio_sample_rate": 48000,
+        "audio_channels": 2,
+        "opening_0_5s_yavg_min": 16.0,
+        "opening_0_5s_yavg_mean": 41.8,
+        "opening_0_5s_frames_checked": 12,
+        "opening_3s_mean_db": -19.0,
+        "opening_3s_max_db": -5.3
+      }
+    ]
+  }
+}
