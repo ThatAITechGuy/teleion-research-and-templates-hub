@@ -1,10 +1,22 @@
 {
-  "schema": "teleion-intel-graph/v1",
+  "generated_utc": "2026-12-27T18:34:50.230543+00:00",
   "owner": "ThatAITechGuy",
   "repository": "ThatAITechGuy/teleion-research-and-templates-hub",
-  "feed_url": "https://raw.githubusercontent.com/ThatAITechGuy/teleion-research-and-templates-hub/main/graph/items.jsonl",
-  "pages_url": "https://thataitechguy.github.io/teleion-research-and-templates-hub/",
-  "item_count": 18,
-  "connection_count": 38,
-  "updated_at": "2026-12-27"
+  "items_count": 10,
+  "shard_max_items": 1990,
+  "kinds": {
+    "repository": 8,
+    "dataset": 1,
+    "tool": 1
+  },
+  "connections_count": 21,
+  "connections_sha256": "173132e9ee5e9a9a36aa9c577d6b4576a1d4ddff44e11861baa09668f9764aab",
+  "shards": [
+    {
+      "file": "graph/items.jsonl",
+      "count": 10,
+      "sha256": "b67672f1594249c7c3ee3773dcf99c2837feb5ad98793e6183531f1f28cb9c36",
+      "raw_url": "https://raw.githubusercontent.com/ThatAITechGuy/teleion-research-and-templates-hub/main/graph/items.jsonl"
+    }
+  ]
 }
