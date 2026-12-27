@@ -17,6 +17,7 @@
 ## Live Interactive Browser Studios (GitHub Pages)
 
 - **Master Open Showcase Hub:** [https://thataitechguy.github.io/teleion-research-and-templates-hub/](https://thataitechguy.github.io/teleion-research-and-templates-hub/)
+- **Adaptive Quadtree, Real-CAD Aerospace & Beyond-Forza PBR Lab (13 Studios · 11 HD Videos · 6 Capstones):** [teleion-quadtree-hyperrealism](https://thataitechguy.github.io/teleion-quadtree-hyperrealism/) · [Real-CAD 2.5D Aerospace Showroom (`80.39/100`)](https://thataitechguy.github.io/teleion-quadtree-hyperrealism/aerospace_3d/Teleion-RealCAD-25D-Matched-Showroom.html) · [Beyond-Forza 8-Layer PBR Lab](https://thataitechguy.github.io/teleion-quadtree-hyperrealism/Beyond-Forza-PBR-Macro-Lab.html) · [Playable Mach-3 Flight Game](https://thataitechguy.github.io/teleion-quadtree-hyperrealism/aerospace_3d/Teleion-Mach3-Flight-Game.html)
 - **Combinatorial Variation Factory Hub:** [https://thataitechguy.github.io/teleion-research-and-templates-hub/variation-factory/](https://thataitechguy.github.io/teleion-research-and-templates-hub/variation-factory/)
 - **24-Preset × 11-Axis Visual Look Playground (WebGL2):** [Look-Variations-Playground.html](https://thataitechguy.github.io/teleion-research-and-templates-hub/variation-factory/Look-Variations-Playground.html)
 - **12-Biome Alternate-Physics 3D World Studio (WebGL2):** [World-Physics-Studio.html](https://thataitechguy.github.io/teleion-research-and-templates-hub/variation-factory/World-Physics-Studio.html)
@@ -31,7 +32,7 @@
 | Directory | Contents |
 |---|---|
 | [`variation-factory/`](variation-factory/) | Unified 4-engine Combinatorial Variation Factory (`visual_variations.py`, `world_variations.py`, `audio_variations.py`, `story_variations.py`, `create_story_harness.py` scaffolder, 100% offline WebGL2/WebAudio HTML apps, 21 automated tests) |
-| [`skills/`](skills/) | **10 sanitized, portable Agent Skills** (`SKILL.md` + `install_skills.sh` for Antigravity, Codex & Claude Code): `universal-variation-factory`, `article-to-story`, `book-chapter-to-story`, `newspaper-to-story`, `github-project-to-story`, `game-rendering-harnesses`, `neural-scene-look-vr`, `phonk-multilayer-studio`, `teleion-intel-contributor`, `github-teleion-publisher` |
+| [`skills/`](skills/) | **14 sanitized, portable Agent Skills** (`SKILL.md` + `install_skills.sh` for Antigravity, Codex & Claude Code), including `quadtree-hyperrealism`, `real-reference-3d-fidelity-loop`, `universal-variation-factory`, `article-to-story`, `book-chapter-to-story`, `newspaper-to-story`, `github-project-to-story`, `game-rendering-harnesses`, `neural-scene-look-vr`, `phonk-multilayer-studio`, `reference-grounded-3d-foundry`, `video-acquisition-and-motion-learning`, `teleion-intel-contributor`, and `github-teleion-publisher` |
 | [`omnilayer-look-studio/`](omnilayer-look-studio/) | Modular 2D/3D multi-layer restyling engine (`omnilayer.py`, `variant_factory.py`, `vtuber_studio.py`), **25 production JSON look presets**, and Colab SAM-2 GPU pilot |
 | [`docs/`](docs/) | [Measured Results & Benchmarks](docs/MEASURED_RESULTS_AND_BENCHMARKS.md) · [Harnesses & Skills Catalog](docs/HARNESSES_AND_SKILLS_CATALOG.md) · [Multilayer & Variation Architecture](docs/MULTILAYER_AND_VARIATION_ARCHITECTURE.md) |
 | [`graph/`](graph/) | Live public `intel.teleionlabs.com` hosted feed: [`graph/items.jsonl`](graph/items.jsonl) (`18` verified bits), [`graph/connections.jsonl`](graph/connections.jsonl), and [`graph/manifest.json`](graph/manifest.json) |
@@ -49,6 +50,7 @@
 7. [`teleion-grokbot-harness-lab`](https://github.com/ThatAITechGuy/teleion-grokbot-harness-lab) — Sanitized Experiment Cards, 6 Harness Families & Evidence-Replay Verification Suite
 8. [`teleion-mac-ops-and-backup-kit`](https://github.com/ThatAITechGuy/teleion-mac-ops-and-backup-kit) — Safe macOS Disk/RAM Guardrails, Copy-Only Offload Scripts & Local Org Brain Helpers
 9. [`teleion-burn-tokens-for-good-lab`](https://github.com/ThatAITechGuy/teleion-burn-tokens-for-good-lab) — Civic & Public-Utility Agent Benchmarks and Operations Blueprints
+10. [`teleion-quadtree-hyperrealism`](https://github.com/ThatAITechGuy/teleion-quadtree-hyperrealism) — 8 Adaptive Quadtree Paradigms, 3D QEF Octree, Three.js HDR LEADR & Beyond-Forza PBR Lab, Real-CAD 2.5D Matched Aerospace Fleet (`80.39/100` vs 20 live NASA/USAF photos), Forza 10–20MB Asset Lake (`3,057` assets), `260`-Photo / `65.7`-Min Video Motion Harness, 42-Paper Research Brain, 13 Offline Studios, 11 HD MP4s & 6 Capstones
 
 ## One-Command Skill Install (Antigravity, Codex, Claude Code)
 
