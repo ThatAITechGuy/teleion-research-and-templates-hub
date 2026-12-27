@@ -1,0 +1,1401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teleion World &amp; Alternate-Physics Studio — 12 Biomes × Custom Laws of Physics × 5 Art Styles</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #060a12;
+    --panel: rgba(10, 16, 28, 0.90);
+    --card: rgba(16, 25, 43, 0.88);
+    --border: rgba(148, 163, 184, 0.18);
+    --accent: #38bdf8;
+    --hot: #f43f5e;
+    --gold: #f5c518;
+    --green: #22c55e;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    font-size: 12px;
+  }
+  #app {
+    display: grid;
+    grid-template-columns: 304px 1fr 312px;
+    grid-template-rows: 48px 1fr;
+    width: 100vw; height: 100vh;
+  }
+  header {
+    grid-column: 1 / 4;
+    display: flex; align-items: center; gap: 9px; padding: 0 14px;
+    background: linear-gradient(90deg, rgba(8,14,26,0.98), rgba(15,24,42,0.96));
+    border-bottom: 1px solid var(--border); z-index: 20;
+  }
+  .brand { font-weight: 900; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(135deg, #22c55e, #38bdf8); box-shadow: 0 0 10px #22c55e; }
+  .pill { font-size: 10px; font-weight: 800; letter-spacing: 0.07em; padding: 3px 8px; border-radius: 999px; background: rgba(56,189,248,0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.34); }
+  .spacer { flex: 1; }
+  .actions { display: flex; gap: 6px; }
+
+  aside {
+    background: var(--panel); border-right: 1px solid var(--border);
+    overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; z-index: 10;
+  }
+  aside.right { border-right: none; border-left: 1px solid var(--border); }
+
+  #viewport { position: relative; overflow: hidden; background: #04070f; }
+  #gl { width: 100%; height: 100%; display: block; }
+  #hudOverlay {
+    position: absolute; top: 10px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    pointer-events: none;
+  }
+  .hud-pill {
+    background: rgba(6, 10, 20, 0.76); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.13); border-radius: 9px; padding: 8px 12px;
+    pointer-events: auto;
+  }
+  #worldTitle { font-size: 14px; font-weight: 900; color: #f8fafc; }
+  #worldTagline { font-size: 10px; color: #cbd5e1; margin-top: 2px; max-width: 440px; }
+  #physicsReadout {
+    display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; max-width: 380px;
+  }
+  .stat-chip {
+    background: rgba(9, 15, 28, 0.84); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 6px; padding: 4px 8px; font-size: 10px; font-weight: 800;
+    font-variant-numeric: tabular-nums; color: #e2e8f0;
+  }
+
+  .section {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 9px; padding: 9px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .sec-title {
+    font-size: 10px; font-weight: 900; letter-spacing: 0.10em; text-transform: uppercase;
+    color: #7dd3fc; display: flex; justify-content: space-between;
+  }
+  #worldList { display: flex; flex-direction: column; gap: 5px; }
+  .world-btn {
+    display: flex; align-items: center; gap: 8px; text-align: left;
+    padding: 7px 8px; border-radius: 7px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10);
+    color: var(--text); cursor: pointer;
+  }
+  .world-btn:hover { background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.45); }
+  .world-btn.active { background: rgba(56,189,248,0.24); border-color: var(--accent); box-shadow: inset 3px 0 0 var(--gold); }
+  .w-swatch { width: 14px; height: 26px; border-radius: 4px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.2); }
+  .w-info { display: flex; flex-direction: column; overflow: hidden; }
+  .w-name { font-weight: 800; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .w-sub { font-size: 9px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .slider-grp { display: flex; flex-direction: column; gap: 3px; }
+  .slider-hdr { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; color: #cbd5e1; }
+  .slider-hdr span:last-child { color: var(--gold); font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+  .style-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+  .style-btn { padding: 6px 5px; font-size: 10px; font-weight: 800; }
+  .style-btn.active { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #7dd3fc; color: #fff; }
+
+  button {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+    color: var(--text); border-radius: 6px; padding: 6px 9px;
+    font-size: 11px; font-weight: 800; cursor: pointer; transition: all 0.12s;
+  }
+  button:hover { background: rgba(255,255,255,0.16); }
+  button.primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #38bdf8; }
+  button.hot { background: linear-gradient(135deg, #db2777, #9333ea); border-color: #f472b6; }
+  button.gold { background: linear-gradient(135deg, #d97706, #eab308); border-color: #fde047; color: #0b101b; }
+  button.green { background: linear-gradient(135deg, #16a34a, #0d9488); border-color: #4ade80; }
+
+  select, textarea {
+    width: 100%; background: rgba(6,10,20,0.86); color: var(--text);
+    border: 1px solid rgba(148,163,184,0.26); border-radius: 6px; padding: 5px 6px; font-size: 11px;
+  }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .field-row { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 6px; }
+  .field-row label { font-size: 10px; font-weight: 700; color: var(--muted); }
+
+  #jsonModal {
+    display: none; position: fixed; inset: 0; z-index: 90;
+    background: rgba(2,6,16,0.80); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center;
+  }
+  #jsonModal.open { display: flex; }
+  .modal-box {
+    width: min(680px, 92vw); background: #0c1424; border: 1px solid rgba(56,189,248,0.45);
+    border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  #jsonArea { height: 320px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand"><span class="dot"></span>Teleion World &amp; Alternate-Physics Studio</div>
+    <span class="pill">12 BIOMES &amp; PHYSICS WORLDS</span>
+    <span class="pill" style="background:rgba(245,197,24,0.14);color:#fde047;border-color:rgba(245,197,24,0.38)">-2g..+3g • 5 ART STYLES</span>
+    <span class="pill" style="background:rgba(34,197,94,0.14);color:#86efac;border-color:rgba(34,197,94,0.35)">100% OFFLINE WEBGL2</span>
+    <div class="spacer"></div>
+    <div class="actions">
+      <button id="btnDrop" class="green">Drop Physics Burst</button>
+      <button id="btnMutate" class="hot">Mutate World</button>
+      <button id="btnExport">Export JSON</button>
+      <button id="btnImport">Import JSON</button>
+    </div>
+  </header>
+
+  <!-- LEFT: 12 Playable Worlds -->
+  <aside>
+    <div class="section">
+      <div class="sec-title"><span>12 Procedural Worlds</span><span>PLAYABLE</span></div>
+      <div id="worldList"></div>
+    </div>
+  </aside>
+
+  <!-- CENTER: WebGL2 Physics Sandbox -->
+  <main id="viewport">
+    <canvas id="gl"></canvas>
+    <div id="hudOverlay">
+      <div class="hud-pill">
+        <div id="worldTitle">Fernwater Woodland Creek</div>
+        <div id="worldTagline">Sun-dappled Pacific Northwest moss valley with clear flowing woodland brook &amp; swaying ferns.</div>
+      </div>
+      <div id="physicsReadout">
+        <span class="stat-chip" id="stGrav">G: +1.00g</span>
+        <span class="stat-chip" id="stElast">e: 0.42</span>
+        <span class="stat-chip" id="stVisc">Visc: 0.18</span>
+        <span class="stat-chip" id="stStyle">Style: Photoreal PBR</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT: Laws of Physics + Atmosphere + Render Style + Crossbreed -->
+  <aside class="right">
+    <div class="section">
+      <div class="sec-title"><span>Laws of Physics (Live)</span><span>REAL-TIME</span></div>
+      <div class="slider-grp">
+        <div class="slider-hdr"><span>Gravity (-2.0g .. +3.0g)</span><span id="valGrav">+1.00g</span></div>
+        <input id="slGrav" type="range" min="-2.0" max="3.0" step="0.05" value="1.0">
+      </div>
+      <div class="slider-grp">
+        <div class="slider-hdr"><span>Elasticity / Restitution (0.0 .. 1.4)</span><span id="valElast">0.42</span></div>
+        <input id="slElast" type="range" min="0.0" max="1.4" step="0.02" value="0.42">
+      </div>
+      <div class="slider-grp">
+        <div class="slider-hdr"><span>Fluid Viscosity (0.01 .. 10.0)</span><span id="valVisc">0.18</span></div>
+        <input id="slVisc" type="range" min="0.01" max="10.0" step="0.05" value="0.18">
+      </div>
+      <div class="slider-grp">
+        <div class="slider-hdr"><span>Wind Turbulence (0.0 .. 3.0)</span><span id="valWind">0.65</span></div>
+        <input id="slWind" type="range" min="0.0" max="3.0" step="0.05" value="0.65">
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title"><span>Atmosphere &amp; Sky</span><span>SCATTER</span></div>
+      <div class="slider-grp">
+        <div class="slider-hdr"><span>Time of Day (0 .. 24h)</span><span id="valTod">10.5h</span></div>
+        <input id="slTod" type="range" min="0" max="24" step="0.1" value="10.5">
+      </div>
+      <div class="slider-grp">
+        <div class="slider-hdr"><span>Atmosphere Fog Scattering</span><span id="valFog">0.017</span></div>
+        <input id="slFog" type="range" min="0.0" max="0.08" step="0.002" value="0.017">
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title"><span>Render Art Style</span><span>5 MODES</span></div>
+      <div class="style-grid" id="styleBtns">
+        <button class="style-btn active" data-style="photoreal_pbr">Photoreal PBR</button>
+        <button class="style-btn" data-style="cel_ink">Cel-Ink</button>
+        <button class="style-btn" data-style="thermal">Thermal</button>
+        <button class="style-btn" data-style="wireframe">Wireframe</button>
+        <button class="style-btn" data-style="retro_vhs" style="grid-column:span 2">Retro VHS</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title"><span>Crossbreed 2 Worlds</span><span>HYBRID</span></div>
+      <div class="field-row">
+        <label>World A</label>
+        <select id="selWorldA"></select>
+      </div>
+      <div class="field-row">
+        <label>World B</label>
+        <select id="selWorldB"></select>
+      </div>
+      <div class="slider-grp">
+        <div class="slider-hdr"><span>Blend Ratio (A → B)</span><span id="valRatio">50%</span></div>
+        <input id="slRatio" type="range" min="0" max="1" step="0.05" value="0.5">
+      </div>
+      <button id="btnCrossbreed" class="gold">Crossbreed 2 Worlds</button>
+    </div>
+  </aside>
+</div>
+
+<!-- JSON Recipe Export / Import Modal -->
+<div id="jsonModal">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:13px;color:#7dd3fc">World &amp; Physics Recipe JSON (Schema v1.0.0)</strong>
+      <button id="btnCloseModal">Close</button>
+    </div>
+    <textarea id="jsonArea" spellcheck="false"></textarea>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <input type="file" id="jsonFile" accept=".json,application/json" style="display:none">
+      <button id="btnLoadFile">Load .json File</button>
+      <button id="btnDownloadJson" class="primary">Download .json</button>
+      <button id="btnApplyJson" class="gold">Apply World Recipe</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from './vendor/three.module.js'
+import { OrbitControls } from './vendor/OrbitControls.js'
+
+// ============================================================================
+// EMBEDDED 12-WORLD DATA BUNDLE (Synced 1:1 with world_variations.py)
+// ============================================================================
+const WORLD_BUNDLE = {"render_styles":["photoreal_pbr","cel_ink","thermal","wireframe","retro_vhs"],"render_style_labels":{"photoreal_pbr":"Photoreal PBR","cel_ink":"Cel-Ink","thermal":"Thermal","wireframe":"Wireframe","retro_vhs":"Retro VHS"},"physics_bounds":{"gravity_g":[-2.0,3.0],"elasticity":[0.0,1.4],"fluid_viscosity":[0.01,10.0],"wind_turbulence":[0.0,3.0],"buoyancy":[0.0,2.5],"magnetic_field":[0.0,2.5],"time_of_day":[0.0,24.0],"fog_density":[0.0,0.08]},"worlds":[{"id":"fernwater_woodland_creek","name":"Fernwater Woodland Creek","tagline":"Sun-dappled Pacific Northwest moss valley with clear flowing woodland brook & swaying ferns.","category":"nature","render_style":"photoreal_pbr","physics":{"gravity_g":1.0,"elasticity":0.42,"fluid_viscosity":0.18,"wind_turbulence":0.65,"buoyancy":1.15,"magnetic_field":0.0},"environment":{"time_of_day":10.5,"fog_density":0.017,"fog_color":"#9cc4ba","sky_top":"#1c5a8a","sky_horizon":"#b7ded4","sky_bottom":"#253b2c","sun_color":"#fff3d6","sun_intensity":2.7,"ambient_color":"#496e57","ambient_intensity":0.92,"terrain_type":"creek_valley","terrain_amplitude":4.6,"terrain_frequency":0.072,"terrain_color_low":"#224525","terrain_color_high":"#5f7a4b","terrain_roughness":0.9,"terrain_metalness":0.05,"fluid_type":"water","fluid_color":"#1d808c","fluid_emissive":"#073138","fluid_emissive_intensity":0.14,"fluid_level":-0.45,"fluid_wave_amp":0.16,"fluid_wave_freq":1.8,"prop_theme":"ferns_rocks","particle_kind":"fireflies","particle_color":"#d9f99d","particle_count":260,"body_color":"#d6d3d1","body_accent":"#34d399"}},{"id":"bioluminescent_night_creek","name":"Bioluminescent Night Creek","tagline":"Midnight phosphor-teal forest creek illuminated by glowing mycelia & drifting luminous spores.","category":"nature","render_style":"photoreal_pbr","physics":{"gravity_g":0.92,"elasticity":0.52,"fluid_viscosity":0.28,"wind_turbulence":0.48,"buoyancy":1.25,"magnetic_field":0.0},"environment":{"time_of_day":23.0,"fog_density":0.028,"fog_color":"#072536","sky_top":"#020814","sky_horizon":"#0b364d","sky_bottom":"#04151e","sun_color":"#5eead4","sun_intensity":1.6,"ambient_color":"#0d4152","ambient_intensity":0.72,"terrain_type":"creek_valley","terrain_amplitude":4.8,"terrain_frequency":0.078,"terrain_color_low":"#092930","terrain_color_high":"#194e54","terrain_roughness":0.78,"terrain_metalness":0.05,"fluid_type":"biolum_water","fluid_color":"#00e5c3","fluid_emissive":"#00f5d4","fluid_emissive_intensity":0.75,"fluid_level":-0.35,"fluid_wave_amp":0.2,"fluid_wave_freq":1.5,"prop_theme":"glow_mushrooms","particle_kind":"spores","particle_color":"#2dd4bf","particle_count":260,"body_color":"#0f766e","body_accent":"#5eead4"}},{"id":"alpine_snow_melt","name":"Alpine Snow Melt","tagline":"High-altitude glacial granite cirque with crisp turquoise snowmelt stream & drifting snow.","category":"nature","render_style":"photoreal_pbr","physics":{"gravity_g":1.0,"elasticity":0.35,"fluid_viscosity":0.32,"wind_turbulence":1.15,"buoyancy":1.05,"magnetic_field":0.0},"environment":{"time_of_day":13.0,"fog_density":0.02,"fog_color":"#c5dced","sky_top":"#1a4e8c","sky_horizon":"#d9eefc","sky_bottom":"#7c98ad","sun_color":"#f5fbff","sun_intensity":2.9,"ambient_color":"#7c9ab8","ambient_intensity":1.05,"terrain_type":"alpine_peaks","terrain_amplitude":7.4,"terrain_frequency":0.068,"terrain_color_low":"#5e6f7d","terrain_color_high":"#eef6fc","terrain_roughness":0.72,"terrain_metalness":0.05,"fluid_type":"ice_melt","fluid_color":"#38bdf8","fluid_emissive":"#0c4a6e","fluid_emissive_intensity":0.18,"fluid_level":-0.65,"fluid_wave_amp":0.14,"fluid_wave_freq":2.1,"prop_theme":"pines_boulders","particle_kind":"snow","particle_color":"#f8fafc","particle_count":260,"body_color":"#e0f2fe","body_accent":"#38bdf8"}},{"id":"volcanic_magma_spring","name":"Volcanic Magma Spring","tagline":"Basalt caldera glowing with ultra-viscous incandescent lava rivers & rising ash embers.","category":"extreme_earth","render_style":"photoreal_pbr","physics":{"gravity_g":1.12,"elasticity":0.18,"fluid_viscosity":8.4,"wind_turbulence":0.95,"buoyancy":1.65,"magnetic_field":0.0},"environment":{"time_of_day":19.8,"fog_density":0.03,"fog_color":"#3b1208","sky_top":"#140608","sky_horizon":"#7c210e","sky_bottom":"#2b0904","sun_color":"#ff7a2b","sun_intensity":2.6,"ambient_color":"#5c1d0c","ambient_intensity":0.76,"terrain_type":"volcanic_caldera","terrain_amplitude":6.4,"terrain_frequency":0.082,"terrain_color_low":"#1f1b1a","terrain_color_high":"#443835","terrain_roughness":0.92,"terrain_metalness":0.14,"fluid_type":"magma","fluid_color":"#ff4d00","fluid_emissive":"#ff6b00","fluid_emissive_intensity":1.25,"fluid_level":-0.25,"fluid_wave_amp":0.12,"fluid_wave_freq":0.55,"prop_theme":"basalt_vents","particle_kind":"embers","particle_color":"#fb923c","particle_count":260,"body_color":"#292524","body_accent":"#f97316"}},{"id":"tropical_coral_lagoon","name":"Tropical Coral Lagoon","tagline":"Sunlit turquoise barrier-reef shallows with buoyant sunlit ripples & vibrant coral heads.","category":"nature","render_style":"photoreal_pbr","physics":{"gravity_g":0.98,"elasticity":0.58,"fluid_viscosity":0.14,"wind_turbulence":0.72,"buoyancy":1.35,"magnetic_field":0.0},"environment":{"time_of_day":12.2,"fog_density":0.012,"fog_color":"#a5e3eb","sky_top":"#0284c7","sky_horizon":"#bae6fd","sky_bottom":"#38bdf8","sun_color":"#fff9db","sun_intensity":3.1,"ambient_color":"#38bdf8","ambient_intensity":1.0,"terrain_type":"coral_atoll","terrain_amplitude":3.2,"terrain_frequency":0.064,"terrain_color_low":"#e5cf9c","terrain_color_high":"#f6e6be","terrain_roughness":0.82,"terrain_metalness":0.05,"fluid_type":"lagoon","fluid_color":"#06b6d4","fluid_emissive":"#0e7490","fluid_emissive_intensity":0.22,"fluid_level":0.25,"fluid_wave_amp":0.22,"fluid_wave_freq":1.9,"prop_theme":"coral_palms","particle_kind":"bubbles","particle_color":"#cffafe","particle_count":260,"body_color":"#fb7185","body_accent":"#22d3ee"}},{"id":"cyberpunk_neon_rain_highway","name":"Cyberpunk Neon Rain Highway","tagline":"Slick rain-mirrored megacity elevated expressway beneath magenta-cyan neon light arches.","category":"cyber_urban","render_style":"photoreal_pbr","physics":{"gravity_g":1.0,"elasticity":0.62,"fluid_viscosity":0.22,"wind_turbulence":1.25,"buoyancy":0.85,"magnetic_field":0.0},"environment":{"time_of_day":22.4,"fog_density":0.032,"fog_color":"#180d2e","sky_top":"#060718","sky_horizon":"#3b1254","sky_bottom":"#0d0a1f","sun_color":"#38f2ff","sun_intensity":2.1,"ambient_color":"#2e1652","ambient_intensity":0.68,"terrain_type":"neon_highway","terrain_amplitude":2.6,"terrain_frequency":0.055,"terrain_color_low":"#141826","terrain_color_high":"#283149","terrain_roughness":0.2,"terrain_metalness":0.65,"fluid_type":"wet_asphalt","fluid_color":"#0f172a","fluid_emissive":"#ec4899","fluid_emissive_intensity":0.35,"fluid_level":-0.55,"fluid_wave_amp":0.06,"fluid_wave_freq":3.2,"prop_theme":"neon_pylons","particle_kind":"neon_rain","particle_color":"#38f2ff","particle_count":260,"body_color":"#0f172a","body_accent":"#ff2a9d"}},{"id":"zero_g_liquid_crystal","name":"Zero-G Liquid Crystal","tagline":"Weightless zero-gravity iridescent crystal atrium where buoyant prisms & droplets float freely.","category":"exotic_physics","render_style":"photoreal_pbr","physics":{"gravity_g":0.0,"elasticity":0.96,"fluid_viscosity":0.06,"wind_turbulence":0.35,"buoyancy":1.0,"magnetic_field":0.85},"environment":{"time_of_day":16.5,"fog_density":0.016,"fog_color":"#1e1b4b","sky_top":"#0b0824","sky_horizon":"#4c1d95","sky_bottom":"#0f172a","sun_color":"#e0e7ff","sun_intensity":2.4,"ambient_color":"#6366f1","ambient_intensity":0.88,"terrain_type":"zero_g_void","terrain_amplitude":3.4,"terrain_frequency":0.062,"terrain_color_low":"#1e1b4b","terrain_color_high":"#6366f1","terrain_roughness":0.14,"terrain_metalness":0.82,"fluid_type":"liquid_crystal","fluid_color":"#818cf8","fluid_emissive":"#38bdf8","fluid_emissive_intensity":0.55,"fluid_level":-1.4,"fluid_wave_amp":0.38,"fluid_wave_freq":1.2,"prop_theme":"floating_crystals","particle_kind":"stardust","particle_color":"#c4b5fd","particle_count":260,"body_color":"#e0e7ff","body_accent":"#22d3ee"}},{"id":"high_viscosity_ferrofluid","name":"High-Viscosity Ferrofluid","tagline":"Magnetized black-chrome Rosensweig spike basin exhibiting intense magnetic surface tension.","category":"exotic_physics","render_style":"photoreal_pbr","physics":{"gravity_g":1.25,"elasticity":0.26,"fluid_viscosity":7.2,"wind_turbulence":0.25,"buoyancy":1.4,"magnetic_field":2.2},"environment":{"time_of_day":18.2,"fog_density":0.022,"fog_color":"#151926","sky_top":"#070910","sky_horizon":"#273147","sky_bottom":"#0b0e17","sun_color":"#e2e8f0","sun_intensity":3.0,"ambient_color":"#475569","ambient_intensity":0.72,"terrain_type":"ferro_basin","terrain_amplitude":4.0,"terrain_frequency":0.088,"terrain_color_low":"#11131a","terrain_color_high":"#334155","terrain_roughness":0.16,"terrain_metalness":0.92,"fluid_type":"ferrofluid","fluid_color":"#090b10","fluid_emissive":"#38bdf8","fluid_emissive_intensity":0.22,"fluid_level":-0.1,"fluid_wave_amp":0.52,"fluid_wave_freq":2.8,"prop_theme":"ferro_pillars","particle_kind":"ferro_sparks","particle_color":"#7dd3fc","particle_count":260,"body_color":"#0f172a","body_accent":"#cbd5e1"}},{"id":"elastic_rubber_physics_valley","name":"Elastic Rubber-Physics Valley","tagline":"Hyper-restitution trampoline valley (e = 1.28) where every bounce amplifies spring motion!","category":"exotic_physics","render_style":"photoreal_pbr","physics":{"gravity_g":1.15,"elasticity":1.28,"fluid_viscosity":0.42,"wind_turbulence":0.8,"buoyancy":1.1,"magnetic_field":0.0},"environment":{"time_of_day":11.0,"fog_density":0.014,"fog_color":"#f5d0fe","sky_top":"#6d28d9","sky_horizon":"#f9a8d4","sky_bottom":"#fbbf24","sun_color":"#fff7ed","sun_intensity":2.8,"ambient_color":"#c084fc","ambient_intensity":0.92,"terrain_type":"rubber_dunes","terrain_amplitude":4.8,"terrain_frequency":0.075,"terrain_color_low":"#db2777","terrain_color_high":"#fb923c","terrain_roughness":0.38,"terrain_metalness":0.08,"fluid_type":"elastic_gel","fluid_color":"#f43f5e","fluid_emissive":"#a855f7","fluid_emissive_intensity":0.32,"fluid_level":-0.85,"fluid_wave_amp":0.34,"fluid_wave_freq":2.4,"prop_theme":"bouncing_spheres","particle_kind":"confetti_orbs","particle_color":"#fde047","particle_count":260,"body_color":"#facc15","body_accent":"#ec4899"}},{"id":"super_rigid_crystalline_canyon","name":"Super-Rigid Crystalline Canyon","tagline":"Faceted high-G mineral quartz gorge with deadened inelastic collisions (e = 0.05) & razor shadows.","category":"exotic_physics","render_style":"photoreal_pbr","physics":{"gravity_g":2.15,"elasticity":0.05,"fluid_viscosity":0.08,"wind_turbulence":0.35,"buoyancy":0.45,"magnetic_field":0.0},"environment":{"time_of_day":15.5,"fog_density":0.015,"fog_color":"#d6c2ad","sky_top":"#1e3a5f","sky_horizon":"#f3d4b0","sky_bottom":"#5c4738","sun_color":"#fff1d6","sun_intensity":3.2,"ambient_color":"#8a6e59","ambient_intensity":0.78,"terrain_type":"crystal_canyon","terrain_amplitude":7.8,"terrain_frequency":0.092,"terrain_color_low":"#5e4b45","terrain_color_high":"#d4b89c","terrain_roughness":0.28,"terrain_metalness":0.48,"fluid_type":"dry_salt","fluid_color":"#cbd5e1","fluid_emissive":"#94a3b8","fluid_emissive_intensity":0.1,"fluid_level":-1.65,"fluid_wave_amp":0.03,"fluid_wave_freq":0.8,"prop_theme":"quartz_spires","particle_kind":"prism_dust","particle_color":"#fde68a","particle_count":260,"body_color":"#94a3b8","body_accent":"#f59e0b"}},{"id":"deep_ocean_hydrothermal_vent","name":"Deep Ocean Hydrothermal Vent","tagline":"Hadal abyssal black-smoker trench with intense fluid drag, buoyant thermal plumes & amber vents.","category":"extreme_earth","render_style":"photoreal_pbr","physics":{"gravity_g":0.55,"elasticity":0.22,"fluid_viscosity":3.6,"wind_turbulence":1.35,"buoyancy":1.95,"magnetic_field":0.0},"environment":{"time_of_day":2.0,"fog_density":0.048,"fog_color":"#04192b","sky_top":"#010710","sky_horizon":"#052138","sky_bottom":"#020c17","sun_color":"#38bdf8","sun_intensity":1.2,"ambient_color":"#0a3352","ambient_intensity":0.65,"terrain_type":"ocean_trench","terrain_amplitude":5.8,"terrain_frequency":0.084,"terrain_color_low":"#0d1b2a","terrain_color_high":"#243b4a","terrain_roughness":0.92,"terrain_metalness":0.05,"fluid_type":"thermal_brine","fluid_color":"#063954","fluid_emissive":"#ea580c","fluid_emissive_intensity":0.38,"fluid_level":3.8,"fluid_wave_amp":0.24,"fluid_wave_freq":0.95,"prop_theme":"hydrothermal_chimneys","particle_kind":"vent_plume","particle_color":"#fb923c","particle_count":260,"body_color":"#38bdf8","body_accent":"#fb923c"}},{"id":"orbital_exoplanet_ring","name":"Orbital Exoplanet Ring","tagline":"Low-gravity icy ring plane orbiting a golden-banded exoplanet with sweeping orbital debris.","category":"cosmic","render_style":"photoreal_pbr","physics":{"gravity_g":0.14,"elasticity":0.84,"fluid_viscosity":0.02,"wind_turbulence":0.45,"buoyancy":0.2,"magnetic_field":0.6},"environment":{"time_of_day":17.5,"fog_density":0.008,"fog_color":"#090c1c","sky_top":"#02030a","sky_horizon":"#151b38","sky_bottom":"#050712","sun_color":"#fef3c7","sun_intensity":3.0,"ambient_color":"#312e81","ambient_intensity":0.62,"terrain_type":"orbital_ring","terrain_amplitude":2.4,"terrain_frequency":0.052,"terrain_color_low":"#334155","terrain_color_high":"#cbd5e1","terrain_roughness":0.45,"terrain_metalness":0.52,"fluid_type":"plasma_ring","fluid_color":"#60a5fa","fluid_emissive":"#818cf8","fluid_emissive_intensity":0.62,"fluid_level":-1.1,"fluid_wave_amp":0.28,"fluid_wave_freq":1.1,"prop_theme":"asteroid_ring","particle_kind":"ring_debris","particle_color":"#fde68a","particle_count":260,"body_color":"#e2e8f0","body_accent":"#fbbf24"}}]};
+
+const WORLDS = WORLD_BUNDLE.worlds;
+const WORLD_BY_ID = Object.fromEntries(WORLDS.map(w => [w.id, w]));
+const STYLE_LABELS = WORLD_BUNDLE.render_style_labels;
+
+function makeRng(seed) {
+  let a = (seed >>> 0) || 1;
+  return () => {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function lerpHex(hexA, hexB, t) {
+  const cA = new THREE.Color(hexA);
+  const cB = new THREE.Color(hexB);
+  cA.lerp(cB, t);
+  return '#' + cA.getHexString();
+}
+
+function cloneObj(o) { return JSON.parse(JSON.stringify(o)); }
+
+function recipeFromWorld(w) {
+  return {
+    schema_version: '1.0.0',
+    recipe_id: `world_${w.id}`,
+    name: w.name,
+    tagline: w.tagline,
+    category: w.category,
+    render_style: w.render_style,
+    seed: 0,
+    physics: cloneObj(w.physics),
+    environment: cloneObj(w.environment),
+    lineage: { op: 'preset', world_id: w.id },
+  };
+}
+
+// ============================================================================
+// WEBGL2 RENDERER + FULLSCREEN ART-STYLE POST-PROCESSING PIPELINE
+// ============================================================================
+const canvas = document.getElementById('gl');
+const viewport = document.getElementById('viewport');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, 16 / 9, 0.2, 260);
+camera.position.set(16.5, 11.2, 19.5);
+
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.target.set(0, 1.5, 0);
+controls.minDistance = 6;
+controls.maxDistance = 54;
+controls.maxPolarAngle = Math.PI * 0.49;
+
+let rtW = 960, rtH = 600;
+const renderTarget = new THREE.WebGLRenderTarget(rtW, rtH, {
+  minFilter: THREE.LinearFilter,
+  magFilter: THREE.LinearFilter,
+  format: THREE.RGBAFormat,
+});
+
+const postScene = new THREE.Scene();
+const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const postUniforms = {
+  tDiffuse: { value: renderTarget.texture },
+  uResolution: { value: new THREE.Vector2(rtW, rtH) },
+  uTime: { value: 0 },
+  uStyleMode: { value: 0 }, // 0=PBR, 1=Cel-Ink, 2=Thermal, 3=Wireframe, 4=Retro VHS
+};
+
+const postMat = new THREE.ShaderMaterial({
+  uniforms: postUniforms,
+  depthTest: false,
+  depthWrite: false,
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+  fragmentShader: `
+    uniform sampler2D tDiffuse;
+    uniform vec2 uResolution;
+    uniform float uTime;
+    uniform int uStyleMode;
+    varying vec2 vUv;
+
+    float luma(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+
+    vec3 turbo(float t) {
+      t = clamp(t, 0.0, 1.0);
+      vec3 a = vec3(0.08, 0.04, 0.36);
+      vec3 b = vec3(0.54, 0.06, 0.65);
+      vec3 c = vec3(0.95, 0.36, 0.22);
+      vec3 d = vec3(0.99, 0.96, 0.24);
+      if (t < 0.33) return mix(a, b, t / 0.33);
+      if (t < 0.66) return mix(b, c, (t - 0.33) / 0.33);
+      return mix(c, d, (t - 0.66) / 0.34);
+    }
+
+    void main() {
+      vec2 px = 1.0 / max(uResolution, vec2(1.0));
+      vec3 col = texture2D(tDiffuse, vUv).rgb;
+
+      if (uStyleMode == 1) {
+        // Cel-Ink: crisp 6-step color posterization + Sobel ink contours with night-scene readability lift
+        vec3 lifted = pow(max(col, vec3(0.0)), vec3(0.86)) * 1.18 + vec3(0.03, 0.03, 0.05);
+        vec3 q = floor(lifted * 6.0 + 0.5) / 6.0;
+        float tl = luma(texture2D(tDiffuse, vUv + px * vec2(-1.0,  1.0)).rgb);
+        float tr = luma(texture2D(tDiffuse, vUv + px * vec2( 1.0,  1.0)).rgb);
+        float bl = luma(texture2D(tDiffuse, vUv + px * vec2(-1.0, -1.0)).rgb);
+        float br = luma(texture2D(tDiffuse, vUv + px * vec2( 1.0, -1.0)).rgb);
+        float gx = (tr + br) - (tl + bl);
+        float gy = (tl + tr) - (bl + br);
+        float edge = smoothstep(0.12, 0.30, sqrt(gx * gx + gy * gy));
+        col = mix(q, vec3(0.03, 0.05, 0.10), edge * 0.88);
+      } else if (uStyleMode == 2) {
+        // Thermal FLIR Radiometric False-Color + reticle scan
+        float h = pow(luma(col), 0.85);
+        col = turbo(h);
+        float scan = 0.90 + 0.10 * sin(vUv.y * uResolution.y * 1.2 + uTime * 8.0);
+        col *= scan;
+      } else if (uStyleMode == 3) {
+        // Wireframe Diagnostic Glow (high-contrast cyan-boosted edges)
+        float e = abs(luma(col) - luma(texture2D(tDiffuse, vUv + px * 1.5).rgb));
+        col = col * 0.82 + vec3(0.12, 0.82, 1.0) * (e * 3.2);
+      } else if (uStyleMode == 4) {
+        // Retro 90s VHS: horizontal tracking wobble, RGB chroma bleed, scanlines & tape grain
+        float jitter = sin(vUv.y * 18.0 + uTime * 9.0) * 0.0018 * step(0.86, sin(vUv.y * 3.5 - uTime * 2.2));
+        vec2 uvJ = vec2(clamp(vUv.x + jitter, 0.002, 0.998), vUv.y);
+        float r = texture2D(tDiffuse, uvJ + vec2(0.0045, 0.0)).r;
+        float g = texture2D(tDiffuse, uvJ).g;
+        float b = texture2D(tDiffuse, uvJ - vec2(0.0045, 0.0)).b;
+        col = vec3(r, g, b);
+        float scan = 0.82 + 0.18 * sin(vUv.y * uResolution.y * 1.6);
+        float noise = (hash(uvJ * uResolution + fract(uTime) * 77.0) - 0.5) * 0.14;
+        col = (col * scan + vec3(noise)) * vec3(1.06, 0.94, 1.10);
+      }
+
+      // Soft vignette
+      vec2 c = vUv - 0.5;
+      col *= clamp(1.0 - dot(c, c) * 0.45, 0.55, 1.0);
+      gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+    }
+  `,
+});
+postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat));
+
+// ============================================================================
+// SKY DOME + DYNAMIC TIME-OF-DAY LIGHTING
+// ============================================================================
+const sunLight = new THREE.DirectionalLight(0xfff4dc, 2.7);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.set(1024, 1024);
+Object.assign(sunLight.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 2, far: 95 });
+const hemiLight = new THREE.HemisphereLight(0x88bbee, 0x223322, 0.9);
+const fillLight = new THREE.PointLight(0x38bdf8, 1.2, 55);
+fillLight.position.set(0, 6, 0);
+scene.add(sunLight, hemiLight, fillLight);
+
+const skyUniforms = {
+  uTop: { value: new THREE.Color('#1c5a8a') },
+  uMid: { value: new THREE.Color('#b7ded4') },
+  uBot: { value: new THREE.Color('#253b2c') },
+  uSunDir: { value: new THREE.Vector3(0.5, 0.6, 0.4).normalize() },
+  uSunCol: { value: new THREE.Color('#fff3d6') },
+};
+const skyDome = new THREE.Mesh(
+  new THREE.SphereGeometry(145, 32, 20),
+  new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    uniforms: skyUniforms,
+    vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      varying vec3 vD;
+      uniform vec3 uTop, uMid, uBot, uSunDir, uSunCol;
+      void main() {
+        float y = vD.y;
+        vec3 sky = y >= 0.0 ? mix(uMid, uTop, pow(clamp(y, 0.0, 1.0), 0.55))
+                            : mix(uMid, uBot, clamp(-y * 3.0, 0.0, 1.0));
+        float sunGlow = pow(max(0.0, dot(normalize(vD), normalize(uSunDir))), 36.0);
+        float halo = pow(max(0.0, dot(normalize(vD), normalize(uSunDir))), 6.0) * 0.25;
+        sky += uSunCol * (sunGlow * 1.15 + halo);
+        gl_FragColor = vec4(sky, 1.0);
+      }
+    `,
+  })
+);
+scene.add(skyDome);
+
+// ============================================================================
+// ANALYTICAL TERRAIN HEIGHTFIELD (SHARED BY MESH + REAL-TIME 3D PHYSICS!)
+// ============================================================================
+let currentWorld = recipeFromWorld(WORLDS[0]);
+const WORLD_SIZE = 44;
+
+function terrainHeight(x, z, w = currentWorld) {
+  const e = w.environment;
+  const amp = e.terrain_amplitude;
+  const fr = e.terrain_frequency;
+  const type = e.terrain_type;
+  const r = Math.hypot(x, z);
+
+  if (type === 'creek_valley') {
+    const channel = Math.exp(-Math.pow((x - Math.sin(z * 0.14) * 3.2) / 4.2, 2)) * (amp * 0.82);
+    const banks = (Math.sin(x * fr) * Math.cos(z * fr) * 0.55 + Math.sin((x + z) * fr * 1.7) * 0.25) * amp;
+    return banks + Math.min(amp * 0.85, Math.abs(x) * 0.18) - channel;
+  }
+  if (type === 'alpine_peaks') {
+    const ridge = Math.abs(Math.sin(x * fr * 1.15) * Math.cos(z * fr * 1.15));
+    const bowl = Math.max(0, (r - 6.0) * 0.22);
+    return (1.0 - ridge) * amp * 0.72 + bowl - 1.6;
+  }
+  if (type === 'volcanic_caldera') {
+    const crater = Math.pow(Math.max(0, (r - 7.5) / 14.0), 1.8) * amp * 1.5;
+    const rough = Math.sin(x * fr * 2.1) * Math.sin(z * fr * 2.1) * amp * 0.22;
+    return crater + rough - 1.25;
+  }
+  if (type === 'coral_atoll') {
+    const ring = Math.exp(-Math.pow((r - 12.5) / 4.5, 2)) * amp * 0.85;
+    return ring + Math.sin(x * fr) * Math.cos(z * fr) * 0.55 - 0.85;
+  }
+  if (type === 'neon_highway') {
+    // Elevated smooth multi-lane cyber expressway along Z with flanking city plinths
+    if (Math.abs(x) < 5.6) return 0.05;
+    return 1.2 + Math.floor((Math.sin(x * 0.35) * Math.cos(z * 0.25) + 1.0) * 2.0) * 0.85;
+  }
+  if (type === 'zero_g_void') {
+    const platform = Math.exp(-Math.pow(r / 11.0, 4)) * 0.8;
+    const ripples = Math.sin(r * 0.45) * 0.65;
+    return platform + ripples - 2.2;
+  }
+  if (type === 'ferro_basin') {
+    const dish = Math.min(5.0, r * r * 0.015);
+    const mag = Math.pow(Math.abs(Math.sin(x * 0.35) * Math.cos(z * 0.35)), 2) * amp * 0.35;
+    return dish + mag - 1.4;
+  }
+  if (type === 'rubber_dunes') {
+    return (Math.sin(x * fr * 1.6) + Math.cos(z * fr * 1.6)) * amp * 0.48 + 0.4;
+  }
+  if (type === 'crystal_canyon') {
+    const canyon = Math.min(amp * 1.2, Math.pow(Math.abs(x) * 0.14, 1.7) * amp);
+    const facets = Math.round((Math.sin(x * fr * 2.0) + Math.cos(z * fr * 2.0)) * 2.0) * 0.45;
+    return canyon + facets - 1.7;
+  }
+  if (type === 'ocean_trench') {
+    const ventMound = Math.exp(-Math.pow(r / 6.5, 2)) * 2.2;
+    const walls = Math.max(0, (r - 11.0) * 0.35);
+    return ventMound + walls + Math.sin(x * fr * 2.0) * Math.cos(z * fr * 2.0) * 0.7 - 1.6;
+  }
+  if (type === 'orbital_ring') {
+    const arc = Math.exp(-Math.pow((r - 9.5) / 6.5, 2)) * 1.6;
+    return arc + Math.sin(x * fr * 1.4) * Math.cos(z * fr * 1.4) * 0.45 - 1.9;
+  }
+  return Math.sin(x * fr) * Math.cos(z * fr) * amp * 0.5;
+}
+
+function terrainNormal(x, z) {
+  const eps = 0.22;
+  const hL = terrainHeight(x - eps, z);
+  const hR = terrainHeight(x + eps, z);
+  const hD = terrainHeight(x, z - eps);
+  const hU = terrainHeight(x, z + eps);
+  return new THREE.Vector3(hL - hR, 2 * eps, hD - hU).normalize();
+}
+
+// ============================================================================
+// TERRAIN MESH, ANIMATED GLSL FLUID, BIOME PROPS, PARTICLES & 32 PHYSICS BODIES
+// ============================================================================
+const terrainGeo = new THREE.PlaneGeometry(WORLD_SIZE, WORLD_SIZE, 92, 92);
+terrainGeo.rotateX(-Math.PI / 2);
+const terrainMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0.08, flatShading: false });
+const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
+terrainMesh.receiveShadow = true;
+scene.add(terrainMesh);
+
+// Custom GLSL Animated Fluid / Magma / Ferrofluid / Plasma Surface
+const fluidUniforms = {
+  uTime: { value: 0 },
+  uColor: { value: new THREE.Color('#1d808c') },
+  uEmissive: { value: new THREE.Color('#073138') },
+  uEmissiveInt: { value: 0.2 },
+  uWaveAmp: { value: 0.18 },
+  uWaveFreq: { value: 1.8 },
+  uViscosity: { value: 0.2 },
+  uWind: { value: 0.6 },
+  uMag: { value: 0.0 },
+  uWire: { value: 0.0 },
+};
+const fluidGeo = new THREE.PlaneGeometry(WORLD_SIZE * 0.98, WORLD_SIZE * 0.98, 84, 84);
+fluidGeo.rotateX(-Math.PI / 2);
+const fluidMat = new THREE.ShaderMaterial({
+  transparent: true,
+  side: THREE.DoubleSide,
+  uniforms: fluidUniforms,
+  vertexShader: `
+    uniform float uTime, uWaveAmp, uWaveFreq, uViscosity, uWind, uMag;
+    varying vec3 vWorldPos;
+    varying float vHeight;
+    void main() {
+      vec3 pos = position;
+      float speed = 1.8 / (0.35 + uViscosity * 0.45);
+      float w1 = sin(pos.x * uWaveFreq * 0.35 + uTime * speed) * cos(pos.z * uWaveFreq * 0.35 - uTime * speed * 0.8);
+      float w2 = sin((pos.x - pos.z) * uWaveFreq * 0.55 + uTime * speed * (1.0 + uWind * 0.4)) * 0.45;
+      // Rosensweig magnetic ferrofluid spikes!
+      float spikes = pow(abs(sin(pos.x * 1.1 + uTime * 0.7) * cos(pos.z * 1.1 - uTime * 0.6)), 3.0) * uMag * 0.72;
+      float h = (w1 + w2) * uWaveAmp * (0.65 + uWind * 0.28) + spikes;
+      pos.y += h;
+      vHeight = h;
+      vec4 wp = modelMatrix * vec4(pos, 1.0);
+      vWorldPos = wp.xyz;
+      gl_Position = projectionMatrix * viewMatrix * wp;
+    }
+  `,
+  fragmentShader: `
+    uniform vec3 uColor, uEmissive;
+    uniform float uEmissiveInt, uTime, uMag;
+    varying vec3 vWorldPos;
+    varying float vHeight;
+    void main() {
+      vec3 V = normalize(cameraPosition - vWorldPos);
+      float fres = pow(1.0 - max(0.0, V.y), 2.2);
+      float crest = smoothstep(0.05, 0.45, vHeight);
+      float shimmer = 0.5 + 0.5 * sin(vWorldPos.x * 2.2 + vWorldPos.z * 1.7 + uTime * 2.4);
+      vec3 col = mix(uColor, uColor * 1.45 + vec3(0.18), fres * 0.65 + crest * 0.55);
+      col += uEmissive * (uEmissiveInt * (0.65 + 0.75 * crest + 0.35 * shimmer));
+      if (uMag > 0.5) {
+        col += vec3(0.45, 0.75, 1.0) * pow(crest, 2.0) * 0.6;
+      }
+      float alpha = clamp(0.76 + uEmissiveInt * 0.2 + uMag * 0.15, 0.62, 0.96);
+      gl_FragColor = vec4(col, alpha);
+    }
+  `,
+});
+const fluidMesh = new THREE.Mesh(fluidGeo, fluidMat);
+scene.add(fluidMesh);
+
+// Biome Props Group
+const propsGroup = new THREE.Group();
+scene.add(propsGroup);
+let animatedProps = [];
+
+function clearGroup(grp) {
+  while (grp.children.length > 0) {
+    const c = grp.children.pop();
+    if (c.geometry) c.geometry.dispose();
+    if (c.material) {
+      if (Array.isArray(c.material)) c.material.forEach(m => m.dispose());
+      else c.material.dispose();
+    }
+  }
+}
+
+function rebuildBiomeProps(w) {
+  clearGroup(propsGroup);
+  animatedProps = [];
+  const theme = w.environment.prop_theme;
+  const rng = makeRng(w.name.length * 911 + theme.charCodeAt(0) * 37);
+  const wire = w.render_style === 'wireframe';
+
+  const makeMat = (color, opts = {}) => new THREE.MeshStandardMaterial({
+    color, roughness: opts.roughness ?? 0.6, metalness: opts.metalness ?? 0.15,
+    emissive: opts.emissive || 0x000000, emissiveIntensity: opts.emissiveIntensity || 0,
+    wireframe: wire,
+  });
+
+  if (theme === 'ferns_rocks' || theme === 'glow_mushrooms') {
+    const isBio = theme === 'glow_mushrooms';
+    const rockMat = makeMat(isBio ? '#13323b' : '#4a5550', { roughness: 0.92 });
+    const frondMat = makeMat(isBio ? '#00e5c3' : '#2e7d32', {
+      roughness: 0.65, emissive: isBio ? '#00f5d4' : '#0a2610', emissiveIntensity: isBio ? 0.65 : 0.08,
+    });
+    for (let i = 0; i < 42; i++) {
+      const x = (rng() - 0.5) * 32, z = (rng() - 0.5) * 32;
+      const y = terrainHeight(x, z, w);
+      if (y < w.environment.fluid_level - 0.15) continue;
+      if (i % 3 === 0) {
+        const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.45 + rng() * 0.75, 0), rockMat);
+        rock.scale.set(1.2, 0.7, 1.0);
+        rock.position.set(x, y + 0.18, z);
+        rock.rotation.set(rng(), rng(), rng());
+        rock.castShadow = true;
+        propsGroup.add(rock);
+      } else if (isBio) {
+        const cap = new THREE.Mesh(new THREE.SphereGeometry(0.42 + rng() * 0.35, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), frondMat);
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 0.85, 8), rockMat);
+        stem.position.set(x, y + 0.42, z);
+        cap.position.set(x, y + 0.82, z);
+        propsGroup.add(stem, cap);
+        animatedProps.push({ mesh: cap, baseY: y + 0.82, mode: 'sway', phase: rng() * 6.28 });
+      } else {
+        const fern = new THREE.Mesh(new THREE.ConeGeometry(0.65 + rng() * 0.4, 1.3 + rng() * 0.9, 6), frondMat);
+        fern.position.set(x, y + 0.55, z);
+        fern.castShadow = true;
+        propsGroup.add(fern);
+        animatedProps.push({ mesh: fern, baseY: y + 0.55, mode: 'sway', phase: rng() * 6.28 });
+      }
+    }
+  } else if (theme === 'pines_boulders') {
+    const trunkMat = makeMat('#4b3626', { roughness: 0.92 });
+    const pineMat = makeMat('#1f4d36', { roughness: 0.85 });
+    const snowMat = makeMat('#eef6fc', { roughness: 0.72 });
+    for (let i = 0; i < 36; i++) {
+      const x = (rng() - 0.5) * 34, z = (rng() - 0.5) * 34;
+      const y = terrainHeight(x, z, w);
+      if (y < w.environment.fluid_level + 0.1) continue;
+      const sc = 0.75 + rng() * 1.1;
+      const g = new THREE.Group();
+      const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.14 * sc, 0.22 * sc, 1.2 * sc, 7), trunkMat);
+      tr.position.y = 0.6 * sc;
+      const cr = new THREE.Mesh(new THREE.ConeGeometry(0.95 * sc, 2.7 * sc, 7), pineMat);
+      cr.position.y = 2.1 * sc;
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(0.62 * sc, 1.1 * sc, 7), snowMat);
+      cap.position.y = 2.9 * sc;
+      g.add(tr, cr, cap);
+      g.position.set(x, y, z);
+      propsGroup.add(g);
+      animatedProps.push({ mesh: g, baseY: y, mode: 'sway', phase: rng() * 6.28 });
+    }
+  } else if (theme === 'basalt_vents' || theme === 'hydrothermal_chimneys') {
+    const isOcean = theme === 'hydrothermal_chimneys';
+    const rockMat = makeMat(isOcean ? '#162430' : '#26201f', { roughness: 0.94 });
+    const glowMat = makeMat('#ff5500', { emissive: '#ff6b00', emissiveIntensity: 1.4 });
+    for (let i = 0; i < 18; i++) {
+      const ang = (i / 18) * Math.PI * 2 + rng() * 0.25;
+      const rad = 3.5 + rng() * 11.0;
+      const x = Math.cos(ang) * rad, z = Math.sin(ang) * rad;
+      const y = terrainHeight(x, z, w);
+      const h = 1.6 + rng() * 3.4;
+      const vent = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.85, h, 8), rockMat);
+      vent.position.set(x, y + h * 0.45, z);
+      const core = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.35, 8), glowMat);
+      core.position.set(x, y + h * 0.92, z);
+      propsGroup.add(vent, core);
+    }
+  } else if (theme === 'coral_palms') {
+    const coralCols = ['#fb7185', '#f59e0b', '#a855f7', '#2dd4bf', '#f43f5e'];
+    for (let i = 0; i < 32; i++) {
+      const x = (rng() - 0.5) * 28, z = (rng() - 0.5) * 28;
+      const y = terrainHeight(x, z, w);
+      const col = coralCols[i % coralCols.length];
+      const m = makeMat(col, { roughness: 0.55, emissive: col, emissiveIntensity: 0.16 });
+      const coral = new THREE.Mesh(new THREE.TorusKnotGeometry(0.45 + rng() * 0.35, 0.16, 28, 6, 2, 3), m);
+      coral.position.set(x, y + 0.35, z);
+      coral.rotation.set(rng() * 3, rng() * 3, rng() * 3);
+      propsGroup.add(coral);
+    }
+  } else if (theme === 'neon_pylons') {
+    const darkMat = makeMat('#242d46', { roughness: 0.24, metalness: 0.62, emissive: '#161f38', emissiveIntensity: 0.45 });
+    const deckMat = makeMat('#1e2640', { roughness: 0.18, metalness: 0.55, emissive: '#221542', emissiveIntensity: 0.40 });
+    const cyanMat = makeMat('#00f0ff', { emissive: '#00f0ff', emissiveIntensity: 1.5 });
+    const pinkMat = makeMat('#ff2a9d', { emissive: '#ff2a9d', emissiveIntensity: 1.5 });
+    // Elevated glossy wet expressway deck + neon side barriers
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(11.2, 0.22, 42), deckMat);
+    deck.position.set(0, 0.04, 0);
+    propsGroup.add(deck);
+    // Cyber highway light-arches & lane strips
+    for (let z = -18; z <= 18; z += 6) {
+      const arch = new THREE.Mesh(new THREE.TorusGeometry(6.2, 0.22, 10, 28, Math.PI), darkMat);
+      arch.position.set(0, 0.12, z);
+      const strip = new THREE.Mesh(new THREE.TorusGeometry(5.95, 0.09, 8, 28, Math.PI), (z % 12 === 0) ? cyanMat : pinkMat);
+      strip.position.set(0, 0.12, z);
+      propsGroup.add(arch, strip);
+    }
+    for (const lx of [-5.2, -2.5, 0, 2.5, 5.2]) {
+      const lane = new THREE.Mesh(new THREE.BoxGeometry(lx === 0 ? 0.18 : 0.12, 0.05, 42), Math.abs(lx) > 3 ? cyanMat : pinkMat);
+      lane.position.set(lx, 0.17, 0);
+      propsGroup.add(lane);
+    }
+  } else if (theme === 'floating_crystals' || theme === 'quartz_spires') {
+    const isZeroG = theme === 'floating_crystals';
+    const cMat = makeMat(isZeroG ? '#a5b4fc' : '#d4b89c', {
+      roughness: 0.16, metalness: 0.65,
+      emissive: isZeroG ? '#38bdf8' : '#78350f', emissiveIntensity: isZeroG ? 0.55 : 0.12,
+    });
+    for (let i = 0; i < 26; i++) {
+      const x = (rng() - 0.5) * 30, z = (rng() - 0.5) * 30;
+      const y = isZeroG ? (1.5 + rng() * 8.5) : terrainHeight(x, z, w);
+      const spire = new THREE.Mesh(new THREE.OctahedronGeometry(0.65 + rng() * 0.95, 0), cMat);
+      spire.scale.set(0.65, 2.2 + rng() * 1.4, 0.65);
+      spire.position.set(x, isZeroG ? y : y + 1.1, z);
+      spire.rotation.set((rng() - 0.5) * 0.4, rng() * 6.28, (rng() - 0.5) * 0.4);
+      propsGroup.add(spire);
+      if (isZeroG) animatedProps.push({ mesh: spire, baseY: y, mode: 'float', phase: rng() * 6.28 });
+    }
+  } else if (theme === 'ferro_pillars') {
+    const chromeMat = makeMat('#0b0e16', { roughness: 0.10, metalness: 0.98, emissive: '#1e3a8a', emissiveIntensity: 0.25 });
+    for (let i = 0; i < 24; i++) {
+      const ang = (i / 24) * Math.PI * 2;
+      const rad = 5.0 + (i % 3) * 4.2;
+      const x = Math.cos(ang) * rad, z = Math.sin(ang) * rad;
+      const y = terrainHeight(x, z, w);
+      const spike = new THREE.Mesh(new THREE.ConeGeometry(0.62, 3.2 + (i % 4) * 0.9, 10), chromeMat);
+      spike.position.set(x, y + 1.4, z);
+      propsGroup.add(spike);
+      animatedProps.push({ mesh: spike, baseY: y + 1.4, mode: 'pulse', phase: i * 0.5 });
+    }
+  } else if (theme === 'bouncing_spheres') {
+    const cols = ['#ec4899', '#facc15', '#38bdf8', '#a855f7', '#4ade80'];
+    for (let i = 0; i < 16; i++) {
+      const x = (rng() - 0.5) * 26, z = (rng() - 0.5) * 26;
+      const y = terrainHeight(x, z, w);
+      const pad = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.28, 12, 24), makeMat(cols[i % cols.length], { roughness: 0.35 }));
+      pad.rotation.x = Math.PI / 2;
+      pad.position.set(x, y + 0.32, z);
+      propsGroup.add(pad);
+    }
+  } else if (theme === 'asteroid_ring') {
+    // Giant ringed exoplanet on the horizon + orbiting icy asteroids!
+    const planet = new THREE.Mesh(
+      new THREE.SphereGeometry(14, 32, 24),
+      makeMat('#d99b52', { roughness: 0.65, emissive: '#451a03', emissiveIntensity: 0.25 })
+    );
+    planet.position.set(-28, 16, -42);
+    const pRing = new THREE.Mesh(
+      new THREE.RingGeometry(17.5, 29, 48),
+      new THREE.MeshBasicMaterial({ color: 0xfde68a, side: THREE.DoubleSide, transparent: true, opacity: 0.45, wireframe: wire })
+    );
+    pRing.position.copy(planet.position);
+    pRing.rotation.set(Math.PI * 0.38, 0.22, 0.15);
+    propsGroup.add(planet, pRing);
+
+    const astMat = makeMat('#94a3b8', { roughness: 0.72, metalness: 0.35 });
+    for (let i = 0; i < 28; i++) {
+      const ang = (i / 28) * Math.PI * 2;
+      const rad = 11 + rng() * 8;
+      const ast = new THREE.Mesh(new THREE.DodecahedronGeometry(0.45 + rng() * 0.8, 0), astMat);
+      ast.position.set(Math.cos(ang) * rad, 2.0 + rng() * 6.5, Math.sin(ang) * rad);
+      propsGroup.add(ast);
+      animatedProps.push({ mesh: ast, baseY: ast.position.y, mode: 'orbit', angle: ang, rad });
+    }
+  }
+}
+
+// ============================================================================
+// DYNAMIC ATMOSPHERIC PARTICLES (FIREFLIES, SNOW, EMBERS, NEON RAIN, STARDUST)
+// ============================================================================
+const PARTICLE_N = 320;
+const partGeo = new THREE.BufferGeometry();
+const partPos = new Float32Array(PARTICLE_N * 3);
+const partVel = new Float32Array(PARTICLE_N * 3);
+const prng = makeRng(8080);
+for (let i = 0; i < PARTICLE_N; i++) {
+  partPos[i * 3] = (prng() - 0.5) * 38;
+  partPos[i * 3 + 1] = 0.5 + prng() * 14;
+  partPos[i * 3 + 2] = (prng() - 0.5) * 38;
+  partVel[i * 3] = (prng() - 0.5) * 0.6;
+  partVel[i * 3 + 1] = (prng() - 0.5) * 0.6;
+  partVel[i * 3 + 2] = (prng() - 0.5) * 0.6;
+}
+partGeo.setAttribute('position', new THREE.BufferAttribute(partPos, 3));
+const partMat = new THREE.PointsMaterial({ color: 0xd9f99d, size: 0.22, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false });
+const particles = new THREE.Points(partGeo, partMat);
+scene.add(particles);
+
+// ============================================================================
+// 32 LIVE ALTERNATE-PHYSICS SIMULATED DYNAMIC BODIES
+// ============================================================================
+const BODY_COUNT = 32;
+const bodyGroup = new THREE.Group();
+scene.add(bodyGroup);
+const bodies = [];
+const bodyGeos = [
+  new THREE.SphereGeometry(0.48, 20, 16),
+  new THREE.IcosahedronGeometry(0.50, 0),
+  new THREE.BoxGeometry(0.76, 0.76, 0.76),
+  new THREE.OctahedronGeometry(0.52, 0),
+];
+const bodyMatA = new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, metalness: 0.45, roughness: 0.22, clearcoat: 0.85 });
+const bodyMatB = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, metalness: 0.55, roughness: 0.18, clearcoat: 0.9, emissive: 0x0ea5e9, emissiveIntensity: 0.22 });
+
+for (let i = 0; i < BODY_COUNT; i++) {
+  const mesh = new THREE.Mesh(bodyGeos[i % bodyGeos.length], i % 2 === 0 ? bodyMatA : bodyMatB);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  bodyGroup.add(mesh);
+  bodies.push({
+    mesh,
+    pos: new THREE.Vector3(),
+    vel: new THREE.Vector3(),
+    rotVel: new THREE.Vector3(0.8, 1.1, 0.6),
+    radius: 0.50,
+    squash: 0,
+  });
+}
+
+function dropPhysicsBurst(seed = Math.floor(Date.now() % 99999)) {
+  const rng = makeRng(seed);
+  for (let i = 0; i < bodies.length; i++) {
+    const b = bodies[i];
+    const ang = (i / bodies.length) * Math.PI * 2 + rng() * 0.4;
+    const rad = 1.2 + rng() * 10.5;
+    const x = Math.cos(ang) * rad;
+    const z = Math.sin(ang) * rad;
+    const gH = terrainHeight(x, z, currentWorld);
+    b.pos.set(x, Math.max(gH + 1.5, 3.0) + rng() * 7.5, z);
+    b.vel.set((rng() - 0.5) * 4.0, (rng() - 0.5) * 2.5, (rng() - 0.5) * 4.0);
+    b.rotVel.set((rng() - 0.5) * 4, (rng() - 0.5) * 4, (rng() - 0.5) * 4);
+    b.squash = 0;
+    b.mesh.position.copy(b.pos);
+    b.mesh.scale.set(1, 1, 1);
+  }
+}
+
+// ============================================================================
+// APPLY WORLD RECIPE & LIVE PARAMETER UPDATES
+// ============================================================================
+function rebuildTerrainMesh(w) {
+  const pos = terrainGeo.attributes.position;
+  const cols = new Float32Array(pos.count * 3);
+  const cLow = new THREE.Color(w.environment.terrain_color_low);
+  const cHigh = new THREE.Color(w.environment.terrain_color_high);
+  const tmp = new THREE.Color();
+
+  let minY = Infinity, maxY = -Infinity;
+  for (let i = 0; i < pos.count; i++) {
+    const y = terrainHeight(pos.getX(i), pos.getZ(i), w);
+    pos.setY(i, y);
+    if (y < minY) minY = y;
+    if (y > maxY) maxY = y;
+  }
+  const span = Math.max(0.5, maxY - minY);
+  for (let i = 0; i < pos.count; i++) {
+    const t = Math.max(0, Math.min(1, (pos.getY(i) - minY) / span));
+    tmp.copy(cLow).lerp(cHigh, t);
+    cols[i * 3] = tmp.r;
+    cols[i * 3 + 1] = tmp.g;
+    cols[i * 3 + 2] = tmp.b;
+  }
+  terrainGeo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+  pos.needsUpdate = true;
+  terrainGeo.computeVertexNormals();
+
+  terrainMat.roughness = w.environment.terrain_roughness;
+  terrainMat.metalness = w.environment.terrain_metalness;
+  terrainMat.flatShading = (w.environment.terrain_type === 'crystal_canyon' || w.environment.terrain_type === 'alpine_peaks');
+  terrainMat.wireframe = (w.render_style === 'wireframe');
+  terrainMat.needsUpdate = true;
+}
+
+function updateAtmosphereFromTimeOfDay() {
+  const e = currentWorld.environment;
+  const tod = e.time_of_day;
+  // Sun elevation curve: 6h sunrise, 12h noon zenith, 18h sunset, 0h/24h midnight
+  const theta = ((tod - 6.0) / 24.0) * Math.PI * 2.0;
+  const elev = Math.sin(theta);
+  const horiz = Math.cos(theta);
+  sunLight.position.set(horiz * 34, Math.max(4, elev * 36 + 6), 16);
+  skyUniforms.uSunDir.value.copy(sunLight.position).normalize();
+
+  const dayFactor = Math.max(0, Math.min(1, elev * 1.4 + 0.35));
+  const duskFactor = Math.exp(-Math.pow(elev * 3.2, 2));
+
+  const topCol = new THREE.Color(e.sky_top).multiplyScalar(0.68 + 0.42 * dayFactor);
+  const midCol = new THREE.Color(e.sky_horizon).multiplyScalar(0.72 + 0.38 * dayFactor);
+  if (duskFactor > 0.25 && dayFactor > 0.05) {
+    midCol.lerp(new THREE.Color('#ff844b'), duskFactor * 0.35);
+  }
+  skyUniforms.uTop.value.copy(topCol);
+  skyUniforms.uMid.value.copy(midCol);
+  skyUniforms.uBot.value.set(e.sky_bottom);
+  skyUniforms.uSunCol.value.set(e.sun_color);
+
+  sunLight.color.set(e.sun_color);
+  sunLight.intensity = e.sun_intensity * (0.72 + 0.42 * dayFactor);
+  hemiLight.color.set(e.ambient_color);
+  hemiLight.groundColor.set(e.terrain_color_high);
+  hemiLight.intensity = e.ambient_intensity * (0.95 + 0.40 * dayFactor);
+
+  const fogCol = new THREE.Color(e.fog_color).multiplyScalar(0.72 + 0.38 * dayFactor);
+  scene.fog = new THREE.FogExp2(fogCol, e.fog_density);
+}
+
+function applyRenderStyle(styleId) {
+  currentWorld.render_style = styleId;
+  const idxMap = { photoreal_pbr: 0, cel_ink: 1, thermal: 2, wireframe: 3, retro_vhs: 4 };
+  postUniforms.uStyleMode.value = idxMap[styleId] ?? 0;
+  const isWire = styleId === 'wireframe';
+  terrainMat.wireframe = isWire;
+  fluidMat.wireframe = isWire;
+  bodyMatA.wireframe = isWire;
+  bodyMatB.wireframe = isWire;
+  propsGroup.traverse(o => {
+    if (o.isMesh && o.material && 'wireframe' in o.material) o.material.wireframe = isWire;
+  });
+  document.querySelectorAll('.style-btn').forEach(b => b.classList.toggle('active', b.dataset.style === styleId));
+  updateHudStats();
+}
+
+function updateHudStats() {
+  const p = currentWorld.physics;
+  const e = currentWorld.environment;
+  document.getElementById('worldTitle').textContent = currentWorld.name;
+  document.getElementById('worldTagline').textContent = currentWorld.tagline;
+  document.getElementById('stGrav').textContent = `G: ${p.gravity_g >= 0 ? '+' : ''}${p.gravity_g.toFixed(2)}g`;
+  document.getElementById('stElast').textContent = `e: ${p.elasticity.toFixed(2)}`;
+  document.getElementById('stVisc').textContent = `Visc: ${p.fluid_viscosity.toFixed(2)}`;
+  document.getElementById('stStyle').textContent = `Style: ${STYLE_LABELS[currentWorld.render_style] || currentWorld.render_style}`;
+
+  document.getElementById('slGrav').value = p.gravity_g;
+  document.getElementById('valGrav').textContent = `${p.gravity_g >= 0 ? '+' : ''}${p.gravity_g.toFixed(2)}g`;
+  document.getElementById('slElast').value = p.elasticity;
+  document.getElementById('valElast').textContent = p.elasticity.toFixed(2);
+  document.getElementById('slVisc').value = p.fluid_viscosity;
+  document.getElementById('valVisc').textContent = p.fluid_viscosity.toFixed(2);
+  document.getElementById('slWind').value = p.wind_turbulence;
+  document.getElementById('valWind').textContent = p.wind_turbulence.toFixed(2);
+  document.getElementById('slTod').value = e.time_of_day;
+  document.getElementById('valTod').textContent = `${e.time_of_day.toFixed(1)}h`;
+  document.getElementById('slFog').value = e.fog_density;
+  document.getElementById('valFog').textContent = e.fog_density.toFixed(3);
+}
+
+function applyWorldRecipe(recipe, reDrop = true) {
+  currentWorld = cloneObj(recipe);
+  const e = currentWorld.environment;
+  const p = currentWorld.physics;
+
+  rebuildTerrainMesh(currentWorld);
+  rebuildBiomeProps(currentWorld);
+
+  fluidMesh.position.y = e.fluid_level;
+  fluidUniforms.uColor.value.set(e.fluid_color);
+  fluidUniforms.uEmissive.value.set(e.fluid_emissive);
+  fluidUniforms.uEmissiveInt.value = e.fluid_emissive_intensity;
+  fluidUniforms.uWaveAmp.value = e.fluid_wave_amp;
+  fluidUniforms.uWaveFreq.value = e.fluid_wave_freq;
+  fluidUniforms.uViscosity.value = p.fluid_viscosity;
+  fluidUniforms.uWind.value = p.wind_turbulence;
+  fluidUniforms.uMag.value = p.magnetic_field;
+
+  bodyMatA.color.set(e.body_color);
+  bodyMatB.color.set(e.body_accent);
+  bodyMatB.emissive.set(e.body_accent);
+  partMat.color.set(e.particle_color);
+  fillLight.color.set(e.fluid_emissive);
+  fillLight.intensity = 0.6 + e.fluid_emissive_intensity * 1.4;
+
+  updateAtmosphereFromTimeOfDay();
+  applyRenderStyle(currentWorld.render_style || 'photoreal_pbr');
+  if (reDrop) dropPhysicsBurst(4242);
+
+  document.querySelectorAll('.world-btn').forEach(b => {
+    b.classList.toggle('active', `world_${b.dataset.world}` === currentWorld.recipe_id);
+  });
+  updateHudStats();
+}
+
+// ============================================================================
+// WORLD MUTATOR & CROSSBREEDER
+// ============================================================================
+function mutateCurrentWorld(seed = Math.floor(Date.now() % 99999)) {
+  const rng = makeRng(seed);
+  const w = cloneObj(currentWorld);
+  const p = w.physics;
+  const e = w.environment;
+  p.gravity_g = Math.max(-2.0, Math.min(3.0, +(p.gravity_g + (rng() - 0.5) * 2.2).toFixed(2)));
+  p.elasticity = Math.max(0.0, Math.min(1.4, +(p.elasticity + (rng() - 0.5) * 0.7).toFixed(2)));
+  const logV = Math.log10(Math.max(0.01, p.fluid_viscosity));
+  p.fluid_viscosity = Math.max(0.01, Math.min(10.0, +(Math.pow(10, logV + (rng() - 0.5) * 1.6)).toFixed(2)));
+  p.wind_turbulence = Math.max(0.0, Math.min(3.0, +(p.wind_turbulence + (rng() - 0.5) * 1.5).toFixed(2)));
+  e.time_of_day = +((e.time_of_day + (rng() - 0.5) * 12 + 24) % 24).toFixed(1);
+  e.fog_density = Math.max(0.0, Math.min(0.08, +(e.fog_density + (rng() - 0.5) * 0.03).toFixed(3)));
+
+  const donor = WORLDS[Math.floor(rng() * WORLDS.length)].environment;
+  for (const ck of ['fog_color', 'sky_top', 'sky_horizon', 'terrain_color_low', 'terrain_color_high', 'fluid_color', 'particle_color', 'body_accent']) {
+    e[ck] = lerpHex(e[ck], donor[ck], 0.35);
+  }
+  w.recipe_id = `wmut_${seed}`;
+  w.name = `${currentWorld.name.split('[')[0].trim()} [Mut #${seed % 100}]`;
+  w.tagline = `Mutated Physics: g=${p.gravity_g >= 0 ? '+' : ''}${p.gravity_g}g • e=${p.elasticity} • visc=${p.fluid_viscosity}`;
+  w.seed = seed;
+  applyWorldRecipe(w, true);
+  return w;
+}
+
+function crossbreedTwoWorlds(idA, idB, ratio = 0.5, seed = 19) {
+  const a = WORLD_BY_ID[idA] || WORLDS[0];
+  const b = WORLD_BY_ID[idB] || WORLDS[1];
+  const r = Math.max(0, Math.min(1, Number(ratio)));
+  const rng = makeRng(seed);
+  const out = recipeFromWorld(r > 0.5 ? b : a);
+  for (const k of ['gravity_g', 'elasticity', 'fluid_viscosity', 'wind_turbulence', 'buoyancy', 'magnetic_field']) {
+    if (k === 'fluid_viscosity') {
+      out.physics[k] = +Math.exp(Math.log(Math.max(0.01, a.physics[k])) * (1 - r) + Math.log(Math.max(0.01, b.physics[k])) * r).toFixed(2);
+    } else {
+      out.physics[k] = +(a.physics[k] * (1 - r) + b.physics[k] * r).toFixed(2);
+    }
+  }
+  for (const nk of ['fog_density', 'sun_intensity', 'ambient_intensity', 'terrain_amplitude', 'terrain_frequency',
+                    'terrain_roughness', 'terrain_metalness', 'fluid_emissive_intensity', 'fluid_level',
+                    'fluid_wave_amp', 'fluid_wave_freq']) {
+    out.environment[nk] = +(a.environment[nk] * (1 - r) + b.environment[nk] * r).toFixed(4);
+  }
+  const da = ((b.environment.time_of_day - a.environment.time_of_day + 12) % 24 + 24) % 24 - 12;
+  out.environment.time_of_day = +((a.environment.time_of_day + da * r + 24) % 24).toFixed(1);
+  for (const ck of ['fog_color', 'sky_top', 'sky_horizon', 'sky_bottom', 'sun_color', 'ambient_color',
+                    'terrain_color_low', 'terrain_color_high', 'fluid_color', 'fluid_emissive',
+                    'particle_color', 'body_color', 'body_accent']) {
+    out.environment[ck] = lerpHex(a.environment[ck], b.environment[ck], r);
+  }
+  out.environment.terrain_type = rng() < r ? b.environment.terrain_type : a.environment.terrain_type;
+  out.environment.prop_theme = rng() < r ? b.environment.prop_theme : a.environment.prop_theme;
+  out.recipe_id = `wxbreed_${seed}_${Math.round(r * 100)}`;
+  out.name = `${a.name.split(' ')[0]} × ${b.name.split(' ')[0]} (${Math.round(r * 100)}%)`;
+  out.tagline = `Crossbred: ${a.name} × ${b.name}`;
+  applyWorldRecipe(out, true);
+  return out;
+}
+
+// ============================================================================
+// REAL-TIME PHYSICS + PARTICLE + FLUID STEP
+// ============================================================================
+let simTime = 0;
+const _nrm = new THREE.Vector3();
+
+function stepWorld(dt) {
+  const h = Math.min(0.04, Math.max(0.004, dt));
+  simTime += h;
+  postUniforms.uTime.value = simTime;
+  fluidUniforms.uTime.value = simTime;
+
+  const p = currentWorld.physics;
+  const e = currentWorld.environment;
+  const gAcc = -9.81 * p.gravity_g;
+  const visc = p.fluid_viscosity;
+  const wind = p.wind_turbulence;
+  const elast = p.elasticity;
+  const fluidY = e.fluid_level;
+
+  // 1) Animate Biome Props (wind sway, Zero-G float, Ferrofluid pulse, Orbital ring spin)
+  for (const ap of animatedProps) {
+    if (ap.mode === 'sway') {
+      ap.mesh.rotation.z = Math.sin(simTime * (1.8 + wind) + ap.phase) * 0.08 * (0.4 + wind);
+    } else if (ap.mode === 'float') {
+      ap.mesh.position.y = ap.baseY + Math.sin(simTime * 1.1 + ap.phase) * 0.65;
+      ap.mesh.rotation.y += h * 0.45;
+    } else if (ap.mode === 'pulse') {
+      const sc = 0.85 + 0.35 * Math.sin(simTime * 2.6 + ap.phase);
+      ap.mesh.scale.y = sc;
+    } else if (ap.mode === 'orbit') {
+      ap.angle += h * 0.14;
+      ap.mesh.position.x = Math.cos(ap.angle) * ap.rad;
+      ap.mesh.position.z = Math.sin(ap.angle) * ap.rad;
+      ap.mesh.rotation.x += h * 0.6;
+    }
+  }
+
+  // 2) Step 32 Alternate-Physics Rigid/Elastic/Hydrodynamic Bodies
+  for (let i = 0; i < bodies.length; i++) {
+    const b = bodies[i];
+    b.vel.y += gAcc * h;
+    // Curl-like wind turbulence gusts
+    b.vel.x += Math.sin(b.pos.z * 0.28 + simTime * 1.6 + i) * wind * 2.4 * h;
+    b.vel.z += Math.cos(b.pos.x * 0.28 - simTime * 1.4 + i) * wind * 2.4 * h;
+
+    // Gentle orbital/magnetic swirl when Zero-G or magnetic field active
+    if (Math.abs(p.gravity_g) < 0.25 || p.magnetic_field > 0.4) {
+      const ang = Math.atan2(b.pos.z, b.pos.x);
+      const swirl = (p.magnetic_field * 0.8 + (Math.abs(p.gravity_g) < 0.2 ? 0.9 : 0.0));
+      b.vel.x += -Math.sin(ang) * swirl * h * 1.6;
+      b.vel.z += Math.cos(ang) * swirl * h * 1.6;
+      // Soft radial tether so Zero-G bodies orbit gracefully inside arena
+      b.vel.x -= b.pos.x * 0.16 * h;
+      b.vel.z -= b.pos.z * 0.16 * h;
+    }
+
+    // Hydrodynamic fluid drag & buoyancy
+    if (b.pos.y - b.radius < fluidY) {
+      const sub = Math.min(1.0, (fluidY - (b.pos.y - b.radius)) / (b.radius * 2));
+      b.vel.y += Math.max(4.5, Math.abs(gAcc)) * p.buoyancy * 0.72 * sub * h;
+      const drag = Math.exp(-visc * 0.95 * sub * h);
+      b.vel.multiplyScalar(drag);
+    } else {
+      b.vel.multiplyScalar(Math.exp(-0.08 * h));
+    }
+
+    b.pos.addScaledVector(b.vel, h);
+
+    // Arena cylindrical boundary bounce
+    const r = Math.hypot(b.pos.x, b.pos.z);
+    if (r > 17.5) {
+      const nx = b.pos.x / r, nz = b.pos.z / r;
+      b.pos.x = nx * 17.5; b.pos.z = nz * 17.5;
+      const vn = b.vel.x * nx + b.vel.z * nz;
+      if (vn > 0) {
+        b.vel.x -= (1 + Math.min(0.95, elast)) * vn * nx;
+        b.vel.z -= (1 + Math.min(0.95, elast)) * vn * nz;
+      }
+    }
+
+    // Terrain collision with true 3D surface normal reflection & elastic squash/stretch!
+    const gY = terrainHeight(b.pos.x, b.pos.z, currentWorld);
+    if (b.pos.y - b.radius < gY) {
+      b.pos.y = gY + b.radius;
+      _nrm.copy(terrainNormal(b.pos.x, b.pos.z));
+      const vn = b.vel.dot(_nrm);
+      if (vn < 0) {
+        const bounce = Math.min(22.0, -vn * elast);
+        b.vel.addScaledVector(_nrm, -vn + bounce);
+        b.squash = Math.min(0.45, Math.abs(vn) * 0.045 * (0.3 + elast));
+      }
+    }
+    // Upper containment dome (keeps negative-gravity bodies visible in upper sky!)
+    if (b.pos.y > 14.5) {
+      b.pos.y = 14.5;
+      if (b.vel.y > 0) b.vel.y = -b.vel.y * Math.min(0.85, Math.max(0.25, elast));
+    }
+
+    b.mesh.position.copy(b.pos);
+    b.mesh.rotation.x += b.rotVel.x * h;
+    b.mesh.rotation.y += b.rotVel.y * h;
+    b.mesh.rotation.z += b.rotVel.z * h;
+    b.squash *= Math.exp(-10 * h);
+    b.mesh.scale.set(1 + b.squash * 0.7, Math.max(0.55, 1 - b.squash), 1 + b.squash * 0.7);
+  }
+
+  // 3) Step Biome Particles (snow/rain fall, embers/bubbles rise, fireflies/spores drift)
+  const pArr = partGeo.attributes.position.array;
+  const kind = e.particle_kind;
+  const isFall = kind === 'snow' || kind === 'neon_rain';
+  const isRise = kind === 'embers' || kind === 'bubbles' || kind === 'vent_plume';
+  for (let i = 0; i < PARTICLE_N; i++) {
+    let x = pArr[i * 3], y = pArr[i * 3 + 1], z = pArr[i * 3 + 2];
+    x += (partVel[i * 3] + Math.sin(simTime + i) * 0.4 * wind) * h * 2.2;
+    z += (partVel[i * 3 + 2] + Math.cos(simTime * 0.8 + i) * 0.4 * wind) * h * 2.2;
+    if (isFall) {
+      y -= (kind === 'neon_rain' ? 14.0 : 2.6) * h * (0.4 + Math.abs(p.gravity_g) * 0.6);
+      if (y < -1.0) y = 14.5;
+    } else if (isRise) {
+      y += 2.2 * h;
+      if (y > 14.5) y = Math.max(-1.0, fluidY);
+    } else {
+      y += Math.sin(simTime * 1.4 + i) * 0.8 * h - p.gravity_g * 0.15 * h;
+      if (y < 0.2) y = 12.0;
+      if (y > 14.5) y = 1.0;
+    }
+    if (x > 20) x = -20; if (x < -20) x = 20;
+    if (z > 20) z = -20; if (z < -20) z = 20;
+    pArr[i * 3] = x; pArr[i * 3 + 1] = y; pArr[i * 3 + 2] = z;
+  }
+  partGeo.attributes.position.needsUpdate = true;
+
+  controls.update();
+  renderer.setRenderTarget(renderTarget);
+  renderer.render(scene, camera);
+  renderer.setRenderTarget(null);
+  renderer.render(postScene, postCam);
+}
+
+// ============================================================================
+// BUILD UI & BIND ALL CONTROLS
+// ============================================================================
+function buildUI() {
+  const list = document.getElementById('worldList');
+  const selA = document.getElementById('selWorldA');
+  const selB = document.getElementById('selWorldB');
+
+  for (const w of WORLDS) {
+    const btn = document.createElement('button');
+    btn.className = 'world-btn';
+    btn.dataset.world = w.id;
+    btn.innerHTML = `
+      <span class="w-swatch" style="background:linear-gradient(180deg, ${w.environment.sky_horizon}, ${w.environment.fluid_color}, ${w.environment.terrain_color_low})"></span>
+      <span class="w-info">
+        <span class="w-name">${w.name}</span>
+        <span class="w-sub">g=${w.physics.gravity_g >= 0 ? '+' : ''}${w.physics.gravity_g}g • e=${w.physics.elasticity} • visc=${w.physics.fluid_viscosity}</span>
+      </span>
+    `;
+    btn.addEventListener('click', () => applyWorldRecipe(recipeFromWorld(w), true));
+    list.appendChild(btn);
+
+    const opt = `<option value="${w.id}">${w.name}</option>`;
+    selA.insertAdjacentHTML('beforeend', opt);
+    selB.insertAdjacentHTML('beforeend', opt);
+  }
+  selA.value = 'fernwater_woodland_creek';
+  selB.value = 'volcanic_magma_spring';
+
+  // Live Physics & Environment Sliders
+  document.getElementById('slGrav').addEventListener('input', e => {
+    currentWorld.physics.gravity_g = parseFloat(e.target.value);
+    updateHudStats();
+  });
+  document.getElementById('slElast').addEventListener('input', e => {
+    currentWorld.physics.elasticity = parseFloat(e.target.value);
+    updateHudStats();
+  });
+  document.getElementById('slVisc').addEventListener('input', e => {
+    currentWorld.physics.fluid_viscosity = parseFloat(e.target.value);
+    fluidUniforms.uViscosity.value = currentWorld.physics.fluid_viscosity;
+    updateHudStats();
+  });
+  document.getElementById('slWind').addEventListener('input', e => {
+    currentWorld.physics.wind_turbulence = parseFloat(e.target.value);
+    fluidUniforms.uWind.value = currentWorld.physics.wind_turbulence;
+    updateHudStats();
+  });
+  document.getElementById('slTod').addEventListener('input', e => {
+    currentWorld.environment.time_of_day = parseFloat(e.target.value);
+    updateAtmosphereFromTimeOfDay();
+    updateHudStats();
+  });
+  document.getElementById('slFog').addEventListener('input', e => {
+    currentWorld.environment.fog_density = parseFloat(e.target.value);
+    updateAtmosphereFromTimeOfDay();
+    updateHudStats();
+  });
+
+  // Render Art Style Buttons
+  document.querySelectorAll('.style-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyRenderStyle(btn.dataset.style));
+  });
+
+  // Action Buttons
+  document.getElementById('btnDrop').addEventListener('click', () => dropPhysicsBurst());
+  document.getElementById('btnMutate').addEventListener('click', () => mutateCurrentWorld());
+  document.getElementById('slRatio').addEventListener('input', e => {
+    document.getElementById('valRatio').textContent = `${Math.round(parseFloat(e.target.value) * 100)}%`;
+  });
+  document.getElementById('btnCrossbreed').addEventListener('click', () => {
+    crossbreedTwoWorlds(
+      document.getElementById('selWorldA').value,
+      document.getElementById('selWorldB').value,
+      parseFloat(document.getElementById('slRatio').value),
+      Math.floor(Date.now() % 99999)
+    );
+  });
+
+  // JSON Modal
+  const modal = document.getElementById('jsonModal');
+  const area = document.getElementById('jsonArea');
+  document.getElementById('btnExport').addEventListener('click', () => {
+    area.value = JSON.stringify(currentWorld, null, 2);
+    modal.classList.add('open');
+  });
+  document.getElementById('btnImport').addEventListener('click', () => {
+    area.value = JSON.stringify(currentWorld, null, 2);
+    modal.classList.add('open');
+  });
+  document.getElementById('btnCloseModal').addEventListener('click', () => modal.classList.remove('open'));
+  document.getElementById('btnDownloadJson').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(currentWorld, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${currentWorld.recipe_id}.json`;
+    a.click();
+  });
+  document.getElementById('btnLoadFile').addEventListener('click', () => document.getElementById('jsonFile').click());
+  document.getElementById('jsonFile').addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => { area.value = String(reader.result || ''); };
+    reader.readAsText(f);
+  });
+  document.getElementById('btnApplyJson').addEventListener('click', () => {
+    try {
+      const parsed = JSON.parse(area.value);
+      if (!parsed || !parsed.physics || !parsed.environment) throw new Error('Missing physics/environment');
+      applyWorldRecipe(parsed, true);
+      modal.classList.remove('open');
+    } catch (err) {
+      alert(`Invalid World JSON: ${err.message}`);
+    }
+  });
+}
+
+function handleResize() {
+  const w = Math.max(320, viewport.clientWidth || 900);
+  const h = Math.max(240, viewport.clientHeight || 600);
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  const pr = renderer.getPixelRatio();
+  rtW = Math.max(2, Math.floor(w * pr));
+  rtH = Math.max(2, Math.floor(h * pr));
+  renderTarget.setSize(rtW, rtH);
+  postUniforms.uResolution.value.set(rtW, rtH);
+}
+window.addEventListener('resize', handleResize);
+
+buildUI();
+handleResize();
+applyWorldRecipe(recipeFromWorld(WORLDS[0]), true);
+stepWorld(0.016);
+
+let lastNow = performance.now();
+function animate(now) {
+  const dt = Math.min(0.04, Math.max(0.005, (now - lastNow) / 1000));
+  lastNow = now;
+  stepWorld(dt);
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+
+// Public Automation & Verification API
+window.worldStudio = {
+  ready: true,
+  worldCount: WORLDS.length,
+  loadWorld: id => { applyWorldRecipe(recipeFromWorld(WORLD_BY_ID[id] || WORLDS[0]), true); stepWorld(0.02); },
+  setParam: (key, val) => {
+    if (key in currentWorld.physics) currentWorld.physics[key] = Number(val);
+    else if (key in currentWorld.environment) {
+      currentWorld.environment[key] = Number(val);
+      updateAtmosphereFromTimeOfDay();
+    }
+    fluidUniforms.uViscosity.value = currentWorld.physics.fluid_viscosity;
+    fluidUniforms.uWind.value = currentWorld.physics.wind_turbulence;
+    updateHudStats();
+    stepWorld(0.02);
+  },
+  setRenderStyle: style => { applyRenderStyle(style); stepWorld(0.02); },
+  mutateWorld: (seed = 11) => { const w = mutateCurrentWorld(seed); stepWorld(0.02); return w; },
+  crossbreedWorlds: (a, b, ratio = 0.5, seed = 19) => { const w = crossbreedTwoWorlds(a, b, ratio, seed); stepWorld(0.02); return w; },
+  dropBurst: (seed = 99) => { dropPhysicsBurst(seed); stepWorld(0.02); },
+  exportRecipe: () => cloneObj(currentWorld),
+  importRecipe: obj => { applyWorldRecipe(obj, true); stepWorld(0.02); },
+  stepFrame: (dt = 0.02) => stepWorld(dt),
+  getState: () => ({
+    recipe: cloneObj(currentWorld),
+    bodyCount: bodies.length,
+    meanBodyY: bodies.reduce((s, b) => s + b.pos.y, 0) / bodies.length,
+  }),
+};
+</script>
+</body>
+</html>

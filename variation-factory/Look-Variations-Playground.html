@@ -1,0 +1,1700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teleion Variation Factory — Look Variations Playground (24 Presets × 11 Axes × LBL)</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #070b14;
+    --panel: rgba(11, 17, 30, 0.90);
+    --panel-2: rgba(16, 24, 42, 0.88);
+    --border: rgba(148, 163, 184, 0.18);
+    --accent: #38bdf8;
+    --accent-2: #f43f5e;
+    --accent-3: #a855f7;
+    --gold: #f5c518;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    font-size: 12px;
+  }
+  #app {
+    display: grid;
+    grid-template-columns: 312px 1fr 316px;
+    grid-template-rows: 48px 1fr 194px;
+    width: 100vw; height: 100vh;
+  }
+  header {
+    grid-column: 1 / 4;
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 14px;
+    background: linear-gradient(90deg, rgba(10,16,30,0.98), rgba(18,26,48,0.95));
+    border-bottom: 1px solid var(--border);
+    z-index: 20;
+  }
+  .brand {
+    font-weight: 900; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  }
+  .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: linear-gradient(135deg, #38bdf8, #f43f5e);
+    box-shadow: 0 0 10px #38bdf8;
+  }
+  .pill {
+    font-size: 10px; font-weight: 800; letter-spacing: 0.08em;
+    padding: 3px 8px; border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14); color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    white-space: nowrap;
+  }
+  .hdr-spacer { flex: 1; }
+  .hdr-actions { display: flex; gap: 6px; align-items: center; }
+
+  aside {
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    overflow-y: auto; padding: 10px;
+    display: flex; flex-direction: column; gap: 10px;
+    z-index: 10;
+  }
+  aside.right { border-right: none; border-left: 1px solid var(--border); }
+
+  #stageWrap {
+    position: relative; overflow: hidden; background: #050811;
+  }
+  #glCanvas { width: 100%; height: 100%; display: block; }
+  #stageHud {
+    position: absolute; top: 10px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    pointer-events: none;
+  }
+  .hud-card {
+    background: rgba(7, 11, 20, 0.72);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px; padding: 7px 10px;
+    pointer-events: auto;
+  }
+  #recipeTitle { font-weight: 900; font-size: 13px; color: #f8fafc; }
+  #recipeMeta { font-size: 10px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  #stageBadges { display: flex; gap: 5px; flex-wrap: wrap; max-width: 340px; justify-content: flex-end; }
+  .mini-badge {
+    font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 5px;
+    background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255,255,255,0.14); color: #cbd5e1;
+  }
+
+  #bottomStrip {
+    grid-column: 1 / 4;
+    background: rgba(8, 13, 24, 0.96);
+    border-top: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    overflow: hidden; z-index: 15;
+  }
+  .strip-hdr {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 12px; border-bottom: 1px solid rgba(255,255,255,0.07);
+    font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  #mutGrid {
+    flex: 1; display: grid; grid-template-columns: repeat(12, minmax(118px, 1fr));
+    gap: 8px; padding: 8px 10px; overflow-x: auto; align-items: stretch;
+  }
+  .mut-card {
+    background: rgba(18, 26, 44, 0.9);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px; overflow: hidden;
+    display: flex; flex-direction: column;
+    cursor: pointer; transition: transform 0.12s, border-color 0.12s;
+  }
+  .mut-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .mut-card.active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+  .mut-thumb {
+    width: 100%; height: 84px; object-fit: cover; display: block; background: #0b1120;
+  }
+  .mut-body { padding: 5px 6px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+  .mut-name { font-weight: 800; font-size: 10px; color: #f1f5f9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mut-sub { font-size: 9px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mut-btns { display: flex; gap: 3px; margin-top: auto; }
+  .mut-btns button { flex: 1; padding: 2px 3px; font-size: 9px; border-radius: 4px; }
+
+  .section {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 9px; padding: 9px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .sec-title {
+    font-size: 10px; font-weight: 900; letter-spacing: 0.11em; text-transform: uppercase;
+    color: #7dd3fc; display: flex; justify-content: space-between; align-items: center;
+  }
+  .preset-chips {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px;
+    max-height: 210px; overflow-y: auto; padding-right: 2px;
+  }
+  .preset-chip {
+    display: flex; align-items: center; gap: 6px; text-align: left;
+    padding: 5px 6px; border-radius: 6px; font-size: 10px; font-weight: 700;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10);
+    color: var(--text); cursor: pointer;
+  }
+  .preset-chip:hover { background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.45); }
+  .preset-chip.active { background: rgba(56,189,248,0.25); border-color: var(--accent); }
+  .swatch-dots { display: flex; gap: 2px; flex-shrink: 0; }
+  .swatch-dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); }
+
+  .axis-row {
+    display: grid; grid-template-columns: 94px 1fr; align-items: center; gap: 6px;
+  }
+  .axis-row label {
+    font-size: 10px; font-weight: 700; color: #cbd5e1; text-transform: capitalize;
+  }
+  select, input[type="number"], textarea {
+    width: 100%; background: rgba(6, 10, 20, 0.85); color: var(--text);
+    border: 1px solid rgba(148,163,184,0.26); border-radius: 6px;
+    padding: 4px 6px; font-size: 11px; outline: none;
+  }
+  select:focus, input:focus, textarea:focus { border-color: var(--accent); }
+
+  button {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+    color: var(--text); border-radius: 6px; padding: 6px 9px;
+    font-size: 11px; font-weight: 800; cursor: pointer; transition: all 0.13s;
+  }
+  button:hover { background: rgba(255,255,255,0.16); }
+  button.primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #38bdf8; }
+  button.primary:hover { filter: brightness(1.12); }
+  button.hot { background: linear-gradient(135deg, #db2777, #9333ea); border-color: #f472b6; }
+  button.hot:hover { filter: brightness(1.12); }
+  button.gold { background: linear-gradient(135deg, #d97706, #eab308); border-color: #fde047; color: #090d16; }
+
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .slider-row { display: flex; flex-direction: column; gap: 3px; }
+  .slider-lbl { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); font-weight: 700; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+  #layerList { display: flex; flex-direction: column; gap: 5px; max-height: 225px; overflow-y: auto; }
+  .layer-item {
+    background: rgba(7, 11, 22, 0.85); border: 1px solid rgba(255,255,255,0.11);
+    border-radius: 6px; padding: 5px 7px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .layer-item.mid { border-color: rgba(168, 85, 247, 0.55); background: rgba(46, 16, 101, 0.28); }
+  .layer-top { display: flex; align-items: center; gap: 5px; }
+  .layer-name { flex: 1; font-size: 10px; font-weight: 800; color: #e2e8f0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .layer-tag { font-size: 9px; padding: 1px 5px; border-radius: 4px; background: rgba(56,189,248,0.16); color: #7dd3fc; font-weight: 800; }
+  .layer-tag.mid { background: rgba(192,132,252,0.22); color: #e9d5ff; }
+  .layer-ctrls { display: flex; align-items: center; gap: 4px; }
+  .layer-ctrls button { padding: 2px 5px; font-size: 9px; }
+
+  /* Modal for JSON Export / Import */
+  #jsonModal {
+    display: none; position: fixed; inset: 0; z-index: 90;
+    background: rgba(2, 6, 16, 0.78); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center;
+  }
+  #jsonModal.open { display: flex; }
+  .modal-box {
+    width: min(680px, 92vw); background: #0c1424; border: 1px solid rgba(56,189,248,0.4);
+    border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+  }
+  #jsonArea { height: 320px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; resize: vertical; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand"><span class="dot"></span>Teleion Look Variations Playground</div>
+    <span class="pill">24 PRESETS × 11 AXES</span>
+    <span class="pill" style="background:rgba(168,85,247,0.16);color:#e9d5ff;border-color:rgba(168,85,247,0.4)">LAYER-BETWEEN-LAYER</span>
+    <span class="pill" style="background:rgba(34,197,94,0.14);color:#86efac;border-color:rgba(34,197,94,0.35)">100% OFFLINE WEBGL2</span>
+    <div class="hdr-spacer"></div>
+    <div class="hdr-actions">
+      <button id="btnMutate12" class="hot">Mutate 12x</button>
+      <button id="btnRandomize" class="primary">Random Mix</button>
+      <button id="btnAutoSpin">Turntable: ON</button>
+      <button id="btnExportJson">Export JSON</button>
+      <button id="btnImportJson">Import JSON</button>
+    </div>
+  </header>
+
+  <!-- LEFT PANEL: 24 Presets + 11-Axis Combinatorial Mixer -->
+  <aside>
+    <div class="section">
+      <div class="sec-title"><span>24 Master Visual Presets</span><span id="presetCountLbl">24</span></div>
+      <div class="preset-chips" id="presetChips"></div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title"><span>11-Axis Combinatorial Mixer</span><span style="color:var(--gold)">1.5×10¹⁵</span></div>
+      <div id="axisControls" style="display:flex;flex-direction:column;gap:5px;"></div>
+    </div>
+  </aside>
+
+  <!-- CENTER: Live Interactive WebGL2 3D Stage -->
+  <main id="stageWrap">
+    <canvas id="glCanvas"></canvas>
+    <div id="stageHud">
+      <div class="hud-card">
+        <div id="recipeTitle">Cyber Neon</div>
+        <div id="recipeMeta">Recipe ID: preset_cyber_neon • 6 Layers • WebGL2 Offline</div>
+      </div>
+      <div id="stageBadges">
+        <span class="mini-badge" id="badgeShader">Shader: PBR</span>
+        <span class="mini-badge" id="badgeOptics">Bloom: 0.82</span>
+        <span class="mini-badge" id="badgeElastic">Elasticity: 0.055</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT PANEL: Crossbreed A x B + Layer-Between-Layer Stack -->
+  <aside class="right">
+    <div class="section">
+      <div class="sec-title"><span>Crossbreed A × B</span><span>GENETIC MIX</span></div>
+      <div class="axis-row">
+        <label>Parent A</label>
+        <select id="selParentA"></select>
+      </div>
+      <div class="axis-row">
+        <label>Parent B</label>
+        <select id="selParentB"></select>
+      </div>
+      <div class="slider-row">
+        <div class="slider-lbl"><span>Mix Ratio (A → B)</span><span id="ratioVal">50%</span></div>
+        <input id="rngRatio" type="range" min="0" max="1" step="0.05" value="0.50">
+      </div>
+      <div class="row2">
+        <button id="btnCrossbreed" class="gold">Crossbreed A × B</button>
+        <button id="btnMutateOne">Mutate Current</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title"><span>Layer-Between-Layer Stack</span><span id="layerCountLbl">6 layers</span></div>
+      <div class="axis-row">
+        <label>Mid-Layer</label>
+        <select id="selMidKind">
+          <option value="bloom">Bloom Glow</option>
+          <option value="chromatic_aberration">Chromatic Aberration</option>
+          <option value="cel_outline">Cel Ink Outline</option>
+          <option value="subsurface_scatter">Subsurface Scatter</option>
+          <option value="film_grain">Film Grain</option>
+          <option value="elastic_jiggle">Elastic Jiggle</option>
+          <option value="depth_fog">Depth Fog</option>
+        </select>
+      </div>
+      <div class="row2">
+        <div>
+          <div style="font-size:9px;color:var(--muted);margin-bottom:2px">After Layer</div>
+          <select id="selAfterLayer"></select>
+        </div>
+        <div>
+          <div style="font-size:9px;color:var(--muted);margin-bottom:2px">Before Layer</div>
+          <select id="selBeforeLayer"></select>
+        </div>
+      </div>
+      <button id="btnInsertMid" class="primary">+ Insert Mid-Layer</button>
+      <div id="layerList"></div>
+    </div>
+  </aside>
+
+  <!-- BOTTOM: Live 12-Card Mutate Grid -->
+  <section id="bottomStrip">
+    <div class="strip-hdr">
+      <span>Live 12x Mutation &amp; Latin-Hypercube Variation Gallery (Click any card to load • A/B to Crossbreed)</span>
+      <span id="mutStatus">Click "Mutate 12x" to snapshot 12 live WebGL2 variations</span>
+    </div>
+    <div id="mutGrid"></div>
+  </section>
+</div>
+
+<!-- JSON Recipe Export / Import Modal -->
+<div id="jsonModal">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:13px;color:#7dd3fc">Recipe JSON Export / Import (Schema v1.0.0)</strong>
+      <button id="btnCloseModal">Close</button>
+    </div>
+    <textarea id="jsonArea" spellcheck="false"></textarea>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none">
+      <button id="btnUploadJson">Load .json File</button>
+      <button id="btnDownloadJson" class="primary">Download .json</button>
+      <button id="btnApplyJson" class="gold">Apply JSON Recipe</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from './vendor/three.module.js'
+import { OrbitControls } from './vendor/OrbitControls.js'
+
+// ============================================================================
+// EMBEDDED DATA BUNDLE (Synced 1:1 with visual_variations.py / recipes/visual_24_presets.json)
+// ============================================================================
+const VISUAL_BUNDLE = {"axes":["hair","face","body","clothing","accessories","background","lighting_rig","lens_optics","post_grade","edge_filter","physics_elasticity"],"surface_axes":["hair","face","body","clothing","accessories","background"],"mid_layer_catalog":{"bloom":{"name":"Selective Specular Bloom","kind":"bloom","blend_mode":"add","default_opacity":0.65,"params":{"threshold":0.62,"radius":1.35,"intensity":0.85}},"chromatic_aberration":{"name":"Radial Chromatic Aberration","kind":"chromatic_aberration","blend_mode":"screen","default_opacity":0.55,"params":{"offset_px":2.4,"radial_falloff":1.25}},"cel_outline":{"name":"Inverted-Hull Cel Ink Outline","kind":"cel_outline","blend_mode":"normal","default_opacity":0.9,"params":{"thickness":0.024,"color":"#0d1018"}},"subsurface_scatter":{"name":"Dermal Subsurface Scatter","kind":"subsurface_scatter","blend_mode":"screen","default_opacity":0.6,"params":{"scatter_color":"#ff6a4d","strength":0.55,"wrap":0.65}},"film_grain":{"name":"35mm Photochemical Film Grain","kind":"film_grain","blend_mode":"overlay","default_opacity":0.42,"params":{"amount":0.14,"size":1.2,"monochrome":false}},"elastic_jiggle":{"name":"Secondary Spring-Damped Elasticity","kind":"elastic_jiggle","blend_mode":"deform","default_opacity":0.75,"params":{"amplitude":0.08,"frequency":3.4,"damping":0.28}},"depth_fog":{"name":"Volumetric Atmospheric Depth Fog","kind":"depth_fog","blend_mode":"normal","default_opacity":0.55,"params":{"density":0.045,"color":"#1a2540"}}},"presets":[{"id":"cyber_neon","name":"Cyber Neon","category":"neon_emissive","description":"Electric cyan-magenta dual-rim club lighting with lacquered synth-polymer sheen.","palette":["#090d1a","#00f0ff","#ff1f8f","#7c3aed"],"material":{"base_color":"#1d2746","emissive_color":"#00e5ff","emissive_intensity":0.58,"metalness":0.68,"roughness":0.22,"clearcoat":0.95,"clearcoat_roughness":0.18,"iridescence":0.45,"transmission":0.0,"ior":1.48,"subsurface":0.0,"wireframe":false,"shader_mode":"pbr","rim_color":"#ff2a9d","rim_power":2.1,"fresnel_strength":0.88,"sheen":0.15},"lighting_rig":{"key_color":"#38f2ff","key_intensity":2.7,"fill_color":"#ff2a9d","fill_intensity":1.6,"rim_color":"#a855f7","rim_intensity":2.8,"ambient_color":"#121836","ambient_intensity":0.48,"bg_top":"#050816","bg_bottom":"#1a0b2e","fog_color":"#120b29","fog_density":0.032},"lens_optics":{"fov":42.0,"bloom_strength":0.82,"bloom_threshold":0.68,"chromatic_aberration":0.32,"vignette":0.38,"dof_blur":0.05},"post_grade":{"exposure":1.18,"contrast":1.22,"saturation":1.35,"temperature":0.0,"grain":0.04,"scanlines":0.0,"halftone_scale":0.0},"edge_filter":{"mode":"neon_rim","thickness":0.014,"color":"#00f0ff","strength":0.72},"physics_elasticity":{"stiffness":0.65,"damping":0.35,"amplitude":0.055,"frequency":3.6,"wind_sway":0.35}},{"id":"bioluminescent_deep","name":"Bioluminescent Deep","category":"neon_emissive","description":"Abyssal teal-aquamarine phosphorescence with translucent organic membrane glow.","palette":["#020c14","#00f5d4","#0ea5e9","#6366f1"],"material":{"base_color":"#0b3847","emissive_color":"#00f5d4","emissive_intensity":0.68,"metalness":0.18,"roughness":0.28,"clearcoat":0.82,"clearcoat_roughness":0.18,"iridescence":0.0,"transmission":0.0,"ior":1.48,"subsurface":0.72,"wireframe":false,"shader_mode":"pbr","rim_color":"#38f9d7","rim_power":2.4,"fresnel_strength":0.92,"sheen":0.15},"lighting_rig":{"key_color":"#2dd4bf","key_intensity":2.1,"fill_color":"#1d4ed8","fill_intensity":1.35,"rim_color":"#5eead4","rim_intensity":2.5,"ambient_color":"#062230","ambient_intensity":0.52,"bg_top":"#01070d","bg_bottom":"#062638","fog_color":"#041926","fog_density":0.046},"lens_optics":{"fov":42.0,"bloom_strength":0.88,"bloom_threshold":0.68,"chromatic_aberration":0.14,"vignette":0.44,"dof_blur":0.05},"post_grade":{"exposure":1.14,"contrast":1.16,"saturation":1.28,"temperature":-0.22,"grain":0.04,"scanlines":0.0,"halftone_scale":0.0},"edge_filter":{"mode":"neon_rim","thickness":0.012,"color":"#2dd4bf","strength":0.55},"physics_elasticity":{"stiffness":0.38,"damping":0.22,"amplitude":0.082,"frequency":1.9,"wind_sway":0.62}},{"id":"porcelain_subsurface","name":"Porcelain Subsurface","category":"pbr_luxury","description":"Glazed kiln-fired bone porcelain with warm rose dermal subsurface scatter.","palette":["#f6efe9","#e9d5c8","#e08d79","#3f3836"],"material":{"base_color":"#f2e6dc","emissive_color":"#f59e8b","emissive_intensity":0.12,"metalness":0.04,"roughness":0.16,"clearcoat":1.0,"clearcoat_roughness":0.06,"iridescence":0.0,"transmission":0.0,"ior":1.48,"subsurface":0.92,"wireframe":false,"shader_mode":"pbr","rim_color":"#ffd6c2","rim_power":2.8,"fresnel_strength":0.45,"sheen":0.4},"lighting_rig":{"key_color":"#fff5eb","key_intensity":2.5,"fill_color":"#ffd6cc","fill_intensity":1.15,"rim_color":"#ffeedd","rim_intensity":1.6,"ambient_color":"#4b3f3d","ambient_intensity":0.72,"bg_top":"#1e1a1c","bg_bottom":"#3a2f32","fog_color":"#282022","fog_density":0.018},"lens_optics":{"fov":42.0,"bloom_strength":0.36,"bloom_threshold":0.68,"chromatic_aberration":0.04,"vignette":0.26,"dof_blur":0.05},"post_grade":{"exposure":1.06,"contrast":1.04,"saturation":1.02,"temperature":0.16,"grain":0.04,"scanlines":0.0,"halftone_scale":0.0},"edge_filter":{"mode":"none","thickness":0.0,"color":"#0f172a","strength":0.0},"physics_elasticity":{"stiffness":0.88,"damping":0.62,"amplitude":0.015,"frequency":2.0,"wind_sway":0.08}},{"id":"velvet_crimson","name":"Velvet Crimson","category":"pbr_luxury","description":"Deep theatrical couture ruby velvet with anisotropic grazing-angle sheen.","palette":["#1a050b","#8b0a24","#d91c42","#f5c26b"],"material":{"base_color":"#8e0e28","emissive_color":"#3b0510","emissive_intensity":0.14,"metalness":0.08,"roughness":0.78,"clearcoat":0.05,"clearcoat_roughness":0.18,"iridescence":0.0,"transmission":0.0,"ior":1.48,"subsurface":0.28,"wireframe":false,"shader_mode":"pbr","rim_color":"#ff5c7c","rim_power":1.8,"fresnel_strength":0.78,"sheen":0.98},"lighting_rig":{"key_color":"#ffe2c8","key_intensity":2.6,"fill_color":"#a31637","fill_intensity":1.05,"rim_color":"#fb7185","rim_intensity":2.1,"ambient_color":"#2a0c14","ambient_intensity":0.52,"bg_top":"#0f0408","bg_bottom":"#2b0912","fog_color":"#1d070d","fog_density":0.028},"lens_optics":{"fov":42.0,"bloom_strength":0.38,"bloom_threshold":0.68,"chromatic_aberration":0.06,"vignette":0.42,"dof_blur":0.05},"post_grade":{"exposure":1.08,"contrast":1.18,"saturation":1.22,"temperature":0.14,"grain":0.05,"scanlines":0.0,"halftone_scale":0.0},"edge_filter":{"mode":"none","thickness":0.0,"color":"#0f172a","strength":0.0},"physics_elasticity":{"stiffness":0.45,"damping":0.42,"amplitude":0.052,"frequency":2.1,"wind_sway":0.42}},{"id":"iridescent_chrome","name":"Iridescent Chrome","category":"pbr_luxury","description":"Thin-film titanium oil-slick interference chrome shifting violet to teal.","palette":["#0f1221","#cbd5e1","#c084fc","#22d3ee"],"material":{"base_color":"#d2dce8","emissive_color":"#4f46e5","emissive_intensity":0.14,"metalness":0.98,"roughness":0.08,"clearcoat":1.0,"clearcoat_roughness":0.04,"iridescence":1.0,"transmission":0.0,"ior":2.1,"subsurface":0.0,"wireframe":false,"shader_mode":"pbr","rim_color":"#c084fc","rim_power":2.2,"fresnel_strength":0.85,"sheen":0.15},"lighting_rig":{"key_color":"#f8fafc","key_intensity":3.0,"fill_color":"#c084fc","fill_intensity":1.45,"rim_color":"#22d3ee","rim_intensity":2.6,"ambient_color":"#29324a","ambient_intensity":0.68,"bg_top":"#090c18","bg_bottom":"#1e1b3a","fog_color":"#12142b","fog_density":0.02},"lens_optics":{"fov":42.0,"bloom_strength":0.62,"bloom_threshold":0.68,"chromatic_aberration":0.22,"vignette":0.25,"dof_blur":0.05},"post_grade":{"exposure":1.16,"contrast":1.18,"saturation":1.25,"temperature":0.0,"grain":0.04,"scanlines":0.0,"halftone_scale":0.0},"edge_filter":{"mode":"none","thickness":0.0,"color":"#0f172a","strength":0.0},"physics_elasticity":{"stiffness":0.92,"damping":0.65,"amplitude":0.018,"frequency":4.2,"wind_sway":0.1}},{"id":"thermal_forensic","name":"Thermal Forensic","category":"scientific_fx","description":"Long-wave FLIR radiometric false-color heatmap with hot-core isotherm bands.","palette":["#0b0438","#6a00a8","#e16462","#f0f921"],"material":{"base_color":"#ff6b2b","emissive_color":"#facc15","emissive_intensity":0.52,"metalness":0.12,"roughness":0.48,"clearcoat":0.2,"clearcoat_roughness":0.18,"iridescence":0.0,"transmission":0.0,"ior":1.48,"subsurface":0.0,"wireframe":false,"shader_mode":"thermal","rim_color":"#fef08a","rim_power":2.0,"fresnel_strength":0.75,"sheen":0.15},"lighting_rig":{"key_color":"#fde047","key_intensity":2.4,"fill_color":"#7e22ce","fill_intensity":1.2,"rim_color":"#fb923c","rim_intensity":2.2,"ambient_color":"#1b0744","ambient_intensity":0.65,"bg_top":"#06021e","bg_bottom":"#1e064a","fog_color":"#0e032b","fog_density":0.03},"lens_optics":{"fov":42.0,"bloom_strength":0.68,"bloom_threshold":0.68,"chromatic_aberration":0.12,"vignette":0.35,"dof_blur":0.05},"post_grade":{"exposure":1.12,"contrast":1.28,"saturation":1.4,"temperature":0.0,"grain":0.06,"scanlines":0.24,"halftone_scale":0.0},"edge_filter":{"mode":"neon_rim","thickness":0.014,"color":"#fde047","strength":0.62},"physics_elasticity":{"stiffness":0.65,"damping":0.35,"amplitude":0.03,"frequency":3.0,"wind_sway":0.18}},{"id":"cel_shaded_anime_ink","name":"Cel-Shaded Anime Ink","category":"npr_stylized","description":"3-band quantized studio anime cel shading with crisp calligraphic ink contours.","palette":["#f8fafc","#38bdf8","#f43f5e","#0f172a"],"material":{"base_color":"#56b8ff","emissive_color":"#1e40af","emissive_intensity":0.1,"metalness":0.05,"roughness":0.65,"clearcoat":0.0,"clearcoat_roughness":0.18,"iridescence":0.0,"transmission":0.0,"ior":1.48,"subsurface":0.0,"wireframe":false,"shader_mode":"cel","rim_color":"#ffffff","rim_power":3.5,"fresnel_strength":0.62,"sheen":0.15},"lighting_rig":{"key_color":"#ffffff","key_intensity":2.8,"fill_color":"#93c5fd","fill_intensity":0.9,"rim_color":"#f43f5e","rim_intensity":1.8,"ambient_color":"#334155","ambient_intensity":0.72,"bg_top":"#1e293b","bg_bottom":"#3b4d6b","fog_color":"#25344d","fog_density":0.014},"lens_optics":{"fov":42.0,"bloom_strength":0.25,"bloom_threshold":0.68,"chromatic_aberration":0.04,"vignette":0.16,"dof_blur":0.05},"post_grade":{"exposure":1.08,"contrast":1.22,"saturation":1.32,"temperature":0.0,"grain":0.04,"scanlines":0.0,"halftone_scale":0.0},"edge_filter":{"mode":"ink_outline","thickness":0.026,"color":"#090d16","strength":0.95},"physics_elasticity":{"stiffness":0.55,"damping":0.25,"amplitude":0.065,"frequency":3.2,"wind_sway":0.45}},{"id":"risograph_halftone","name":"Risograph Halftone","category":"npr_stylized","description":"Overprinted soy-ink Risograph duotone poster with screened halftone dot matrix.","palette":["#fbf4e4","#ff4f5e","#1d4ed8","#111827"],"material":{"base_color":"#ff5a67","emissive_color":"#4c1d95","emissive_intensity":0.08,"metalness":0.04,"roughness":0.84,"clearcoat":0.2,"clearcoat_roughness":0.18,"iridescence":0.0,"transmission":0.0,"ior":1.48,"subsurface":0.0,"wireframe":false,"shader_mode":"risograph","rim_color":"#fde047","rim_power":2.2,"fresnel_strength":0.5,"sheen":0.15},"lighting_rig":{"key_color":"#fff7e6","key_intensity":2.5,"fill_color":"#2563eb","fill_intensity":1.25,"rim_color":"#fb7185","rim_intensity":1.7,"ambient_color":"#473c35","ambient_intensity":0.68,"bg_top":"#2b2126","bg_bottom":"#473234","fog_color":"#34262a","fog_density":0.016},"lens_optics":{"fov":42.0,"bloom_strength":0.18,"bloom_threshold":0.68,"chromatic_aberration":0.2,"vignette":0.22,"dof_blur":0.05},"post_grade":{"exposure":1.06,"contrast":1.26,"saturation":1.24,"temperature":0.0,"grain":0.16,"scanlines":0.0,"halftone_scale":5.5},"edge_filter":{"mode":"halftone_dots","thickness":0.02,"color":"#1e1b4b","strength":0.78},"physics_elasticity":{"stiffness":0.65,"damping":0.35,"amplitude":0.032,"frequency":2.4,"wind_sway":0.2}},{"id":"cyanotype_blueprint","name":"Cyanotype Blueprint","category":"npr_stylized","description":"Prussian-blue architectural cyanotype technical draft with crisp white drafting edges.","palette":["#08244a","#124c8c","#7dd3fc","#f0f9ff"],"material":{"base_color":"#16569e","emissive_color":"#0ea5e9","emissive_intensity":0.2,"metalness":0.1,"roughness":0.74,"clearcoat":0.2,"clearcoat_roughness":0.18,"iridescence":0.0,"transmission":0.0,"ior":1.48,"subsurface":0.0,"wireframe":false,"shader_mode":"blueprint","rim_color":"#e0f2fe","rim_power":1.9,"fresnel_strength":0.86,"sheen":0.15},"lighting_rig":{"key_color":"#e0f2fe","key_intensity":2.2,"fill_color":"#0284c7","fill_intensity":1.25,"rim_color":"#f0f9ff","rim_intensity":2.4,"ambient_color":"#0c3261","ambient_intensity":0.75,"bg_top":"#061b3a","bg_bottom":"#0d356b","fog_color":"#09264f","fog_density":0.022},"lens_optics":{"fov":42.0,"bloom_strength":0.28,"bloom_threshold":0.68,"chromatic_aberration":0.02,"vignette":0.3,"dof_blur":0.05},"post_grade":{"exposure":1.08,"contrast":1.24,"saturation":0.92,"temperature":-0.35,"grain":0.08,"scanlines":0.0,"halftone_scale":0.0},"edge_filter":{"mode":"blueprint_grid","thickness":0.02,"color":"#e0f2fe","strength":0.9},"physics_elasticity":{"stiffness":0.95,"damping":0.8,"amplitude":0.008,"frequency":1.5,"wind_sway":0.05}},{"id":"brutalist_concrete","name":"Brutalist Concrete","category":"pbr_luxury","description":"Board-formed raw architectural concrete sculpted by stark monolithic skylighting.","palette":["#27272a","#52525b","#a1a1aa","#e4e4e7"],"material":{"base_color":"#7c8085","emissive_color":"#000000","emissive_intensity":0.0,"metalness":0.05,"roughness":0.94,"clearcoat":0.0,"clearcoat_roughness":0.18,"iridescence":0.0,"transmission":0.0,"ior":1.48,"subsurface":0.0,"wireframe":false,"shader_mode":"pbr","rim_color":"#d4d4d8","rim_power":3.0,"fresnel_strength":0.22,"sheen":0.15},"lighting_rig":{"key_color":"#f4f4f5","key_intensity":2.9,"fill_color":"#71717a","fill_intensity":0.75,"rim_color":"#e4e4e7","rim_intensity":1.25,"ambient_color":"#3f3f46","ambient_intensity":0.5,"bg_top":"#18181b","bg_bottom":"#2e2f34","fog_color":"#232429","fog_density":0.025},"lens_optics":{"fov":42.0,"bloom_strength":0.12,"bloom_threshold":0.68,"chromatic_aberration":0.02,"vignette":0.34,"dof_blur":0.05},"post_grade":{"exposure":1.02,"contrast":1.28,"saturation":0.22,"temperature":0.0,"grain":0.14,"scanlines":0.0,"halftone_scale":0.0},"edge_filter":{"mode":"none","thickness":0.0,"color":"#0f172a","strength":0.0},"physics_elasticity":{"stiffness":0.98,"damping":0.9,"amplitude":0.004,"frequency":1.2,"wind_sway":0.02}},{"id":"liquid_mercury","name":"Liquid Mercury","category":"pbr_luxury","description":"Mirror-smooth zero-roughness molten chrome mercury with fluid elastic ripples.","palette":["#0f172a","#94a3b8","#e2e8f0","#ffffff"],"material":{"base_color":"#e2e8f0","emissive_color":"#334155","emissive_intensity":0.08,"metalness":1.0,"roughness":0.04,"clearcoat":1.0,"clearcoat_roughness":0.02,"iridescence":0.22,"transmission":0.0,"ior":1.48,"subsurface":0.0,"wireframe":false,"shader_mode":"pbr","rim_color":"#f8fafc","rim_power":2.6,"fresnel_strength":0.72,"sheen":0.15},"lighting_rig":{"key_color":"#ffffff","key_intensity":3.2,"fill_color":"#cbd5e1","fill_intensity":1.4,"rim_color":"#93c5fd","rim_intensity":2.2,"ambient_color":"#334155","ambient_intensity":0.72,"bg_top":"#0b101b","bg_bottom":"#1e293b","fog_color":"#131c2e","fog_density":0.018},"lens_optics":{"fov":42.0,"bloom_strength":0.58,"bloom_threshold":0.68,"chromatic_aberration":0.1,"vignette":0.24,"dof_blur":0.05},"post_grade":{"exposure":1.18,"contrast":1.2,"saturation":0.45,"temperature":0.0,"grain":0.04,"scanlines":0.0,"halftone_scale":0.0},"edge_filter":{"mode":"none","thickness":0.0,"color":"#0f172a","strength":0.0},"physics_elasticity":{"stiffness":0.28,"damping":0.18,"amplitude":0.075,"frequency":3.8,"wind_sway":0.38}},{"id":"hologram_scanline","name":"Hologram Scanline","category":"scientific_fx","description":"Translucent volumetric cyan-indigo interference projection with rolling scanlines.","palette":["#020617","#06b6d4","#38bdf8","#818cf8"],"material":{"base_color":"#0ea5e9","emissive_color":"#22d3ee","emissive_intensity":0.85,"metalness":0.25,"roughness":0.2,"clearcoat":0.2,"clearcoat_roughness":0.18,"iridescence":0.0,"transmission":0.48,"ior":1.48,"subsurface":0.0,"wireframe":false,"shader_mode":"hologram","rim_color":"#67e8f9","rim_power":1.6,"fresnel_strength":1.0,"sheen":0.15},"lighting_rig":{"key_color":"#67e8f9","key_intensity":2.2,"fill_color":"#6366f1","fill_intensity":1.4,"rim_color":"#22d3ee","rim_intensity":2.9,"ambient_color":"#082f49","ambient_intensity":0.6,"bg_top":"#020617","bg_bottom":"#082038","fog_color":"#041526","fog_density":0.036},"lens_optics":{"fov":42.0,"bloom_strength":0.85,"bloom_threshold":0.68,"chromatic_aberration":0.28,"vignette":0.36,"dof_blur":0.05},"post_grade":{"exposure":1.16,"contrast":1.18,"saturation":1.26,"temperature":-0.28,"grain":0.04,"scanlines":0.68,"halftone_scale":0.0},"edge_filter":{"mode":"xray_fresnel","thickness":0.016,"color":"#67e8f9","strength":0.82},"physics_elasticity":{"stiffness":0.65,"damping":0.35,"amplitude":0.048,"frequency":4.5,"wind_sway":0.28}},{"id":"golden_hour_film","name":"Golden Hour Film","category":"cinematic_film","description":"Sun-drenched amber 50mm anamorphic backlight with warm honey skin highlights.","palette":["#23140b","#b45309","#f59e0b","#fef3c7"],"material":{"base_color":"#d98a4e","emissive_color":"#78350f","emissive_intensity":0.1,"metalness":0.16,"roughness":0.38,"clearcoat":0.35,"clearcoat_roughness":0.18,"iridescence":0.0,"transmission":0.0,"ior":1.48,"subsurface":0.45,"wireframe":false,"shader_mode":"pbr","rim_color":"#fde68a","rim_power":2.0,"fresnel_strength":0.68,"sheen":0.15},"lighting_rig":{"key_color":"#ffb85c","key_intensity":3.1,"fill_color":"#d97706","fill_intensity":1.05,"rim_color":"#fef08a","rim_intensity":2.6,"ambient_color":"#452512","ambient_intensity":0.58,"bg_top":"#1c1218","bg_bottom":"#592e1a","fog_color":"#3d2116","fog_density":0.024},"lens_optics":{"fov":38.0,"bloom_strength":0.64,"bloom_threshold":0.68,"chromatic_aberration":0.1,"vignette":0.32,"dof_blur":0.05},"post_grade":{"exposure":1.12,"contrast":1.12,"saturation":1.18,"temperature":0.38,"grain":0.08,"scanlines":0.0,"halftone_scale":0.0},"edge_filter":{"mode":"none","thickness":0.0,"color":"#0f172a","strength":0.0},"physics_elasticity":{"stiffness":0.65,"damping":0.35,"amplitude":0.042,"frequency":2.0,"wind_sway":0.46}},{"id":"nocturne_rim","name":"Nocturne Rim","category":"cinematic_film","description":"Low-key cobalt moonlight studio chiaroscuro with razor-thin silver silhouette rim.","palette":["#030712","#1e3a8a","#60a5fa","#e2e8f0"],"material":{"base_color":"#25344f","emissive_color":"#0f172a","emissive_intensity":0.06,"metalness":0.32,"roughness":0.4,"clearcoat":0.45,"clearcoat_roughness":0.18,"iridescence":0.0,"transmission":0.0,"ior":1.48,"subsurface":0.0,"wireframe":false,"shader_mode":"pbr","rim_color":"#bfdbfe","rim_power":2.8,"fresnel_strength":0.88,"sheen":0.15},"lighting_rig":{"key_color":"#93c5fd","key_intensity":1.85,"fill_color":"#1e3a8a","fill_intensity":0.65,"rim_color":"#e0f2fe","rim_intensity":3.0,"ambient_color":"#0b1326","ambient_intensity":0.34,"bg_top":"#02050d","bg_bottom":"#0d1b36","fog_color":"#071124","fog_density":0.032},"lens_optics":{"fov":42.0,"bloom_strength":0.44,"bloom_threshold":0.68,"chromatic_aberration":0.06,"vignette":0.52,"dof_blur":0.05},"post_grade":{"exposure":1.04,"contrast":1.3,"saturation":0.88,"temperature":-0.26,"grain":0.07,"scanlines":0.0,"halftone_scale":0.0},"edge_filter":{"mode":"neon_rim","thickness":0.01,"color":"#93c5fd","strength":0.5},"physics_elasticity":{"stiffness":0.65,"damping":0.35,"amplitude":0.03,"frequency":2.2,"wind_sway":0.3}},{"id":"vaporwave_vhs","name":"Vaporwave VHS","category":"npr_stylized","description":"Nostalgic 1988 pastel pink-cyan CRT tracking tape with chroma bleed & scanlines.","palette":["#1a0b2e","#ff71ce","#01cdfe","#b967ff"],"material":{"base_color":"#ff71ce","emissive_color":"#b967ff","emissive_intensity":0.42,"metalness":0.38,"roughness":0.3,"clearcoat":0.65,"clearcoat_roughness":0.18,"iridescence":0.55,"transmission":0.0,"ior":1.48,"subsurface":0.0,"wireframe":false,"shader_mode":"vhs","rim_color":"#01cdfe","rim_power":2.0,"fresnel_strength":0.82,"sheen":0.15},"lighting_rig":{"key_color":"#ff9ce3","key_intensity":2.4,"fill_color":"#01cdfe","fill_intensity":1.45,"rim_color":"#b967ff","rim_intensity":2.3,"ambient_color":"#2d124d","ambient_intensity":0.62,"bg_top":"#16092b","bg_bottom":"#4a154b","fog_color":"#2a0f3b","fog_density":0.028},"lens_optics":{"fov":42.0,"bloom_strength":0.72,"bloom_threshold":0.68,"chromatic_aberration":0.48,"vignette":0.4,"dof_blur":0.05},"post_grade":{"exposure":1.14,"contrast":1.16,"saturation":1.38,"temperature":0.0,"grain":0.14,"scanlines":0.56,"halftone_scale":0.0},"edge_filter":{"mode":"none","thickness":0.0,"color":"#0f172a","strength":0.0},"physics_elasticity":{"stiffness":0.65,"damping":0.35,"amplitude":0.048,"frequency":2.8,"wind_sway":0.36}},{"id":"clay_sculpture","name":"Clay Sculpture","category":"pbr_luxury","description":"Matte warm terracotta atelier modeling clay showcasing pure sculptural form.","palette":["#2b1d18","#9c5c44","#c98367","#eed2c5"],"material":{"base_color":"#c67d62","emissive_color":"#000000","emissive_intensity":0.0,"metalness":0.02,"roughness":0.88,"clearcoat":0.0,"clearcoat_roughness":0.18,"iridescence":0.0,"transmission":0.0,"ior":1.48,"subsurface":0.18,"wireframe":false,"shader_mode":"pbr","rim_color":"#f5d0c0","rim_power":2.8,"fresnel_strength":0.25,"sheen":0.15},"lighting_rig":{"key_color":"#fff3e6","key_intensity":2.6,"fill_color":"#d6a58e","fill_intensity":0.95,"rim_color":"#ffe4cc","rim_intensity":1.35,"ambient_color":"#3d2c25","ambient_intensity":0.62,"bg_top":"#1d1816","bg_bottom":"#362c27","fog_color":"#28201d","fog_density":0.018},"lens_optics":{"fov":42.0,"bloom_strength":0.14,"bloom_threshold":0.68,"chromatic_aberration":0.02,"vignette":0.26,"dof_blur":0.05},"post_grade":{"exposure":1.04,"contrast":1.08,"saturation":0.86,"temperature":0.2,"grain":0.06,"scanlines":0.0,"halftone_scale":0.0},"edge_filter":{"mode":"none","thickness":0.0,"color":"#0f172a","strength":0.0},"physics_elasticity":{"stiffness":0.96,"damping":0.85,"amplitude":0.005,"frequency":1.4,"wind_sway":0.03}},{"id":"wireframe_xray","name":"Wireframe X-Ray","category":"scientific_fx","description":"Diagnostic translucent Fresnel X-ray skeleton overlaid with crisp topology wireframe.","palette":["#020617","#0f766e","#22d3ee","#ecfeff"],"material":{"base_color":"#0e7490","emissive_color":"#38bdf8","emissive_intensity":0.62,"metalness":0.2,"roughness":0.25,"clearcoat":0.2,"clearcoat_roughness":0.18,"iridescence":0.0,"transmission":0.0,"ior":1.48,"subsurface":0.0,"wireframe":true,"shader_mode":"xray","rim_color":"#ecfeff","rim_power":1.5,"fresnel_strength":1.0,"sheen":0.15},"lighting_rig":{"key_color":"#a5f3fc","key_intensity":2.0,"fill_color":"#0284c7","fill_intensity":1.2,"rim_color":"#ecfeff","rim_intensity":2.6,"ambient_color":"#082f49","ambient_intensity":0.65,"bg_top":"#02050d","bg_bottom":"#071c2c","fog_color":"#04121e","fog_density":0.03},"lens_optics":{"fov":42.0,"bloom_strength":0.66,"bloom_threshold":0.68,"chromatic_aberration":0.14,"vignette":0.34,"dof_blur":0.05},"post_grade":{"exposure":1.15,"contrast":1.24,"saturation":1.1,"temperature":-0.3,"grain":0.04,"scanlines":0.25,"halftone_scale":0.0},"edge_filter":{"mode":"xray_fresnel","thickness":0.015,"color":"#a5f3fc","strength":0.92},"physics_elasticity":{"stiffness":0.65,"damping":0.35,"amplitude":0.026,"frequency":3.4,"wind_sway":0.14}},{"id":"emerald_silk","name":"Emerald Silk","category":"pbr_luxury","description":"Luminous woven jewel-green couture silk with flowing elastic fold sheen.","palette":["#052016","#047857","#10b981","#a7f3d0"],"material":{"base_color":"#0c8c62","emissive_color":"#064e3b","emissive_intensity":0.12,"metalness":0.28,"roughness":0.32,"clearcoat":0.55,"clearcoat_roughness":0.18,"iridescence":0.35,"transmission":0.0,"ior":1.48,"subsurface":0.0,"wireframe":false,"shader_mode":"pbr","rim_color":"#6ee7b7","rim_power":2.2,"fresnel_strength":0.72,"sheen":0.92},"lighting_rig":{"key_color":"#f0fdf4","key_intensity":2.5,"fill_color":"#10b981","fill_intensity":1.1,"rim_color":"#a7f3d0","rim_intensity":2.0,"ambient_color":"#0b3626","ambient_intensity":0.58,"bg_top":"#04140e","bg_bottom":"#0d3022","fog_color":"#082017","fog_density":0.024},"lens_optics":{"fov":42.0,"bloom_strength":0.4,"bloom_threshold":0.68,"chromatic_aberration":0.06,"vignette":0.3,"dof_blur":0.05},"post_grade":{"exposure":1.08,"contrast":1.12,"saturation":1.2,"temperature":0.0,"grain":0.04,"scanlines":0.0,"halftone_scale":0.0},"edge_filter":{"mode":"none","thickness":0.0,"color":"#0f172a","strength":0.0},"physics_elasticity":{"stiffness":0.34,"damping":0.24,"amplitude":0.072,"frequency":2.6,"wind_sway":0.65}},{"id":"obsidian_gold","name":"Obsidian Gold","category":"pbr_luxury","description":"Volcanic mirror-black obsidian carved with brushed 24K molten gold filigree.","palette":["#08080a","#1c1917","#d97706","#fde047"],"material":{"base_color":"#19181b","emissive_color":"#b45309","emissive_intensity":0.22,"metalness":0.92,"roughness":0.14,"clearcoat":1.0,"clearcoat_roughness":0.05,"iridescence":0.0,"transmission":0.0,"ior":1.48,"subsurface":0.0,"wireframe":false,"shader_mode":"pbr","rim_color":"#facc15","rim_power":2.2,"fresnel_strength":0.86,"sheen":0.15},"lighting_rig":{"key_color":"#fef08a","key_intensity":3.0,"fill_color":"#b45309","fill_intensity":1.1,"rim_color":"#f59e0b","rim_intensity":2.8,"ambient_color":"#1c1917","ambient_intensity":0.44,"bg_top":"#050507","bg_bottom":"#1a140b","fog_color":"#100c08","fog_density":0.024},"lens_optics":{"fov":42.0,"bloom_strength":0.6,"bloom_threshold":0.68,"chromatic_aberration":0.08,"vignette":0.4,"dof_blur":0.05},"post_grade":{"exposure":1.14,"contrast":1.26,"saturation":1.16,"temperature":0.18,"grain":0.04,"scanlines":0.0,"halftone_scale":0.0},"edge_filter":{"mode":"none","thickness":0.0,"color":"#0f172a","strength":0.0},"physics_elasticity":{"stiffness":0.94,"damping":0.72,"amplitude":0.014,"frequency":2.8,"wind_sway":0.08}},{"id":"arctic_frosted_glass","name":"Arctic Frosted Glass","category":"pbr_luxury","description":"Refractive glacial ice-glass with micro-frosted clearcoat and polar cyan scatter.","palette":["#0b1b2b","#bae6fd","#e0f2fe","#ffffff"],"material":{"base_color":"#cbeeff","emissive_color":"#38bdf8","emissive_intensity":0.16,"metalness":0.08,"roughness":0.2,"clearcoat":1.0,"clearcoat_roughness":0.18,"iridescence":0.0,"transmission":0.62,"ior":1.33,"subsurface":0.42,"wireframe":false,"shader_mode":"pbr","rim_color":"#ffffff","rim_power":2.0,"fresnel_strength":0.85,"sheen":0.15},"lighting_rig":{"key_color":"#f0f9ff","key_intensity":2.8,"fill_color":"#7dd3fc","fill_intensity":1.35,"rim_color":"#ffffff","rim_intensity":2.4,"ambient_color":"#1e3a5f","ambient_intensity":0.75,"bg_top":"#081829","bg_bottom":"#1e4266","fog_color":"#122d4a","fog_density":0.03},"lens_optics":{"fov":42.0,"bloom_strength":0.52,"bloom_threshold":0.68,"chromatic_aberration":0.16,"vignette":0.22,"dof_blur":0.05},"post_grade":{"exposure":1.14,"contrast":1.1,"saturation":1.08,"temperature":-0.32,"grain":0.04,"scanlines":0.0,"halftone_scale":0.0},"edge_filter":{"mode":"none","thickness":0.0,"color":"#0f172a","strength":0.0},"physics_elasticity":{"stiffness":0.9,"damping":0.7,"amplitude":0.012,"frequency":3.0,"wind_sway":0.16}},{"id":"solar_flare","name":"Solar Flare","category":"neon_emissive","description":"Incandescent coronal plasma orange-white radiance with fierce thermal corona rim.","palette":["#1c0602","#dc2626","#f97316","#fef08a"],"material":{"base_color":"#ea580c","emissive_color":"#f97316","emissive_intensity":0.78,"metalness":0.35,"roughness":0.28,"clearcoat":0.6,"clearcoat_roughness":0.18,"iridescence":0.0,"transmission":0.0,"ior":1.48,"subsurface":0.65,"wireframe":false,"shader_mode":"pbr","rim_color":"#fef08a","rim_power":1.7,"fresnel_strength":0.95,"sheen":0.15},"lighting_rig":{"key_color":"#fef08a","key_intensity":3.4,"fill_color":"#ef4444","fill_intensity":1.6,"rim_color":"#fb923c","rim_intensity":3.0,"ambient_color":"#431407","ambient_intensity":0.55,"bg_top":"#120402","bg_bottom":"#451006","fog_color":"#2a0904","fog_density":0.032},"lens_optics":{"fov":42.0,"bloom_strength":0.92,"bloom_threshold":0.68,"chromatic_aberration":0.2,"vignette":0.36,"dof_blur":0.05},"post_grade":{"exposure":1.22,"contrast":1.24,"saturation":1.34,"temperature":0.45,"grain":0.04,"scanlines":0.0,"halftone_scale":0.0},"edge_filter":{"mode":"neon_rim","thickness":0.015,"color":"#fef08a","strength":0.7},"physics_elasticity":{"stiffness":0.65,"damping":0.35,"amplitude":0.06,"frequency":4.1,"wind_sway":0.48}},{"id":"emerald_rain","name":"Emerald Rain","category":"cinematic_film","description":"Wet midnight neo-Tokyo jade reflection sheen with cool phosphor rain mist.","palette":["#03120e","#065f46","#34d399","#a7f3d0"],"material":{"base_color":"#114b3c","emissive_color":"#10b981","emissive_intensity":0.32,"metalness":0.52,"roughness":0.14,"clearcoat":1.0,"clearcoat_roughness":0.05,"iridescence":0.0,"transmission":0.0,"ior":1.48,"subsurface":0.0,"wireframe":false,"shader_mode":"pbr","rim_color":"#34d399","rim_power":2.2,"fresnel_strength":0.84,"sheen":0.15},"lighting_rig":{"key_color":"#6ee7b7","key_intensity":2.4,"fill_color":"#0f766e","fill_intensity":1.2,"rim_color":"#34d399","rim_intensity":2.5,"ambient_color":"#07261e","ambient_intensity":0.5,"bg_top":"#020b09","bg_bottom":"#092921","fog_color":"#061d17","fog_density":0.042},"lens_optics":{"fov":42.0,"bloom_strength":0.64,"bloom_threshold":0.68,"chromatic_aberration":0.16,"vignette":0.42,"dof_blur":0.05},"post_grade":{"exposure":1.12,"contrast":1.2,"saturation":1.18,"temperature":-0.16,"grain":0.08,"scanlines":0.0,"halftone_scale":0.0},"edge_filter":{"mode":"none","thickness":0.0,"color":"#0f172a","strength":0.0},"physics_elasticity":{"stiffness":0.65,"damping":0.35,"amplitude":0.054,"frequency":3.3,"wind_sway":0.58}},{"id":"studio_softbox","name":"Studio Softbox","category":"cinematic_film","description":"Neutral D65 commercial fashion cyclorama with balanced overhead softbox wraps.","palette":["#1f242d","#64748b","#cbd5e1","#f8fafc"],"material":{"base_color":"#cbd5e1","emissive_color":"#000000","emissive_intensity":0.0,"metalness":0.14,"roughness":0.42,"clearcoat":0.25,"clearcoat_roughness":0.18,"iridescence":0.0,"transmission":0.0,"ior":1.48,"subsurface":0.24,"wireframe":false,"shader_mode":"pbr","rim_color":"#f8fafc","rim_power":3.0,"fresnel_strength":0.32,"sheen":0.15},"lighting_rig":{"key_color":"#ffffff","key_intensity":2.6,"fill_color":"#e2e8f0","fill_intensity":1.45,"rim_color":"#f1f5f9","rim_intensity":1.6,"ambient_color":"#475569","ambient_intensity":0.82,"bg_top":"#1c222d","bg_bottom":"#364152","fog_color":"#27303f","fog_density":0.012},"lens_optics":{"fov":40.0,"bloom_strength":0.22,"bloom_threshold":0.68,"chromatic_aberration":0.01,"vignette":0.18,"dof_blur":0.05},"post_grade":{"exposure":1.06,"contrast":1.04,"saturation":1.0,"temperature":0.0,"grain":0.02,"scanlines":0.0,"halftone_scale":0.0},"edge_filter":{"mode":"none","thickness":0.0,"color":"#0f172a","strength":0.0},"physics_elasticity":{"stiffness":0.65,"damping":0.35,"amplitude":0.024,"frequency":2.2,"wind_sway":0.15}},{"id":"analog_kodak_2383","name":"Analog Kodak 2383","category":"cinematic_film","description":"Classic 35mm print-film teal shadows, warm amber highlights & fine silver halide grain.","palette":["#0c1e26","#23535c","#d98c4a","#f5e3c8"],"material":{"base_color":"#c98e63","emissive_color":"#1d3b42","emissive_intensity":0.06,"metalness":0.12,"roughness":0.46,"clearcoat":0.2,"clearcoat_roughness":0.18,"iridescence":0.0,"transmission":0.0,"ior":1.48,"subsurface":0.38,"wireframe":false,"shader_mode":"pbr","rim_color":"#f5d0a9","rim_power":2.4,"fresnel_strength":0.48,"sheen":0.15},"lighting_rig":{"key_color":"#ffd7a8","key_intensity":2.7,"fill_color":"#2a6875","fill_intensity":1.15,"rim_color":"#fcd39d","rim_intensity":1.9,"ambient_color":"#163038","ambient_intensity":0.58,"bg_top":"#0a1a21","bg_bottom":"#213c44","fog_color":"#132a32","fog_density":0.024},"lens_optics":{"fov":36.0,"bloom_strength":0.38,"bloom_threshold":0.68,"chromatic_aberration":0.09,"vignette":0.36,"dof_blur":0.05},"post_grade":{"exposure":1.06,"contrast":1.22,"saturation":1.1,"temperature":0.14,"grain":0.13,"scanlines":0.0,"halftone_scale":0.0},"edge_filter":{"mode":"none","thickness":0.0,"color":"#0f172a","strength":0.0},"physics_elasticity":{"stiffness":0.65,"damping":0.35,"amplitude":0.036,"frequency":2.1,"wind_sway":0.28}}]};
+
+const AXES = VISUAL_BUNDLE.axes;
+const SURFACE_AXES = VISUAL_BUNDLE.surface_axes;
+const PRESETS = VISUAL_BUNDLE.presets;
+const MID_CATALOG = VISUAL_BUNDLE.mid_layer_catalog;
+const PRESET_BY_ID = Object.fromEntries(PRESETS.map(p => [p.id, p]));
+
+const AXIS_LABELS = {
+  hair: 'Hair',
+  face: 'Face',
+  body: 'Body',
+  clothing: 'Clothing',
+  accessories: 'Accessories',
+  background: 'Background',
+  lighting_rig: 'Lighting Rig',
+  lens_optics: 'Lens Optics',
+  post_grade: 'Post Grade',
+  edge_filter: 'Edge Filter',
+  physics_elasticity: 'Physics Elastic',
+};
+
+// Deterministic Mulberry32 PRNG
+function makeRng(seed) {
+  let a = (seed >>> 0) || 1;
+  return () => {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function defaultLayerStack() {
+  return [
+    { id: 'layer_background', name: 'L0: Studio Cyclorama & Sky', kind: 'background', enabled: true, opacity: 1.0, blend_mode: 'normal', params: {}, sublayers: [] },
+    { id: 'layer_body', name: 'L1: Sculpted Body & Form', kind: 'body', enabled: true, opacity: 1.0, blend_mode: 'normal', params: {}, sublayers: [] },
+    { id: 'layer_face', name: 'L2: Facial Sculpt & Subskin', kind: 'face', enabled: true, opacity: 1.0, blend_mode: 'normal', params: {}, sublayers: [] },
+    { id: 'layer_clothing', name: 'L3: Wardrobe & Fabric Drape', kind: 'clothing', enabled: true, opacity: 1.0, blend_mode: 'normal', params: {}, sublayers: [] },
+    { id: 'layer_hair', name: 'L4: Hair Strands & Motion', kind: 'hair', enabled: true, opacity: 1.0, blend_mode: 'normal', params: {}, sublayers: [] },
+    { id: 'layer_accessories', name: 'L5: Jewelry, Halo & Accents', kind: 'accessories', enabled: true, opacity: 1.0, blend_mode: 'normal', params: {}, sublayers: [] },
+  ];
+}
+
+function makePresetRecipe(presetId) {
+  const p = PRESET_BY_ID[presetId] || PRESETS[0];
+  const axes = {};
+  for (const ax of AXES) axes[ax] = p.id;
+  return {
+    schema_version: '1.0.0',
+    recipe_id: `preset_${p.id}`,
+    name: p.name,
+    seed: 0,
+    axes,
+    param_overrides: {},
+    layer_stack: defaultLayerStack(),
+    lineage: { op: 'preset', preset_id: p.id },
+  };
+}
+
+function cloneRecipe(r) {
+  return JSON.parse(JSON.stringify(r));
+}
+
+// ============================================================================
+// THREE.JS WEBGL2 STUDIO + FULLSCREEN POST-PROCESSING PIPELINE
+// ============================================================================
+const canvas = document.getElementById('glCanvas');
+const stageWrap = document.getElementById('stageWrap');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 140);
+camera.position.set(0.1, 1.95, 5.15);
+
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.target.set(0, 1.48, 0);
+controls.minDistance = 2.0;
+controls.maxDistance = 11.0;
+controls.maxPolarAngle = Math.PI * 0.56;
+
+// Offscreen WebGL2 RenderTarget + Fullscreen Post-FX Shader
+let rtWidth = 960, rtHeight = 600;
+let renderTarget = new THREE.WebGLRenderTarget(rtWidth, rtHeight, {
+  minFilter: THREE.LinearFilter,
+  magFilter: THREE.LinearFilter,
+  format: THREE.RGBAFormat,
+});
+
+const postScene = new THREE.Scene();
+const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const postUniforms = {
+  tDiffuse: { value: renderTarget.texture },
+  uResolution: { value: new THREE.Vector2(rtWidth, rtHeight) },
+  uTime: { value: 0 },
+  uBloom: { value: 0.5 },
+  uBloomThresh: { value: 0.65 },
+  uChroma: { value: 0.15 },
+  uVignette: { value: 0.30 },
+  uExposure: { value: 1.10 },
+  uContrast: { value: 1.10 },
+  uSaturation: { value: 1.12 },
+  uTemperature: { value: 0.0 },
+  uGrain: { value: 0.05 },
+  uScanlines: { value: 0.0 },
+  uHalftone: { value: 0.0 },
+};
+
+const postMat = new THREE.ShaderMaterial({
+  uniforms: postUniforms,
+  depthTest: false,
+  depthWrite: false,
+  vertexShader: `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = vec4(position.xy, 0.0, 1.0);
+    }
+  `,
+  fragmentShader: `
+    uniform sampler2D tDiffuse;
+    uniform vec2 uResolution;
+    uniform float uTime, uBloom, uBloomThresh, uChroma, uVignette;
+    uniform float uExposure, uContrast, uSaturation, uTemperature;
+    uniform float uGrain, uScanlines, uHalftone;
+    varying vec2 vUv;
+
+    float hash(vec2 p) {
+      return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+    }
+
+    vec3 sampleBloom(vec2 uv, vec2 px) {
+      vec3 acc = vec3(0.0);
+      float wsum = 0.0;
+      for (int x = -2; x <= 2; x++) {
+        for (int y = -2; y <= 2; y++) {
+          vec2 off = vec2(float(x), float(y)) * px * 3.2;
+          vec3 s = texture2D(tDiffuse, clamp(uv + off, 0.001, 0.999)).rgb;
+          float lum = dot(s, vec3(0.2126, 0.7152, 0.0722));
+          float hi = max(0.0, lum - uBloomThresh);
+          float w = exp(-float(x * x + y * y) * 0.28);
+          acc += s * (hi / max(0.05, lum)) * w;
+          wsum += w;
+        }
+      }
+      return acc / max(0.001, wsum);
+    }
+
+    void main() {
+      vec2 centered = vUv - 0.5;
+      float r2 = dot(centered, centered);
+      vec2 px = 1.0 / max(uResolution, vec2(1.0));
+
+      // Radial Chromatic Aberration
+      vec2 ca = centered * uChroma * 0.018 * (0.4 + r2 * 2.5);
+      float r = texture2D(tDiffuse, clamp(vUv + ca, 0.001, 0.999)).r;
+      float g = texture2D(tDiffuse, vUv).g;
+      float b = texture2D(tDiffuse, clamp(vUv - ca, 0.001, 0.999)).b;
+      vec3 col = vec3(r, g, b);
+
+      // Selective Bloom
+      if (uBloom > 0.01) {
+        col += sampleBloom(vUv, px) * uBloom * 1.45;
+      }
+
+      // Color Temperature & Exposure
+      col *= uExposure;
+      col.r *= (1.0 + uTemperature * 0.22);
+      col.b *= (1.0 - uTemperature * 0.22);
+
+      // Contrast & Saturation
+      col = (col - 0.5) * uContrast + 0.5;
+      float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
+      col = mix(vec3(luma), col, uSaturation);
+
+      // Risograph Halftone Screen
+      if (uHalftone > 0.5) {
+        vec2 cell = fract(vUv * uResolution / uHalftone) - 0.5;
+        float dotMask = smoothstep(0.48, 0.14, length(cell) - (1.0 - clamp(luma, 0.0, 1.0)) * 0.28);
+        col = mix(col * 0.72, col * 1.14, dotMask);
+      }
+
+      // CRT / Hologram Scanlines
+      if (uScanlines > 0.01) {
+        float scan = 0.5 + 0.5 * sin(vUv.y * uResolution.y * 1.1 + uTime * 10.0);
+        col *= mix(1.0, 0.74 + 0.26 * scan, uScanlines);
+      }
+
+      // 35mm Film Grain
+      if (uGrain > 0.005) {
+        float gn = (hash(vUv * uResolution + fract(uTime) * 113.0) - 0.5) * uGrain * 1.3;
+        col += vec3(gn);
+      }
+
+      // Cinematic Vignette
+      float vig = clamp(1.0 - r2 * uVignette * 2.1, 0.25, 1.0);
+      col *= vig;
+
+      gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+    }
+  `,
+});
+postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat));
+
+// ============================================================================
+// STUDIO LIGHTING RIG + GRADIENT SKY DOME
+// ============================================================================
+const keyLight = new THREE.DirectionalLight(0xffffff, 2.5);
+keyLight.position.set(3.4, 5.2, 4.2);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(1024, 1024);
+keyLight.shadow.camera.near = 1;
+keyLight.shadow.camera.far = 20;
+keyLight.shadow.camera.left = -4;
+keyLight.shadow.camera.right = 4;
+keyLight.shadow.camera.top = 5;
+keyLight.shadow.camera.bottom = -2;
+
+const fillLight = new THREE.DirectionalLight(0x93c5fd, 1.2);
+fillLight.position.set(-4.2, 2.6, 2.4);
+
+const rimLight = new THREE.SpotLight(0x38bdf8, 3.0, 18, Math.PI * 0.42, 0.65, 1.0);
+rimLight.position.set(0.2, 3.8, -4.2);
+
+const sssBackLight = new THREE.PointLight(0xff7755, 0.0, 8);
+sssBackLight.position.set(0, 2.0, -1.6);
+
+const ambientLight = new THREE.HemisphereLight(0x64748b, 0x111827, 0.7);
+scene.add(keyLight, fillLight, rimLight, sssBackLight, ambientLight);
+
+const skyUniforms = {
+  uTop: { value: new THREE.Color('#050816') },
+  uBot: { value: new THREE.Color('#1a0b2e') },
+};
+const skyDome = new THREE.Mesh(
+  new THREE.SphereGeometry(48, 32, 20),
+  new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    uniforms: skyUniforms,
+    vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `varying vec3 vD; uniform vec3 uTop, uBot;
+      void main(){
+        float t = clamp(vD.y * 0.5 + 0.5, 0.0, 1.0);
+        gl_FragColor = vec4(mix(uBot, uTop, pow(t, 0.85)), 1.0);
+      }`,
+  })
+);
+scene.add(skyDome);
+
+// ============================================================================
+// SCULPTED PROCEDURAL MULTI-PART 3D FIGURE + STUDIO BACKDROP (6 CLASSES)
+// ============================================================================
+const figureRoot = new THREE.Group();
+scene.add(figureRoot);
+
+const classGroups = {
+  background: new THREE.Group(),
+  body: new THREE.Group(),
+  face: new THREE.Group(),
+  clothing: new THREE.Group(),
+  hair: new THREE.Group(),
+  accessories: new THREE.Group(),
+};
+scene.add(classGroups.background);
+figureRoot.add(classGroups.body, classGroups.face, classGroups.clothing, classGroups.hair, classGroups.accessories);
+
+const classMeshes = { background: [], body: [], face: [], clothing: [], hair: [], accessories: [] };
+const outlineMeshes = [];
+const elasticTargets = []; // { mesh, basePos, ampScale, phase }
+
+function registerMesh(cls, mesh, { outline = true, elastic = 0 } = {}) {
+  mesh.castShadow = cls !== 'background';
+  mesh.receiveShadow = true;
+  classGroups[cls].add(mesh);
+  classMeshes[cls].push(mesh);
+
+  if (outline && cls !== 'background') {
+    const outMat = new THREE.MeshBasicMaterial({ color: 0x090d16, side: THREE.BackSide });
+    const outMesh = new THREE.Mesh(mesh.geometry, outMat);
+    outMesh.scale.setScalar(1.03);
+    outMesh.visible = false;
+    mesh.add(outMesh);
+    outlineMeshes.push(outMesh);
+  }
+  if (elastic > 0) {
+    const posAttr = mesh.geometry.attributes.position;
+    elasticTargets.push({
+      mesh,
+      basePos: new Float32Array(posAttr.array),
+      ampScale: elastic,
+      phase: elasticTargets.length * 0.9,
+    });
+  }
+  return mesh;
+}
+
+const initMat = new THREE.MeshStandardMaterial({ color: 0x8899aa, roughness: 0.4, metalness: 0.2 });
+
+// --- 1. BACKGROUND: Studio Cyclorama Cove, Floor Plinth, Architectural Light Arches & Floating Motes ---
+{
+  const floor = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 0.16, 64), initMat.clone());
+  floor.position.y = -0.08;
+  registerMesh('background', floor, { outline: false });
+
+  // Sculpted studio turntable pedestal
+  const ped1 = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.32, 0.18, 48), initMat.clone());
+  ped1.position.y = 0.09;
+  registerMesh('background', ped1, { outline: false });
+  const pedRing = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.03, 14, 64), initMat.clone());
+  pedRing.rotation.x = Math.PI / 2;
+  pedRing.position.y = 0.18;
+  registerMesh('background', pedRing, { outline: false });
+
+  // Architectural concentric light arches framing the figure
+  for (let i = 0; i < 3; i++) {
+    const arch = new THREE.Mesh(
+      new THREE.TorusGeometry(2.65 + i * 0.72, 0.045, 16, 64, Math.PI * 1.15),
+      initMat.clone()
+    );
+    arch.position.set(0, 1.35, -1.65 - i * 0.85);
+    arch.rotation.z = -0.075 * Math.PI;
+    registerMesh('background', arch, { outline: false });
+  }
+  // Curved backdrop wall panels
+  const cyc = new THREE.Mesh(
+    new THREE.CylinderGeometry(9.5, 9.5, 7.5, 48, 1, true, Math.PI * 0.65, Math.PI * 0.7),
+    initMat.clone()
+  );
+  cyc.material.side = THREE.BackSide;
+  cyc.position.set(0, 3.6, 0.6);
+  registerMesh('background', cyc, { outline: false });
+}
+
+// --- 2. BODY: Sculpted Couture Figure (Lathed Torso, Neck, Shoulders, Arms, Legs) ---
+{
+  // Graceful upper/lower torso silhouette via LatheGeometry
+  const torsoPts = [
+    new THREE.Vector2(0.16, 0.18),
+    new THREE.Vector2(0.24, 0.45),
+    new THREE.Vector2(0.32, 0.88),
+    new THREE.Vector2(0.23, 1.24),
+    new THREE.Vector2(0.30, 1.56),
+    new THREE.Vector2(0.34, 1.78),
+    new THREE.Vector2(0.21, 1.94),
+    new THREE.Vector2(0.115, 2.02),
+    new THREE.Vector2(0.105, 2.22),
+  ];
+  const torso = new THREE.Mesh(new THREE.LatheGeometry(torsoPts, 36), initMat.clone());
+  torso.scale.set(1.12, 1.0, 0.76);
+  registerMesh('body', torso);
+
+  // Sculpted Collarbone & Shoulder Deltoids
+  const shoulderBar = new THREE.Mesh(new THREE.CapsuleGeometry(0.125, 0.64, 12, 20), initMat.clone());
+  shoulderBar.rotation.z = Math.PI / 2;
+  shoulderBar.position.set(0, 1.84, 0.0);
+  registerMesh('body', shoulderBar);
+
+  // Sculpted Arms in poised editorial stance
+  for (const s of [-1, 1]) {
+    const upperArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.088, 0.46, 10, 18), initMat.clone());
+    upperArm.position.set(s * 0.46, 1.54, s > 0 ? 0.04 : -0.02);
+    upperArm.rotation.z = s * 0.24;
+    upperArm.rotation.x = s > 0 ? -0.18 : 0.12;
+    registerMesh('body', upperArm);
+
+    const forearm = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.42, 10, 18), initMat.clone());
+    forearm.position.set(s * 0.56, 1.12, s > 0 ? 0.18 : 0.08);
+    forearm.rotation.z = s * -0.14;
+    forearm.rotation.x = -0.32;
+    registerMesh('body', forearm);
+
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 14), initMat.clone());
+    hand.scale.set(0.75, 1.15, 0.55);
+    hand.position.set(s * 0.52, 0.86, s > 0 ? 0.27 : 0.16);
+    registerMesh('body', hand);
+  }
+}
+
+// --- 3. FACE: Sculpted Head, Nose Bridge, Cheekbones, Lips, Eyes ---
+{
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.245, 32, 26), initMat.clone());
+  head.scale.set(0.86, 1.12, 0.94);
+  head.position.set(0, 2.38, 0.02);
+  registerMesh('face', head);
+
+  const jaw = new THREE.Mesh(new THREE.SphereGeometry(0.155, 22, 18), initMat.clone());
+  jaw.scale.set(0.88, 0.85, 0.88);
+  jaw.position.set(0, 2.21, 0.055);
+  registerMesh('face', jaw);
+
+  const nose = new THREE.Mesh(new THREE.ConeGeometry(0.038, 0.12, 12), initMat.clone());
+  nose.position.set(0, 2.36, 0.245);
+  nose.rotation.x = 0.28;
+  registerMesh('face', nose, { outline: false });
+
+  const lips = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.015, 10, 20, Math.PI), initMat.clone());
+  lips.position.set(0, 2.26, 0.222);
+  lips.rotation.x = Math.PI * 0.96;
+  registerMesh('face', lips, { outline: false });
+
+  for (const s of [-1, 1]) {
+    const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.018, 0.075, 6, 10), initMat.clone());
+    brow.rotation.z = Math.PI / 2 - s * 0.15;
+    brow.position.set(s * 0.078, 2.445, 0.215);
+    registerMesh('face', brow, { outline: false });
+
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.026, 14, 12), initMat.clone());
+    eye.position.set(s * 0.076, 2.40, 0.212);
+    registerMesh('face', eye, { outline: false });
+
+    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.048, 12, 10), initMat.clone());
+    ear.scale.set(0.45, 1.15, 0.72);
+    ear.position.set(s * 0.21, 2.37, 0.0);
+    registerMesh('face', ear, { outline: false });
+  }
+}
+
+// --- 4. CLOTHING: High-Fashion Sculpted Collar Bodice + Flowing Elastic Draped Skirt/Cape ---
+{
+  // Sculpted asymmetric couture bodice jacket
+  const bodicePts = [
+    new THREE.Vector2(0.28, 1.18),
+    new THREE.Vector2(0.26, 1.38),
+    new THREE.Vector2(0.35, 1.66),
+    new THREE.Vector2(0.38, 1.84),
+    new THREE.Vector2(0.24, 1.96),
+  ];
+  const bodice = new THREE.Mesh(new THREE.LatheGeometry(bodicePts, 36), initMat.clone());
+  bodice.scale.set(1.16, 1.0, 0.83);
+  registerMesh('clothing', bodice, { elastic: 0.25 });
+
+  // Sculptural High Collar
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.19, 0.20, 28, 1, true, Math.PI * 0.2, Math.PI * 1.6), initMat.clone());
+  collar.material.side = THREE.DoubleSide;
+  collar.position.set(0, 2.02, -0.02);
+  registerMesh('clothing', collar, { elastic: 0.20 });
+
+  // Flowing pleated couture skirt / cape (high subdivision for silky elastic wave ripples!)
+  const skirtGeo = new THREE.CylinderGeometry(0.26, 0.78, 1.02, 40, 14, true);
+  // Sculpt graceful vertical pleats into base cylinder
+  const sp = skirtGeo.attributes.position;
+  for (let i = 0; i < sp.count; i++) {
+    const x = sp.getX(i), y = sp.getY(i), z = sp.getZ(i);
+    const ang = Math.atan2(z, x);
+    const t = (0.51 - y) / 1.02; // 0 at waist, 1 at hem
+    const pleat = 1.0 + Math.sin(ang * 10.0) * 0.08 * t;
+    sp.setXYZ(i, x * pleat * 1.05, y, z * pleat * 0.88);
+  }
+  skirtGeo.computeVertexNormals();
+  const skirt = new THREE.Mesh(skirtGeo, initMat.clone());
+  skirt.material.side = THREE.DoubleSide;
+  skirt.position.set(0, 0.69, 0);
+  registerMesh('clothing', skirt, { elastic: 1.0 });
+
+  // Dramatic flowing rear shoulder cape ribbon
+  const capeGeo = new THREE.PlaneGeometry(0.95, 1.52, 14, 18);
+  const cp = capeGeo.attributes.position;
+  for (let i = 0; i < cp.count; i++) {
+    const x = cp.getX(i), y = cp.getY(i);
+    const drop = (0.76 - y) / 1.52;
+    const curveZ = -0.22 - drop * 0.42 - Math.cos(x * 2.2) * 0.10;
+    cp.setXYZ(i, x * (0.72 + drop * 0.48), y, curveZ);
+  }
+  capeGeo.computeVertexNormals();
+  const cape = new THREE.Mesh(capeGeo, initMat.clone());
+  cape.material.side = THREE.DoubleSide;
+  cape.position.set(0, 1.18, -0.06);
+  registerMesh('clothing', cape, { elastic: 1.35 });
+}
+
+// --- 5. HAIR: Sculpted Crown Volume + Flowing Multi-Strand Curved Locks (Elastic Sway) ---
+{
+  const crown = new THREE.Mesh(new THREE.SphereGeometry(0.265, 28, 22, 0, Math.PI * 2, 0, Math.PI * 0.62), initMat.clone());
+  crown.scale.set(0.92, 1.12, 1.02);
+  crown.position.set(0, 2.43, -0.01);
+  registerMesh('hair', crown, { elastic: 0.15 });
+
+  // 14 Flowing sculpted hair locks framing temples & cascading over back and shoulders (leaving face cleanly revealed)
+  for (let i = 0; i < 14; i++) {
+    const frac = i / 13;
+    const ang = -Math.PI * 0.62 + frac * Math.PI * 1.24;
+    const side = Math.sin(ang);
+    const back = -Math.cos(ang);
+    const len = 0.62 + 0.36 * Math.max(0, -back);
+    const pts = [
+      new THREE.Vector3(side * 0.17, 2.61, back * 0.16),
+      new THREE.Vector3(side * 0.29, 2.38, back * 0.25 - 0.02),
+      new THREE.Vector3(side * (0.32 + 0.05 * Math.sin(i * 1.7)), 2.36 - len * 0.55, back * 0.31 - 0.08),
+      new THREE.Vector3(side * (0.36 + 0.07 * Math.cos(i * 2.1)), 2.36 - len, back * 0.36 - 0.14),
+    ];
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const lock = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.048, 8, false), initMat.clone());
+    registerMesh('hair', lock, { elastic: 0.95 });
+  }
+  // Two graceful side-swept bangs framing the forehead
+  for (const s of [-1, 1]) {
+    const bangCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(s * 0.05, 2.60, 0.16),
+      new THREE.Vector3(s * 0.18, 2.52, 0.20),
+      new THREE.Vector3(s * 0.26, 2.34, 0.12),
+    ]);
+    const bang = new THREE.Mesh(new THREE.TubeGeometry(bangCurve, 12, 0.036, 8, false), initMat.clone());
+    registerMesh('hair', bang, { elastic: 0.45 });
+  }
+}
+
+// --- 6. ACCESSORIES: Metallic Choker Chain, Geometric Pendant, Halo Ring, Cuffs & Orbiting Prisms ---
+const floatingPrisms = [];
+{
+  // Sculpted Collar Chain & Pendant
+  const choker = new THREE.Mesh(new THREE.TorusGeometry(0.155, 0.022, 12, 36), initMat.clone());
+  choker.rotation.x = Math.PI * 0.44;
+  choker.position.set(0, 2.02, 0.02);
+  registerMesh('accessories', choker);
+
+  const pendant = new THREE.Mesh(new THREE.OctahedronGeometry(0.085, 0), initMat.clone());
+  pendant.scale.set(0.85, 1.35, 0.5);
+  pendant.position.set(0, 1.84, 0.24);
+  registerMesh('accessories', pendant);
+
+  // Iconic Luminous Halo Crown floating behind the head
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(0.54, 0.026, 14, 64), initMat.clone());
+  halo.position.set(0, 2.48, -0.22);
+  registerMesh('accessories', halo);
+
+  // Sculptural Earrings & Forearm Cuffs
+  for (const s of [-1, 1]) {
+    const earDrop = new THREE.Mesh(new THREE.OctahedronGeometry(0.036, 0), initMat.clone());
+    earDrop.position.set(s * 0.225, 2.26, 0.02);
+    registerMesh('accessories', earDrop);
+
+    const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.086, 0.022, 10, 24), initMat.clone());
+    cuff.rotation.x = Math.PI / 2;
+    cuff.position.set(s * 0.55, 1.00, s > 0 ? 0.22 : 0.12);
+    registerMesh('accessories', cuff);
+  }
+
+  // 6 Floating Geometric Accents orbiting the figure
+  for (let i = 0; i < 6; i++) {
+    const p = new THREE.Mesh(new THREE.OctahedronGeometry(0.095, 0), initMat.clone());
+    registerMesh('accessories', p);
+    floatingPrisms.push({ mesh: p, angle: (i / 6) * Math.PI * 2, radius: 1.28 + (i % 2) * 0.24, y: 1.0 + (i % 3) * 0.65 });
+  }
+}
+
+// Floating Ambient Studio Motes
+const moteCount = 180;
+const moteGeo = new THREE.BufferGeometry();
+const motePos = new Float32Array(moteCount * 3);
+const mrng = makeRng(2026);
+for (let i = 0; i < moteCount; i++) {
+  const rad = 1.6 + mrng() * 5.2;
+  const ang = mrng() * Math.PI * 2;
+  motePos[i * 3] = Math.cos(ang) * rad;
+  motePos[i * 3 + 1] = 0.2 + mrng() * 4.2;
+  motePos[i * 3 + 2] = Math.sin(ang) * rad;
+}
+moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
+const moteMat = new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.045, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending, depthWrite: false });
+const motes = new THREE.Points(moteGeo, moteMat);
+scene.add(motes);
+
+// ============================================================================
+// PER-CLASS SHADER & MATERIAL FACTORY (PBR + CEL + THERMAL + HOLO + RISO + BLUEPRINT + XRAY)
+// ============================================================================
+const sharedShaderTime = { value: 0 };
+const activeShaderMats = [];
+
+function buildClassMaterial(preset, clsName, sssBoost, opacityScale) {
+  const m = preset.material;
+  const mode = m.shader_mode || 'pbr';
+  const baseCol = new THREE.Color(m.base_color);
+  // Subtle organic tonal offset per anatomical class when same preset is applied globally
+  if (clsName === 'face') baseCol.offsetHSL(0.0, -0.05, 0.09);
+  if (clsName === 'hair') baseCol.offsetHSL(0.02, 0.10, -0.05);
+  if (clsName === 'accessories') baseCol.offsetHSL(0.05, 0.12, 0.14);
+  if (clsName === 'background') baseCol.multiplyScalar(0.55);
+
+  if (mode === 'pbr' || mode === 'vhs') {
+    const isTrans = (m.transmission > 0.25) || (opacityScale < 0.99);
+    const mat = new THREE.MeshPhysicalMaterial({
+      color: baseCol,
+      emissive: new THREE.Color(m.emissive_color),
+      emissiveIntensity: m.emissive_intensity + ((clsName === 'face' || clsName === 'body') ? (m.subsurface * 0.18 + sssBoost * 0.28) : 0),
+      metalness: clsName === 'accessories' ? Math.max(0.65, m.metalness) : m.metalness,
+      roughness: m.roughness,
+      clearcoat: m.clearcoat,
+      clearcoatRoughness: m.clearcoat_roughness,
+      iridescence: m.iridescence,
+      sheen: m.sheen,
+      sheenColor: new THREE.Color(m.rim_color),
+      wireframe: !!m.wireframe,
+      transparent: isTrans,
+      opacity: isTrans ? Math.max(0.22, (1.0 - m.transmission * 0.52) * opacityScale) : 1.0,
+      side: (clsName === 'clothing' || clsName === 'background') ? THREE.DoubleSide : THREE.FrontSide,
+    });
+    return mat;
+  }
+
+  // Custom Stylized GLSL ShaderMaterial for cel / thermal / hologram / risograph / blueprint / xray
+  const modeMap = { cel: 1, thermal: 2, hologram: 3, risograph: 4, blueprint: 5, xray: 6 };
+  const modeInt = modeMap[mode] || 1;
+  const isTransparent = mode === 'hologram' || mode === 'xray' || opacityScale < 0.99;
+
+  const smat = new THREE.ShaderMaterial({
+    transparent: isTransparent,
+    wireframe: !!m.wireframe,
+    side: (clsName === 'clothing' || clsName === 'background' || isTransparent) ? THREE.DoubleSide : THREE.FrontSide,
+    uniforms: {
+      uBase: { value: baseCol },
+      uEmissive: { value: new THREE.Color(m.emissive_color) },
+      uRim: { value: new THREE.Color(m.rim_color) },
+      uLightDir: { value: new THREE.Vector3(0.5, 0.8, 0.6).normalize() },
+      uTime: sharedShaderTime,
+      uMode: { value: modeInt },
+      uOpacity: { value: opacityScale },
+      uFresnel: { value: m.fresnel_strength },
+    },
+    vertexShader: `
+      varying vec3 vNormalW;
+      varying vec3 vWorldPos;
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorldPos = wp.xyz;
+        vNormalW = normalize(mat3(modelMatrix) * normal);
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uBase, uEmissive, uRim, uLightDir;
+      uniform float uTime, uOpacity, uFresnel;
+      uniform int uMode;
+      varying vec3 vNormalW, vWorldPos;
+      varying vec2 vUv;
+
+      vec3 turboMap(float t) {
+        t = clamp(t, 0.0, 1.0);
+        vec3 c0 = vec3(0.11, 0.05, 0.38);
+        vec3 c1 = vec3(0.56, 0.06, 0.64);
+        vec3 c2 = vec3(0.92, 0.34, 0.26);
+        vec3 c3 = vec3(0.98, 0.95, 0.22);
+        if (t < 0.33) return mix(c0, c1, t / 0.33);
+        if (t < 0.66) return mix(c1, c2, (t - 0.33) / 0.33);
+        return mix(c2, c3, (t - 0.66) / 0.34);
+      }
+
+      void main() {
+        vec3 N = normalize(vNormalW);
+        vec3 V = normalize(cameraPosition - vWorldPos);
+        float ndl = dot(N, uLightDir) * 0.5 + 0.5;
+        float fres = pow(1.0 - max(0.0, abs(dot(N, V))), 2.2);
+        vec3 col = uBase;
+        float alpha = uOpacity;
+
+        if (uMode == 1) {
+          // Cel-Shaded Anime Ink (3 quantized bands + sharp specular + rim)
+          float band = ndl > 0.72 ? 1.08 : (ndl > 0.42 ? 0.74 : 0.40);
+          vec3 H = normalize(uLightDir + V);
+          float spec = step(0.92, max(0.0, dot(N, H))) * 0.45;
+          col = uBase * band + vec3(spec) + uRim * smoothstep(0.58, 0.82, fres) * 0.55;
+        } else if (uMode == 2) {
+          // Thermal Forensic FLIR false color
+          float heat = clamp(ndl * 0.55 + (vWorldPos.y / 3.0) * 0.35 + 0.1 * sin(vWorldPos.y * 5.0 - uTime * 2.5) + fres * 0.22, 0.0, 1.0);
+          col = turboMap(heat);
+        } else if (uMode == 3) {
+          // Hologram Scanline
+          float scan = 0.65 + 0.35 * sin(vWorldPos.y * 42.0 - uTime * 11.0);
+          col = mix(uBase, uRim, fres * 0.85) * (0.75 + 0.65 * scan) + uEmissive * 0.45;
+          alpha = clamp((0.36 + fres * 0.64) * scan * uOpacity, 0.15, 0.96);
+        } else if (uMode == 4) {
+          // Risograph Halftone Duotone
+          vec2 screenDot = fract(gl_FragCoord.xy / 5.5) - 0.5;
+          float d = length(screenDot);
+          float ink = step(d, (1.0 - ndl) * 0.56);
+          col = mix(uBase * 1.18, mix(uEmissive, vec3(0.08, 0.10, 0.24), 0.5), ink * 0.72) + uRim * fres * 0.35;
+        } else if (uMode == 5) {
+          // Cyanotype Blueprint + 3D World Drafting Grid
+          vec3 g = abs(fract(vWorldPos * 3.5) - 0.5);
+          float gridLine = 1.0 - smoothstep(0.02, 0.055, min(min(g.x, g.y), g.z));
+          col = mix(vec3(0.04, 0.16, 0.36), vec3(0.14, 0.46, 0.80), ndl);
+          col = mix(col, vec3(0.92, 0.98, 1.0), clamp(gridLine * 0.45 + smoothstep(0.45, 0.82, fres) * 0.85, 0.0, 1.0));
+        } else {
+          // Wireframe X-Ray Fresnel Skeleton
+          col = mix(uBase * 0.5, uRim, fres) + uEmissive * (0.4 + 0.5 * fres);
+          alpha = clamp((0.28 + fres * 0.72) * uOpacity, 0.18, 0.98);
+        }
+
+        gl_FragColor = vec4(col, alpha);
+      }
+    `,
+  });
+  activeShaderMats.push(smat);
+  return smat;
+}
+
+// ============================================================================
+// APPLICATION STATE & RECIPE APPLICATION
+// ============================================================================
+let currentRecipe = makePresetRecipe('cyber_neon');
+let mutationGallery = [];
+let autoSpin = true;
+let liveElasticAmp = 0.04;
+let liveElasticFreq = 3.0;
+let liveWindSway = 0.25;
+let midLayerCounter = 1;
+
+function applyRecipe(recipe, syncUI = true) {
+  currentRecipe = cloneRecipe(recipe);
+
+  // Aggregate Layer-Between-Layer mid-layer boosts & per-class visibility/opacity
+  const classVis = { background: true, body: true, face: true, clothing: true, hair: true, accessories: true };
+  const classOp = { background: 1, body: 1, face: 1, clothing: 1, hair: 1, accessories: 1 };
+  let midBloom = 0, midChroma = 0, midOutline = 0, midOutlineCol = '#090d16';
+  let midSSS = 0, midGrain = 0, midElastic = 0, midFog = 0, midFogCol = null;
+
+  for (const layer of currentRecipe.layer_stack) {
+    if (layer.kind in classVis) {
+      classVis[layer.kind] = !!layer.enabled;
+      classOp[layer.kind] = layer.opacity;
+      continue;
+    }
+    if (!layer.enabled) continue;
+    const op = layer.opacity;
+    if (layer.kind === 'bloom') midBloom += op * (layer.params.intensity || 0.85);
+    if (layer.kind === 'chromatic_aberration') midChroma += op * 0.45;
+    if (layer.kind === 'cel_outline') {
+      midOutline = Math.max(midOutline, op * (layer.params.thickness || 0.026));
+      if (layer.params.color) midOutlineCol = layer.params.color;
+    }
+    if (layer.kind === 'subsurface_scatter') midSSS += op * (layer.params.strength || 0.55);
+    if (layer.kind === 'film_grain') midGrain += op * (layer.params.amount || 0.14);
+    if (layer.kind === 'elastic_jiggle') midElastic += op * (layer.params.amplitude || 0.08);
+    if (layer.kind === 'depth_fog') {
+      midFog += op * (layer.params.density || 0.045);
+      if (layer.params.color) midFogCol = layer.params.color;
+    }
+  }
+
+  // 1) Update Per-Class Materials & Visibility
+  activeShaderMats.length = 0;
+  for (const cls of SURFACE_AXES) {
+    const preset = PRESET_BY_ID[currentRecipe.axes[cls]] || PRESETS[0];
+    classGroups[cls].visible = classVis[cls];
+    const mat = buildClassMaterial(preset, cls, midSSS, classOp[cls]);
+    for (const mesh of classMeshes[cls]) {
+      if (mesh.material && mesh.material.dispose) mesh.material.dispose();
+      mesh.material = mat;
+    }
+  }
+
+  // 2) Update Lighting Rig & Sky & Fog
+  const lightPreset = PRESET_BY_ID[currentRecipe.axes.lighting_rig] || PRESETS[0];
+  const bgPreset = PRESET_BY_ID[currentRecipe.axes.background] || lightPreset;
+  const lr = lightPreset.lighting_rig;
+  keyLight.color.set(lr.key_color);
+  keyLight.intensity = lr.key_intensity;
+  fillLight.color.set(lr.fill_color);
+  fillLight.intensity = lr.fill_intensity;
+  rimLight.color.set(lr.rim_color);
+  rimLight.intensity = lr.rim_intensity * 1.4;
+  ambientLight.color.set(lr.ambient_color);
+  ambientLight.groundColor.set(bgPreset.lighting_rig.bg_bottom);
+  ambientLight.intensity = lr.ambient_intensity;
+  sssBackLight.intensity = midSSS * 3.8 + (PRESET_BY_ID[currentRecipe.axes.face].material.subsurface * 1.6);
+
+  skyUniforms.uTop.value.set(bgPreset.lighting_rig.bg_top);
+  skyUniforms.uBot.value.set(bgPreset.lighting_rig.bg_bottom);
+  const fogDensity = lr.fog_density + midFog;
+  const fogCol = midFogCol || bgPreset.lighting_rig.fog_color;
+  scene.fog = new THREE.FogExp2(fogCol, fogDensity);
+  moteMat.color.set(lr.rim_color);
+
+  // 3) Update Lens Optics + Post Grade + Mid-Layer Post FX
+  const optics = PRESET_BY_ID[currentRecipe.axes.lens_optics].lens_optics;
+  const grade = PRESET_BY_ID[currentRecipe.axes.post_grade].post_grade;
+  const ovOpt = (currentRecipe.param_overrides && currentRecipe.param_overrides.lens_optics) || {};
+  camera.fov = optics.fov || 42;
+  camera.updateProjectionMatrix();
+
+  postUniforms.uBloom.value = Math.min(1.6, (ovOpt.bloom_strength ?? optics.bloom_strength) + midBloom);
+  postUniforms.uBloomThresh.value = optics.bloom_threshold;
+  postUniforms.uChroma.value = Math.min(1.2, optics.chromatic_aberration + midChroma);
+  postUniforms.uVignette.value = optics.vignette;
+  postUniforms.uExposure.value = grade.exposure;
+  postUniforms.uContrast.value = grade.contrast;
+  postUniforms.uSaturation.value = grade.saturation;
+  postUniforms.uTemperature.value = grade.temperature;
+  postUniforms.uGrain.value = Math.min(0.45, grade.grain + midGrain);
+  postUniforms.uScanlines.value = grade.scanlines;
+  postUniforms.uHalftone.value = grade.halftone_scale;
+
+  // 4) Update Edge Filter + Cel Outline Hulls
+  const ef = PRESET_BY_ID[currentRecipe.axes.edge_filter].edge_filter;
+  const outlineThick = Math.max(midOutline, ef.mode !== 'none' ? ef.thickness * ef.strength : 0);
+  const outlineHex = midOutline > 0 ? midOutlineCol : ef.color;
+  for (const om of outlineMeshes) {
+    om.visible = outlineThick > 0.004;
+    if (om.visible) {
+      om.scale.setScalar(1.0 + outlineThick * 1.45);
+      om.material.color.set(outlineHex);
+    }
+  }
+
+  // 5) Update Physics Elasticity
+  const phys = PRESET_BY_ID[currentRecipe.axes.physics_elasticity].physics_elasticity;
+  const ovPhys = (currentRecipe.param_overrides && currentRecipe.param_overrides.physics_elasticity) || {};
+  liveElasticAmp = (ovPhys.amplitude ?? phys.amplitude) + midElastic;
+  liveElasticFreq = phys.frequency;
+  liveWindSway = phys.wind_sway;
+
+  // 6) Update HUD & Controls
+  document.getElementById('recipeTitle').textContent = currentRecipe.name;
+  document.getElementById('recipeMeta').textContent =
+    `ID: ${currentRecipe.recipe_id} • ${currentRecipe.layer_stack.length} Layers • Seed ${currentRecipe.seed}`;
+  const mainMode = PRESET_BY_ID[currentRecipe.axes.clothing].material.shader_mode.toUpperCase();
+  document.getElementById('badgeShader').textContent = `Shader: ${mainMode}`;
+  document.getElementById('badgeOptics').textContent = `Bloom: ${postUniforms.uBloom.value.toFixed(2)}`;
+  document.getElementById('badgeElastic').textContent = `Elasticity: ${liveElasticAmp.toFixed(3)}`;
+
+  if (syncUI) {
+    for (const ax of AXES) {
+      const sel = document.getElementById(`axis_${ax}`);
+      if (sel) sel.value = currentRecipe.axes[ax];
+    }
+    const uniformPreset = AXES.every(ax => currentRecipe.axes[ax] === currentRecipe.axes[AXES[0]])
+      ? currentRecipe.axes[AXES[0]] : null;
+    document.querySelectorAll('.preset-chip').forEach(el => {
+      el.classList.toggle('active', el.dataset.preset === uniformPreset);
+    });
+    renderLayerStackUI();
+  }
+}
+
+// ============================================================================
+// COMBINATORIAL ENGINE IN BROWSER (MUTATE 12x, CROSSBREED A x B, LAYER-BETWEEN-LAYER)
+// ============================================================================
+function crossbreedRecipes(recA, recB, ratio = 0.5, seed = 7) {
+  const r = Math.max(0, Math.min(1, Number(ratio)));
+  const rng = makeRng(seed);
+  const nFromB = Math.round(r * AXES.length);
+  const shuffled = [...AXES];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  const bSet = new Set(shuffled.slice(0, nFromB));
+  const axes = {};
+  for (const ax of AXES) axes[ax] = bSet.has(ax) ? recB.axes[ax] : recA.axes[ax];
+
+  const primaryStack = cloneRecipe(r > 0.5 ? recB : recA).layer_stack;
+  const secondaryStack = (r > 0.5 ? recA : recB).layer_stack;
+  const existing = new Set(primaryStack.map(l => l.id));
+  for (const l of secondaryStack) {
+    if (l.kind in MID_CATALOG && !existing.has(l.id)) {
+      const idx = primaryStack.findIndex(x => x.id === 'layer_hair');
+      const copy = JSON.parse(JSON.stringify(l));
+      copy.opacity = Math.max(0.15, +(copy.opacity * 0.7).toFixed(2));
+      primaryStack.splice(idx >= 0 ? idx : primaryStack.length, 0, copy);
+      existing.add(copy.id);
+    }
+  }
+  return {
+    schema_version: '1.0.0',
+    recipe_id: `xbreed_${seed}_${Math.round(r * 100)}`,
+    name: `${recA.name.split('•')[0].trim()} × ${recB.name.split('•')[0].trim()} (${Math.round(r * 100)}%)`,
+    seed,
+    axes,
+    param_overrides: {},
+    layer_stack: primaryStack,
+    lineage: { op: 'crossbreed', parent_a: recA.recipe_id, parent_b: recB.recipe_id, ratio: r, seed },
+  };
+}
+
+function mutateRecipe(base, strength = 0.35, seed = 9) {
+  const s = Math.max(0, Math.min(1, Number(strength)));
+  const rng = makeRng(seed);
+  const out = cloneRecipe(base);
+  const k = Math.max(1, Math.round(s * AXES.length));
+  const shuffled = [...AXES];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  const picked = shuffled.slice(0, k);
+  for (const ax of picked) {
+    const pool = PRESETS.filter(p => p.id !== out.axes[ax]);
+    out.axes[ax] = pool[Math.floor(rng() * pool.length)].id;
+  }
+  if (s >= 0.45) {
+    const kinds = Object.keys(MID_CATALOG);
+    const kind = kinds[Math.floor(rng() * kinds.length)];
+    const id = `mid_${kind}_m${seed}`;
+    if (!out.layer_stack.some(l => l.id === id)) {
+      const spec = MID_CATALOG[kind];
+      const idx = out.layer_stack.findIndex(l => l.id === 'layer_hair');
+      out.layer_stack.splice(idx >= 0 ? idx : out.layer_stack.length, 0, {
+        id, name: spec.name, kind, enabled: true, opacity: spec.default_opacity,
+        blend_mode: spec.blend_mode, params: JSON.parse(JSON.stringify(spec.params)), sublayers: [],
+      });
+    }
+  }
+  const lead = PRESET_BY_ID[out.axes.clothing].name.split(' ')[0];
+  const rim = PRESET_BY_ID[out.axes.lighting_rig].name.split(' ')[0];
+  out.recipe_id = `mut_${seed}`;
+  out.name = `Mut #${seed % 100} • ${lead} × ${rim}`;
+  out.seed = seed;
+  out.lineage = { op: 'mutate', parent: base.recipe_id, strength: s, seed, mutated_axes: picked };
+  return out;
+}
+
+function insertMidLayer(kind, afterId, beforeId) {
+  const spec = MID_CATALOG[kind];
+  if (!spec) throw new Error(`Unknown mid-layer kind: ${kind}`);
+  const stack = currentRecipe.layer_stack;
+  const idxAfter = stack.findIndex(l => l.id === afterId);
+  const idxBefore = stack.findIndex(l => l.id === beforeId);
+  if (idxAfter < 0 || idxBefore < 0 || idxAfter >= idxBefore) {
+    // Fallback cleanly to inserting right after idxAfter (or before last) if user picks inverted bounds
+    const pos = idxAfter >= 0 ? Math.min(idxAfter + 1, stack.length) : stack.length;
+    const node = {
+      id: `mid_${kind}_${midLayerCounter++}`,
+      name: spec.name,
+      kind,
+      enabled: true,
+      opacity: spec.default_opacity,
+      blend_mode: spec.blend_mode,
+      params: JSON.parse(JSON.stringify(spec.params)),
+      sublayers: [],
+    };
+    stack.splice(pos, 0, node);
+    applyRecipe(currentRecipe, true);
+    return node;
+  }
+  const node = {
+    id: `mid_${kind}_${midLayerCounter++}`,
+    name: spec.name,
+    kind,
+    enabled: true,
+    opacity: spec.default_opacity,
+    blend_mode: spec.blend_mode,
+    params: JSON.parse(JSON.stringify(spec.params)),
+    sublayers: [],
+  };
+  stack.splice(idxAfter + 1, 0, node);
+  applyRecipe(currentRecipe, true);
+  return node;
+}
+
+function removeLayerById(id) {
+  const idx = currentRecipe.layer_stack.findIndex(l => l.id === id);
+  if (idx >= 0) {
+    currentRecipe.layer_stack.splice(idx, 1);
+    applyRecipe(currentRecipe, true);
+    return true;
+  }
+  return false;
+}
+
+function renderOnce() {
+  renderer.setRenderTarget(renderTarget);
+  renderer.render(scene, camera);
+  renderer.setRenderTarget(null);
+  renderer.render(postScene, postCam);
+}
+
+// Snapshot 12 Live WebGL2 Variations (Latin-Hypercube / Mutation Batch)
+function runMutate12(baseSeed = Math.floor(Date.now() % 10000)) {
+  const saved = cloneRecipe(currentRecipe);
+  const savedRot = figureRoot.rotation.y;
+  const grid = document.getElementById('mutGrid');
+  grid.innerHTML = '';
+  mutationGallery = [];
+
+  // Build 12 stratified diverse variations
+  const rng = makeRng(baseSeed);
+  const cols = {};
+  for (const ax of AXES) {
+    const pool = PRESETS.map(p => p.id);
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    cols[ax] = pool.slice(0, 12);
+  }
+  const midKinds = Object.keys(MID_CATALOG);
+
+  for (let i = 0; i < 12; i++) {
+    const axes = {};
+    for (const ax of AXES) axes[ax] = cols[ax][i];
+    const stack = defaultLayerStack();
+    if (i % 2 === 1) {
+      const mk = midKinds[(i + baseSeed) % midKinds.length];
+      const spec = MID_CATALOG[mk];
+      stack.splice(4, 0, {
+        id: `mid_${mk}_g${i}`, name: spec.name, kind: mk, enabled: true,
+        opacity: spec.default_opacity, blend_mode: spec.blend_mode,
+        params: JSON.parse(JSON.stringify(spec.params)), sublayers: [],
+      });
+    }
+    const lead = PRESET_BY_ID[axes.clothing].name.split(' ')[0];
+    const hair = PRESET_BY_ID[axes.hair].name.split(' ')[0];
+    const rec = {
+      schema_version: '1.0.0',
+      recipe_id: `mut12_${baseSeed}_${i + 1}`,
+      name: `#${String(i + 1).padStart(2, '0')} • ${lead} / ${hair}`,
+      seed: baseSeed + i,
+      axes,
+      param_overrides: {},
+      layer_stack: stack,
+      lineage: { op: 'mutate_12x', seed: baseSeed, index: i },
+    };
+
+    // Apply, render live WebGL2 snapshot to compact thumbnail!
+    figureRoot.rotation.y = -0.35 + (i % 4) * 0.22;
+    applyRecipe(rec, false);
+    renderOnce();
+    const thumb = canvas.toDataURL('image/jpeg', 0.72);
+    mutationGallery.push({ recipe: rec, thumb });
+
+    const card = document.createElement('div');
+    card.className = 'mut-card';
+    card.dataset.idx = String(i);
+    card.innerHTML = `
+      <img class="mut-thumb" src="${thumb}" alt="${rec.name}">
+      <div class="mut-body">
+        <div class="mut-name">${rec.name}</div>
+        <div class="mut-sub">${PRESET_BY_ID[axes.lighting_rig].name}</div>
+        <div class="mut-btns">
+          <button data-act="load">Load</button>
+          <button data-act="a">A</button>
+          <button data-act="b">B</button>
+        </div>
+      </div>
+    `;
+    card.addEventListener('click', (ev) => {
+      const act = ev.target.dataset && ev.target.dataset.act;
+      if (act === 'a') {
+        parentARecipe = cloneRecipe(rec);
+        updateParentSelects();
+        return;
+      }
+      if (act === 'b') {
+        parentBRecipe = cloneRecipe(rec);
+        updateParentSelects();
+        return;
+      }
+      document.querySelectorAll('.mut-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      applyRecipe(rec, true);
+    });
+    grid.appendChild(card);
+  }
+
+  figureRoot.rotation.y = savedRot;
+  applyRecipe(saved, true);
+  renderOnce();
+  document.getElementById('mutStatus').textContent = `12 live Latin-Hypercube variations snapshotted (seed ${baseSeed})`;
+  return mutationGallery.length;
+}
+
+// ============================================================================
+// UI INITIALIZATION & EVENT BINDING
+// ============================================================================
+let parentARecipe = makePresetRecipe('cyber_neon');
+let parentBRecipe = makePresetRecipe('obsidian_gold');
+
+function buildUI() {
+  // 24 Master Preset Chips
+  const chipsEl = document.getElementById('presetChips');
+  for (const p of PRESETS) {
+    const btn = document.createElement('button');
+    btn.className = 'preset-chip';
+    btn.dataset.preset = p.id;
+    btn.title = p.description;
+    btn.innerHTML = `<span class="swatch-dots">${p.palette.slice(1, 4).map(c => `<span class="swatch-dot" style="background:${c}"></span>`).join('')}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.name}</span>`;
+    btn.addEventListener('click', () => applyRecipe(makePresetRecipe(p.id), true));
+    chipsEl.appendChild(btn);
+  }
+
+  // 11 Combinatorial Axis Selectors
+  const axEl = document.getElementById('axisControls');
+  for (const ax of AXES) {
+    const row = document.createElement('div');
+    row.className = 'axis-row';
+    const opts = PRESETS.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+    row.innerHTML = `<label for="axis_${ax}">${AXIS_LABELS[ax] || ax}</label><select id="axis_${ax}">${opts}</select>`;
+    axEl.appendChild(row);
+    row.querySelector('select').addEventListener('change', (e) => {
+      currentRecipe.axes[ax] = e.target.value;
+      currentRecipe.recipe_id = `mix_${Date.now() % 100000}`;
+      currentRecipe.name = `Custom Mix • ${PRESET_BY_ID[currentRecipe.axes.clothing].name.split(' ')[0]} × ${PRESET_BY_ID[currentRecipe.axes.hair].name.split(' ')[0]}`;
+      applyRecipe(currentRecipe, true);
+    });
+  }
+
+  updateParentSelects();
+}
+
+function updateParentSelects() {
+  const fillSel = (sel, activeRec, tag) => {
+    sel.innerHTML = `<option value="__custom__">[${tag}] ${activeRec.name}</option>` +
+      PRESETS.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+    sel.value = '__custom__';
+  };
+  fillSel(document.getElementById('selParentA'), parentARecipe, 'A');
+  fillSel(document.getElementById('selParentB'), parentBRecipe, 'B');
+}
+
+function renderLayerStackUI() {
+  const stack = currentRecipe.layer_stack;
+  document.getElementById('layerCountLbl').textContent = `${stack.length} layers`;
+
+  const selAfter = document.getElementById('selAfterLayer');
+  const selBefore = document.getElementById('selBeforeLayer');
+  const prevAfter = selAfter.value;
+  const prevBefore = selBefore.value;
+  const opts = stack.map((l, i) => `<option value="${l.id}">${i}: ${l.name.slice(0, 22)}</option>`).join('');
+  selAfter.innerHTML = opts;
+  selBefore.innerHTML = opts;
+  selAfter.value = stack.some(l => l.id === prevAfter) ? prevAfter : (stack[Math.min(3, stack.length - 1)]?.id || '');
+  selBefore.value = stack.some(l => l.id === prevBefore) ? prevBefore : (stack[Math.min(4, stack.length - 1)]?.id || '');
+
+  const list = document.getElementById('layerList');
+  list.innerHTML = '';
+  stack.forEach((layer, idx) => {
+    const isMid = layer.kind in MID_CATALOG;
+    const el = document.createElement('div');
+    el.className = `layer-item ${isMid ? 'mid' : ''}`;
+    el.innerHTML = `
+      <div class="layer-top">
+        <input type="checkbox" ${layer.enabled ? 'checked' : ''} data-act="toggle">
+        <span class="layer-name" title="${layer.name}">${idx}. ${layer.name}</span>
+        <span class="layer-tag ${isMid ? 'mid' : ''}">${isMid ? 'MID' : 'BASE'}</span>
+      </div>
+      <div class="layer-ctrls">
+        <input type="range" min="0" max="1" step="0.05" value="${layer.opacity}" data-act="op" style="flex:1">
+        <button data-act="up" title="Move Up">↑</button>
+        <button data-act="dn" title="Move Down">↓</button>
+        ${isMid ? '<button data-act="del" title="Remove">✕</button>' : ''}
+      </div>
+    `;
+    el.querySelector('[data-act="toggle"]').addEventListener('change', e => {
+      layer.enabled = e.target.checked;
+      applyRecipe(currentRecipe, false);
+    });
+    el.querySelector('[data-act="op"]').addEventListener('input', e => {
+      layer.opacity = parseFloat(e.target.value);
+      applyRecipe(currentRecipe, false);
+    });
+    el.querySelector('[data-act="up"]').addEventListener('click', () => {
+      if (idx > 0) {
+        [stack[idx - 1], stack[idx]] = [stack[idx], stack[idx - 1]];
+        applyRecipe(currentRecipe, true);
+      }
+    });
+    el.querySelector('[data-act="dn"]').addEventListener('click', () => {
+      if (idx < stack.length - 1) {
+        [stack[idx + 1], stack[idx]] = [stack[idx], stack[idx + 1]];
+        applyRecipe(currentRecipe, true);
+      }
+    });
+    const delBtn = el.querySelector('[data-act="del"]');
+    if (delBtn) delBtn.addEventListener('click', () => removeLayerById(layer.id));
+    list.appendChild(el);
+  });
+}
+
+// Control Listeners
+document.getElementById('selParentA').addEventListener('change', e => {
+  if (e.target.value !== '__custom__') parentARecipe = makePresetRecipe(e.target.value);
+});
+document.getElementById('selParentB').addEventListener('change', e => {
+  if (e.target.value !== '__custom__') parentBRecipe = makePresetRecipe(e.target.value);
+});
+document.getElementById('rngRatio').addEventListener('input', e => {
+  document.getElementById('ratioVal').textContent = `${Math.round(parseFloat(e.target.value) * 100)}%`;
+});
+document.getElementById('btnCrossbreed').addEventListener('click', () => {
+  const ratio = parseFloat(document.getElementById('rngRatio').value);
+  const child = crossbreedRecipes(parentARecipe, parentBRecipe, ratio, Math.floor(Date.now() % 9999));
+  applyRecipe(child, true);
+});
+document.getElementById('btnMutateOne').addEventListener('click', () => {
+  applyRecipe(mutateRecipe(currentRecipe, 0.35, Math.floor(Date.now() % 9999)), true);
+});
+document.getElementById('btnMutate12').addEventListener('click', () => runMutate12());
+document.getElementById('btnRandomize').addEventListener('click', () => {
+  applyRecipe(mutateRecipe(currentRecipe, 1.0, Math.floor(Date.now() % 9999)), true);
+});
+document.getElementById('btnAutoSpin').addEventListener('click', (e) => {
+  autoSpin = !autoSpin;
+  e.target.textContent = `Turntable: ${autoSpin ? 'ON' : 'OFF'}`;
+});
+document.getElementById('btnInsertMid').addEventListener('click', () => {
+  const kind = document.getElementById('selMidKind').value;
+  const afterId = document.getElementById('selAfterLayer').value;
+  const beforeId = document.getElementById('selBeforeLayer').value;
+  insertMidLayer(kind, afterId, beforeId);
+});
+
+// JSON Export / Import Modal
+const modal = document.getElementById('jsonModal');
+const jsonArea = document.getElementById('jsonArea');
+document.getElementById('btnExportJson').addEventListener('click', () => {
+  jsonArea.value = JSON.stringify(currentRecipe, null, 2);
+  modal.classList.add('open');
+});
+document.getElementById('btnImportJson').addEventListener('click', () => {
+  jsonArea.value = JSON.stringify(currentRecipe, null, 2);
+  modal.classList.add('open');
+});
+document.getElementById('btnCloseModal').addEventListener('click', () => modal.classList.remove('open'));
+document.getElementById('btnDownloadJson').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(currentRecipe, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${currentRecipe.recipe_id}.json`;
+  a.click();
+});
+document.getElementById('btnUploadJson').addEventListener('click', () => document.getElementById('jsonFileInput').click());
+document.getElementById('jsonFileInput').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => { jsonArea.value = String(reader.result || ''); };
+  reader.readAsText(file);
+});
+document.getElementById('btnApplyJson').addEventListener('click', () => {
+  try {
+    const parsed = JSON.parse(jsonArea.value);
+    if (!parsed || !parsed.axes) throw new Error('Missing axes object');
+    applyRecipe(parsed, true);
+    modal.classList.remove('open');
+  } catch (err) {
+    alert(`Invalid recipe JSON: ${err.message}`);
+  }
+});
+
+// Resize handler
+function handleResize() {
+  const w = Math.max(320, stageWrap.clientWidth || 900);
+  const h = Math.max(240, stageWrap.clientHeight || 540);
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  const pr = renderer.getPixelRatio();
+  rtWidth = Math.max(2, Math.floor(w * pr));
+  rtHeight = Math.max(2, Math.floor(h * pr));
+  renderTarget.setSize(rtWidth, rtHeight);
+  postUniforms.uResolution.value.set(rtWidth, rtHeight);
+}
+window.addEventListener('resize', handleResize);
+
+// Animation Loop
+let simTime = 0;
+function stepSimulation(dt) {
+  simTime += dt;
+  sharedShaderTime.value = simTime;
+  postUniforms.uTime.value = simTime;
+
+  if (autoSpin) figureRoot.rotation.y += dt * 0.34;
+
+  // Secondary spring-damped hair & cloth vertex elasticity wave
+  for (const et of elasticTargets) {
+    const pos = et.mesh.geometry.attributes.position;
+    const base = et.basePos;
+    const amp = liveElasticAmp * et.ampScale;
+    const freq = liveElasticFreq;
+    for (let i = 0; i < pos.count; i++) {
+      const bx = base[i * 3], by = base[i * 3 + 1], bz = base[i * 3 + 2];
+      const wave = Math.sin(by * 5.2 - simTime * freq + bx * 3.1 + et.phase) * amp;
+      const sway = Math.cos(simTime * (freq * 0.65) + bz * 2.5) * amp * liveWindSway;
+      pos.setXYZ(i, bx + sway, by, bz + wave);
+    }
+    pos.needsUpdate = true;
+  }
+
+  // Orbit floating accessory prisms
+  for (let i = 0; i < floatingPrisms.length; i++) {
+    const fp = floatingPrisms[i];
+    const a = fp.angle + simTime * 0.55;
+    fp.mesh.position.set(
+      Math.cos(a) * fp.radius,
+      fp.y + Math.sin(simTime * 1.8 + i) * 0.14,
+      Math.sin(a) * fp.radius
+    );
+    fp.mesh.rotation.y = simTime * 1.1 + i;
+    fp.mesh.rotation.x = simTime * 0.7;
+  }
+
+  motes.rotation.y = simTime * 0.08;
+  controls.update();
+  renderOnce();
+}
+
+// Boot Studio
+buildUI();
+handleResize();
+applyRecipe(makePresetRecipe('cyber_neon'), true);
+stepSimulation(0.016);
+// Populate initial 12x gallery deterministically
+runMutate12(42);
+
+let lastMs = performance.now();
+function animate(now) {
+  const dt = Math.min(0.05, Math.max(0.005, (now - lastMs) / 1000));
+  lastMs = now;
+  stepSimulation(dt);
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+
+// Public Automation & Verification API
+window.lookPlayground = {
+  ready: true,
+  presetCount: PRESETS.length,
+  axisCount: AXES.length,
+  applyPreset: id => { applyRecipe(makePresetRecipe(id), true); stepSimulation(0.016); },
+  setAxis: (axis, presetId) => {
+    currentRecipe.axes[axis] = presetId;
+    applyRecipe(currentRecipe, true);
+    stepSimulation(0.016);
+  },
+  mutate12: (seed = 42) => runMutate12(seed),
+  crossbreed: (idA, idB, ratio = 0.5, seed = 7) => {
+    const child = crossbreedRecipes(makePresetRecipe(idA), makePresetRecipe(idB), ratio, seed);
+    applyRecipe(child, true);
+    stepSimulation(0.016);
+    return child;
+  },
+  insertMidLayer: (kind, afterId = 'layer_clothing', beforeId = 'layer_hair') => {
+    const node = insertMidLayer(kind, afterId, beforeId);
+    stepSimulation(0.016);
+    return node;
+  },
+  removeLayer: id => removeLayerById(id),
+  exportRecipe: () => cloneRecipe(currentRecipe),
+  importRecipe: obj => { applyRecipe(obj, true); stepSimulation(0.016); },
+  getState: () => ({
+    recipe: cloneRecipe(currentRecipe),
+    galleryCount: mutationGallery.length,
+    galleryThumbsValid: mutationGallery.every(g => g.thumb && g.thumb.startsWith('data:image/')),
+    layerIds: currentRecipe.layer_stack.map(l => l.id),
+  }),
+};
+</script>
+</body>
+</html>

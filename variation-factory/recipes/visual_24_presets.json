@@ -1,0 +1,3423 @@
+{
+  "schema_version": "1.0.0",
+  "preset_count": 24,
+  "axis_count": 11,
+  "combinatorial_space_size": 1521681143169024,
+  "axes": [
+    "hair",
+    "face",
+    "body",
+    "clothing",
+    "accessories",
+    "background",
+    "lighting_rig",
+    "lens_optics",
+    "post_grade",
+    "edge_filter",
+    "physics_elasticity"
+  ],
+  "surface_axes": [
+    "hair",
+    "face",
+    "body",
+    "clothing",
+    "accessories",
+    "background"
+  ],
+  "mid_layer_catalog": {
+    "bloom": {
+      "name": "Selective Specular Bloom",
+      "kind": "bloom",
+      "blend_mode": "add",
+      "default_opacity": 0.65,
+      "params": {
+        "threshold": 0.62,
+        "radius": 1.35,
+        "intensity": 0.85
+      }
+    },
+    "chromatic_aberration": {
+      "name": "Radial Chromatic Aberration",
+      "kind": "chromatic_aberration",
+      "blend_mode": "screen",
+      "default_opacity": 0.55,
+      "params": {
+        "offset_px": 2.4,
+        "radial_falloff": 1.25
+      }
+    },
+    "cel_outline": {
+      "name": "Inverted-Hull Cel Ink Outline",
+      "kind": "cel_outline",
+      "blend_mode": "normal",
+      "default_opacity": 0.9,
+      "params": {
+        "thickness": 0.024,
+        "color": "#0d1018"
+      }
+    },
+    "subsurface_scatter": {
+      "name": "Dermal Subsurface Scatter",
+      "kind": "subsurface_scatter",
+      "blend_mode": "screen",
+      "default_opacity": 0.6,
+      "params": {
+        "scatter_color": "#ff6a4d",
+        "strength": 0.55,
+        "wrap": 0.65
+      }
+    },
+    "film_grain": {
+      "name": "35mm Photochemical Film Grain",
+      "kind": "film_grain",
+      "blend_mode": "overlay",
+      "default_opacity": 0.42,
+      "params": {
+        "amount": 0.14,
+        "size": 1.2,
+        "monochrome": false
+      }
+    },
+    "elastic_jiggle": {
+      "name": "Secondary Spring-Damped Elasticity",
+      "kind": "elastic_jiggle",
+      "blend_mode": "deform",
+      "default_opacity": 0.75,
+      "params": {
+        "amplitude": 0.08,
+        "frequency": 3.4,
+        "damping": 0.28
+      }
+    },
+    "depth_fog": {
+      "name": "Volumetric Atmospheric Depth Fog",
+      "kind": "depth_fog",
+      "blend_mode": "normal",
+      "default_opacity": 0.55,
+      "params": {
+        "density": 0.045,
+        "color": "#1a2540"
+      }
+    }
+  },
+  "presets": [
+    {
+      "id": "cyber_neon",
+      "name": "Cyber Neon",
+      "category": "neon_emissive",
+      "description": "Electric cyan-magenta dual-rim club lighting with lacquered synth-polymer sheen.",
+      "palette": [
+        "#090d1a",
+        "#00f0ff",
+        "#ff1f8f",
+        "#7c3aed"
+      ],
+      "material": {
+        "base_color": "#1d2746",
+        "emissive_color": "#00e5ff",
+        "emissive_intensity": 0.58,
+        "metalness": 0.68,
+        "roughness": 0.22,
+        "clearcoat": 0.95,
+        "clearcoat_roughness": 0.18,
+        "iridescence": 0.45,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.0,
+        "wireframe": false,
+        "shader_mode": "pbr",
+        "rim_color": "#ff2a9d",
+        "rim_power": 2.1,
+        "fresnel_strength": 0.88,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#38f2ff",
+        "key_intensity": 2.7,
+        "fill_color": "#ff2a9d",
+        "fill_intensity": 1.6,
+        "rim_color": "#a855f7",
+        "rim_intensity": 2.8,
+        "ambient_color": "#121836",
+        "ambient_intensity": 0.48,
+        "bg_top": "#050816",
+        "bg_bottom": "#1a0b2e",
+        "fog_color": "#120b29",
+        "fog_density": 0.032
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.82,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.32,
+        "vignette": 0.38,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.18,
+        "contrast": 1.22,
+        "saturation": 1.35,
+        "temperature": 0.0,
+        "grain": 0.04,
+        "scanlines": 0.0,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "neon_rim",
+        "thickness": 0.014,
+        "color": "#00f0ff",
+        "strength": 0.72
+      },
+      "physics_elasticity": {
+        "stiffness": 0.65,
+        "damping": 0.35,
+        "amplitude": 0.055,
+        "frequency": 3.6,
+        "wind_sway": 0.35
+      }
+    },
+    {
+      "id": "bioluminescent_deep",
+      "name": "Bioluminescent Deep",
+      "category": "neon_emissive",
+      "description": "Abyssal teal-aquamarine phosphorescence with translucent organic membrane glow.",
+      "palette": [
+        "#020c14",
+        "#00f5d4",
+        "#0ea5e9",
+        "#6366f1"
+      ],
+      "material": {
+        "base_color": "#0b3847",
+        "emissive_color": "#00f5d4",
+        "emissive_intensity": 0.68,
+        "metalness": 0.18,
+        "roughness": 0.28,
+        "clearcoat": 0.82,
+        "clearcoat_roughness": 0.18,
+        "iridescence": 0.0,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.72,
+        "wireframe": false,
+        "shader_mode": "pbr",
+        "rim_color": "#38f9d7",
+        "rim_power": 2.4,
+        "fresnel_strength": 0.92,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#2dd4bf",
+        "key_intensity": 2.1,
+        "fill_color": "#1d4ed8",
+        "fill_intensity": 1.35,
+        "rim_color": "#5eead4",
+        "rim_intensity": 2.5,
+        "ambient_color": "#062230",
+        "ambient_intensity": 0.52,
+        "bg_top": "#01070d",
+        "bg_bottom": "#062638",
+        "fog_color": "#041926",
+        "fog_density": 0.046
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.88,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.14,
+        "vignette": 0.44,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.14,
+        "contrast": 1.16,
+        "saturation": 1.28,
+        "temperature": -0.22,
+        "grain": 0.04,
+        "scanlines": 0.0,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "neon_rim",
+        "thickness": 0.012,
+        "color": "#2dd4bf",
+        "strength": 0.55
+      },
+      "physics_elasticity": {
+        "stiffness": 0.38,
+        "damping": 0.22,
+        "amplitude": 0.082,
+        "frequency": 1.9,
+        "wind_sway": 0.62
+      }
+    },
+    {
+      "id": "porcelain_subsurface",
+      "name": "Porcelain Subsurface",
+      "category": "pbr_luxury",
+      "description": "Glazed kiln-fired bone porcelain with warm rose dermal subsurface scatter.",
+      "palette": [
+        "#f6efe9",
+        "#e9d5c8",
+        "#e08d79",
+        "#3f3836"
+      ],
+      "material": {
+        "base_color": "#f2e6dc",
+        "emissive_color": "#f59e8b",
+        "emissive_intensity": 0.12,
+        "metalness": 0.04,
+        "roughness": 0.16,
+        "clearcoat": 1.0,
+        "clearcoat_roughness": 0.06,
+        "iridescence": 0.0,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.92,
+        "wireframe": false,
+        "shader_mode": "pbr",
+        "rim_color": "#ffd6c2",
+        "rim_power": 2.8,
+        "fresnel_strength": 0.45,
+        "sheen": 0.4
+      },
+      "lighting_rig": {
+        "key_color": "#fff5eb",
+        "key_intensity": 2.5,
+        "fill_color": "#ffd6cc",
+        "fill_intensity": 1.15,
+        "rim_color": "#ffeedd",
+        "rim_intensity": 1.6,
+        "ambient_color": "#4b3f3d",
+        "ambient_intensity": 0.72,
+        "bg_top": "#1e1a1c",
+        "bg_bottom": "#3a2f32",
+        "fog_color": "#282022",
+        "fog_density": 0.018
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.36,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.04,
+        "vignette": 0.26,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.06,
+        "contrast": 1.04,
+        "saturation": 1.02,
+        "temperature": 0.16,
+        "grain": 0.04,
+        "scanlines": 0.0,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "none",
+        "thickness": 0.0,
+        "color": "#0f172a",
+        "strength": 0.0
+      },
+      "physics_elasticity": {
+        "stiffness": 0.88,
+        "damping": 0.62,
+        "amplitude": 0.015,
+        "frequency": 2.0,
+        "wind_sway": 0.08
+      }
+    },
+    {
+      "id": "velvet_crimson",
+      "name": "Velvet Crimson",
+      "category": "pbr_luxury",
+      "description": "Deep theatrical couture ruby velvet with anisotropic grazing-angle sheen.",
+      "palette": [
+        "#1a050b",
+        "#8b0a24",
+        "#d91c42",
+        "#f5c26b"
+      ],
+      "material": {
+        "base_color": "#8e0e28",
+        "emissive_color": "#3b0510",
+        "emissive_intensity": 0.14,
+        "metalness": 0.08,
+        "roughness": 0.78,
+        "clearcoat": 0.05,
+        "clearcoat_roughness": 0.18,
+        "iridescence": 0.0,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.28,
+        "wireframe": false,
+        "shader_mode": "pbr",
+        "rim_color": "#ff5c7c",
+        "rim_power": 1.8,
+        "fresnel_strength": 0.78,
+        "sheen": 0.98
+      },
+      "lighting_rig": {
+        "key_color": "#ffe2c8",
+        "key_intensity": 2.6,
+        "fill_color": "#a31637",
+        "fill_intensity": 1.05,
+        "rim_color": "#fb7185",
+        "rim_intensity": 2.1,
+        "ambient_color": "#2a0c14",
+        "ambient_intensity": 0.52,
+        "bg_top": "#0f0408",
+        "bg_bottom": "#2b0912",
+        "fog_color": "#1d070d",
+        "fog_density": 0.028
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.38,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.06,
+        "vignette": 0.42,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.08,
+        "contrast": 1.18,
+        "saturation": 1.22,
+        "temperature": 0.14,
+        "grain": 0.05,
+        "scanlines": 0.0,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "none",
+        "thickness": 0.0,
+        "color": "#0f172a",
+        "strength": 0.0
+      },
+      "physics_elasticity": {
+        "stiffness": 0.45,
+        "damping": 0.42,
+        "amplitude": 0.052,
+        "frequency": 2.1,
+        "wind_sway": 0.42
+      }
+    },
+    {
+      "id": "iridescent_chrome",
+      "name": "Iridescent Chrome",
+      "category": "pbr_luxury",
+      "description": "Thin-film titanium oil-slick interference chrome shifting violet to teal.",
+      "palette": [
+        "#0f1221",
+        "#cbd5e1",
+        "#c084fc",
+        "#22d3ee"
+      ],
+      "material": {
+        "base_color": "#d2dce8",
+        "emissive_color": "#4f46e5",
+        "emissive_intensity": 0.14,
+        "metalness": 0.98,
+        "roughness": 0.08,
+        "clearcoat": 1.0,
+        "clearcoat_roughness": 0.04,
+        "iridescence": 1.0,
+        "transmission": 0.0,
+        "ior": 2.1,
+        "subsurface": 0.0,
+        "wireframe": false,
+        "shader_mode": "pbr",
+        "rim_color": "#c084fc",
+        "rim_power": 2.2,
+        "fresnel_strength": 0.85,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#f8fafc",
+        "key_intensity": 3.0,
+        "fill_color": "#c084fc",
+        "fill_intensity": 1.45,
+        "rim_color": "#22d3ee",
+        "rim_intensity": 2.6,
+        "ambient_color": "#29324a",
+        "ambient_intensity": 0.68,
+        "bg_top": "#090c18",
+        "bg_bottom": "#1e1b3a",
+        "fog_color": "#12142b",
+        "fog_density": 0.02
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.62,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.22,
+        "vignette": 0.25,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.16,
+        "contrast": 1.18,
+        "saturation": 1.25,
+        "temperature": 0.0,
+        "grain": 0.04,
+        "scanlines": 0.0,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "none",
+        "thickness": 0.0,
+        "color": "#0f172a",
+        "strength": 0.0
+      },
+      "physics_elasticity": {
+        "stiffness": 0.92,
+        "damping": 0.65,
+        "amplitude": 0.018,
+        "frequency": 4.2,
+        "wind_sway": 0.1
+      }
+    },
+    {
+      "id": "thermal_forensic",
+      "name": "Thermal Forensic",
+      "category": "scientific_fx",
+      "description": "Long-wave FLIR radiometric false-color heatmap with hot-core isotherm bands.",
+      "palette": [
+        "#0b0438",
+        "#6a00a8",
+        "#e16462",
+        "#f0f921"
+      ],
+      "material": {
+        "base_color": "#ff6b2b",
+        "emissive_color": "#facc15",
+        "emissive_intensity": 0.52,
+        "metalness": 0.12,
+        "roughness": 0.48,
+        "clearcoat": 0.2,
+        "clearcoat_roughness": 0.18,
+        "iridescence": 0.0,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.0,
+        "wireframe": false,
+        "shader_mode": "thermal",
+        "rim_color": "#fef08a",
+        "rim_power": 2.0,
+        "fresnel_strength": 0.75,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#fde047",
+        "key_intensity": 2.4,
+        "fill_color": "#7e22ce",
+        "fill_intensity": 1.2,
+        "rim_color": "#fb923c",
+        "rim_intensity": 2.2,
+        "ambient_color": "#1b0744",
+        "ambient_intensity": 0.65,
+        "bg_top": "#06021e",
+        "bg_bottom": "#1e064a",
+        "fog_color": "#0e032b",
+        "fog_density": 0.03
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.68,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.12,
+        "vignette": 0.35,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.12,
+        "contrast": 1.28,
+        "saturation": 1.4,
+        "temperature": 0.0,
+        "grain": 0.06,
+        "scanlines": 0.24,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "neon_rim",
+        "thickness": 0.014,
+        "color": "#fde047",
+        "strength": 0.62
+      },
+      "physics_elasticity": {
+        "stiffness": 0.65,
+        "damping": 0.35,
+        "amplitude": 0.03,
+        "frequency": 3.0,
+        "wind_sway": 0.18
+      }
+    },
+    {
+      "id": "cel_shaded_anime_ink",
+      "name": "Cel-Shaded Anime Ink",
+      "category": "npr_stylized",
+      "description": "3-band quantized studio anime cel shading with crisp calligraphic ink contours.",
+      "palette": [
+        "#f8fafc",
+        "#38bdf8",
+        "#f43f5e",
+        "#0f172a"
+      ],
+      "material": {
+        "base_color": "#56b8ff",
+        "emissive_color": "#1e40af",
+        "emissive_intensity": 0.1,
+        "metalness": 0.05,
+        "roughness": 0.65,
+        "clearcoat": 0.0,
+        "clearcoat_roughness": 0.18,
+        "iridescence": 0.0,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.0,
+        "wireframe": false,
+        "shader_mode": "cel",
+        "rim_color": "#ffffff",
+        "rim_power": 3.5,
+        "fresnel_strength": 0.62,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#ffffff",
+        "key_intensity": 2.8,
+        "fill_color": "#93c5fd",
+        "fill_intensity": 0.9,
+        "rim_color": "#f43f5e",
+        "rim_intensity": 1.8,
+        "ambient_color": "#334155",
+        "ambient_intensity": 0.72,
+        "bg_top": "#1e293b",
+        "bg_bottom": "#3b4d6b",
+        "fog_color": "#25344d",
+        "fog_density": 0.014
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.25,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.04,
+        "vignette": 0.16,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.08,
+        "contrast": 1.22,
+        "saturation": 1.32,
+        "temperature": 0.0,
+        "grain": 0.04,
+        "scanlines": 0.0,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "ink_outline",
+        "thickness": 0.026,
+        "color": "#090d16",
+        "strength": 0.95
+      },
+      "physics_elasticity": {
+        "stiffness": 0.55,
+        "damping": 0.25,
+        "amplitude": 0.065,
+        "frequency": 3.2,
+        "wind_sway": 0.45
+      }
+    },
+    {
+      "id": "risograph_halftone",
+      "name": "Risograph Halftone",
+      "category": "npr_stylized",
+      "description": "Overprinted soy-ink Risograph duotone poster with screened halftone dot matrix.",
+      "palette": [
+        "#fbf4e4",
+        "#ff4f5e",
+        "#1d4ed8",
+        "#111827"
+      ],
+      "material": {
+        "base_color": "#ff5a67",
+        "emissive_color": "#4c1d95",
+        "emissive_intensity": 0.08,
+        "metalness": 0.04,
+        "roughness": 0.84,
+        "clearcoat": 0.2,
+        "clearcoat_roughness": 0.18,
+        "iridescence": 0.0,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.0,
+        "wireframe": false,
+        "shader_mode": "risograph",
+        "rim_color": "#fde047",
+        "rim_power": 2.2,
+        "fresnel_strength": 0.5,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#fff7e6",
+        "key_intensity": 2.5,
+        "fill_color": "#2563eb",
+        "fill_intensity": 1.25,
+        "rim_color": "#fb7185",
+        "rim_intensity": 1.7,
+        "ambient_color": "#473c35",
+        "ambient_intensity": 0.68,
+        "bg_top": "#2b2126",
+        "bg_bottom": "#473234",
+        "fog_color": "#34262a",
+        "fog_density": 0.016
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.18,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.2,
+        "vignette": 0.22,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.06,
+        "contrast": 1.26,
+        "saturation": 1.24,
+        "temperature": 0.0,
+        "grain": 0.16,
+        "scanlines": 0.0,
+        "halftone_scale": 5.5
+      },
+      "edge_filter": {
+        "mode": "halftone_dots",
+        "thickness": 0.02,
+        "color": "#1e1b4b",
+        "strength": 0.78
+      },
+      "physics_elasticity": {
+        "stiffness": 0.65,
+        "damping": 0.35,
+        "amplitude": 0.032,
+        "frequency": 2.4,
+        "wind_sway": 0.2
+      }
+    },
+    {
+      "id": "cyanotype_blueprint",
+      "name": "Cyanotype Blueprint",
+      "category": "npr_stylized",
+      "description": "Prussian-blue architectural cyanotype technical draft with crisp white drafting edges.",
+      "palette": [
+        "#08244a",
+        "#124c8c",
+        "#7dd3fc",
+        "#f0f9ff"
+      ],
+      "material": {
+        "base_color": "#16569e",
+        "emissive_color": "#0ea5e9",
+        "emissive_intensity": 0.2,
+        "metalness": 0.1,
+        "roughness": 0.74,
+        "clearcoat": 0.2,
+        "clearcoat_roughness": 0.18,
+        "iridescence": 0.0,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.0,
+        "wireframe": false,
+        "shader_mode": "blueprint",
+        "rim_color": "#e0f2fe",
+        "rim_power": 1.9,
+        "fresnel_strength": 0.86,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#e0f2fe",
+        "key_intensity": 2.2,
+        "fill_color": "#0284c7",
+        "fill_intensity": 1.25,
+        "rim_color": "#f0f9ff",
+        "rim_intensity": 2.4,
+        "ambient_color": "#0c3261",
+        "ambient_intensity": 0.75,
+        "bg_top": "#061b3a",
+        "bg_bottom": "#0d356b",
+        "fog_color": "#09264f",
+        "fog_density": 0.022
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.28,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.02,
+        "vignette": 0.3,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.08,
+        "contrast": 1.24,
+        "saturation": 0.92,
+        "temperature": -0.35,
+        "grain": 0.08,
+        "scanlines": 0.0,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "blueprint_grid",
+        "thickness": 0.02,
+        "color": "#e0f2fe",
+        "strength": 0.9
+      },
+      "physics_elasticity": {
+        "stiffness": 0.95,
+        "damping": 0.8,
+        "amplitude": 0.008,
+        "frequency": 1.5,
+        "wind_sway": 0.05
+      }
+    },
+    {
+      "id": "brutalist_concrete",
+      "name": "Brutalist Concrete",
+      "category": "pbr_luxury",
+      "description": "Board-formed raw architectural concrete sculpted by stark monolithic skylighting.",
+      "palette": [
+        "#27272a",
+        "#52525b",
+        "#a1a1aa",
+        "#e4e4e7"
+      ],
+      "material": {
+        "base_color": "#7c8085",
+        "emissive_color": "#000000",
+        "emissive_intensity": 0.0,
+        "metalness": 0.05,
+        "roughness": 0.94,
+        "clearcoat": 0.0,
+        "clearcoat_roughness": 0.18,
+        "iridescence": 0.0,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.0,
+        "wireframe": false,
+        "shader_mode": "pbr",
+        "rim_color": "#d4d4d8",
+        "rim_power": 3.0,
+        "fresnel_strength": 0.22,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#f4f4f5",
+        "key_intensity": 2.9,
+        "fill_color": "#71717a",
+        "fill_intensity": 0.75,
+        "rim_color": "#e4e4e7",
+        "rim_intensity": 1.25,
+        "ambient_color": "#3f3f46",
+        "ambient_intensity": 0.5,
+        "bg_top": "#18181b",
+        "bg_bottom": "#2e2f34",
+        "fog_color": "#232429",
+        "fog_density": 0.025
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.12,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.02,
+        "vignette": 0.34,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.02,
+        "contrast": 1.28,
+        "saturation": 0.22,
+        "temperature": 0.0,
+        "grain": 0.14,
+        "scanlines": 0.0,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "none",
+        "thickness": 0.0,
+        "color": "#0f172a",
+        "strength": 0.0
+      },
+      "physics_elasticity": {
+        "stiffness": 0.98,
+        "damping": 0.9,
+        "amplitude": 0.004,
+        "frequency": 1.2,
+        "wind_sway": 0.02
+      }
+    },
+    {
+      "id": "liquid_mercury",
+      "name": "Liquid Mercury",
+      "category": "pbr_luxury",
+      "description": "Mirror-smooth zero-roughness molten chrome mercury with fluid elastic ripples.",
+      "palette": [
+        "#0f172a",
+        "#94a3b8",
+        "#e2e8f0",
+        "#ffffff"
+      ],
+      "material": {
+        "base_color": "#e2e8f0",
+        "emissive_color": "#334155",
+        "emissive_intensity": 0.08,
+        "metalness": 1.0,
+        "roughness": 0.04,
+        "clearcoat": 1.0,
+        "clearcoat_roughness": 0.02,
+        "iridescence": 0.22,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.0,
+        "wireframe": false,
+        "shader_mode": "pbr",
+        "rim_color": "#f8fafc",
+        "rim_power": 2.6,
+        "fresnel_strength": 0.72,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#ffffff",
+        "key_intensity": 3.2,
+        "fill_color": "#cbd5e1",
+        "fill_intensity": 1.4,
+        "rim_color": "#93c5fd",
+        "rim_intensity": 2.2,
+        "ambient_color": "#334155",
+        "ambient_intensity": 0.72,
+        "bg_top": "#0b101b",
+        "bg_bottom": "#1e293b",
+        "fog_color": "#131c2e",
+        "fog_density": 0.018
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.58,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.1,
+        "vignette": 0.24,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.18,
+        "contrast": 1.2,
+        "saturation": 0.45,
+        "temperature": 0.0,
+        "grain": 0.04,
+        "scanlines": 0.0,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "none",
+        "thickness": 0.0,
+        "color": "#0f172a",
+        "strength": 0.0
+      },
+      "physics_elasticity": {
+        "stiffness": 0.28,
+        "damping": 0.18,
+        "amplitude": 0.075,
+        "frequency": 3.8,
+        "wind_sway": 0.38
+      }
+    },
+    {
+      "id": "hologram_scanline",
+      "name": "Hologram Scanline",
+      "category": "scientific_fx",
+      "description": "Translucent volumetric cyan-indigo interference projection with rolling scanlines.",
+      "palette": [
+        "#020617",
+        "#06b6d4",
+        "#38bdf8",
+        "#818cf8"
+      ],
+      "material": {
+        "base_color": "#0ea5e9",
+        "emissive_color": "#22d3ee",
+        "emissive_intensity": 0.85,
+        "metalness": 0.25,
+        "roughness": 0.2,
+        "clearcoat": 0.2,
+        "clearcoat_roughness": 0.18,
+        "iridescence": 0.0,
+        "transmission": 0.48,
+        "ior": 1.48,
+        "subsurface": 0.0,
+        "wireframe": false,
+        "shader_mode": "hologram",
+        "rim_color": "#67e8f9",
+        "rim_power": 1.6,
+        "fresnel_strength": 1.0,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#67e8f9",
+        "key_intensity": 2.2,
+        "fill_color": "#6366f1",
+        "fill_intensity": 1.4,
+        "rim_color": "#22d3ee",
+        "rim_intensity": 2.9,
+        "ambient_color": "#082f49",
+        "ambient_intensity": 0.6,
+        "bg_top": "#020617",
+        "bg_bottom": "#082038",
+        "fog_color": "#041526",
+        "fog_density": 0.036
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.85,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.28,
+        "vignette": 0.36,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.16,
+        "contrast": 1.18,
+        "saturation": 1.26,
+        "temperature": -0.28,
+        "grain": 0.04,
+        "scanlines": 0.68,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "xray_fresnel",
+        "thickness": 0.016,
+        "color": "#67e8f9",
+        "strength": 0.82
+      },
+      "physics_elasticity": {
+        "stiffness": 0.65,
+        "damping": 0.35,
+        "amplitude": 0.048,
+        "frequency": 4.5,
+        "wind_sway": 0.28
+      }
+    },
+    {
+      "id": "golden_hour_film",
+      "name": "Golden Hour Film",
+      "category": "cinematic_film",
+      "description": "Sun-drenched amber 50mm anamorphic backlight with warm honey skin highlights.",
+      "palette": [
+        "#23140b",
+        "#b45309",
+        "#f59e0b",
+        "#fef3c7"
+      ],
+      "material": {
+        "base_color": "#d98a4e",
+        "emissive_color": "#78350f",
+        "emissive_intensity": 0.1,
+        "metalness": 0.16,
+        "roughness": 0.38,
+        "clearcoat": 0.35,
+        "clearcoat_roughness": 0.18,
+        "iridescence": 0.0,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.45,
+        "wireframe": false,
+        "shader_mode": "pbr",
+        "rim_color": "#fde68a",
+        "rim_power": 2.0,
+        "fresnel_strength": 0.68,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#ffb85c",
+        "key_intensity": 3.1,
+        "fill_color": "#d97706",
+        "fill_intensity": 1.05,
+        "rim_color": "#fef08a",
+        "rim_intensity": 2.6,
+        "ambient_color": "#452512",
+        "ambient_intensity": 0.58,
+        "bg_top": "#1c1218",
+        "bg_bottom": "#592e1a",
+        "fog_color": "#3d2116",
+        "fog_density": 0.024
+      },
+      "lens_optics": {
+        "fov": 38.0,
+        "bloom_strength": 0.64,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.1,
+        "vignette": 0.32,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.12,
+        "contrast": 1.12,
+        "saturation": 1.18,
+        "temperature": 0.38,
+        "grain": 0.08,
+        "scanlines": 0.0,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "none",
+        "thickness": 0.0,
+        "color": "#0f172a",
+        "strength": 0.0
+      },
+      "physics_elasticity": {
+        "stiffness": 0.65,
+        "damping": 0.35,
+        "amplitude": 0.042,
+        "frequency": 2.0,
+        "wind_sway": 0.46
+      }
+    },
+    {
+      "id": "nocturne_rim",
+      "name": "Nocturne Rim",
+      "category": "cinematic_film",
+      "description": "Low-key cobalt moonlight studio chiaroscuro with razor-thin silver silhouette rim.",
+      "palette": [
+        "#030712",
+        "#1e3a8a",
+        "#60a5fa",
+        "#e2e8f0"
+      ],
+      "material": {
+        "base_color": "#25344f",
+        "emissive_color": "#0f172a",
+        "emissive_intensity": 0.06,
+        "metalness": 0.32,
+        "roughness": 0.4,
+        "clearcoat": 0.45,
+        "clearcoat_roughness": 0.18,
+        "iridescence": 0.0,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.0,
+        "wireframe": false,
+        "shader_mode": "pbr",
+        "rim_color": "#bfdbfe",
+        "rim_power": 2.8,
+        "fresnel_strength": 0.88,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#93c5fd",
+        "key_intensity": 1.85,
+        "fill_color": "#1e3a8a",
+        "fill_intensity": 0.65,
+        "rim_color": "#e0f2fe",
+        "rim_intensity": 3.0,
+        "ambient_color": "#0b1326",
+        "ambient_intensity": 0.34,
+        "bg_top": "#02050d",
+        "bg_bottom": "#0d1b36",
+        "fog_color": "#071124",
+        "fog_density": 0.032
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.44,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.06,
+        "vignette": 0.52,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.04,
+        "contrast": 1.3,
+        "saturation": 0.88,
+        "temperature": -0.26,
+        "grain": 0.07,
+        "scanlines": 0.0,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "neon_rim",
+        "thickness": 0.01,
+        "color": "#93c5fd",
+        "strength": 0.5
+      },
+      "physics_elasticity": {
+        "stiffness": 0.65,
+        "damping": 0.35,
+        "amplitude": 0.03,
+        "frequency": 2.2,
+        "wind_sway": 0.3
+      }
+    },
+    {
+      "id": "vaporwave_vhs",
+      "name": "Vaporwave VHS",
+      "category": "npr_stylized",
+      "description": "Nostalgic 1988 pastel pink-cyan CRT tracking tape with chroma bleed & scanlines.",
+      "palette": [
+        "#1a0b2e",
+        "#ff71ce",
+        "#01cdfe",
+        "#b967ff"
+      ],
+      "material": {
+        "base_color": "#ff71ce",
+        "emissive_color": "#b967ff",
+        "emissive_intensity": 0.42,
+        "metalness": 0.38,
+        "roughness": 0.3,
+        "clearcoat": 0.65,
+        "clearcoat_roughness": 0.18,
+        "iridescence": 0.55,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.0,
+        "wireframe": false,
+        "shader_mode": "vhs",
+        "rim_color": "#01cdfe",
+        "rim_power": 2.0,
+        "fresnel_strength": 0.82,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#ff9ce3",
+        "key_intensity": 2.4,
+        "fill_color": "#01cdfe",
+        "fill_intensity": 1.45,
+        "rim_color": "#b967ff",
+        "rim_intensity": 2.3,
+        "ambient_color": "#2d124d",
+        "ambient_intensity": 0.62,
+        "bg_top": "#16092b",
+        "bg_bottom": "#4a154b",
+        "fog_color": "#2a0f3b",
+        "fog_density": 0.028
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.72,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.48,
+        "vignette": 0.4,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.14,
+        "contrast": 1.16,
+        "saturation": 1.38,
+        "temperature": 0.0,
+        "grain": 0.14,
+        "scanlines": 0.56,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "none",
+        "thickness": 0.0,
+        "color": "#0f172a",
+        "strength": 0.0
+      },
+      "physics_elasticity": {
+        "stiffness": 0.65,
+        "damping": 0.35,
+        "amplitude": 0.048,
+        "frequency": 2.8,
+        "wind_sway": 0.36
+      }
+    },
+    {
+      "id": "clay_sculpture",
+      "name": "Clay Sculpture",
+      "category": "pbr_luxury",
+      "description": "Matte warm terracotta atelier modeling clay showcasing pure sculptural form.",
+      "palette": [
+        "#2b1d18",
+        "#9c5c44",
+        "#c98367",
+        "#eed2c5"
+      ],
+      "material": {
+        "base_color": "#c67d62",
+        "emissive_color": "#000000",
+        "emissive_intensity": 0.0,
+        "metalness": 0.02,
+        "roughness": 0.88,
+        "clearcoat": 0.0,
+        "clearcoat_roughness": 0.18,
+        "iridescence": 0.0,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.18,
+        "wireframe": false,
+        "shader_mode": "pbr",
+        "rim_color": "#f5d0c0",
+        "rim_power": 2.8,
+        "fresnel_strength": 0.25,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#fff3e6",
+        "key_intensity": 2.6,
+        "fill_color": "#d6a58e",
+        "fill_intensity": 0.95,
+        "rim_color": "#ffe4cc",
+        "rim_intensity": 1.35,
+        "ambient_color": "#3d2c25",
+        "ambient_intensity": 0.62,
+        "bg_top": "#1d1816",
+        "bg_bottom": "#362c27",
+        "fog_color": "#28201d",
+        "fog_density": 0.018
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.14,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.02,
+        "vignette": 0.26,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.04,
+        "contrast": 1.08,
+        "saturation": 0.86,
+        "temperature": 0.2,
+        "grain": 0.06,
+        "scanlines": 0.0,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "none",
+        "thickness": 0.0,
+        "color": "#0f172a",
+        "strength": 0.0
+      },
+      "physics_elasticity": {
+        "stiffness": 0.96,
+        "damping": 0.85,
+        "amplitude": 0.005,
+        "frequency": 1.4,
+        "wind_sway": 0.03
+      }
+    },
+    {
+      "id": "wireframe_xray",
+      "name": "Wireframe X-Ray",
+      "category": "scientific_fx",
+      "description": "Diagnostic translucent Fresnel X-ray skeleton overlaid with crisp topology wireframe.",
+      "palette": [
+        "#020617",
+        "#0f766e",
+        "#22d3ee",
+        "#ecfeff"
+      ],
+      "material": {
+        "base_color": "#0e7490",
+        "emissive_color": "#38bdf8",
+        "emissive_intensity": 0.62,
+        "metalness": 0.2,
+        "roughness": 0.25,
+        "clearcoat": 0.2,
+        "clearcoat_roughness": 0.18,
+        "iridescence": 0.0,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.0,
+        "wireframe": true,
+        "shader_mode": "xray",
+        "rim_color": "#ecfeff",
+        "rim_power": 1.5,
+        "fresnel_strength": 1.0,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#a5f3fc",
+        "key_intensity": 2.0,
+        "fill_color": "#0284c7",
+        "fill_intensity": 1.2,
+        "rim_color": "#ecfeff",
+        "rim_intensity": 2.6,
+        "ambient_color": "#082f49",
+        "ambient_intensity": 0.65,
+        "bg_top": "#02050d",
+        "bg_bottom": "#071c2c",
+        "fog_color": "#04121e",
+        "fog_density": 0.03
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.66,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.14,
+        "vignette": 0.34,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.15,
+        "contrast": 1.24,
+        "saturation": 1.1,
+        "temperature": -0.3,
+        "grain": 0.04,
+        "scanlines": 0.25,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "xray_fresnel",
+        "thickness": 0.015,
+        "color": "#a5f3fc",
+        "strength": 0.92
+      },
+      "physics_elasticity": {
+        "stiffness": 0.65,
+        "damping": 0.35,
+        "amplitude": 0.026,
+        "frequency": 3.4,
+        "wind_sway": 0.14
+      }
+    },
+    {
+      "id": "emerald_silk",
+      "name": "Emerald Silk",
+      "category": "pbr_luxury",
+      "description": "Luminous woven jewel-green couture silk with flowing elastic fold sheen.",
+      "palette": [
+        "#052016",
+        "#047857",
+        "#10b981",
+        "#a7f3d0"
+      ],
+      "material": {
+        "base_color": "#0c8c62",
+        "emissive_color": "#064e3b",
+        "emissive_intensity": 0.12,
+        "metalness": 0.28,
+        "roughness": 0.32,
+        "clearcoat": 0.55,
+        "clearcoat_roughness": 0.18,
+        "iridescence": 0.35,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.0,
+        "wireframe": false,
+        "shader_mode": "pbr",
+        "rim_color": "#6ee7b7",
+        "rim_power": 2.2,
+        "fresnel_strength": 0.72,
+        "sheen": 0.92
+      },
+      "lighting_rig": {
+        "key_color": "#f0fdf4",
+        "key_intensity": 2.5,
+        "fill_color": "#10b981",
+        "fill_intensity": 1.1,
+        "rim_color": "#a7f3d0",
+        "rim_intensity": 2.0,
+        "ambient_color": "#0b3626",
+        "ambient_intensity": 0.58,
+        "bg_top": "#04140e",
+        "bg_bottom": "#0d3022",
+        "fog_color": "#082017",
+        "fog_density": 0.024
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.4,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.06,
+        "vignette": 0.3,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.08,
+        "contrast": 1.12,
+        "saturation": 1.2,
+        "temperature": 0.0,
+        "grain": 0.04,
+        "scanlines": 0.0,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "none",
+        "thickness": 0.0,
+        "color": "#0f172a",
+        "strength": 0.0
+      },
+      "physics_elasticity": {
+        "stiffness": 0.34,
+        "damping": 0.24,
+        "amplitude": 0.072,
+        "frequency": 2.6,
+        "wind_sway": 0.65
+      }
+    },
+    {
+      "id": "obsidian_gold",
+      "name": "Obsidian Gold",
+      "category": "pbr_luxury",
+      "description": "Volcanic mirror-black obsidian carved with brushed 24K molten gold filigree.",
+      "palette": [
+        "#08080a",
+        "#1c1917",
+        "#d97706",
+        "#fde047"
+      ],
+      "material": {
+        "base_color": "#19181b",
+        "emissive_color": "#b45309",
+        "emissive_intensity": 0.22,
+        "metalness": 0.92,
+        "roughness": 0.14,
+        "clearcoat": 1.0,
+        "clearcoat_roughness": 0.05,
+        "iridescence": 0.0,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.0,
+        "wireframe": false,
+        "shader_mode": "pbr",
+        "rim_color": "#facc15",
+        "rim_power": 2.2,
+        "fresnel_strength": 0.86,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#fef08a",
+        "key_intensity": 3.0,
+        "fill_color": "#b45309",
+        "fill_intensity": 1.1,
+        "rim_color": "#f59e0b",
+        "rim_intensity": 2.8,
+        "ambient_color": "#1c1917",
+        "ambient_intensity": 0.44,
+        "bg_top": "#050507",
+        "bg_bottom": "#1a140b",
+        "fog_color": "#100c08",
+        "fog_density": 0.024
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.6,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.08,
+        "vignette": 0.4,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.14,
+        "contrast": 1.26,
+        "saturation": 1.16,
+        "temperature": 0.18,
+        "grain": 0.04,
+        "scanlines": 0.0,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "none",
+        "thickness": 0.0,
+        "color": "#0f172a",
+        "strength": 0.0
+      },
+      "physics_elasticity": {
+        "stiffness": 0.94,
+        "damping": 0.72,
+        "amplitude": 0.014,
+        "frequency": 2.8,
+        "wind_sway": 0.08
+      }
+    },
+    {
+      "id": "arctic_frosted_glass",
+      "name": "Arctic Frosted Glass",
+      "category": "pbr_luxury",
+      "description": "Refractive glacial ice-glass with micro-frosted clearcoat and polar cyan scatter.",
+      "palette": [
+        "#0b1b2b",
+        "#bae6fd",
+        "#e0f2fe",
+        "#ffffff"
+      ],
+      "material": {
+        "base_color": "#cbeeff",
+        "emissive_color": "#38bdf8",
+        "emissive_intensity": 0.16,
+        "metalness": 0.08,
+        "roughness": 0.2,
+        "clearcoat": 1.0,
+        "clearcoat_roughness": 0.18,
+        "iridescence": 0.0,
+        "transmission": 0.62,
+        "ior": 1.33,
+        "subsurface": 0.42,
+        "wireframe": false,
+        "shader_mode": "pbr",
+        "rim_color": "#ffffff",
+        "rim_power": 2.0,
+        "fresnel_strength": 0.85,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#f0f9ff",
+        "key_intensity": 2.8,
+        "fill_color": "#7dd3fc",
+        "fill_intensity": 1.35,
+        "rim_color": "#ffffff",
+        "rim_intensity": 2.4,
+        "ambient_color": "#1e3a5f",
+        "ambient_intensity": 0.75,
+        "bg_top": "#081829",
+        "bg_bottom": "#1e4266",
+        "fog_color": "#122d4a",
+        "fog_density": 0.03
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.52,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.16,
+        "vignette": 0.22,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.14,
+        "contrast": 1.1,
+        "saturation": 1.08,
+        "temperature": -0.32,
+        "grain": 0.04,
+        "scanlines": 0.0,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "none",
+        "thickness": 0.0,
+        "color": "#0f172a",
+        "strength": 0.0
+      },
+      "physics_elasticity": {
+        "stiffness": 0.9,
+        "damping": 0.7,
+        "amplitude": 0.012,
+        "frequency": 3.0,
+        "wind_sway": 0.16
+      }
+    },
+    {
+      "id": "solar_flare",
+      "name": "Solar Flare",
+      "category": "neon_emissive",
+      "description": "Incandescent coronal plasma orange-white radiance with fierce thermal corona rim.",
+      "palette": [
+        "#1c0602",
+        "#dc2626",
+        "#f97316",
+        "#fef08a"
+      ],
+      "material": {
+        "base_color": "#ea580c",
+        "emissive_color": "#f97316",
+        "emissive_intensity": 0.78,
+        "metalness": 0.35,
+        "roughness": 0.28,
+        "clearcoat": 0.6,
+        "clearcoat_roughness": 0.18,
+        "iridescence": 0.0,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.65,
+        "wireframe": false,
+        "shader_mode": "pbr",
+        "rim_color": "#fef08a",
+        "rim_power": 1.7,
+        "fresnel_strength": 0.95,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#fef08a",
+        "key_intensity": 3.4,
+        "fill_color": "#ef4444",
+        "fill_intensity": 1.6,
+        "rim_color": "#fb923c",
+        "rim_intensity": 3.0,
+        "ambient_color": "#431407",
+        "ambient_intensity": 0.55,
+        "bg_top": "#120402",
+        "bg_bottom": "#451006",
+        "fog_color": "#2a0904",
+        "fog_density": 0.032
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.92,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.2,
+        "vignette": 0.36,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.22,
+        "contrast": 1.24,
+        "saturation": 1.34,
+        "temperature": 0.45,
+        "grain": 0.04,
+        "scanlines": 0.0,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "neon_rim",
+        "thickness": 0.015,
+        "color": "#fef08a",
+        "strength": 0.7
+      },
+      "physics_elasticity": {
+        "stiffness": 0.65,
+        "damping": 0.35,
+        "amplitude": 0.06,
+        "frequency": 4.1,
+        "wind_sway": 0.48
+      }
+    },
+    {
+      "id": "emerald_rain",
+      "name": "Emerald Rain",
+      "category": "cinematic_film",
+      "description": "Wet midnight neo-Tokyo jade reflection sheen with cool phosphor rain mist.",
+      "palette": [
+        "#03120e",
+        "#065f46",
+        "#34d399",
+        "#a7f3d0"
+      ],
+      "material": {
+        "base_color": "#114b3c",
+        "emissive_color": "#10b981",
+        "emissive_intensity": 0.32,
+        "metalness": 0.52,
+        "roughness": 0.14,
+        "clearcoat": 1.0,
+        "clearcoat_roughness": 0.05,
+        "iridescence": 0.0,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.0,
+        "wireframe": false,
+        "shader_mode": "pbr",
+        "rim_color": "#34d399",
+        "rim_power": 2.2,
+        "fresnel_strength": 0.84,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#6ee7b7",
+        "key_intensity": 2.4,
+        "fill_color": "#0f766e",
+        "fill_intensity": 1.2,
+        "rim_color": "#34d399",
+        "rim_intensity": 2.5,
+        "ambient_color": "#07261e",
+        "ambient_intensity": 0.5,
+        "bg_top": "#020b09",
+        "bg_bottom": "#092921",
+        "fog_color": "#061d17",
+        "fog_density": 0.042
+      },
+      "lens_optics": {
+        "fov": 42.0,
+        "bloom_strength": 0.64,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.16,
+        "vignette": 0.42,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.12,
+        "contrast": 1.2,
+        "saturation": 1.18,
+        "temperature": -0.16,
+        "grain": 0.08,
+        "scanlines": 0.0,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "none",
+        "thickness": 0.0,
+        "color": "#0f172a",
+        "strength": 0.0
+      },
+      "physics_elasticity": {
+        "stiffness": 0.65,
+        "damping": 0.35,
+        "amplitude": 0.054,
+        "frequency": 3.3,
+        "wind_sway": 0.58
+      }
+    },
+    {
+      "id": "studio_softbox",
+      "name": "Studio Softbox",
+      "category": "cinematic_film",
+      "description": "Neutral D65 commercial fashion cyclorama with balanced overhead softbox wraps.",
+      "palette": [
+        "#1f242d",
+        "#64748b",
+        "#cbd5e1",
+        "#f8fafc"
+      ],
+      "material": {
+        "base_color": "#cbd5e1",
+        "emissive_color": "#000000",
+        "emissive_intensity": 0.0,
+        "metalness": 0.14,
+        "roughness": 0.42,
+        "clearcoat": 0.25,
+        "clearcoat_roughness": 0.18,
+        "iridescence": 0.0,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.24,
+        "wireframe": false,
+        "shader_mode": "pbr",
+        "rim_color": "#f8fafc",
+        "rim_power": 3.0,
+        "fresnel_strength": 0.32,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#ffffff",
+        "key_intensity": 2.6,
+        "fill_color": "#e2e8f0",
+        "fill_intensity": 1.45,
+        "rim_color": "#f1f5f9",
+        "rim_intensity": 1.6,
+        "ambient_color": "#475569",
+        "ambient_intensity": 0.82,
+        "bg_top": "#1c222d",
+        "bg_bottom": "#364152",
+        "fog_color": "#27303f",
+        "fog_density": 0.012
+      },
+      "lens_optics": {
+        "fov": 40.0,
+        "bloom_strength": 0.22,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.01,
+        "vignette": 0.18,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.06,
+        "contrast": 1.04,
+        "saturation": 1.0,
+        "temperature": 0.0,
+        "grain": 0.02,
+        "scanlines": 0.0,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "none",
+        "thickness": 0.0,
+        "color": "#0f172a",
+        "strength": 0.0
+      },
+      "physics_elasticity": {
+        "stiffness": 0.65,
+        "damping": 0.35,
+        "amplitude": 0.024,
+        "frequency": 2.2,
+        "wind_sway": 0.15
+      }
+    },
+    {
+      "id": "analog_kodak_2383",
+      "name": "Analog Kodak 2383",
+      "category": "cinematic_film",
+      "description": "Classic 35mm print-film teal shadows, warm amber highlights & fine silver halide grain.",
+      "palette": [
+        "#0c1e26",
+        "#23535c",
+        "#d98c4a",
+        "#f5e3c8"
+      ],
+      "material": {
+        "base_color": "#c98e63",
+        "emissive_color": "#1d3b42",
+        "emissive_intensity": 0.06,
+        "metalness": 0.12,
+        "roughness": 0.46,
+        "clearcoat": 0.2,
+        "clearcoat_roughness": 0.18,
+        "iridescence": 0.0,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "subsurface": 0.38,
+        "wireframe": false,
+        "shader_mode": "pbr",
+        "rim_color": "#f5d0a9",
+        "rim_power": 2.4,
+        "fresnel_strength": 0.48,
+        "sheen": 0.15
+      },
+      "lighting_rig": {
+        "key_color": "#ffd7a8",
+        "key_intensity": 2.7,
+        "fill_color": "#2a6875",
+        "fill_intensity": 1.15,
+        "rim_color": "#fcd39d",
+        "rim_intensity": 1.9,
+        "ambient_color": "#163038",
+        "ambient_intensity": 0.58,
+        "bg_top": "#0a1a21",
+        "bg_bottom": "#213c44",
+        "fog_color": "#132a32",
+        "fog_density": 0.024
+      },
+      "lens_optics": {
+        "fov": 36.0,
+        "bloom_strength": 0.38,
+        "bloom_threshold": 0.68,
+        "chromatic_aberration": 0.09,
+        "vignette": 0.36,
+        "dof_blur": 0.05
+      },
+      "post_grade": {
+        "exposure": 1.06,
+        "contrast": 1.22,
+        "saturation": 1.1,
+        "temperature": 0.14,
+        "grain": 0.13,
+        "scanlines": 0.0,
+        "halftone_scale": 0.0
+      },
+      "edge_filter": {
+        "mode": "none",
+        "thickness": 0.0,
+        "color": "#0f172a",
+        "strength": 0.0
+      },
+      "physics_elasticity": {
+        "stiffness": 0.65,
+        "damping": 0.35,
+        "amplitude": 0.036,
+        "frequency": 2.1,
+        "wind_sway": 0.28
+      }
+    }
+  ],
+  "sample_lhs_16": [
+    {
+      "schema_version": "1.0.0",
+      "recipe_id": "lhs_42_01",
+      "name": "LHS #01 \u2022 Bioluminescent \u00d7 Analog",
+      "seed": 42378,
+      "axes": {
+        "hair": "cel_shaded_anime_ink",
+        "face": "arctic_frosted_glass",
+        "body": "arctic_frosted_glass",
+        "clothing": "bioluminescent_deep",
+        "accessories": "risograph_halftone",
+        "background": "nocturne_rim",
+        "lighting_rig": "analog_kodak_2383",
+        "lens_optics": "velvet_crimson",
+        "post_grade": "obsidian_gold",
+        "edge_filter": "liquid_mercury",
+        "physics_elasticity": "solar_flare"
+      },
+      "param_overrides": {},
+      "layer_stack": [
+        {
+          "id": "layer_background",
+          "name": "L0: Studio Cyclorama & Sky",
+          "kind": "background",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_body",
+          "name": "L1: Sculpted Body & Form",
+          "kind": "body",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_face",
+          "name": "L2: Facial Sculpt & Subskin",
+          "kind": "face",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_clothing",
+          "name": "L3: Wardrobe & Fabric Drape",
+          "kind": "clothing",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_hair",
+          "name": "L4: Hair Strands & Motion",
+          "kind": "hair",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_accessories",
+          "name": "L5: Jewelry, Halo & Accents",
+          "kind": "accessories",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        }
+      ],
+      "lineage": {
+        "op": "latin_hypercube",
+        "seed": 42,
+        "index": 0,
+        "total": 16
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "recipe_id": "lhs_42_02",
+      "name": "LHS #02 \u2022 Wireframe \u00d7 Nocturne",
+      "seed": 42379,
+      "axes": {
+        "hair": "nocturne_rim",
+        "face": "analog_kodak_2383",
+        "body": "clay_sculpture",
+        "clothing": "wireframe_xray",
+        "accessories": "arctic_frosted_glass",
+        "background": "analog_kodak_2383",
+        "lighting_rig": "nocturne_rim",
+        "lens_optics": "obsidian_gold",
+        "post_grade": "cel_shaded_anime_ink",
+        "edge_filter": "iridescent_chrome",
+        "physics_elasticity": "nocturne_rim"
+      },
+      "param_overrides": {},
+      "layer_stack": [
+        {
+          "id": "layer_background",
+          "name": "L0: Studio Cyclorama & Sky",
+          "kind": "background",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_body",
+          "name": "L1: Sculpted Body & Form",
+          "kind": "body",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_face",
+          "name": "L2: Facial Sculpt & Subskin",
+          "kind": "face",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_clothing",
+          "name": "L3: Wardrobe & Fabric Drape",
+          "kind": "clothing",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "mid_chromatic_aberration_01",
+          "name": "Radial Chromatic Aberration",
+          "kind": "chromatic_aberration",
+          "enabled": true,
+          "opacity": 0.55,
+          "blend_mode": "screen",
+          "params": {
+            "offset_px": 2.4,
+            "radial_falloff": 1.25
+          },
+          "sublayers": []
+        },
+        {
+          "id": "layer_hair",
+          "name": "L4: Hair Strands & Motion",
+          "kind": "hair",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_accessories",
+          "name": "L5: Jewelry, Halo & Accents",
+          "kind": "accessories",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        }
+      ],
+      "lineage": {
+        "op": "latin_hypercube",
+        "seed": 42,
+        "index": 1,
+        "total": 16
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "recipe_id": "lhs_42_03",
+      "name": "LHS #03 \u2022 Emerald \u00d7 Arctic",
+      "seed": 42380,
+      "axes": {
+        "hair": "porcelain_subsurface",
+        "face": "bioluminescent_deep",
+        "body": "iridescent_chrome",
+        "clothing": "emerald_silk",
+        "accessories": "analog_kodak_2383",
+        "background": "cel_shaded_anime_ink",
+        "lighting_rig": "arctic_frosted_glass",
+        "lens_optics": "studio_softbox",
+        "post_grade": "bioluminescent_deep",
+        "edge_filter": "porcelain_subsurface",
+        "physics_elasticity": "hologram_scanline"
+      },
+      "param_overrides": {},
+      "layer_stack": [
+        {
+          "id": "layer_background",
+          "name": "L0: Studio Cyclorama & Sky",
+          "kind": "background",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_body",
+          "name": "L1: Sculpted Body & Form",
+          "kind": "body",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_face",
+          "name": "L2: Facial Sculpt & Subskin",
+          "kind": "face",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_clothing",
+          "name": "L3: Wardrobe & Fabric Drape",
+          "kind": "clothing",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_hair",
+          "name": "L4: Hair Strands & Motion",
+          "kind": "hair",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_accessories",
+          "name": "L5: Jewelry, Halo & Accents",
+          "kind": "accessories",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        }
+      ],
+      "lineage": {
+        "op": "latin_hypercube",
+        "seed": 42,
+        "index": 2,
+        "total": 16
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "recipe_id": "lhs_42_04",
+      "name": "LHS #04 \u2022 Emerald \u00d7 Obsidian",
+      "seed": 42381,
+      "axes": {
+        "hair": "velvet_crimson",
+        "face": "clay_sculpture",
+        "body": "hologram_scanline",
+        "clothing": "emerald_rain",
+        "accessories": "solar_flare",
+        "background": "studio_softbox",
+        "lighting_rig": "obsidian_gold",
+        "lens_optics": "liquid_mercury",
+        "post_grade": "analog_kodak_2383",
+        "edge_filter": "golden_hour_film",
+        "physics_elasticity": "clay_sculpture"
+      },
+      "param_overrides": {},
+      "layer_stack": [
+        {
+          "id": "layer_background",
+          "name": "L0: Studio Cyclorama & Sky",
+          "kind": "background",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_body",
+          "name": "L1: Sculpted Body & Form",
+          "kind": "body",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_face",
+          "name": "L2: Facial Sculpt & Subskin",
+          "kind": "face",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_clothing",
+          "name": "L3: Wardrobe & Fabric Drape",
+          "kind": "clothing",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "mid_subsurface_scatter_03",
+          "name": "Dermal Subsurface Scatter",
+          "kind": "subsurface_scatter",
+          "enabled": true,
+          "opacity": 0.6,
+          "blend_mode": "screen",
+          "params": {
+            "scatter_color": "#ff6a4d",
+            "strength": 0.55,
+            "wrap": 0.65
+          },
+          "sublayers": []
+        },
+        {
+          "id": "layer_hair",
+          "name": "L4: Hair Strands & Motion",
+          "kind": "hair",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_accessories",
+          "name": "L5: Jewelry, Halo & Accents",
+          "kind": "accessories",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        }
+      ],
+      "lineage": {
+        "op": "latin_hypercube",
+        "seed": 42,
+        "index": 3,
+        "total": 16
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "recipe_id": "lhs_42_05",
+      "name": "LHS #05 \u2022 Thermal \u00d7 Risograph",
+      "seed": 42382,
+      "axes": {
+        "hair": "cyber_neon",
+        "face": "solar_flare",
+        "body": "solar_flare",
+        "clothing": "thermal_forensic",
+        "accessories": "hologram_scanline",
+        "background": "hologram_scanline",
+        "lighting_rig": "risograph_halftone",
+        "lens_optics": "vaporwave_vhs",
+        "post_grade": "velvet_crimson",
+        "edge_filter": "solar_flare",
+        "physics_elasticity": "cyber_neon"
+      },
+      "param_overrides": {},
+      "layer_stack": [
+        {
+          "id": "layer_background",
+          "name": "L0: Studio Cyclorama & Sky",
+          "kind": "background",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_body",
+          "name": "L1: Sculpted Body & Form",
+          "kind": "body",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_face",
+          "name": "L2: Facial Sculpt & Subskin",
+          "kind": "face",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_clothing",
+          "name": "L3: Wardrobe & Fabric Drape",
+          "kind": "clothing",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_hair",
+          "name": "L4: Hair Strands & Motion",
+          "kind": "hair",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_accessories",
+          "name": "L5: Jewelry, Halo & Accents",
+          "kind": "accessories",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        }
+      ],
+      "lineage": {
+        "op": "latin_hypercube",
+        "seed": 42,
+        "index": 4,
+        "total": 16
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "recipe_id": "lhs_42_06",
+      "name": "LHS #06 \u2022 Nocturne \u00d7 Hologram",
+      "seed": 42383,
+      "axes": {
+        "hair": "bioluminescent_deep",
+        "face": "vaporwave_vhs",
+        "body": "risograph_halftone",
+        "clothing": "nocturne_rim",
+        "accessories": "bioluminescent_deep",
+        "background": "liquid_mercury",
+        "lighting_rig": "hologram_scanline",
+        "lens_optics": "cyber_neon",
+        "post_grade": "brutalist_concrete",
+        "edge_filter": "cel_shaded_anime_ink",
+        "physics_elasticity": "obsidian_gold"
+      },
+      "param_overrides": {},
+      "layer_stack": [
+        {
+          "id": "layer_background",
+          "name": "L0: Studio Cyclorama & Sky",
+          "kind": "background",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_body",
+          "name": "L1: Sculpted Body & Form",
+          "kind": "body",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_face",
+          "name": "L2: Facial Sculpt & Subskin",
+          "kind": "face",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_clothing",
+          "name": "L3: Wardrobe & Fabric Drape",
+          "kind": "clothing",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "mid_elastic_jiggle_05",
+          "name": "Secondary Spring-Damped Elasticity",
+          "kind": "elastic_jiggle",
+          "enabled": true,
+          "opacity": 0.75,
+          "blend_mode": "deform",
+          "params": {
+            "amplitude": 0.08,
+            "frequency": 3.4,
+            "damping": 0.28
+          },
+          "sublayers": []
+        },
+        {
+          "id": "layer_hair",
+          "name": "L4: Hair Strands & Motion",
+          "kind": "hair",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_accessories",
+          "name": "L5: Jewelry, Halo & Accents",
+          "kind": "accessories",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        }
+      ],
+      "lineage": {
+        "op": "latin_hypercube",
+        "seed": 42,
+        "index": 5,
+        "total": 16
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "recipe_id": "lhs_42_07",
+      "name": "LHS #07 \u2022 Arctic \u00d7 Liquid",
+      "seed": 42384,
+      "axes": {
+        "hair": "thermal_forensic",
+        "face": "nocturne_rim",
+        "body": "cel_shaded_anime_ink",
+        "clothing": "arctic_frosted_glass",
+        "accessories": "wireframe_xray",
+        "background": "clay_sculpture",
+        "lighting_rig": "liquid_mercury",
+        "lens_optics": "risograph_halftone",
+        "post_grade": "liquid_mercury",
+        "edge_filter": "hologram_scanline",
+        "physics_elasticity": "iridescent_chrome"
+      },
+      "param_overrides": {},
+      "layer_stack": [
+        {
+          "id": "layer_background",
+          "name": "L0: Studio Cyclorama & Sky",
+          "kind": "background",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_body",
+          "name": "L1: Sculpted Body & Form",
+          "kind": "body",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_face",
+          "name": "L2: Facial Sculpt & Subskin",
+          "kind": "face",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_clothing",
+          "name": "L3: Wardrobe & Fabric Drape",
+          "kind": "clothing",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_hair",
+          "name": "L4: Hair Strands & Motion",
+          "kind": "hair",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_accessories",
+          "name": "L5: Jewelry, Halo & Accents",
+          "kind": "accessories",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        }
+      ],
+      "lineage": {
+        "op": "latin_hypercube",
+        "seed": 42,
+        "index": 6,
+        "total": 16
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "recipe_id": "lhs_42_08",
+      "name": "LHS #08 \u2022 Velvet \u00d7 Velvet",
+      "seed": 42385,
+      "axes": {
+        "hair": "studio_softbox",
+        "face": "iridescent_chrome",
+        "body": "golden_hour_film",
+        "clothing": "velvet_crimson",
+        "accessories": "cyanotype_blueprint",
+        "background": "arctic_frosted_glass",
+        "lighting_rig": "velvet_crimson",
+        "lens_optics": "golden_hour_film",
+        "post_grade": "arctic_frosted_glass",
+        "edge_filter": "wireframe_xray",
+        "physics_elasticity": "bioluminescent_deep"
+      },
+      "param_overrides": {},
+      "layer_stack": [
+        {
+          "id": "layer_background",
+          "name": "L0: Studio Cyclorama & Sky",
+          "kind": "background",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_body",
+          "name": "L1: Sculpted Body & Form",
+          "kind": "body",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_face",
+          "name": "L2: Facial Sculpt & Subskin",
+          "kind": "face",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_clothing",
+          "name": "L3: Wardrobe & Fabric Drape",
+          "kind": "clothing",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "mid_bloom_07",
+          "name": "Selective Specular Bloom",
+          "kind": "bloom",
+          "enabled": true,
+          "opacity": 0.65,
+          "blend_mode": "add",
+          "params": {
+            "threshold": 0.62,
+            "radius": 1.35,
+            "intensity": 0.85
+          },
+          "sublayers": []
+        },
+        {
+          "id": "layer_hair",
+          "name": "L4: Hair Strands & Motion",
+          "kind": "hair",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_accessories",
+          "name": "L5: Jewelry, Halo & Accents",
+          "kind": "accessories",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        }
+      ],
+      "lineage": {
+        "op": "latin_hypercube",
+        "seed": 42,
+        "index": 7,
+        "total": 16
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "recipe_id": "lhs_42_09",
+      "name": "LHS #09 \u2022 Cel-Shaded \u00d7 Emerald",
+      "seed": 42386,
+      "axes": {
+        "hair": "emerald_silk",
+        "face": "velvet_crimson",
+        "body": "bioluminescent_deep",
+        "clothing": "cel_shaded_anime_ink",
+        "accessories": "emerald_rain",
+        "background": "risograph_halftone",
+        "lighting_rig": "emerald_silk",
+        "lens_optics": "bioluminescent_deep",
+        "post_grade": "emerald_silk",
+        "edge_filter": "emerald_silk",
+        "physics_elasticity": "studio_softbox"
+      },
+      "param_overrides": {},
+      "layer_stack": [
+        {
+          "id": "layer_background",
+          "name": "L0: Studio Cyclorama & Sky",
+          "kind": "background",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_body",
+          "name": "L1: Sculpted Body & Form",
+          "kind": "body",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_face",
+          "name": "L2: Facial Sculpt & Subskin",
+          "kind": "face",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_clothing",
+          "name": "L3: Wardrobe & Fabric Drape",
+          "kind": "clothing",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_hair",
+          "name": "L4: Hair Strands & Motion",
+          "kind": "hair",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_accessories",
+          "name": "L5: Jewelry, Halo & Accents",
+          "kind": "accessories",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        }
+      ],
+      "lineage": {
+        "op": "latin_hypercube",
+        "seed": 42,
+        "index": 8,
+        "total": 16
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "recipe_id": "lhs_42_10",
+      "name": "LHS #10 \u2022 Clay \u00d7 Solar",
+      "seed": 42387,
+      "axes": {
+        "hair": "hologram_scanline",
+        "face": "porcelain_subsurface",
+        "body": "studio_softbox",
+        "clothing": "clay_sculpture",
+        "accessories": "liquid_mercury",
+        "background": "cyanotype_blueprint",
+        "lighting_rig": "solar_flare",
+        "lens_optics": "clay_sculpture",
+        "post_grade": "studio_softbox",
+        "edge_filter": "cyanotype_blueprint",
+        "physics_elasticity": "vaporwave_vhs"
+      },
+      "param_overrides": {},
+      "layer_stack": [
+        {
+          "id": "layer_background",
+          "name": "L0: Studio Cyclorama & Sky",
+          "kind": "background",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_body",
+          "name": "L1: Sculpted Body & Form",
+          "kind": "body",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_face",
+          "name": "L2: Facial Sculpt & Subskin",
+          "kind": "face",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_clothing",
+          "name": "L3: Wardrobe & Fabric Drape",
+          "kind": "clothing",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "mid_cel_outline_09",
+          "name": "Inverted-Hull Cel Ink Outline",
+          "kind": "cel_outline",
+          "enabled": true,
+          "opacity": 0.9,
+          "blend_mode": "normal",
+          "params": {
+            "thickness": 0.024,
+            "color": "#0d1018"
+          },
+          "sublayers": []
+        },
+        {
+          "id": "layer_hair",
+          "name": "L4: Hair Strands & Motion",
+          "kind": "hair",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_accessories",
+          "name": "L5: Jewelry, Halo & Accents",
+          "kind": "accessories",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        }
+      ],
+      "lineage": {
+        "op": "latin_hypercube",
+        "seed": 42,
+        "index": 9,
+        "total": 16
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "recipe_id": "lhs_42_11",
+      "name": "LHS #11 \u2022 Hologram \u00d7 Golden",
+      "seed": 42388,
+      "axes": {
+        "hair": "wireframe_xray",
+        "face": "obsidian_gold",
+        "body": "porcelain_subsurface",
+        "clothing": "hologram_scanline",
+        "accessories": "emerald_silk",
+        "background": "emerald_silk",
+        "lighting_rig": "golden_hour_film",
+        "lens_optics": "cyanotype_blueprint",
+        "post_grade": "nocturne_rim",
+        "edge_filter": "velvet_crimson",
+        "physics_elasticity": "thermal_forensic"
+      },
+      "param_overrides": {},
+      "layer_stack": [
+        {
+          "id": "layer_background",
+          "name": "L0: Studio Cyclorama & Sky",
+          "kind": "background",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_body",
+          "name": "L1: Sculpted Body & Form",
+          "kind": "body",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_face",
+          "name": "L2: Facial Sculpt & Subskin",
+          "kind": "face",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_clothing",
+          "name": "L3: Wardrobe & Fabric Drape",
+          "kind": "clothing",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_hair",
+          "name": "L4: Hair Strands & Motion",
+          "kind": "hair",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_accessories",
+          "name": "L5: Jewelry, Halo & Accents",
+          "kind": "accessories",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        }
+      ],
+      "lineage": {
+        "op": "latin_hypercube",
+        "seed": 42,
+        "index": 10,
+        "total": 16
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "recipe_id": "lhs_42_12",
+      "name": "LHS #12 \u2022 Vaporwave \u00d7 Cyber",
+      "seed": 42389,
+      "axes": {
+        "hair": "analog_kodak_2383",
+        "face": "golden_hour_film",
+        "body": "wireframe_xray",
+        "clothing": "vaporwave_vhs",
+        "accessories": "cel_shaded_anime_ink",
+        "background": "wireframe_xray",
+        "lighting_rig": "cyber_neon",
+        "lens_optics": "hologram_scanline",
+        "post_grade": "cyber_neon",
+        "edge_filter": "analog_kodak_2383",
+        "physics_elasticity": "cel_shaded_anime_ink"
+      },
+      "param_overrides": {},
+      "layer_stack": [
+        {
+          "id": "layer_background",
+          "name": "L0: Studio Cyclorama & Sky",
+          "kind": "background",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_body",
+          "name": "L1: Sculpted Body & Form",
+          "kind": "body",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_face",
+          "name": "L2: Facial Sculpt & Subskin",
+          "kind": "face",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_clothing",
+          "name": "L3: Wardrobe & Fabric Drape",
+          "kind": "clothing",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "mid_film_grain_11",
+          "name": "35mm Photochemical Film Grain",
+          "kind": "film_grain",
+          "enabled": true,
+          "opacity": 0.42,
+          "blend_mode": "overlay",
+          "params": {
+            "amount": 0.14,
+            "size": 1.2,
+            "monochrome": false
+          },
+          "sublayers": []
+        },
+        {
+          "id": "layer_hair",
+          "name": "L4: Hair Strands & Motion",
+          "kind": "hair",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_accessories",
+          "name": "L5: Jewelry, Halo & Accents",
+          "kind": "accessories",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        }
+      ],
+      "lineage": {
+        "op": "latin_hypercube",
+        "seed": 42,
+        "index": 11,
+        "total": 16
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "recipe_id": "lhs_42_13",
+      "name": "LHS #13 \u2022 Solar \u00d7 Thermal",
+      "seed": 42390,
+      "axes": {
+        "hair": "clay_sculpture",
+        "face": "brutalist_concrete",
+        "body": "velvet_crimson",
+        "clothing": "solar_flare",
+        "accessories": "golden_hour_film",
+        "background": "thermal_forensic",
+        "lighting_rig": "thermal_forensic",
+        "lens_optics": "wireframe_xray",
+        "post_grade": "emerald_rain",
+        "edge_filter": "clay_sculpture",
+        "physics_elasticity": "brutalist_concrete"
+      },
+      "param_overrides": {},
+      "layer_stack": [
+        {
+          "id": "layer_background",
+          "name": "L0: Studio Cyclorama & Sky",
+          "kind": "background",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_body",
+          "name": "L1: Sculpted Body & Form",
+          "kind": "body",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_face",
+          "name": "L2: Facial Sculpt & Subskin",
+          "kind": "face",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_clothing",
+          "name": "L3: Wardrobe & Fabric Drape",
+          "kind": "clothing",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_hair",
+          "name": "L4: Hair Strands & Motion",
+          "kind": "hair",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_accessories",
+          "name": "L5: Jewelry, Halo & Accents",
+          "kind": "accessories",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        }
+      ],
+      "lineage": {
+        "op": "latin_hypercube",
+        "seed": 42,
+        "index": 12,
+        "total": 16
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "recipe_id": "lhs_42_14",
+      "name": "LHS #14 \u2022 Risograph \u00d7 Vaporwave",
+      "seed": 42391,
+      "axes": {
+        "hair": "risograph_halftone",
+        "face": "cyber_neon",
+        "body": "liquid_mercury",
+        "clothing": "risograph_halftone",
+        "accessories": "studio_softbox",
+        "background": "golden_hour_film",
+        "lighting_rig": "vaporwave_vhs",
+        "lens_optics": "analog_kodak_2383",
+        "post_grade": "iridescent_chrome",
+        "edge_filter": "arctic_frosted_glass",
+        "physics_elasticity": "velvet_crimson"
+      },
+      "param_overrides": {},
+      "layer_stack": [
+        {
+          "id": "layer_background",
+          "name": "L0: Studio Cyclorama & Sky",
+          "kind": "background",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_body",
+          "name": "L1: Sculpted Body & Form",
+          "kind": "body",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_face",
+          "name": "L2: Facial Sculpt & Subskin",
+          "kind": "face",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_clothing",
+          "name": "L3: Wardrobe & Fabric Drape",
+          "kind": "clothing",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "mid_depth_fog_13",
+          "name": "Volumetric Atmospheric Depth Fog",
+          "kind": "depth_fog",
+          "enabled": true,
+          "opacity": 0.55,
+          "blend_mode": "normal",
+          "params": {
+            "density": 0.045,
+            "color": "#1a2540"
+          },
+          "sublayers": []
+        },
+        {
+          "id": "layer_hair",
+          "name": "L4: Hair Strands & Motion",
+          "kind": "hair",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_accessories",
+          "name": "L5: Jewelry, Halo & Accents",
+          "kind": "accessories",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        }
+      ],
+      "lineage": {
+        "op": "latin_hypercube",
+        "seed": 42,
+        "index": 13,
+        "total": 16
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "recipe_id": "lhs_42_15",
+      "name": "LHS #15 \u2022 Liquid \u00d7 Wireframe",
+      "seed": 42392,
+      "axes": {
+        "hair": "arctic_frosted_glass",
+        "face": "thermal_forensic",
+        "body": "thermal_forensic",
+        "clothing": "liquid_mercury",
+        "accessories": "velvet_crimson",
+        "background": "cyber_neon",
+        "lighting_rig": "wireframe_xray",
+        "lens_optics": "brutalist_concrete",
+        "post_grade": "thermal_forensic",
+        "edge_filter": "obsidian_gold",
+        "physics_elasticity": "arctic_frosted_glass"
+      },
+      "param_overrides": {},
+      "layer_stack": [
+        {
+          "id": "layer_background",
+          "name": "L0: Studio Cyclorama & Sky",
+          "kind": "background",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_body",
+          "name": "L1: Sculpted Body & Form",
+          "kind": "body",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_face",
+          "name": "L2: Facial Sculpt & Subskin",
+          "kind": "face",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_clothing",
+          "name": "L3: Wardrobe & Fabric Drape",
+          "kind": "clothing",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_hair",
+          "name": "L4: Hair Strands & Motion",
+          "kind": "hair",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_accessories",
+          "name": "L5: Jewelry, Halo & Accents",
+          "kind": "accessories",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        }
+      ],
+      "lineage": {
+        "op": "latin_hypercube",
+        "seed": 42,
+        "index": 14,
+        "total": 16
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "recipe_id": "lhs_42_16",
+      "name": "LHS #16 \u2022 Studio \u00d7 Porcelain",
+      "seed": 42393,
+      "axes": {
+        "hair": "emerald_rain",
+        "face": "risograph_halftone",
+        "body": "cyanotype_blueprint",
+        "clothing": "studio_softbox",
+        "accessories": "brutalist_concrete",
+        "background": "solar_flare",
+        "lighting_rig": "porcelain_subsurface",
+        "lens_optics": "solar_flare",
+        "post_grade": "cyanotype_blueprint",
+        "edge_filter": "vaporwave_vhs",
+        "physics_elasticity": "risograph_halftone"
+      },
+      "param_overrides": {},
+      "layer_stack": [
+        {
+          "id": "layer_background",
+          "name": "L0: Studio Cyclorama & Sky",
+          "kind": "background",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_body",
+          "name": "L1: Sculpted Body & Form",
+          "kind": "body",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_face",
+          "name": "L2: Facial Sculpt & Subskin",
+          "kind": "face",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_clothing",
+          "name": "L3: Wardrobe & Fabric Drape",
+          "kind": "clothing",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "mid_chromatic_aberration_15",
+          "name": "Radial Chromatic Aberration",
+          "kind": "chromatic_aberration",
+          "enabled": true,
+          "opacity": 0.55,
+          "blend_mode": "screen",
+          "params": {
+            "offset_px": 2.4,
+            "radial_falloff": 1.25
+          },
+          "sublayers": []
+        },
+        {
+          "id": "layer_hair",
+          "name": "L4: Hair Strands & Motion",
+          "kind": "hair",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        },
+        {
+          "id": "layer_accessories",
+          "name": "L5: Jewelry, Halo & Accents",
+          "kind": "accessories",
+          "enabled": true,
+          "opacity": 1.0,
+          "blend_mode": "normal",
+          "params": {},
+          "sublayers": []
+        }
+      ],
+      "lineage": {
+        "op": "latin_hypercube",
+        "seed": 42,
+        "index": 15,
+        "total": 16
+      }
+    }
+  ]
+}

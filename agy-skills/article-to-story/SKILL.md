@@ -15,6 +15,8 @@ Use this skill to turn any web article, editorial feature, or scientific report
 into a source-anchored video storyboard without hallucinating numbers, dates, or
 quotes.
 
+- **Repository:** `https://github.com/ThatAITechGuy/teleion-public-data-and-story-lab`
+
 ## Workflow
 
 1. Run the executable wrapper script against a local HTML/Markdown/TXT file or URL:
@@ -28,7 +30,7 @@ quotes.
    ```
    Or invoke directly via Python:
    ```bash
-   python3 /Users/taylor/projects/story-harnesses/story_cli.py article-to-story \
+   python3 "$HOME/projects/story-harnesses/story_cli.py" article-to-story \
      --input <path-or-url> --out <output-dir>
    ```
 2. Verify provenance before publishing:

@@ -1,0 +1,86 @@
+{
+  "name": "10 · Glowing Neon Gel Drip + Synth Grid BG",
+  "subtitle": "Bioluminescent neon gel dripping down body + magenta wet hair + violet eyes + Synthwave 3D grid BG",
+  "backend": "human_pro",
+  "ema_alpha": 0.68,
+  "clothes": {
+    "enabled": true,
+    "tint_rgb": [165, 32, 235],
+    "strength": 0.88,
+    "contrast": 1.50,
+    "ambient": 0.07,
+    "sheen": 0.65,
+    "specular_thresh": 0.40,
+    "detail_boost": 1.5
+  },
+  "hair": {
+    "enabled": true,
+    "tint_rgb": [245, 55, 195],
+    "strength": 0.78,
+    "contrast": 1.40,
+    "ambient": 0.06,
+    "sheen": 0.65,
+    "specular_thresh": 0.38,
+    "detail_boost": 1.6,
+    "wet_look": 0.65
+  },
+  "skin": {
+    "enabled": true,
+    "ssss_warmth": 0.14,
+    "micro_detail": 0.40,
+    "luminance_lift": 1.02
+  },
+  "eyes": {
+    "enabled": true,
+    "sclera_brighten": 0.15,
+    "iris_clarity": 1.70,
+    "iris_brightness": 1.28,
+    "iris_tint_rgb": [195, 75, 255],
+    "iris_tint_strength": 0.72,
+    "catchlight": 0.72,
+    "brow_contrast": 0.16
+  },
+  "lips": {
+    "enabled": true,
+    "color_rgb": [22, 215, 178],
+    "strength": 0.68,
+    "gloss": 0.80
+  },
+  "glowing_gel": {
+    "enabled": true,
+    "count": 56,
+    "speed": 3.0,
+    "alpha": 0.90,
+    "color_rgb": [42, 255, 205]
+  },
+  "background": {
+    "enabled": true,
+    "mode": "synth_grid"
+  },
+  "aura": {
+    "enabled": true,
+    "base_intensity": 0.36,
+    "beat_gain": 0.72,
+    "outer_radius": 13.0,
+    "inner_radius": 2.4,
+    "outer_rgb": [255, 50, 210],
+    "inner_rgb": [42, 255, 205]
+  },
+  "border": {
+    "enabled": true,
+    "style": "neon_pulse",
+    "primary_rgb": [42, 255, 205],
+    "secondary_rgb": [255, 50, 210]
+  },
+  "grade": {
+    "saturation": 1.15,
+    "contrast": 1.08,
+    "exposure": 1.02,
+    "beat_flash": 0.05,
+    "sharpen": 0.30,
+    "vignette": 0.20
+  },
+  "audio_sync": {
+    "beat_zoom": 0.025
+  }
+}

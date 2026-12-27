@@ -1,0 +1,88 @@
+{
+  "name": "12 · Avatar Biolum Blue Skin + Nebula BG",
+  "subtitle": "Bioluminescent Avatar blue skin + shimmer texture + gold eyes + sapphire lips + starfield nebula BG",
+  "backend": "human_pro",
+  "ema_alpha": 0.68,
+  "clothes": {
+    "enabled": true,
+    "tint_rgb": [25, 215, 165],
+    "strength": 0.85,
+    "contrast": 1.48,
+    "ambient": 0.07,
+    "sheen": 0.60,
+    "specular_thresh": 0.42,
+    "detail_boost": 1.5
+  },
+  "hair": {
+    "enabled": true,
+    "tint_rgb": [95, 65, 245],
+    "strength": 0.72,
+    "contrast": 1.40,
+    "ambient": 0.06,
+    "sheen": 0.68,
+    "specular_thresh": 0.40,
+    "detail_boost": 1.6,
+    "wet_look": 0.72
+  },
+  "skin": {
+    "enabled": true,
+    "tint_rgb": [62, 168, 248],
+    "tint_strength": 0.74,
+    "metallic": 0.25,
+    "texture_mode": "biolum_shimmer",
+    "micro_detail": 0.44
+  },
+  "eyes": {
+    "enabled": true,
+    "sclera_brighten": 0.16,
+    "iris_clarity": 1.80,
+    "iris_brightness": 1.35,
+    "iris_tint_rgb": [255, 210, 48],
+    "iris_tint_strength": 0.82,
+    "catchlight": 0.76,
+    "brow_contrast": 0.16
+  },
+  "lips": {
+    "enabled": true,
+    "color_rgb": [24, 92, 225],
+    "strength": 0.70,
+    "gloss": 0.82
+  },
+  "glowing_gel": {
+    "enabled": true,
+    "count": 46,
+    "speed": 2.6,
+    "alpha": 0.85,
+    "color_rgb": [72, 238, 255]
+  },
+  "background": {
+    "enabled": true,
+    "mode": "starfield_nebula"
+  },
+  "aura": {
+    "enabled": true,
+    "base_intensity": 0.34,
+    "beat_gain": 0.65,
+    "outer_radius": 14.0,
+    "inner_radius": 2.4,
+    "outer_rgb": [90, 120, 255],
+    "inner_rgb": [55, 245, 235]
+  },
+  "border": {
+    "enabled": true,
+    "style": "cyber_hud",
+    "primary_rgb": [70, 235, 255],
+    "secondary_rgb": [145, 95, 255]
+  },
+  "grade": {
+    "saturation": 1.14,
+    "contrast": 1.07,
+    "exposure": 1.02,
+    "beat_flash": 0.04,
+    "sharpen": 0.30,
+    "vignette": 0.18
+  },
+  "audio_sync": {
+    "beat_zoom": 0.020
+  }
+}

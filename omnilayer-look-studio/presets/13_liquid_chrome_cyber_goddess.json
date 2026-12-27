@@ -1,0 +1,87 @@
+{
+  "name": "13 · Liquid Chrome Skin + Crimson Eyes",
+  "subtitle": "Liquid mercury chrome skin + wet silver hair + crimson vampire eyes + water drips + Cyber Tokyo BG",
+  "backend": "human_pro",
+  "ema_alpha": 0.68,
+  "clothes": {
+    "enabled": true,
+    "tint_rgb": [210, 22, 58],
+    "strength": 0.90,
+    "contrast": 1.52,
+    "ambient": 0.06,
+    "sheen": 0.62,
+    "specular_thresh": 0.40,
+    "detail_boost": 1.6
+  },
+  "hair": {
+    "enabled": true,
+    "tint_rgb": [218, 230, 248],
+    "strength": 0.78,
+    "contrast": 1.50,
+    "ambient": 0.08,
+    "sheen": 0.80,
+    "specular_thresh": 0.36,
+    "detail_boost": 1.75,
+    "wet_look": 0.90
+  },
+  "skin": {
+    "enabled": true,
+    "tint_rgb": [205, 222, 242],
+    "tint_strength": 0.72,
+    "metallic": 0.95,
+    "micro_detail": 0.50
+  },
+  "eyes": {
+    "enabled": true,
+    "sclera_brighten": 0.16,
+    "iris_clarity": 1.80,
+    "iris_brightness": 1.32,
+    "iris_tint_rgb": [255, 32, 62],
+    "iris_tint_strength": 0.85,
+    "catchlight": 0.78,
+    "brow_contrast": 0.20
+  },
+  "lips": {
+    "enabled": true,
+    "color_rgb": [38, 12, 52],
+    "strength": 0.78,
+    "gloss": 0.85
+  },
+  "water_drips": {
+    "enabled": true,
+    "count": 64,
+    "speed": 5.0,
+    "alpha": 0.85,
+    "color_rgb": [240, 248, 255]
+  },
+  "background": {
+    "enabled": true,
+    "mode": "cyber_tokyo"
+  },
+  "aura": {
+    "enabled": true,
+    "base_intensity": 0.28,
+    "beat_gain": 0.62,
+    "outer_radius": 12.0,
+    "inner_radius": 2.2,
+    "outer_rgb": [255, 35, 85],
+    "inner_rgb": [220, 240, 255]
+  },
+  "border": {
+    "enabled": true,
+    "style": "neon_pulse",
+    "primary_rgb": [255, 42, 92],
+    "secondary_rgb": [200, 230, 255]
+  },
+  "grade": {
+    "saturation": 1.08,
+    "contrast": 1.12,
+    "exposure": 1.02,
+    "beat_flash": 0.04,
+    "sharpen": 0.34,
+    "vignette": 0.22
+  },
+  "audio_sync": {
+    "beat_zoom": 0.022
+  }
+}

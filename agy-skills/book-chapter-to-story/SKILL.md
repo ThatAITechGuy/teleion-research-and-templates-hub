@@ -13,6 +13,8 @@ description: >-
 Use this skill to transform a book chapter (including raw Project Gutenberg `.txt`
 downloads) into a structured visual adaptation package.
 
+- **Repository:** `https://github.com/ThatAITechGuy/teleion-public-data-and-story-lab`
+
 ## Workflow
 
 1. Run the harness script and choose the chapter number (`--chapter`, default `1`):
@@ -25,7 +27,7 @@ downloads) into a structured visual adaptation package.
    ```
    Or invoke directly:
    ```bash
-   python3 /Users/taylor/projects/story-harnesses/story_cli.py book-chapter-to-story \
+   python3 "$HOME/projects/story-harnesses/story_cli.py" book-chapter-to-story \
      --input <book.txt> --chapter 1 --out <output-dir>
    ```
 2. What the harness extracts automatically:

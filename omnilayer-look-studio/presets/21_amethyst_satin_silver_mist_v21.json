@@ -1,0 +1,14 @@
+{
+  "name": "21 · Amethyst Satin + Silver Lilac v2.1",
+  "subtitle": "Deep amethyst satin outfit + silver-lilac hair + cool moonlight studio bokeh + fidelity guard",
+  "backend": "human_pro",
+  "ema_alpha": 0.72,
+  "clothes": { "enabled": true, "tint_rgb": [132, 54, 198], "strength": 0.78, "contrast": 1.34, "ambient": 0.06, "sheen": 0.40, "specular_thresh": 0.46, "detail_boost": 1.28, "guided_radius": 9, "edge_erode_px": 1, "feather_px": 3, "lab_lum_lock": 0.70 },
+  "hair": { "enabled": true, "tint_rgb": [182, 162, 224], "strength": 0.52, "contrast": 1.26, "ambient": 0.06, "sheen": 0.46, "specular_thresh": 0.44, "detail_boost": 1.32, "guided_radius": 10, "edge_erode_px": 1, "feather_px": 4, "lab_lum_lock": 0.72 },
+  "skin": { "enabled": true, "ssss_warmth": 0.08, "micro_detail": 0.24, "luminance_lift": 1.02 },
+  "eyes": { "enabled": true, "sclera_brighten": 0.12, "iris_clarity": 1.42, "iris_brightness": 1.16, "iris_tint_rgb": [178, 92, 245], "iris_tint_strength": 0.30, "catchlight": 0.50, "brow_contrast": 0.12 },
+  "lips": { "enabled": true, "color_rgb": [152, 34, 96], "strength": 0.44, "gloss": 0.48 },
+  "background": { "enabled": true, "bokeh_radius": 15, "tint_rgb": [196, 198, 238], "brightness": 0.84, "strength": 0.50 },
+  "grade": { "saturation": 1.04, "contrast": 1.03, "exposure": 1.00, "sharpen": 0.18, "vignette": 0.15 },
+  "fidelity_guard": { "enabled": true, "guided_fg_radius": 9, "edge_pullback": 0.58, "face_pullback": 0.44, "shadow_pullback": 0.46, "detail_restore": 0.68, "global_original_mix": 0.12 }
+}

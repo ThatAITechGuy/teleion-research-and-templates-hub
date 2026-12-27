@@ -1,0 +1,752 @@
+{
+  "harness": "article-to-story",
+  "story_id": "article-lake-mead-keeps-dropping",
+  "title": "Lake Mead Keeps Dropping",
+  "subtitle": "Verified Documentary Storyboard \u00b7 8 Source-Anchored Claims",
+  "logline": "Water levels are at their lowest since 1937.",
+  "source_title": "Lake Mead Keeps Dropping",
+  "generated_at": "2026-12-27T17:12:30Z",
+  "total_duration_s": 95.43,
+  "hooks": [
+    {
+      "variant_id": "H-01",
+      "strategy": "contrarian_metric",
+      "title": "Anchor With The Hard Figure",
+      "spoken_line": "As of July 18, 2022, Lake Mead was filled to just 27 percent of capacity.",
+      "visual_opener": "Split-screen comparison with animated data counter locking onto the headline figure.",
+      "duration_s": 6.8,
+      "claim_ids": [
+        "C-01"
+      ]
+    },
+    {
+      "variant_id": "H-02",
+      "strategy": "curiosity_gap",
+      "title": "Withhold Then Reveal",
+      "spoken_line": "Look closely at Lake Mead Keeps Dropping. Continuing a 22-year downward trend, water levels in Lake Mead stand at their lowest since April 1937, when the...",
+      "visual_opener": "Hold on an unlabeled detail for two seconds before pulling back to reveal full scale.",
+      "duration_s": 11.4,
+      "claim_ids": [
+        "C-01",
+        "C-02"
+      ]
+    },
+    {
+      "variant_id": "H-03",
+      "strategy": "visual_immersion",
+      "title": "Drop Straight Into The Frame",
+      "spoken_line": "Picture the scene from above before a single chart appears: The natural-color images above were acquired on July 6, 2000, and July 3, 2022, by Landsat 7 and Landsat 8.",
+      "visual_opener": "Slow, uninterrupted establishing push-in with ambient room tone before voice enters.",
+      "duration_s": 13.0,
+      "claim_ids": [
+        "C-03"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "B-01",
+      "phase": "hook",
+      "title": "The Signal in the Data",
+      "summary": "As of July 18, 2022, Lake Mead was filled to just 27 percent of capacity.",
+      "target_duration_s": 6.0,
+      "tension_score": 0.78,
+      "claim_ids": [
+        "C-01"
+      ]
+    },
+    {
+      "beat_id": "B-02",
+      "phase": "setup",
+      "title": "Scale & Geographic Context",
+      "summary": "Continuing a 22-year downward trend, water levels in Lake Mead stand at their lowest since April 1937, when the reservoir was still bei",
+      "target_duration_s": 6.0,
+      "tension_score": 0.45,
+      "claim_ids": [
+        "C-02"
+      ]
+    },
+    {
+      "beat_id": "B-03",
+      "phase": "escalation",
+      "title": "Measured Trajectory",
+      "summary": "The natural-color images above were acquired on July 6, 2000, and July 3, 2022, by Landsat 7 and Landsat 8.",
+      "target_duration_s": 6.0,
+      "tension_score": 0.68,
+      "claim_ids": [
+        "C-03",
+        "C-04"
+      ]
+    },
+    {
+      "beat_id": "B-04",
+      "phase": "pivot",
+      "title": "Drivers Beneath the Trend",
+      "summary": "The light-colored fringes along the shorelines in 2021 and 2022 are mineralized areas of the lakeshore that were formerly underwater wh",
+      "target_duration_s": 6.0,
+      "tension_score": 0.84,
+      "claim_ids": [
+        "C-04"
+      ]
+    },
+    {
+      "beat_id": "B-05",
+      "phase": "proof",
+      "title": "Verified Record & Voices",
+      "summary": "As of July 18, 2022, the water elevation at the Hoover Dam was 1041.30 feet (317.4 meters) above sea level; the water elevation at the ",
+      "target_duration_s": 6.0,
+      "tension_score": 0.92,
+      "claim_ids": [
+        "C-05",
+        "C-06"
+      ]
+    },
+    {
+      "beat_id": "B-06",
+      "phase": "resolution",
+      "title": "What the Evidence Means",
+      "summary": "At maximum capacity, Lake Mead would reach an elevation 1,220 feet (372 meters) near the dam and would hold 9.3 trillion gallons (36 tr",
+      "target_duration_s": 6.0,
+      "tension_score": 0.62,
+      "claim_ids": [
+        "C-06"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C-01",
+      "text": "As of July 18, 2022, Lake Mead was filled to just 27 percent of capacity.",
+      "category": "metric",
+      "anchor": {
+        "source_id": "lake-mead-keeps-dropping",
+        "locator": "Paragraph 2",
+        "quote_excerpt": "As of July 18, 2022, Lake Mead was filled to just 27 percent of capacity.",
+        "char_start": 211,
+        "char_end": 284,
+        "url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/"
+      },
+      "numeric_values": [
+        "18",
+        "2022",
+        "27"
+      ],
+      "date_mentions": [
+        "July 18, 2022"
+      ],
+      "verified": true
+    },
+    {
+      "claim_id": "C-02",
+      "text": "Continuing a 22-year downward trend, water levels in Lake Mead stand at their lowest since April 1937, when the reservoir was still being filled for the first time.",
+      "category": "metric",
+      "anchor": {
+        "source_id": "lake-mead-keeps-dropping",
+        "locator": "Paragraph 2",
+        "quote_excerpt": "Continuing a 22-year downward trend, water levels in Lake Mead stand at their lowest since April 1937, when the reservoir was still being filled for the first time.",
+        "char_start": 46,
+        "char_end": 210,
+        "url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/"
+      },
+      "numeric_values": [
+        "22",
+        "1937"
+      ],
+      "date_mentions": [
+        "April 1937"
+      ],
+      "verified": true
+    },
+    {
+      "claim_id": "C-03",
+      "text": "The natural-color images above were acquired on July 6, 2000, and July 3, 2022, by Landsat 7 and Landsat 8.",
+      "category": "metric",
+      "anchor": {
+        "source_id": "lake-mead-keeps-dropping",
+        "locator": "Paragraph 5",
+        "quote_excerpt": "The natural-color images above were acquired on July 6, 2000, and July 3, 2022, by Landsat 7 and Landsat 8.",
+        "char_start": 900,
+        "char_end": 1007,
+        "url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/"
+      },
+      "numeric_values": [
+        "6",
+        "2000",
+        "3",
+        "2022",
+        "7",
+        "8"
+      ],
+      "date_mentions": [
+        "July 6, 2000",
+        "July 3, 2022"
+      ],
+      "verified": true
+    },
+    {
+      "claim_id": "C-04",
+      "text": "The light-colored fringes along the shorelines in 2021 and 2022 are mineralized areas of the lakeshore that were formerly underwater when the reservoir was filled closer to capacity.",
+      "category": "metric",
+      "anchor": {
+        "source_id": "lake-mead-keeps-dropping",
+        "locator": "Paragraph 5",
+        "quote_excerpt": "The light-colored fringes along the shorelines in 2021 and 2022 are mineralized areas of the lakeshore that were formerly underwater when the reservoir was filled closer to capacity.",
+        "char_start": 1095,
+        "char_end": 1277,
+        "url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/"
+      },
+      "numeric_values": [
+        "2021",
+        "2022"
+      ],
+      "date_mentions": [
+        "2021",
+        "2022"
+      ],
+      "verified": true
+    },
+    {
+      "claim_id": "C-05",
+      "text": "As of July 18, 2022, the water elevation at the Hoover Dam was 1041.30 feet (317.4 meters) above sea level; the water elevation at the end of July 2000 (around the time of the Landsat 7 image above) was 1199.97 feet (341 meters).",
+      "category": "metric",
+      "anchor": {
+        "source_id": "lake-mead-keeps-dropping",
+        "locator": "Paragraph 6",
+        "quote_excerpt": "As of July 18, 2022, the water elevation at the Hoover Dam was 1041.30 feet (317.4 meters) above sea level; the water elevation at the end of July 2000 (around the time of the Landsat 7 image above) was 1199.97 feet (341 meters).",
+        "char_start": 1505,
+        "char_end": 1734,
+        "url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/"
+      },
+      "numeric_values": [
+        "18",
+        "2022",
+        "1041.30",
+        "317.4",
+        "2000",
+        "7",
+        "1199.97",
+        "341"
+      ],
+      "date_mentions": [
+        "July 18, 2022",
+        "July 2000"
+      ],
+      "verified": true
+    },
+    {
+      "claim_id": "C-06",
+      "text": "At maximum capacity, Lake Mead would reach an elevation 1,220 feet (372 meters) near the dam and would hold 9.3 trillion gallons (36 trillion liters) of water.",
+      "category": "metric",
+      "anchor": {
+        "source_id": "lake-mead-keeps-dropping",
+        "locator": "Paragraph 7",
+        "quote_excerpt": "At maximum capacity, Lake Mead would reach an elevation 1,220 feet (372 meters) near the dam and would hold 9.3 trillion gallons (36 trillion liters) of water.",
+        "char_start": 1847,
+        "char_end": 2006,
+        "url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/"
+      },
+      "numeric_values": [
+        "1,220",
+        "372",
+        "9.3",
+        "36"
+      ],
+      "date_mentions": [],
+      "verified": true
+    },
+    {
+      "claim_id": "C-07",
+      "text": "USBR announced in August 2021 that state water allocations would be cut in 2022; further modeling and negotiation is underway for 2023 allocations.",
+      "category": "metric",
+      "anchor": {
+        "source_id": "lake-mead-keeps-dropping",
+        "locator": "Paragraph 9",
+        "quote_excerpt": "USBR announced in August 2021 that state water allocations would be cut in 2022; further modeling and negotiation is underway for 2023 allocations.",
+        "char_start": 2859,
+        "char_end": 3006,
+        "url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/"
+      },
+      "numeric_values": [
+        "2021",
+        "2022",
+        "2023"
+      ],
+      "date_mentions": [
+        "August 2021",
+        "2022",
+        "2023"
+      ],
+      "verified": true
+    },
+    {
+      "claim_id": "C-08",
+      "text": "In June 2022, USBR issued an emergency request to the Colorado River basin states to reduce water usage by 2 million to 4 million acre-feet over the next 18 months.",
+      "category": "metric",
+      "anchor": {
+        "source_id": "lake-mead-keeps-dropping",
+        "locator": "Paragraph 9",
+        "quote_excerpt": "In June 2022, USBR issued an emergency request to the Colorado River basin states to reduce water usage by 2 million to 4 million acre-feet over the next 18 months.",
+        "char_start": 3007,
+        "char_end": 3171,
+        "url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/"
+      },
+      "numeric_values": [
+        "2022",
+        "2",
+        "4",
+        "18"
+      ],
+      "date_mentions": [
+        "June 2022"
+      ],
+      "verified": true
+    }
+  ],
+  "shots": [
+    {
+      "shot_number": 1,
+      "beat_id": "B-01",
+      "label": "Opening Hook",
+      "in_s": 0.0,
+      "out_s": 6.81,
+      "duration_s": 6.81,
+      "camera_move": "Slow aerial push-in",
+      "visual_treatment": "Full-bleed opening visual with crisp headline counter",
+      "action": "Split-screen comparison with animated data counter locking onto the headline figure.",
+      "narration": "As of July 18, 2022, Lake Mead was filled to just 27 percent of capacity.",
+      "sound_cues": [
+        "Music: low documentary pulse enters (-18 dB)",
+        "SFX: soft data-lock click"
+      ],
+      "lower_third": {
+        "line1": "Lake Mead Keeps Dropping",
+        "line2": "Opening Hook \u00b7 Paragraph 2",
+        "date_label": "July 18, 2022",
+        "source_credit": "NASA Earth Observatory \u2014 Lake Mead Keeps Dropping (2022)",
+        "style": "documentary"
+      },
+      "asset_ref": "A-01",
+      "frame_svg": "frames/shot-01.svg",
+      "claim_ids": [
+        "C-01"
+      ],
+      "metadata": {
+        "headline_metric": "18",
+        "safe_zone": {
+          "top_pct": 5.0,
+          "bottom_pct": 12.0,
+          "left_pct": 5.0,
+          "right_pct": 5.0,
+          "notes": "Standard 16:9 title-safe margin clearing YouTube scrub bar at bottom."
+        },
+        "aspect_ratio": "16:9",
+        "resolution": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "shot_number": 2,
+      "beat_id": "B-02",
+      "label": "Baseline Context",
+      "in_s": 6.81,
+      "out_s": 19.0,
+      "duration_s": 12.19,
+      "camera_move": "Pull-back reveal",
+      "visual_treatment": "Annotated map/context card anchoring geographic scale",
+      "action": "Establish primary context from Paragraph 2.",
+      "narration": "Continuing a 22-year downward trend, water levels in Lake Mead stand at their lowest since April 1937, when the reservoir was still being filled for the first time.",
+      "sound_cues": [
+        "Ambience: subtle wind / field tone (-26 dB)"
+      ],
+      "lower_third": {
+        "line1": "Lake Mead Keeps Dropping",
+        "line2": "Baseline Context \u00b7 Paragraph 2",
+        "date_label": "April 1937",
+        "source_credit": "NASA Earth Observatory \u2014 Lake Mead Keeps Dropping (2022)",
+        "style": "documentary"
+      },
+      "asset_ref": "A-02",
+      "frame_svg": "frames/shot-02.svg",
+      "claim_ids": [
+        "C-02"
+      ],
+      "metadata": {
+        "headline_metric": "22",
+        "safe_zone": {
+          "top_pct": 5.0,
+          "bottom_pct": 12.0,
+          "left_pct": 5.0,
+          "right_pct": 5.0,
+          "notes": "Standard 16:9 title-safe margin clearing YouTube scrub bar at bottom."
+        },
+        "aspect_ratio": "16:9",
+        "resolution": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "shot_number": 3,
+      "beat_id": "B-03",
+      "label": "Historical Benchmark",
+      "in_s": 19.0,
+      "out_s": 27.88,
+      "duration_s": 8.88,
+      "camera_move": "Side-by-side comparison wipe",
+      "visual_treatment": "Before/after divider sweep marking verified baseline dates",
+      "action": "Wipe between earliest and latest observations cited in Paragraph 5.",
+      "narration": "The natural-color images above were acquired on July 6, 2000, and July 3, 2022, by Landsat 7 and Landsat 8.",
+      "sound_cues": [
+        "SFX: clean vertical wipe whoosh",
+        "Music: rhythmic pulse tightens"
+      ],
+      "lower_third": {
+        "line1": "Lake Mead Keeps Dropping",
+        "line2": "Historical Benchmark \u00b7 Paragraph 5",
+        "date_label": "July 6, 2000",
+        "source_credit": "NASA Earth Observatory \u2014 Lake Mead Keeps Dropping (2022)",
+        "style": "documentary"
+      },
+      "asset_ref": "A-03",
+      "frame_svg": "frames/shot-03.svg",
+      "claim_ids": [
+        "C-03"
+      ],
+      "metadata": {
+        "headline_metric": "6",
+        "safe_zone": {
+          "top_pct": 5.0,
+          "bottom_pct": 12.0,
+          "left_pct": 5.0,
+          "right_pct": 5.0,
+          "notes": "Standard 16:9 title-safe margin clearing YouTube scrub bar at bottom."
+        },
+        "aspect_ratio": "16:9",
+        "resolution": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "shot_number": 4,
+      "beat_id": "B-03",
+      "label": "Quantified Shift",
+      "in_s": 27.88,
+      "out_s": 40.07,
+      "duration_s": 12.19,
+      "camera_move": "Macro chart zoom",
+      "visual_treatment": "Animated numeric callout locking onto measured figure",
+      "action": "Zoom onto primary measurement from Paragraph 5.",
+      "narration": "The light-colored fringes along the shorelines in 2021 and 2022 are mineralized areas of the lakeshore that were formerly underwater when the reservoir was filled closer to capacity.",
+      "sound_cues": [
+        "SFX: crisp telemetry tick on key number"
+      ],
+      "lower_third": null,
+      "asset_ref": "A-04",
+      "frame_svg": "frames/shot-04.svg",
+      "claim_ids": [
+        "C-04"
+      ],
+      "metadata": {
+        "headline_metric": "2021",
+        "safe_zone": {
+          "top_pct": 5.0,
+          "bottom_pct": 12.0,
+          "left_pct": 5.0,
+          "right_pct": 5.0,
+          "notes": "Standard 16:9 title-safe margin clearing YouTube scrub bar at bottom."
+        },
+        "aspect_ratio": "16:9",
+        "resolution": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "shot_number": 5,
+      "beat_id": "B-04",
+      "label": "Systemic Driver",
+      "in_s": 40.07,
+      "out_s": 59.7,
+      "duration_s": 19.63,
+      "camera_move": "Annotated overlay pan",
+      "visual_treatment": "Layered diagram linking cause to observed change",
+      "action": "Highlight underlying mechanism reported in Paragraph 6.",
+      "narration": "As of July 18, 2022, the water elevation at the Hoover Dam was 1041.30 feet (317.4 meters) above sea level; the water elevation at the end of July 2000 (around the time of the Landsat 7 image above) was 1199.97 feet (341 meters).",
+      "sound_cues": [
+        "Music: strings swell slowly beneath narration"
+      ],
+      "lower_third": {
+        "line1": "Lake Mead Keeps Dropping",
+        "line2": "Systemic Driver \u00b7 Paragraph 6",
+        "date_label": "July 18, 2022",
+        "source_credit": "NASA Earth Observatory \u2014 Lake Mead Keeps Dropping (2022)",
+        "style": "documentary"
+      },
+      "asset_ref": "A-05",
+      "frame_svg": "frames/shot-05.svg",
+      "claim_ids": [
+        "C-05"
+      ],
+      "metadata": {
+        "headline_metric": "18",
+        "safe_zone": {
+          "top_pct": 5.0,
+          "bottom_pct": 12.0,
+          "left_pct": 5.0,
+          "right_pct": 5.0,
+          "notes": "Standard 16:9 title-safe margin clearing YouTube scrub bar at bottom."
+        },
+        "aspect_ratio": "16:9",
+        "resolution": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "shot_number": 6,
+      "beat_id": "B-05",
+      "label": "Primary Evidence",
+      "in_s": 59.7,
+      "out_s": 72.3,
+      "duration_s": 12.6,
+      "camera_move": "Measured push-in",
+      "visual_treatment": "Direct excerpt callout anchored to original source span",
+      "action": "Present verified observation from Paragraph 7.",
+      "narration": "At maximum capacity, Lake Mead would reach an elevation 1,220 feet (372 meters) near the dam and would hold 9.3 trillion gallons (36 trillion liters) of water.",
+      "sound_cues": [
+        "Voice: slow down slightly on key figures"
+      ],
+      "lower_third": null,
+      "asset_ref": "A-06",
+      "frame_svg": "frames/shot-06.svg",
+      "claim_ids": [
+        "C-06"
+      ],
+      "metadata": {
+        "headline_metric": "1,220",
+        "safe_zone": {
+          "top_pct": 5.0,
+          "bottom_pct": 12.0,
+          "left_pct": 5.0,
+          "right_pct": 5.0,
+          "notes": "Standard 16:9 title-safe margin clearing YouTube scrub bar at bottom."
+        },
+        "aspect_ratio": "16:9",
+        "resolution": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "shot_number": 7,
+      "beat_id": "B-05",
+      "label": "Wider Consequence",
+      "in_s": 72.3,
+      "out_s": 82.42,
+      "duration_s": 10.12,
+      "camera_move": "Wide establishing hold",
+      "visual_treatment": "Contextual plate showing downstream impact",
+      "action": "Frame broader implications cited in Paragraph 9.",
+      "narration": "USBR announced in August 2021 that state water allocations would be cut in 2022; further modeling and negotiation is underway for 2023 allocations.",
+      "sound_cues": [
+        "Music: strip percussion to open space for voice"
+      ],
+      "lower_third": {
+        "line1": "Lake Mead Keeps Dropping",
+        "line2": "Wider Consequence \u00b7 Paragraph 9",
+        "date_label": "August 2021",
+        "source_credit": "NASA Earth Observatory \u2014 Lake Mead Keeps Dropping (2022)",
+        "style": "documentary"
+      },
+      "asset_ref": "A-07",
+      "frame_svg": "frames/shot-07.svg",
+      "claim_ids": [
+        "C-07"
+      ],
+      "metadata": {
+        "headline_metric": "2021",
+        "safe_zone": {
+          "top_pct": 5.0,
+          "bottom_pct": 12.0,
+          "left_pct": 5.0,
+          "right_pct": 5.0,
+          "notes": "Standard 16:9 title-safe margin clearing YouTube scrub bar at bottom."
+        },
+        "aspect_ratio": "16:9",
+        "resolution": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "shot_number": 8,
+      "beat_id": "B-06",
+      "label": "Closing Takeaway",
+      "in_s": 82.42,
+      "out_s": 95.43,
+      "duration_s": 13.01,
+      "camera_move": "Slow pull-out to slate",
+      "visual_treatment": "Clean end frame with full source attribution and date",
+      "action": "Hold final visual frame and fade in verifiable source provenance.",
+      "narration": "In June 2022, USBR issued an emergency request to the Colorado River basin states to reduce water usage by 2 million to 4 million acre-feet over the next 18 months.",
+      "sound_cues": [
+        "Music: resolve chord and fade to silence (-inf)"
+      ],
+      "lower_third": {
+        "line1": "Lake Mead Keeps Dropping",
+        "line2": "Closing Takeaway \u00b7 Paragraph 9",
+        "date_label": "June 2022",
+        "source_credit": "NASA Earth Observatory \u2014 Lake Mead Keeps Dropping (2022)",
+        "style": "documentary"
+      },
+      "asset_ref": "A-08",
+      "frame_svg": "frames/shot-08.svg",
+      "claim_ids": [
+        "C-08"
+      ],
+      "metadata": {
+        "headline_metric": "2022",
+        "safe_zone": {
+          "top_pct": 5.0,
+          "bottom_pct": 12.0,
+          "left_pct": 5.0,
+          "right_pct": 5.0,
+          "notes": "Standard 16:9 title-safe margin clearing YouTube scrub bar at bottom."
+        },
+        "aspect_ratio": "16:9",
+        "resolution": [
+          1920,
+          1080
+        ]
+      }
+    }
+  ],
+  "audio_map": [
+    {
+      "cue_type": "music",
+      "timestamp_s": 0.0,
+      "duration_s": 95.43,
+      "description": "Minimal documentary pulse (warm sub + muted keys)",
+      "level_db": -19.0
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "A-01",
+      "kind": "photo",
+      "path_or_url": "https://science.nasa.gov/wp-content/themes/nasa-child/assets/images/nasa-logo@2x.png",
+      "caption": "NASA Logo",
+      "credit": "NASA Earth Observatory \u2014 Lake Mead Keeps Dropping (2022)",
+      "license": "Public Domain (NASA Earth Observatory)"
+    },
+    {
+      "asset_id": "A-02",
+      "kind": "photo",
+      "path_or_url": "https://www.nasa.gov/wp-content/uploads/2026/12/hrk01034.jpg?w=150&h=150&crop=1",
+      "caption": "NASA Launches First Balloon of 2026-2027 Antarctic Season",
+      "credit": "NASA Earth Observatory \u2014 Lake Mead Keeps Dropping (2022)",
+      "license": "Public Domain (NASA Earth Observatory)"
+    },
+    {
+      "asset_id": "A-03",
+      "kind": "photo",
+      "path_or_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/dragonfly/DraGNS_Install.jpg?w=1024",
+      "caption": "NASA\u2019s Dragonfly Gears Up to Probe Titan, Element by Element",
+      "credit": "NASA Earth Observatory \u2014 Lake Mead Keeps Dropping (2022)",
+      "license": "Public Domain (NASA Earth Observatory)"
+    },
+    {
+      "asset_id": "A-04",
+      "kind": "photo",
+      "path_or_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2026/12/STScI-01M4RGRNK1RM91ZMJHWVPRT7C6.jpg?w=1024",
+      "caption": "Evidence Stacks Up: NASA\u2019s Webb Details Some of First Stars to Form",
+      "credit": "NASA Earth Observatory \u2014 Lake Mead Keeps Dropping (2022)",
+      "license": "Public Domain (NASA Earth Observatory)"
+    },
+    {
+      "asset_id": "A-05",
+      "kind": "photo",
+      "path_or_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/muse/MUSE%20Spectrograph.jpg?w=1024",
+      "caption": "NASA\u2019s MUSE Targets Late 2027 Launch, Assembles Key Instruments",
+      "credit": "NASA Earth Observatory \u2014 Lake Mead Keeps Dropping (2022)",
+      "license": "Public Domain (NASA Earth Observatory)"
+    },
+    {
+      "asset_id": "A-06",
+      "kind": "photo",
+      "path_or_url": "https://www.nasa.gov/wp-content/uploads/2026/09/starliner.jpg?w=150&h=150&crop=1",
+      "caption": "NASA\u2019s Boeing Starliner-1",
+      "credit": "NASA Earth Observatory \u2014 Lake Mead Keeps Dropping (2022)",
+      "license": "Public Domain (NASA Earth Observatory)"
+    },
+    {
+      "asset_id": "A-07",
+      "kind": "photo",
+      "path_or_url": "https://www.nasa.gov/wp-content/uploads/2026/12/geology-utilization-terrain-type-3.png?w=150&h=150&crop=1",
+      "caption": "NASA Updates Exploration Architecture to Align with Space Policy",
+      "credit": "NASA Earth Observatory \u2014 Lake Mead Keeps Dropping (2022)",
+      "license": "Public Domain (NASA Earth Observatory)"
+    },
+    {
+      "asset_id": "A-08",
+      "kind": "photo",
+      "path_or_url": "https://www.nasa.gov/wp-content/uploads/2026/12/jsc2026e427194.jpg?w=150&h=150&crop=1",
+      "caption": "Expedition 74 Crew Reflects on Mission, Honors Teams on Earth",
+      "credit": "NASA Earth Observatory \u2014 Lake Mead Keeps Dropping (2022)",
+      "license": "Public Domain (NASA Earth Observatory)"
+    }
+  ],
+  "provenance": {
+    "source_path": "examples/inputs/nasa_lake_mead.html",
+    "source_url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/",
+    "source_sha256": "cec0fc2ca25d22b84f4835f189ca3ffaeefba32ad177c9591da2c520950600d1",
+    "source_bytes": 355537,
+    "source_license": "Public Domain (NASA Earth Observatory)",
+    "attribution": "NASA Earth Observatory \u2014 Lake Mead Keeps Dropping (2022)",
+    "ingested_at": "2026-12-27T17:12:30Z",
+    "verified_claim_count": 8,
+    "total_claim_count": 8,
+    "all_claims_verified": true,
+    "failed_claim_ids": []
+  },
+  "schema_version": "1.0.0",
+  "metadata": {
+    "pub_date": "2022-07-22",
+    "byline": "Editorial Reporting",
+    "paragraph_count": 17
+  },
+  "variation_profile": {
+    "id": "youtube_doc_16x9",
+    "name": "YouTube Documentary 16:9",
+    "platform": "YouTube",
+    "aspect_ratio": "16:9",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "target_wpm": 145,
+    "tone": "measured_authoritative",
+    "hook_duration_s": 6.81,
+    "total_duration_s": 95.43,
+    "shot_count": 8,
+    "safe_zone": {
+      "top_pct": 5.0,
+      "bottom_pct": 12.0,
+      "left_pct": 5.0,
+      "right_pct": 5.0,
+      "notes": "Standard 16:9 title-safe margin clearing YouTube scrub bar at bottom."
+    },
+    "lower_third_style": "documentary",
+    "provenance_verified": true,
+    "verified_claims": 8
+  }
+}

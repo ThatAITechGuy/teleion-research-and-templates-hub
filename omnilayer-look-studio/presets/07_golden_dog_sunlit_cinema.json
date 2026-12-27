@@ -1,0 +1,46 @@
+{
+  "name": "07 · Golden Retriever Sunlit Cinema",
+  "subtitle": "Universal Depth + crisp fur micro-detail + golden-hour rim light + lush bokeh",
+  "backend": "universal_depth",
+  "fg_depth_thresh": 0.42,
+  "ema_alpha": 0.68,
+  "warm_gold": {
+    "enabled": true,
+    "tint_rgb": [248, 198, 118],
+    "strength": 0.42,
+    "contrast": 1.32,
+    "ambient": 0.09,
+    "sheen": 0.45,
+    "specular_thresh": 0.48,
+    "detail_boost": 1.65
+  },
+  "foreground_detail": 0.52,
+  "background": {
+    "enabled": true,
+    "bokeh_radius": 25,
+    "tint_rgb": [185, 235, 175],
+    "brightness": 0.90,
+    "strength": 0.74
+  },
+  "aura": {
+    "enabled": true,
+    "base_intensity": 0.24,
+    "beat_gain": 0.30,
+    "outer_radius": 14.0,
+    "inner_radius": 2.4,
+    "outer_rgb": [255, 210, 120],
+    "inner_rgb": [255, 245, 200]
+  },
+  "sparks": {
+    "enabled": true,
+    "count": 30,
+    "color_rgb": [255, 235, 160]
+  },
+  "grade": {
+    "saturation": 1.14,
+    "contrast": 1.06,
+    "exposure": 1.04,
+    "sharpen": 0.34,
+    "vignette": 0.16
+  }
+}

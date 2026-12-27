@@ -1,0 +1,16 @@
+{
+  "name": "23 · Cyber Biolum Refined (Fidelity-Guarded FX) v2.1",
+  "subtitle": "Wet hair + subtle neon gel drips + guided edges & face pullback so FX stay razor-clean!",
+  "backend": "human_pro",
+  "ema_alpha": 0.70,
+  "clothes": { "enabled": true, "tint_rgb": [24, 178, 168], "strength": 0.76, "contrast": 1.38, "ambient": 0.06, "sheen": 0.48, "specular_thresh": 0.44, "detail_boost": 1.32, "guided_radius": 8, "edge_erode_px": 1, "feather_px": 3, "lab_lum_lock": 0.64 },
+  "hair": { "enabled": true, "tint_rgb": [146, 62, 232], "strength": 0.60, "contrast": 1.32, "ambient": 0.05, "sheen": 0.54, "specular_thresh": 0.40, "detail_boost": 1.42, "wet_look": 0.72, "guided_radius": 9, "edge_erode_px": 1, "feather_px": 3, "lab_lum_lock": 0.62 },
+  "skin": { "enabled": true, "ssss_warmth": 0.10, "micro_detail": 0.28, "luminance_lift": 1.02 },
+  "eyes": { "enabled": true, "sclera_brighten": 0.14, "iris_clarity": 1.50, "iris_brightness": 1.20, "iris_tint_rgb": [48, 240, 220], "iris_tint_strength": 0.42, "catchlight": 0.58, "brow_contrast": 0.14 },
+  "lips": { "enabled": true, "color_rgb": [182, 32, 98], "strength": 0.48, "gloss": 0.62 },
+  "glowing_gel": { "enabled": true, "count": 34, "speed": 2.6, "alpha": 0.78, "color_rgb": [42, 250, 215] },
+  "background": { "enabled": true, "bokeh_radius": 17, "tint_rgb": [155, 185, 235], "brightness": 0.78, "strength": 0.58 },
+  "border": { "enabled": true, "style": "cyber_hud", "primary_rgb": [48, 245, 215], "secondary_rgb": [178, 72, 255] },
+  "grade": { "saturation": 1.06, "contrast": 1.05, "exposure": 1.01, "sharpen": 0.20, "vignette": 0.16 },
+  "fidelity_guard": { "enabled": true, "guided_fg_radius": 8, "edge_pullback": 0.50, "face_pullback": 0.42, "shadow_pullback": 0.40, "detail_restore": 0.65, "global_original_mix": 0.08 }
+}

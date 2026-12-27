@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+*.wav
+*.mp4
+*.m4a
+*.mov
+*.zip
+.pytest_cache/
+.venv/

@@ -1,0 +1,80 @@
+{
+  "name": "02 · Crimson Velvet + Amber Gold PRO",
+  "subtitle": "Crimson velvet outfit + warm honey-gold hair + ruby gloss lips + diamond eyes + gold sparks",
+  "backend": "human_pro",
+  "ema_alpha": 0.68,
+  "clothes": {
+    "enabled": true,
+    "tint_rgb": [208, 28, 52],
+    "strength": 0.90,
+    "contrast": 1.46,
+    "ambient": 0.07,
+    "sheen": 0.44,
+    "specular_thresh": 0.45,
+    "detail_boost": 1.45
+  },
+  "hair": {
+    "enabled": true,
+    "tint_rgb": [235, 165, 72],
+    "strength": 0.58,
+    "contrast": 1.32,
+    "ambient": 0.07,
+    "sheen": 0.58,
+    "specular_thresh": 0.40,
+    "detail_boost": 1.55
+  },
+  "skin": {
+    "enabled": true,
+    "ssss_warmth": 0.20,
+    "micro_detail": 0.40,
+    "luminance_lift": 1.04
+  },
+  "eyes": {
+    "enabled": true,
+    "sclera_brighten": 0.14,
+    "iris_clarity": 1.55,
+    "iris_brightness": 1.20,
+    "iris_tint_rgb": [240, 190, 95],
+    "iris_tint_strength": 0.18,
+    "catchlight": 0.65,
+    "brow_contrast": 0.14
+  },
+  "lips": {
+    "enabled": true,
+    "color_rgb": [215, 22, 48],
+    "strength": 0.58,
+    "gloss": 0.62
+  },
+  "background": {
+    "enabled": true,
+    "bokeh_radius": 23,
+    "tint_rgb": [235, 175, 130],
+    "brightness": 0.72,
+    "strength": 0.74
+  },
+  "aura": {
+    "enabled": true,
+    "base_intensity": 0.28,
+    "beat_gain": 0.60,
+    "outer_radius": 12.0,
+    "inner_radius": 2.2,
+    "outer_rgb": [255, 85, 65],
+    "inner_rgb": [255, 210, 105]
+  },
+  "sparks": {
+    "enabled": true,
+    "count": 32,
+    "color_rgb": [255, 200, 95]
+  },
+  "grade": {
+    "saturation": 1.08,
+    "contrast": 1.06,
+    "exposure": 1.01,
+    "beat_flash": 0.04,
+    "sharpen": 0.28,
+    "vignette": 0.24
+  },
+  "audio_sync": {
+    "beat_zoom": 0.020
+  }
+}

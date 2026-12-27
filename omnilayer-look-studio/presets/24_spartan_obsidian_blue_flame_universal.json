@@ -1,0 +1,15 @@
+{
+  "name": "24 · Spartan Obsidian & Blue Flame (Universal v2.1)",
+  "subtitle": "Universal Depth: dark obsidian armor steel + electric blue flame aura & sparks + shadow fidelity",
+  "backend": "universal_depth",
+  "fg_depth_thresh": 0.36,
+  "ema_alpha": 0.70,
+  "armor_metal": { "enabled": true, "tint_rgb": [92, 128, 168], "strength": 0.55, "contrast": 1.48, "ambient": 0.04, "sheen": 0.70, "specular_thresh": 0.40, "detail_boost": 1.55, "lab_lum_lock": 0.62 },
+  "accent_red": { "enabled": true, "tint_rgb": [42, 168, 255], "strength": 0.72, "contrast": 1.38, "ambient": 0.06, "sheen": 0.45, "detail_boost": 1.40, "lab_lum_lock": 0.58 },
+  "foreground_detail": 0.44,
+  "background": { "enabled": true, "bokeh_radius": 13, "tint_rgb": [110, 140, 195], "brightness": 0.72, "strength": 0.62 },
+  "aura": { "enabled": true, "base_intensity": 0.26, "beat_gain": 0.52, "outer_radius": 11.0, "inner_radius": 2.0, "outer_rgb": [38, 125, 255], "inner_rgb": [140, 238, 255] },
+  "sparks": { "enabled": true, "count": 52, "color_rgb": [72, 195, 255] },
+  "grade": { "saturation": 1.08, "contrast": 1.08, "exposure": 1.01, "sharpen": 0.26, "vignette": 0.22 },
+  "fidelity_guard": { "enabled": true, "edge_pullback": 0.42, "shadow_pullback": 0.45, "detail_restore": 0.65, "global_original_mix": 0.08 }
+}

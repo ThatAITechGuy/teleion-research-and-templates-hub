@@ -1,0 +1,69 @@
+{
+  "name": "06 · Spartan Burnished Bronze & Ember",
+  "subtitle": "Universal Depth + Armor metallic boost + crimson cape pop + flying embers & warm rim glow",
+  "backend": "universal_depth",
+  "fg_depth_thresh": 0.36,
+  "ema_alpha": 0.68,
+  "accent_red": {
+    "enabled": true,
+    "tint_rgb": [230, 26, 36],
+    "strength": 0.72,
+    "contrast": 1.45,
+    "ambient": 0.06,
+    "sheen": 0.35,
+    "detail_boost": 1.5
+  },
+  "warm_gold": {
+    "enabled": true,
+    "tint_rgb": [242, 182, 76],
+    "strength": 0.65,
+    "contrast": 1.55,
+    "ambient": 0.06,
+    "sheen": 0.75,
+    "specular_thresh": 0.40,
+    "detail_boost": 1.7
+  },
+  "armor_metal": {
+    "enabled": true,
+    "tint_rgb": [210, 178, 132],
+    "strength": 0.38,
+    "contrast": 1.50,
+    "ambient": 0.05,
+    "sheen": 0.68,
+    "specular_thresh": 0.42,
+    "detail_boost": 1.65
+  },
+  "foreground_detail": 0.48,
+  "background": {
+    "enabled": true,
+    "bokeh_radius": 15,
+    "tint_rgb": [145, 165, 200],
+    "brightness": 0.74,
+    "strength": 0.65
+  },
+  "aura": {
+    "enabled": true,
+    "base_intensity": 0.30,
+    "beat_gain": 0.55,
+    "outer_radius": 12.0,
+    "inner_radius": 2.2,
+    "outer_rgb": [255, 95, 25],
+    "inner_rgb": [255, 215, 95]
+  },
+  "sparks": {
+    "enabled": true,
+    "count": 65,
+    "color_rgb": [255, 140, 35]
+  },
+  "grade": {
+    "saturation": 1.14,
+    "contrast": 1.12,
+    "exposure": 1.02,
+    "beat_flash": 0.05,
+    "sharpen": 0.34,
+    "vignette": 0.28
+  },
+  "audio_sync": {
+    "beat_zoom": 0.020
+  }
+}

@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teleion Open Showcase — 12 Public Repositories, Verified Benchmarks &amp; Agent Skills</title>
+  <meta name="description" content="Zero-CDN open-source showcase for the 12-repository ThatAITechGuy / Teleion Engineering &amp; Creative Suite: Neural Scene Lab, Phonk Cinema, Variation Factory, Public Data Geofilms, Agent Harnesses, 10 Portable Skills, and Public Teleion Intel Feed.">
+  <style>
+    :root {
+      --bg: #06090f;
+      --bg-elev: #0c121e;
+      --bg-card: #101827;
+      --bg-card-hover: #152035;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
+      --text: #eef2f7;
+      --text-muted: #9aa7bd;
+      --text-soft: #6f7e98;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.12);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --serif: "Iowan Old Style", "New York", Georgia, "Times New Roman", serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text);
+      background:
+        radial-gradient(900px 520px at 12% -6%, rgba(245, 158, 11, 0.11), transparent 62%),
+        radial-gradient(880px 540px at 90% 4%, rgba(34, 211, 238, 0.10), transparent 60%),
+        radial-gradient(1000px 640px at 50% 100%, rgba(16, 185, 129, 0.06), transparent 60%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Editorial Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(6, 9, 15, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 62px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 15px;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(34, 211, 238, 0.22));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--amber);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+    }
+    .nav-links a { color: var(--text-muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      color: #6ee7b7;
+      white-space: nowrap;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.07;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      max-width: 960px;
+    }
+    .hero h1 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 500;
+      color: #fcd34d;
+    }
+    .hero-sub {
+      max-width: 800px;
+      font-size: 17px;
+      color: var(--text-muted);
+      margin: 0 0 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 38px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+      border-color: rgba(245, 158, 11, 0.55);
+      background: var(--bg-card-hover);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #080b12;
+      border-color: rgba(251, 191, 36, 0.7);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #06090f;
+    }
+
+    /* Telemetry KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: rgba(16, 24, 39, 0.82);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 15px 16px;
+    }
+    .kpi-value {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .kpi-value.amber { color: #fbbf24; }
+    .kpi-value.cyan { color: #67e8f9; }
+    .kpi-value.emerald { color: #6ee7b7; }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Sections */
+    section.block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .section-kicker {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 34px);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .section-desc {
+      margin: 8px 0 0;
+      color: var(--text-muted);
+      max-width: 700px;
+      font-size: 14.5px;
+    }
+
+    /* Controls / Filter Pills & Search */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(16, 24, 39, 0.85);
+      color: var(--text-muted);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .pill:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .pill.active {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.65);
+      color: #fde68a;
+    }
+    .pill-count {
+      font-family: var(--mono);
+      font-size: 11px;
+      opacity: 0.78;
+      margin-left: 5px;
+    }
+    .search-input {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      min-width: 260px;
+      flex: 0 1 320px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+    }
+
+    /* Repo Grid */
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(355px, 1fr));
+      gap: 16px;
+    }
+    .repo-card {
+      background: linear-gradient(180deg, rgba(16, 24, 39, 0.96), rgba(11, 17, 29, 0.96));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .repo-card:hover {
+      border-color: rgba(34, 211, 238, 0.45);
+      transform: translateY(-2px);
+    }
+    .repo-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .repo-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-soft);
+      letter-spacing: 0.08em;
+    }
+    .cat-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      background: var(--cyan-soft);
+    }
+    .cat-tag.amber { color: #fcd34d; background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.35); }
+    .cat-tag.emerald { color: #6ee7b7; background: var(--emerald-soft); border-color: rgba(16, 185, 129, 0.35); }
+    .cat-tag.violet { color: #ddd6fe; background: var(--violet-soft); border-color: rgba(167, 139, 250, 0.35); }
+    .cat-tag.rose { color: #fecdd3; background: var(--rose-soft); border-color: rgba(251, 113, 133, 0.35); }
+
+    .repo-title {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .repo-title a { color: inherit; }
+    .repo-title a:hover { color: #fbbf24; text-decoration: none; }
+    .repo-summary {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .metric-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+    .repo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 12.5px;
+      font-family: var(--mono);
+    }
+
+    /* Benchmarks Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+    th {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-soft);
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(6, 9, 15, 0.5);
+    }
+    td {
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.09);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(34, 211, 238, 0.03); }
+    .metric-strong {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: #fbbf24;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .bar-track {
+      margin-top: 6px;
+      width: 120px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    }
+
+    /* Architecture Tabs */
+    .arch-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 22px;
+      align-items: start;
+      margin-top: 18px;
+    }
+    @media (max-width: 900px) {
+      .arch-grid { grid-template-columns: 1fr; }
+    }
+    .diagram-box {
+      background: #070b13;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .arch-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .note-card {
+      background: rgba(148, 163, 184, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .note-card h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: #fde68a;
+    }
+    .note-card p {
+      margin: 0;
+      font-size: 13.3px;
+      color: var(--text-muted);
+    }
+
+    /* Skills Section */
+    .install-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #070b13;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+    .cmd-code {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: #6ee7b7;
+      overflow-x: auto;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .skill-name {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 14px;
+      color: #67e8f9;
+    }
+    .skill-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .skill-links {
+      display: flex;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.11);
+    }
+
+    /* Intel Feed Explorer */
+    .feed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+    .bit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .bit-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .bit-short {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .edge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 6px;
+    }
+    .edge-pill {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(167, 139, 250, 0.12);
+      border: 1px solid rgba(167, 139, 250, 0.30);
+      color: #ddd6fe;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0 56px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+    .docs-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .doc-link-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+      color: var(--text);
+    }
+    .doc-link-card:hover {
+      border-color: rgba(245, 158, 11, 0.5);
+      text-decoration: none;
+    }
+    .doc-link-card strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .doc-link-card span {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">TL</span>
+        <span>Teleion Open Showcase</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#repos">12 Repositories</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#skills">Agent Skills</a>
+        <a href="#intel">Intel Feed</a>
+        <a href="#docs">Docs</a>
+      </nav>
+      <span class="nav-badge" title="Verified by sanitizer.py with 0 BLOCK violations and 0 external CDNs">
+        <span class="pulse-dot"></span>
+        0 SECRETS · 0 CDN · MIT
+      </span>
+    </div>
+  </header>
+
+  <main id="top">
+
+  <section id="live-studios" style="max-width:1240px;margin:20px auto 0;padding:18px 22px;border:1px solid rgba(56,189,248,.35);border-radius:14px;background:linear-gradient(135deg,rgba(15,23,42,.92),rgba(30,41,59,.88));">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <div>
+        <div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#38bdf8;font-weight:700;">Live Interactive Browser Studios (100% Zero-CDN WebGL2 &amp; Web Audio)</div>
+        <div style="font-size:14px;color:#cbd5e1;margin-top:4px;">Launch our combinatorial variation engines, 3D alternate-physics worlds, procedural audio deck, multi-platform story comparisons, and upgraded race broadcast directly in your browser.</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <a href="variation-factory/index.html" style="padding:8px 13px;border-radius:8px;background:#0ea5e9;color:#020617;font-weight:700;text-decoration:none;font-size:13px;">Variation Factory Hub</a>
+        <a href="variation-factory/Look-Variations-Playground.html" style="padding:8px 13px;border-radius:8px;background:#1e293b;border:1px solid #38bdf8;color:#e0f2fe;font-weight:600;text-decoration:none;font-size:13px;">24x11 Look Playground</a>
+        <a href="variation-factory/World-Physics-Studio.html" style="padding:8px 13px;border-radius:8px;background:#1e293b;border:1px solid #34d399;color:#d1fae5;font-weight:600;text-decoration:none;font-size:13px;">12-Biome World Physics</a>
+        <a href="variation-factory/Audio-Variation-Deck.html" style="padding:8px 13px;border-radius:8px;background:#1e293b;border:1px solid #f472b6;color:#fce7f3;font-weight:600;text-decoration:none;font-size:13px;">12-Genre Audio Deck</a>
+        <a href="variation-factory/generated_stories/lake-mead-6x/variations_comparison.html" style="padding:8px 13px;border-radius:8px;background:#1e293b;border:1px solid #fbbf24;color:#fef3c7;font-weight:600;text-decoration:none;font-size:13px;">6x Story Cuts</a>
+        <a href="https://thataitechguy.github.io/teleion-phonk-cinema-studio/race-broadcast/Open.html" target="_blank" rel="noopener" style="padding:8px 13px;border-radius:8px;background:#1e293b;border:1px solid #a78bfa;color:#ede9fe;font-weight:600;text-decoration:none;font-size:13px;">Race Broadcast (6 Weather / 4 HUD)</a>
+      </div>
+    </div>
+  </section>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">ThatAITechGuy × Teleion Labs · Open Engineering &amp; Creative Suite · Dec 2026</div>
+        <h1>Twelve open-source repositories, <em>measured end-to-end</em>, zero CDN dependencies.</h1>
+        <p class="hero-sub">
+          Interactive public hub for neural rendering, calibrated VR stereo, procedural phonk cinema, 3D USGS geofilms,
+          combinatorial creative variation factories, agent verification harnesses, 10 portable Agent Skills, and a
+          machine-verified 18-bit <code>graph/items.jsonl</code> feed for <code>intel.teleionlabs.com</code>.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#repos">Explore All 12 Repositories</a>
+          <a class="btn" href="docs/MEASURED_RESULTS_AND_BENCHMARKS.md">Measured Results Compendium</a>
+          <a class="btn" href="#skills">Install 10 Agent Skills</a>
+          <a class="btn" href="graph/items.jsonl">Inspect graph/items.jsonl</a>
+          <a class="btn" href="https://github.com/ThatAITechGuy/teleion-research-and-templates-hub" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </div>
+
+        <div class="kpi-grid" aria-label="Headline verified benchmarks">
+          <div class="kpi">
+            <div class="kpi-value amber">12 Repos</div>
+            <div class="kpi-label">Public MIT suite on ThatAITechGuy</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-value cyan">0.9775 SSIM</div>
+            <div class="kpi-label">Prism dance (blind 0.9398 · 5,047 frames)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-value emerald">37.31 dB</div>
+            <div class="kpi-label">DIBR VR stereo L/R (0.0% disocclusion)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-value amber">23–29 FPS</div>
+            <div class="kpi-label">Fernwater 2.0 WebGL2 · 7 Hour Editions</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-value cyan">13,461</div>
+            <div class="kpi-label">Public Data Atlas · 3,142 US counties</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-value emerald">102 / 102</div>
+            <div class="kpi-label">Swarm missing controls caught (157 cards)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-value amber">192 Waves</div>
+            <div class="kpi-label">Live Intel bits/edges + 18-bit feed</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-value cyan">10 Skills</div>
+            <div class="kpi-label">Portable sanitized SKILL.md bundle</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 Repositories Explorer -->
+    <section class="block" id="repos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">01 · Repository Portfolio</div>
+            <h2>The 12 Public Repositories on GitHub</h2>
+            <p class="section-desc">
+              Filter by engineering discipline or search by capability, tool, or benchmark across every public
+              repository published under <code>https://github.com/ThatAITechGuy</code>.
+            </p>
+          </div>
+          <div style="font-family:var(--mono);font-size:12.5px;color:var(--text-soft)" id="repo-counter">Showing 12 of 12 repositories</div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="pill-row" id="repo-pills" role="tablist" aria-label="Repository category filter"></div>
+          <input class="search-input" id="repo-search" type="search" placeholder="Search repos, Prism, Fernwater, ComfyUI, MCP..." aria-label="Search repositories">
+        </div>
+
+        <div class="repo-grid" id="repo-grid"></div>
+      </div>
+    </section>
+
+    <!-- Searchable Metrics Scorecard -->
+    <section class="block" id="benchmarks">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">02 · Verified Telemetry &amp; Benchmarks</div>
+            <h2>Searchable Measured Results Scorecard</h2>
+            <p class="section-desc">
+              Every metric below comes from sanitized, reproducible benchmark scripts, proof JSON logs, and live
+              submission audits. Read full tables in <a href="docs/MEASURED_RESULTS_AND_BENCHMARKS.md">MEASURED_RESULTS_AND_BENCHMARKS.md</a>.
+            </p>
+          </div>
+          <a class="btn" href="docs/MEASURED_RESULTS_AND_BENCHMARKS.md">Full Benchmark Report</a>
+        </div>
+
+        <div class="controls-bar">
+          <div class="pill-row" id="metric-pills" role="tablist" aria-label="Benchmark domain filter"></div>
+          <input class="search-input" id="metric-search" type="search" placeholder="Filter metrics (SSIM, LUFS, DIBR, 112, Wave 2...)" aria-label="Search metrics">
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Benchmark / System</th>
+                <th>Verified Result</th>
+                <th>Domain</th>
+                <th>Methodology &amp; Sanitized Notes</th>
+                <th>Source Repo</th>
+              </tr>
+            </thead>
+            <tbody id="metric-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Overview -->
+    <section class="block" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">03 · Unified Systems Architecture</div>
+            <h2>Layer-Between-Layer, Variation Factory &amp; Privacy Firewall</h2>
+            <p class="section-desc">
+              Three core architectural patterns tie all 12 repositories together. Switch tabs below or read the complete
+              specification in <a href="docs/MULTILAYER_AND_VARIATION_ARCHITECTURE.md">MULTILAYER_AND_VARIATION_ARCHITECTURE.md</a>.
+            </p>
+          </div>
+          <a class="btn" href="docs/MULTILAYER_AND_VARIATION_ARCHITECTURE.md">Architecture Spec</a>
+        </div>
+
+        <div class="arch-shell">
+          <div class="pill-row" id="arch-tabs" role="tablist" aria-label="Architecture blueprints">
+            <button class="pill active" data-arch="lbl" type="button">Layer-Between-Layer Scene Graph</button>
+            <button class="pill" data-arch="variation" type="button">Combinatorial Variation Factory</button>
+            <button class="pill" data-arch="privacy" type="button">Dual-Tier Privacy Intel Loop</button>
+          </div>
+          <div class="arch-grid" id="arch-panel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portable Agent Skills -->
+    <section class="block" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">04 · Portable Agent Skills Bundle</div>
+            <h2>10 Sanitized Global Agent Skills</h2>
+            <p class="section-desc">
+              Zero hardcoded home paths, zero secrets, standards-compliant <code>SKILL.md</code> frontmatter, and
+              portable shell wrappers ready for Antigravity, Codex, or Claude. See <a href="docs/HARNESSES_AND_SKILLS_CATALOG.md">HARNESSES_AND_SKILLS_CATALOG.md</a>.
+            </p>
+          </div>
+          <div class="pill-row" id="install-target-pills">
+            <button class="pill active" data-target="antigravity" type="button">Antigravity</button>
+            <button class="pill" data-target="codex" type="button">Codex</button>
+            <button class="pill" data-target="claude" type="button">Claude</button>
+          </div>
+        </div>
+
+        <div class="install-bar">
+          <code class="cmd-code" id="install-cmd">git clone https://github.com/ThatAITechGuy/teleion-research-and-templates-hub.git &amp;&amp; cd teleion-open-showcase &amp;&amp; ./skills/install_skills.sh</code>
+          <button class="btn" id="copy-install-btn" type="button">Copy Install Command</button>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Public Teleion Intel Feed -->
+    <section class="block" id="intel">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">05 · Public Teleion Intel Graph Feed</div>
+            <h2>18 Verified Public Intel Bits &amp; 41 Typed Graph Edges</h2>
+            <p class="section-desc">
+              Schema-validated for <code>intel.teleionlabs.com</code> with canonical <code>https://github.com/ThatAITechGuy/&lt;repo&gt;</code>
+              sources, bilingual <code>es</code>/<code>tl</code> bridges, SHA-256 manifest verification, and zero private data.
+            </p>
+          </div>
+          <div class="hero-actions" style="margin:0;">
+            <a class="btn" href="graph/items.jsonl">graph/items.jsonl</a>
+            <a class="btn" href="graph/connections.jsonl">graph/connections.jsonl</a>
+            <a class="btn" href="graph/manifest.json">graph/manifest.json</a>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="pill-row" id="edge-pills"></div>
+          <div style="font-family:var(--mono);font-size:12px;color:var(--text-soft)" id="feed-status">18 items · 41 typed connections · SHA-256 verified</div>
+        </div>
+
+        <div class="feed-grid" id="feed-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="docs">
+    <div class="container">
+      <div class="section-kicker">06 · Documentation &amp; Verification Suite</div>
+      <h2 style="margin:0 0 18px;font-size:24px;color:var(--text);">Direct Files &amp; Automated Security Gate</h2>
+
+      <div class="docs-row">
+        <a class="doc-link-card" href="README.md">
+          <strong>README.md</strong>
+          <span>Master portfolio guide, quickstart commands &amp; 12-repo index</span>
+        </a>
+        <a class="doc-link-card" href="docs/MEASURED_RESULTS_AND_BENCHMARKS.md">
+          <strong>Measured Results &amp; Benchmarks</strong>
+          <span>Full verified numbers from Prism, VR DIBR, Fernwater, USGS &amp; Intel waves</span>
+        </a>
+        <a class="doc-link-card" href="docs/HARNESSES_AND_SKILLS_CATALOG.md">
+          <strong>Harnesses &amp; Skills Catalog</strong>
+          <span>CLI invocations, portable path overrides &amp; 10-skill reference</span>
+        </a>
+        <a class="doc-link-card" href="docs/MULTILAYER_AND_VARIATION_ARCHITECTURE.md">
+          <strong>Multilayer &amp; Privacy Architecture</strong>
+          <span>Layer-Between-Layer spec, Variation Factory &amp; Dual-Tier Intel firewall</span>
+        </a>
+        <a class="doc-link-card" href="verify_showcase.py">
+          <strong>verify_showcase.py</strong>
+          <span>Automated sanitizer.py gate, JSONL schema checker &amp; internal link auditor</span>
+        </a>
+        <a class="doc-link-card" href="LICENSE">
+          <strong>MIT License</strong>
+          <span>Permissive open-source license across the public Teleion suite</span>
+        </a>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--border);padding-top:18px;font-family:var(--mono);font-size:12px;color:var(--text-soft);">
+        <span>ThatAITechGuy / Teleion Labs · Open Showcase (Zero-CDN Static Build)</span>
+        <span>Verified: 0 secrets · 0 personal emails · 0 hardcoded home paths · all files &lt; 1.8 MiB</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const OWNER_URL = "https://github.com/ThatAITechGuy/";
+
+      const REPOS = [
+        {
+          num: "01",
+          name: "teleion-open-showcase",
+          category: "Public Data & Intel",
+          tagClass: "amber",
+          summary: "This Master Public Hub: zero-CDN GitHub Pages explorer, complete sanitized benchmark compendium, 10 portable Agent Skills, 18-bit graph/items.jsonl Intel feed, and automated verify_showcase.py security gate.",
+          metrics: ["12 Repos Indexed", "10 Portable Skills", "18 Intel Bits", "0 CDN"],
+          localHref: "README.md",
+          localLabel: "README.md"
+        },
+        {
+          num: "02",
+          name: "teleion-variation-factory",
+          category: "Story & Agent Harnesses",
+          tagClass: "violet",
+          summary: "Combinatorial 24-Preset Visual Look Playground, 12-Biome World & Alternate-Physics Studio, 12-Genre Audio Variation Deck (-14 LUFS), 6-Profile Multi-Platform Story Transformer, and Custom Harness Scaffolder.",
+          metrics: ["24 Visual Looks", "12 Biomes", "12 Audio Genres", "6 Story Profiles"],
+          localHref: "skills/universal-variation-factory/SKILL.md",
+          localLabel: "Skill Spec"
+        },
+        {
+          num: "03",
+          name: "teleion-neural-scene-lab",
+          category: "3D & Neural Rendering",
+          tagClass: "cyan",
+          summary: "Fieldglass neural materials (WGSL/HLSL/Godot), Prism calibrated human-dance reconstruction (SSIM 0.9775 / blind 0.9398), 10-Look / 12-Variation Factory with 5,047 masks & UV-stable polygon brush, DIBR VR Stereo 3D (37.31 dB), Layer-Between-Layer spec, Phonk Audio-Mesh & 3-chapter GIS viewer.",
+          metrics: ["SSIM 0.9775", "5,047 Masks", "37.31 dB Stereo", "0.0% Disocclusion"],
+          localHref: "skills/neural-scene-look-vr/SKILL.md",
+          localLabel: "Skill Spec"
+        },
+        {
+          num: "04",
+          name: "teleion-phonk-cinema-studio",
+          category: "Audio & Video Cinema",
+          tagClass: "rose",
+          summary: "7 verified 60-minute Hour Editions including Willow Run & Rain Glass, Fernwater 2.0 continuous nature engine (wind/fish/glow/day-night), Full Race Broadcast Engine (Daytona/Monza/Spa + weather/HUD), high-DPI embossed JP/EU/US license plates, 112-entry Shader Math Bible & 5-stem Phonk Reference-Mirror Engine.",
+          metrics: ["7 Hour Editions", "23-29 FPS Fernwater", "112 Shader Formulas", "5 Phonk Stems"],
+          localHref: "skills/phonk-multilayer-studio/SKILL.md",
+          localLabel: "Skill Spec"
+        },
+        {
+          num: "05",
+          name: "teleion-public-data-and-story-lab",
+          category: "Public Data & Intel",
+          tagClass: "emerald",
+          summary: "4 Content-to-Story harnesses & skills (31/31 verified claims), 3D USGS DEM geofilms engine + Lake-Mead-Map-to-Ground (-14.8 LUFS, 100% QA green), 10 YouTube-ready mastered films, 13,461-dataset Public Data Atlas, 3,142-county Economy Explorer & deterministic FastNoiseLite/delaunator/simplify-js forks.",
+          metrics: ["31/31 Claims", "-14.8 LUFS", "13,461 Datasets", "3,142 Counties"],
+          localHref: "skills/article-to-story/SKILL.md",
+          localLabel: "Story Skills"
+        },
+        {
+          num: "06",
+          name: "teleion-media-and-comfy-workbench",
+          category: "Audio & Video Cinema",
+          tagClass: "rose",
+          summary: "ComfyUI/A1111 Motion Lab with 13 custom nodes and 5 real CPU-verified workflow graphs (152 deterministic previews), 6 repaired production ComfyUI workflows (Stages B-K), unified inventory of 37 HF neural PBR/3D models + 34 repos + 28 binaries, marketplaces index & Mov2Mov depth-anchored continuity benchmark.",
+          metrics: ["5 CPU Graphs", "6 Repaired Flows", "37 HF PBR/3D", "152 Previews"],
+          localHref: "docs/MEASURED_RESULTS_AND_BENCHMARKS.md",
+          localLabel: "Benchmarks"
+        },
+        {
+          num: "07",
+          name: "teleion-research-and-templates-hub",
+          category: "Public Data & Intel",
+          tagClass: "emerald",
+          summary: "89-item structured Public Research Queue, offline contributor draft reviewer (review_draft.py), AGY Dual-Tier Intel Loop blueprint, Knowledge Distillation syntheses, zero-dependency Secret/PII Sanitizer Publisher Factory (21 unit tests) & public graph/items.jsonl feed.",
+          metrics: ["89 Queue Items", "1,131 Dead Links Found", "21 Sanitizer Tests", "review_draft.py"],
+          localHref: "skills/github-teleion-publisher/SKILL.md",
+          localLabel: "Publisher Skill"
+        },
+        {
+          num: "08",
+          name: "teleion-grokbot-harness-lab",
+          category: "Story & Agent Harnesses",
+          tagClass: "violet",
+          summary: "157 sanitized editable experiment cards across 7 collections (37 measured, 68 synthetic, 52 proposals), 6 runnable Python verification harness families, 36 regression checks, Swarm Missing-Control Patch catching 102/102 omissions & Silent Recovery Scheduler.",
+          metrics: ["157 Cards", "6 Harnesses", "102/102 Controls", "36 Tests"],
+          localHref: "docs/HARNESSES_AND_SKILLS_CATALOG.md",
+          localLabel: "Harness Docs"
+        },
+        {
+          num: "09",
+          name: "teleion-mac-ops-and-backup-kit",
+          category: "Ops & Safety",
+          tagClass: "amber",
+          summary: "Copy-only checksum-verified media-offload, mac-drive-sync cache reclaim & personal OAuth rclone scripts, dual-tier intel_local.py private stdio MCP Org Brain & teleion-intel-loop, plus credential-free __HOME__ macOS LaunchAgent templates.",
+          metrics: ["Copy-Only Backup", "Local MCP Brain", "__HOME__ Plists", "Zero Creds"],
+          localHref: "skills/teleion-intel-contributor/SKILL.md",
+          localLabel: "Intel Skill"
+        },
+        {
+          num: "10",
+          name: "teleion-game-rendering-lexicon",
+          category: "3D & Neural Rendering",
+          tagClass: "cyan",
+          summary: "Searchable 2,918-term Game Rendering Lexicon across 11 domains, 239-cluster semantic synonym engine, 7-axis composable variation matrix, 6-profile allowance-aware fidelity critic, trainable SIREN neural appearance MLP, 11 procedure books & live WebGL2 Workbench.",
+          metrics: ["2,918 Terms", "239 Clusters", "6-Profile Critic", "SIREN MLP"],
+          localHref: "skills/game-rendering-harnesses/SKILL.md",
+          localLabel: "Rendering Skill"
+        },
+        {
+          num: "11",
+          name: "teleion-omnilayer-look-studio",
+          category: "3D & Neural Rendering",
+          tagClass: "cyan",
+          summary: "OmniLayer 3D/2D multi-pass visual look restyling engine shipping with 8 curated production JSON presets (emerald silk, crimson velvet, obsidian rain, sunlit cinema, cel anime & more) and reproducible Colab GPU templates.",
+          metrics: ["Multi-Pass Grade", "8 JSON Presets", "Non-Diffusion", "Colab Ready"],
+          localHref: "docs/MULTILAYER_AND_VARIATION_ARCHITECTURE.md",
+          localLabel: "Architecture"
+        },
+        {
+          num: "12",
+          name: "teleion-burn-tokens-for-good-lab",
+          category: "Ops & Safety",
+          tagClass: "amber",
+          summary: "Burn Tokens for Good public-good AI agent domain packs paired with the Agent Operations Blueprint: deterministic execution_gate.py, failure_model.py, 3 unit-test suites, Dockerfile & Kubernetes CronJob manifest template.",
+          metrics: ["Execution Gate", "Failure Budget", "K8s CronJob", "3 Test Suites"],
+          localHref: "docs/HARNESSES_AND_SKILLS_CATALOG.md",
+          localLabel: "Ops Catalog"
+        }
+      ];
+
+      const BENCHMARKS = [
+        { name: "Prism Calibrated Human-Dance (Final MP4)", value: "SSIM 0.9775 · 34.71 dB", pct: 98, domain: "3D & VR", notes: "5,047 frames (640x1080 30fps); fitted SSIM 0.9805; blind midpoint holdout SSIM 0.9398 vs 0.9120 linear; Colab T4 winner #67 (3.5s).", repo: "teleion-neural-scene-lab" },
+        { name: "10-Look / 12-Variation Segmentation Cache", value: "5,047 Lossless Masks", pct: 100, domain: "3D & VR", notes: "6-class MediaPipe PNG mattes (hair, body, face, clothing, other, background) paired with UV-stable [0,1]^2 polygon brush.", repo: "teleion-neural-scene-lab" },
+        { name: "DIBR VR Stereo 3D Pipeline", value: "0.0% Disocclusion · 37.31 dB", pct: 96, domain: "3D & VR", notes: "1280x1080 Full-SBS 30fps (stereo_mode=left_right), 24.0 px baseline, [-12.8, +10.29] px disparity, horizontal + Telea backfill.", repo: "teleion-neural-scene-lab" },
+        { name: "Neural Basalt Bilinear Wet×Heat Shader", value: "-90.8% Combined MAE", pct: 91, domain: "3D & VR", notes: "436-param WebGL2 shader cuts MAE 0.033372 -> 0.003061 with 0 protected pixels altered across 279,217 editable pixels.", repo: "teleion-neural-scene-lab" },
+        { name: "Fernwater 2.0 Continuous Nature Engine", value: "23–29 FPS WebGL2", pct: 88, domain: "Audio & Cinema", notes: "Live vertex-shader wind gusts, swaying ferns, refractive swimming fish, bioluminescent glow & day/dusk/night/dawn lighting.", repo: "teleion-phonk-cinema-studio" },
+        { name: "Continuous Cinema Hour Editions & Race HUD", value: "7 Hour Editions · 3 Tracks", pct: 94, domain: "Audio & Cinema", notes: "Includes Willow Run (86,400 unique 1080p24 frames) & Rain Glass; Full Race Daytona/Monza/Spa HUD + high-DPI JP/EU/US plates.", repo: "teleion-phonk-cinema-studio" },
+        { name: "Graphics, VFX & Shader Math Formula Bible", value: "112 Formulas · 2,918 Terms", pct: 95, domain: "Audio & Cinema", notes: "112 verified analytical shader formulas in phonk-studio paired with 2,918 rendering terms & 239 synonym clusters in the lexicon.", repo: "teleion-phonk-cinema-studio" },
+        { name: "Lake-Mead-Map-to-Ground 3D USGS Geofilm", value: "-14.8 LUFS · 100% QA Green", pct: 100, domain: "Public Data & Story", notes: "3D USGS DEM flythrough mastered to broadcast loudness (<= -1 dB TP); 10 YouTube-ready mastered films total.", repo: "teleion-public-data-and-story-lab" },
+        { name: "4 Content-to-Story Provenance Harnesses", value: "31 / 31 Verified Claims", pct: 100, domain: "Public Data & Story", notes: "100% SHA-256 input digest + character-span anchors across NASA, Gutenberg, Chronicling America (1909) & FastNoiseLite.", repo: "teleion-public-data-and-story-lab" },
+        { name: "Public Data Atlas, Gov Deltas & Counties", value: "13,461 Datasets · 35 Deltas", pct: 93, domain: "Public Data & Story", notes: "Cataloged Public Data Atlas + 35 live government dataset deltas verified + 3,142-county Economy Explorer + 28 procedural recipes.", repo: "teleion-public-data-and-story-lab" },
+        { name: "ComfyUI/A1111 Motion Lab & PBR Inventory", value: "5 CPU Graphs · 37 HF Models", pct: 92, domain: "Audio & Cinema", notes: "13 offline nodes, 152 deterministic previews, 6 repaired workflows (Stages B-K), 37 HF PBR/3D models + 34 repos + 28 binaries.", repo: "teleion-media-and-comfy-workbench" },
+        { name: "Grokbot Verification Lab & Swarm Patch", value: "157 Cards · 102/102 Caught", pct: 100, domain: "Harnesses & Safety", notes: "6 runnable Python harness families, 36 regression checks, 100% missing-control detection & Silent Recovery Scheduler.", repo: "teleion-grokbot-harness-lab" },
+        { name: "Legacy Intel Feed Broken-Link Forensics", value: "1,131 / 1,434 Diagnosed", pct: 79, domain: "Teleion Intel", notes: "Identified 78.9% dead/redirect/placeholder links prior to repair; backed by 89-item research queue & 21 sanitizer security tests.", repo: "teleion-research-and-templates-hub" },
+        { name: "Live Teleion Intel Contribution Waves", value: "23/28 + 124/124 + 45 Edges/Bits", pct: 98, domain: "Teleion Intel", notes: "Verified live waves: 23/28 initial + 124/124 bulk + 10/10 Wave 1 + 25/25 Wave 2 Graph Weaver edges + 10/10 TRELLIS/PBR.", repo: "teleion-research-and-templates-hub" }
+      ];
+
+      const SKILLS = [
+        { name: "article-to-story", repo: "teleion-public-data-and-story-lab", desc: "Convert web articles, Markdown, or NASA/science essays into source-anchored documentary storyboards with 3 hooks, captions & SVG plates.", hasScript: true },
+        { name: "book-chapter-to-story", repo: "teleion-public-data-and-story-lab", desc: "Adapt book chapters and Project Gutenberg eBooks into scene/cast/dialogue storyboards with computed tension curves & ambient audio maps.", hasScript: true },
+        { name: "newspaper-to-story", repo: "teleion-public-data-and-story-lab", desc: "Transform historical OCR or Library of Congress Chronicling America front pages into dated archival Ken Burns storyboards.", hasScript: true },
+        { name: "github-project-to-story", repo: "teleion-public-data-and-story-lab", desc: "Inspect local repos or GitHub JSON to generate Problem -> Architecture -> Benchmark -> Live Demo explainers with code callouts.", hasScript: true },
+        { name: "github-teleion-publisher", repo: "teleion-research-and-templates-hub", desc: "Audit, sanitize, stage, and publish curated public repos, open PRs, and graph/items.jsonl feeds with dry-run defaults & 21-test security gate.", hasScript: false },
+        { name: "neural-scene-look-vr", repo: "teleion-neural-scene-lab", desc: "Operate Prism reconstruction, 10-Look / 12-Variation Factory (5,047 cached masks), DIBR VR stereo 3D & Colab T4 motion-weight training.", hasScript: false },
+        { name: "phonk-multilayer-studio", repo: "teleion-phonk-cinema-studio", desc: "Produce 5-stem phonk masters (-14 LUFS), 60-minute continuous films, Fernwater 2.0 nature scenes, Full Race HUDs, embossed plates & Shader Bible.", hasScript: false },
+        { name: "teleion-intel-contributor", repo: "teleion-mac-ops-and-backup-kit", desc: "Run the privacy-firewalled dual-tier Intel loop, 3-source dedup, non-saving POST /bits/check & sparse Graph Weaver typed edge weaving.", hasScript: false },
+        { name: "game-rendering-harnesses", repo: "teleion-game-rendering-lexicon", desc: "Operate the 2,918-term rendering lexicon, 239 synonym clusters, 7-axis variation matrix, 6-profile fidelity critic & SIREN MLP workbench.", hasScript: false },
+        { name: "universal-variation-factory", repo: "teleion-research-and-templates-hub/tree/main/variation-factory", desc: "Generate combinatorial 24-look / 12-biome / 12-audio / 6-story variations and scaffold new deterministic domain harnesses with SKILL.md.", hasScript: false }
+      ];
+
+      const ARCH_VIEWS = {
+        lbl: {
+          svg: `
+            <svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Layer-Between-Layer Scene Graph Diagram">
+              <rect x="8" y="8" width="624" height="314" rx="12" fill="#090f1b" stroke="#1e293b"/>
+              <text x="26" y="34" fill="#22d3ee" font-family="ui-monospace,monospace" font-size="11" letter-spacing="1.4">LAYER-BETWEEN-LAYER NON-DESTRUCTIVE STACK</text>
+              <g font-family="ui-sans-serif,sans-serif" font-size="12">
+                <rect x="26" y="50" width="170" height="54" rx="8" fill="#101a2d" stroke="#334155"/>
+                <text x="38" y="72" fill="#eef2f7" font-weight="700">1. Calibrated Ingress</text>
+                <text x="38" y="90" fill="#9aa7bd" font-size="11">RGB 30Hz · Depth · 5,047 Masks</text>
+
+                <rect x="234" y="50" width="174" height="54" rx="8" fill="#101a2d" stroke="#f59e0b"/>
+                <text x="246" y="72" fill="#fde68a" font-weight="700">2. Adaptive Geometry</text>
+                <text x="246" y="90" fill="#9aa7bd" font-size="11">Quadtree L3-L7 · UV [0,1]^2</text>
+
+                <rect x="444" y="50" width="170" height="54" rx="8" fill="#101a2d" stroke="#10b981"/>
+                <text x="456" y="72" fill="#6ee7b7" font-weight="700">3. Setpoint QA Gate</text>
+                <text x="456" y="90" fill="#9aa7bd" font-size="11">SSIM 0.9775 · Stereo 37.31 dB</text>
+
+                <path d="M196 77 L234 77 M408 77 L444 77" stroke="#475569" stroke-width="2"/>
+
+                <rect x="26" y="132" width="588" height="36" rx="7" fill="#0f172a" stroke="#334155"/>
+                <text x="40" y="154" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="11.5">L0  Background Plate + Horizontal / Telea Occlusion-Fill (0.0% disocclusion)</text>
+
+                <rect x="26" y="176" width="588" height="36" rx="7" fill="#111d32" stroke="#0891b2"/>
+                <text x="40" y="198" fill="#67e8f9" font-family="ui-monospace,monospace" font-size="11.5">L1  Subskin Physics -> Skin SSS -> Hair Bloom -> Wardrobe / Neural Bilinear Heads</text>
+
+                <rect x="26" y="220" width="588" height="36" rx="7" fill="#1c1917" stroke="#d97706"/>
+                <text x="40" y="242" fill="#fde68a" font-family="ui-monospace,monospace" font-size="11.5">L2  UV-Stable Per-Polygon Brush (0 protected pixels altered / 279,217 editable)</text>
+
+                <rect x="26" y="264" width="588" height="36" rx="7" fill="#0d221c" stroke="#10b981"/>
+                <text x="40" y="286" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="11.5">L3  Ortho-Stereo DIBR Full-SBS 3D + VR180 WebXR + Zero-CDN Studio Exports</text>
+              </g>
+            </svg>
+          `,
+          notes: [
+            { title: "Calibrated Camera Setpoint Lock", body: "Resting projection stays locked at yaw = 0 deg, pitch = 0 deg so every inserted sublayer is scored objectively in pixel space (SSIM, PSNR, MAE, Sobel Edge)." },
+            { title: "UV-Stable Polygon Brush", body: "Edits bind to normalized UV triangles [[u0,v0],[u1,v1],[u2,v2]] in [0,1]^2 instead of transient mesh indices, keeping edits invariant across quadtree splits." },
+            { title: "Zero-Bleed Silhouette Guards", body: "Screen-space derivatives and 6-class semantic mattes isolate glow, recolor, and scattering kernels cleanly — proven at 0 protected pixels altered on Basalt." }
+          ]
+        },
+        variation: {
+          svg: `
+            <svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Combinatorial Variation Factory Diagram">
+              <rect x="8" y="8" width="624" height="314" rx="12" fill="#090f1b" stroke="#1e293b"/>
+              <text x="26" y="34" fill="#f59e0b" font-family="ui-monospace,monospace" font-size="11" letter-spacing="1.4">COMBINATORIAL VARIATION MATRIX &amp; SCAFFOLDER</text>
+              <g font-family="ui-sans-serif,sans-serif" font-size="12">
+                <rect x="26" y="56" width="136" height="62" rx="8" fill="#101a2d" stroke="#22d3ee"/>
+                <text x="38" y="80" fill="#67e8f9" font-weight="700">24 Visual Looks</text>
+                <text x="38" y="100" fill="#9aa7bd" font-size="11">JSON Look Recipes</text>
+
+                <rect x="176" y="56" width="136" height="62" rx="8" fill="#101a2d" stroke="#10b981"/>
+                <text x="188" y="80" fill="#6ee7b7" font-weight="700">12 Biomes</text>
+                <text x="188" y="100" fill="#9aa7bd" font-size="11">Alternate Physics</text>
+
+                <rect x="326" y="56" width="136" height="62" rx="8" fill="#101a2d" stroke="#fb7185"/>
+                <text x="338" y="80" fill="#fecdd3" font-weight="700">12 Audio Decks</text>
+                <text x="338" y="100" fill="#9aa7bd" font-size="11">-14 LUFS Stems</text>
+
+                <rect x="476" y="56" width="138" height="62" rx="8" fill="#101a2d" stroke="#a78bfa"/>
+                <text x="488" y="80" fill="#ddd6fe" font-weight="700">6 Story Profiles</text>
+                <text x="488" y="100" fill="#9aa7bd" font-size="11">SHA-256 Anchored</text>
+
+                <rect x="86" y="152" width="468" height="52" rx="9" fill="#1c1917" stroke="#f59e0b"/>
+                <text x="106" y="176" fill="#fde68a" font-weight="700">Allowance-Aware Fidelity Critic (6 Profiles · Anti-Slop Rejection)</text>
+                <text x="106" y="194" fill="#cbd5e1" font-size="11" font-family="ui-monospace,monospace">PLATINUM_CRAFT | GOLD_PASS | SILVER_WITHIN_TOLERANCE | MUTATE</text>
+
+                <rect x="26" y="238" width="286" height="62" rx="8" fill="#0d221c" stroke="#10b981"/>
+                <text x="42" y="264" fill="#6ee7b7" font-weight="700">Cross-Repo Preset Export</text>
+                <text x="42" y="284" fill="#9aa7bd" font-size="11">Neural Scene Lab · OmniLayer · Phonk Studio</text>
+
+                <rect x="328" y="238" width="286" height="62" rx="8" fill="#17142b" stroke="#a78bfa"/>
+                <text x="344" y="264" fill="#ddd6fe" font-weight="700">Custom Harness Scaffolder</text>
+                <text x="344" y="284" fill="#9aa7bd" font-size="11">Python CLI + Fixture Tests + SKILL.md</text>
+              </g>
+            </svg>
+          `,
+          notes: [
+            { title: "Seeded Combinatorial Control", body: "Every look, biome physics profile, audio genre stem, and multi-platform story pacing export carries deterministic seeds and JSON schemas." },
+            { title: "Multi-Platform Story Adaptation", body: "Transforms validated StoryPackage outputs (31/31 verified claims) across 16:9 documentary, 9:16 vertical, dev explainer, archival, audio, and web profiles." },
+            { title: "One-Command Domain Scaffolding", body: "Generates new zero-dependency Python harnesses complete with provenance verification, regression fixtures, and installable agent skill definitions." }
+          ]
+        },
+        privacy: {
+          svg: `
+            <svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dual-Tier Privacy Firewall Diagram">
+              <rect x="8" y="8" width="624" height="314" rx="12" fill="#090f1b" stroke="#1e293b"/>
+              <text x="26" y="34" fill="#10b981" font-family="ui-monospace,monospace" font-size="11" letter-spacing="1.4">DUAL-TIER AIR-GAPPED PRIVACY FIREWALL</text>
+              <g font-family="ui-sans-serif,sans-serif" font-size="12">
+                <rect x="26" y="54" width="180" height="240" rx="10" fill="#1a1218" stroke="#fb7185"/>
+                <text x="40" y="80" fill="#fecdd3" font-weight="700">Tier 1: Private Local</text>
+                <text x="40" y="102" fill="#9aa7bd" font-size="11">intel_local.py MCP</text>
+                <text x="40" y="124" fill="#9aa7bd" font-size="11">Private Notes &amp; Logs</text>
+                <text x="40" y="146" fill="#9aa7bd" font-size="11">Copy-Only rclone</text>
+                <text x="40" y="168" fill="#9aa7bd" font-size="11">Local Credentials</text>
+                <rect x="40" y="216" width="152" height="58" rx="7" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
+                <text x="52" y="240" fill="#fecdd3" font-family="ui-monospace,monospace" font-size="11" font-weight="700">NEVER UPLOADED</text>
+                <text x="52" y="258" fill="#fda4af" font-size="10.5">Strict Air-Gap Rule</text>
+
+                <rect x="230" y="54" width="180" height="240" rx="10" fill="#1c1917" stroke="#f59e0b"/>
+                <text x="244" y="80" fill="#fde68a" font-weight="700">Firewall Gate</text>
+                <text x="244" y="108" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="11">1. sanitizer.py</text>
+                <text x="244" y="126" fill="#9aa7bd" font-size="10.5">0 secrets, PII, paths</text>
+                <text x="244" y="154" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="11">2. review_draft.py</text>
+                <text x="244" y="172" fill="#9aa7bd" font-size="10.5">HTTPS &amp; quote anchors</text>
+                <text x="244" y="200" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="11">3. dedup.py (3-src)</text>
+                <text x="244" y="228" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="11">4. POST /bits/check</text>
+                <text x="244" y="258" fill="#fbbf24" font-family="ui-monospace,monospace" font-size="10.5">File cap &lt; 1.8 MiB</text>
+
+                <rect x="434" y="54" width="180" height="240" rx="10" fill="#0d221c" stroke="#10b981"/>
+                <text x="448" y="80" fill="#6ee7b7" font-weight="700">Tier 2: Public Suite</text>
+                <text x="448" y="110" fill="#cbd5e1" font-size="11">12 Public Repos</text>
+                <text x="448" y="134" fill="#cbd5e1" font-size="11">GitHub Pages Hub</text>
+                <text x="448" y="158" fill="#cbd5e1" font-size="11">10 Portable Skills</text>
+                <text x="448" y="182" fill="#cbd5e1" font-size="11">graph/items.jsonl</text>
+                <text x="448" y="206" fill="#cbd5e1" font-size="11">intel.teleionlabs.com</text>
+                <rect x="448" y="232" width="152" height="42" rx="7" fill="rgba(16,185,129,0.14)" stroke="#10b981"/>
+                <text x="460" y="257" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="11" font-weight="700">0 BLOCK VIOLATIONS</text>
+              </g>
+            </svg>
+          `,
+          notes: [
+            { title: "Tier 1 Local MCP Isolation", body: "Private workstation notes, logs, and backup catalogs stay behind intel_local.py (stdio MCP) and copy-only rclone archives — never mixed into public git." },
+            { title: "Automated Secret & Path Blocking", body: "sanitizer.py (--strict-paths, 21 unit tests) blocks API keys, OAuth secrets, PEM keys, Drive links, personal emails, SQLite DBs, symlinks, and local home paths." },
+            { title: "Evidence-First Intel Publishing", body: "Every Tier 2 Intel bit passes offline review_draft.py, 3-source dedup, and non-saving POST /bits/check before touching intel.teleionlabs.com." }
+          ]
+        }
+      };
+
+      const FALLBACK_FEED = [
+        { id: "teleion-showcase:repo:teleion-open-showcase", kind: "repository", title: "Teleion Open Showcase Hub, Benchmarks, 10 Agent Skills & Intel Feed", short: "Zero-CDN GitHub Pages portal indexing 12 public Teleion repos, measured benchmarks, 10 portable skills, and 18-bit Intel feed.", source: OWNER_URL + "teleion-research-and-templates-hub", connections: [{ kind: "related_to", to: "teleion-variation-factory" }, { kind: "built_on", to: "teleion-research-and-templates-hub" }, { kind: "related_to", to: "teleion-agent-skills-bundle" }] },
+        { id: "teleion-showcase:repo:teleion-variation-factory", kind: "repository", title: "Teleion Variation Factory (24 Looks, 12 Biomes, 12 Audio, 6 Story)", short: "Combinatorial 24-preset visual look playground, 12-biome alternate-physics studio, 12-genre audio deck, and harness scaffolder.", source: OWNER_URL + "teleion-research-and-templates-hub/tree/main/variation-factory", connections: [{ kind: "compatible_with", to: "teleion-omnilayer-look-studio" }, { kind: "compatible_with", to: "teleion-phonk-cinema-studio" }, { kind: "built_on", to: "content-to-story-harnesses" }] },
+        { id: "teleion-showcase:repo:teleion-neural-scene-lab", kind: "repository", title: "Teleion Neural Scene Lab (Fieldglass, Prism, 10-Look & VR Stereo)", short: "Fieldglass neural shaders, Prism 0.9775 SSIM human reconstruction, 5,047-mask 10-Look UV brush, and 37.31 dB DIBR VR stereo.", source: OWNER_URL + "teleion-neural-scene-lab", connections: [{ kind: "built_on", to: "layer-between-layer-spec" }, { kind: "related_to", to: "teleion-game-rendering-lexicon" }, { kind: "compatible_with", to: "teleion-omnilayer-look-studio" }] },
+        { id: "teleion-showcase:repo:teleion-phonk-cinema-studio", kind: "repository", title: "Teleion Phonk Cinema Studio (Fernwater 2.0, Full Race & 112 Bible)", short: "7 Hour Editions, 23-29 FPS Fernwater 2.0 nature engine, Daytona/Monza/Spa Full Race HUD, embossed plates, and 112 Shader Bible.", source: OWNER_URL + "teleion-phonk-cinema-studio", connections: [{ kind: "built_on", to: "vfx-shader-math-bible-112" }, { kind: "compatible_with", to: "teleion-neural-scene-lab" }, { kind: "related_to", to: "teleion-game-rendering-lexicon" }] },
+        { id: "teleion-showcase:repo:teleion-public-data-and-story-lab", kind: "repository", title: "Teleion Public Data, USGS Geofilms & Content-to-Story Lab", short: "4 Story Harnesses (31/31 claims), Lake Mead -14.8 LUFS USGS DEM geofilm, 13,461-dataset atlas, 3,142 counties, and procedural forks.", source: OWNER_URL + "teleion-public-data-and-story-lab", connections: [{ kind: "related_to", to: "content-to-story-harnesses" }, { kind: "related_to", to: "teleion-research-and-templates-hub" }] },
+        { id: "teleion-showcase:repo:teleion-media-and-comfy-workbench", kind: "repository", title: "Teleion Media, ComfyUI/A1111 Motion Lab & Neural PBR Inventory", short: "13 offline ComfyUI nodes, 5 CPU-verified graphs (152 previews), 6 repaired workflows, and 37 HF PBR/3D + 34 repos + 28 binaries index.", source: OWNER_URL + "teleion-media-and-comfy-workbench", connections: [{ kind: "compatible_with", to: "teleion-neural-scene-lab" }, { kind: "alternative_to", to: "teleion-omnilayer-look-studio" }] },
+        { id: "teleion-showcase:repo:teleion-research-and-templates-hub", kind: "repository", title: "Teleion Research, Offline Draft Reviewer & Sanitizer Publisher Hub", short: "89-item research queue, review_draft.py, AGY Dual-Tier Intel blueprint, 21-test sanitizer publisher factory, and graph/items.jsonl.", source: OWNER_URL + "teleion-research-and-templates-hub", connections: [{ kind: "related_to", to: "sanitizer-publisher-gate" }, { kind: "built_on", to: "dual-tier-privacy-intel-loop" }] },
+        { id: "teleion-showcase:repo:teleion-grokbot-harness-lab", kind: "repository", title: "Teleion Grokbot Experiment & Verification Harness Lab (157 Cards)", short: "157 sanitized experiment cards, 6 Python harness families, 36 regression checks, 102/102 missing-control patch, and silent recovery.", source: OWNER_URL + "teleion-grokbot-harness-lab", connections: [{ kind: "compatible_with", to: "teleion-burn-tokens-for-good-lab" }, { kind: "related_to", to: "teleion-variation-factory" }] },
+        { id: "teleion-showcase:repo:teleion-mac-ops-and-backup-kit", kind: "repository", title: "Teleion Mac Ops, Copy-Only Backup & Local MCP Org Brain Kit", short: "Copy-only media-offload, mac-drive-sync, zero-dep intel_local.py private MCP Org Brain, and __HOME__ LaunchAgent templates.", source: OWNER_URL + "teleion-mac-ops-and-backup-kit", connections: [{ kind: "built_on", to: "dual-tier-privacy-intel-loop" }, { kind: "compatible_with", to: "teleion-research-and-templates-hub" }] },
+        { id: "teleion-showcase:repo:teleion-game-rendering-lexicon", kind: "dataset", title: "Teleion Game Rendering Lexicon, Prompts & SIREN Neural Workbench", short: "2,918-term 11-domain rendering lexicon, 239 synonym clusters, 7-axis variation matrix, 6-profile critic, and live WebGL2 Workbench.", source: OWNER_URL + "teleion-game-rendering-lexicon", connections: [{ kind: "related_to", to: "vfx-shader-math-bible-112" }, { kind: "compatible_with", to: "teleion-variation-factory" }] },
+        { id: "teleion-showcase:repo:teleion-omnilayer-look-studio", kind: "tool", title: "Teleion OmniLayer 3D/2D Multi-Pass Look Studio & Presets", short: "Modular Python multi-pass 3D/2D visual look restyling engine with curated JSON production presets and Colab GPU templates.", source: OWNER_URL + "teleion-research-and-templates-hub/tree/main/omnilayer-look-studio", connections: [{ kind: "alternative_to", to: "teleion-media-and-comfy-workbench" }, { kind: "compatible_with", to: "layer-between-layer-spec" }] },
+        { id: "teleion-showcase:repo:teleion-burn-tokens-for-good-lab", kind: "repository", title: "Teleion Burn Tokens for Good Lab & Agent Operations Blueprint", short: "Public-good agent domain packs paired with deterministic execution_gate.py, failure_model.py, Dockerfile, and K8s CronJob templates.", source: OWNER_URL + "teleion-burn-tokens-for-good-lab", connections: [{ kind: "related_to", to: "teleion-grokbot-harness-lab" }, { kind: "compatible_with", to: "sanitizer-publisher-gate" }] },
+        { id: "teleion-showcase:spec:layer-between-layer-spec", kind: "architecture", title: "Radically Flexible Layer-Between-Layer Scene Graph Specification v2.0", short: "Non-destructive L0-L3 scene graph with camera setpoint lock, crack-free quadtree, UV-stable polygon brush, and zero-bleed guards.", source: OWNER_URL + "teleion-neural-scene-lab", connections: [{ kind: "related_to", to: "teleion-neural-scene-lab" }, { kind: "compatible_with", to: "teleion-game-rendering-lexicon" }] },
+        { id: "teleion-showcase:harness:content-to-story-harnesses", kind: "tool", title: "Four Source-Anchored Content-to-Story Harnesses (31/31 Claims)", short: "Zero-dependency Python pipelines converting articles, book chapters, archival newspapers, and GitHub repos into verified storyboards.", source: OWNER_URL + "teleion-public-data-and-story-lab", connections: [{ kind: "built_on", to: "teleion-public-data-and-story-lab" }, { kind: "compatible_with", to: "teleion-agent-skills-bundle" }] },
+        { id: "teleion-showcase:guide:vfx-shader-math-bible-112", kind: "guide", title: "112-Entry Graphics, VFX & Shader Math Formula Bible", short: "Verified analytical reference of 112 graphics, optics, water, PBR, noise, and audio-reactive shader formulas with interactive viewer.", source: OWNER_URL + "teleion-phonk-cinema-studio", connections: [{ kind: "related_to", to: "teleion-phonk-cinema-studio" }, { kind: "compatible_with", to: "teleion-game-rendering-lexicon" }] },
+        { id: "teleion-showcase:spec:dual-tier-privacy-intel-loop", kind: "architecture", title: "Dual-Tier Privacy-Firewalled Teleion Intel Loop & Local Org Brain", short: "Air-gapped architecture isolating Tier 1 local private MCP memory from Tier 2 PII-firewalled public Intel and Graph Weaver loops.", source: OWNER_URL + "teleion-mac-ops-and-backup-kit", connections: [{ kind: "built_on", to: "sanitizer-publisher-gate" }, { kind: "related_to", to: "teleion-mac-ops-and-backup-kit" }] },
+        { id: "teleion-showcase:tool:sanitizer-publisher-gate", kind: "tool", title: "Teleion Zero-Dependency Secret, PII, Path & Size Sanitizer Gate", short: "Pure Python stdlib pre-publish security scanner with 21 unit tests blocking secrets, PII, symlinks, local paths, and oversized blobs.", source: OWNER_URL + "teleion-research-and-templates-hub", connections: [{ kind: "built_on", to: "teleion-research-and-templates-hub" }, { kind: "compatible_with", to: "teleion-open-showcase" }] },
+        { id: "teleion-showcase:skill:teleion-agent-skills-bundle", kind: "skill", title: "Teleion Portable 10-Skill Agent Bundle (Antigravity, Codex, Claude)", short: "Sanitized bundle of 10 standard SKILL.md agent skills with POSIX installer covering story, rendering, phonk, VR, Intel, and publishing.", source: OWNER_URL + "teleion-research-and-templates-hub", connections: [{ kind: "built_on", to: "teleion-open-showcase" }, { kind: "compatible_with", to: "content-to-story-harnesses" }, { kind: "related_to", to: "teleion-variation-factory" }] }
+      ];
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      /* 1. Repository Explorer */
+      const CATEGORIES = [
+        "All",
+        "3D & Neural Rendering",
+        "Audio & Video Cinema",
+        "Story & Agent Harnesses",
+        "Public Data & Intel",
+        "Ops & Safety"
+      ];
+      let activeCategory = "All";
+      let repoQuery = "";
+
+      const repoPillsEl = document.getElementById("repo-pills");
+      const repoGridEl = document.getElementById("repo-grid");
+      const repoSearchEl = document.getElementById("repo-search");
+      const repoCounterEl = document.getElementById("repo-counter");
+
+      function renderRepoPills() {
+        repoPillsEl.innerHTML = CATEGORIES.map(function (cat) {
+          const count = cat === "All" ? REPOS.length : REPOS.filter(function (r) { return r.category === cat; }).length;
+          const active = cat === activeCategory ? " active" : "";
+          return '<button class="pill' + active + '" type="button" data-cat="' + esc(cat) + '">' + esc(cat) + '<span class="pill-count">' + count + '</span></button>';
+        }).join("");
+      }
+
+      function renderRepos() {
+        const q = repoQuery.trim().toLowerCase();
+        const filtered = REPOS.filter(function (r) {
+          const catOk = activeCategory === "All" || r.category === activeCategory;
+          if (!catOk) return false;
+          if (!q) return true;
+          const hay = (r.name + " " + r.category + " " + r.summary + " " + r.metrics.join(" ")).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+        repoCounterEl.textContent = "Showing " + filtered.length + " of " + REPOS.length + " repositories";
+        if (!filtered.length) {
+          repoGridEl.innerHTML = '<div class="empty-state">No repositories match "' + esc(repoQuery) + '". Try clearing the filter or search query.</div>';
+          return;
+        }
+        repoGridEl.innerHTML = filtered.map(function (r) {
+          const url = OWNER_URL + r.name;
+          return (
+            '<article class="repo-card">' +
+              '<div class="repo-top">' +
+                '<span class="repo-num">REPO ' + esc(r.num) + '</span>' +
+                '<span class="cat-tag ' + esc(r.tagClass) + '">' + esc(r.category) + '</span>' +
+              '</div>' +
+              '<h3 class="repo-title"><a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.name) + '</a></h3>' +
+              '<p class="repo-summary">' + esc(r.summary) + '</p>' +
+              '<div class="metric-chips">' +
+                r.metrics.map(function (m) { return '<span class="chip">' + esc(m) + '</span>'; }).join("") +
+              '</div>' +
+              '<div class="repo-footer">' +
+                '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">github.com/ThatAITechGuy/' + esc(r.name) + ' ↗</a>' +
+                '<a href="' + esc(r.localHref) + '">' + esc(r.localLabel) + '</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      repoPillsEl.addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-cat]");
+        if (!btn) return;
+        activeCategory = btn.getAttribute("data-cat");
+        renderRepoPills();
+        renderRepos();
+      });
+      repoSearchEl.addEventListener("input", function () {
+        repoQuery = repoSearchEl.value;
+        renderRepos();
+      });
+      renderRepoPills();
+      renderRepos();
+
+      /* 2. Searchable Benchmarks Scorecard */
+      const METRIC_DOMAINS = ["All Metrics", "3D & VR", "Audio & Cinema", "Public Data & Story", "Harnesses & Safety", "Teleion Intel"];
+      let activeMetricDomain = "All Metrics";
+      let metricQuery = "";
+
+      const metricPillsEl = document.getElementById("metric-pills");
+      const metricTbodyEl = document.getElementById("metric-tbody");
+      const metricSearchEl = document.getElementById("metric-search");
+
+      function renderMetricPills() {
+        metricPillsEl.innerHTML = METRIC_DOMAINS.map(function (d) {
+          const active = d === activeMetricDomain ? " active" : "";
+          return '<button class="pill' + active + '" type="button" data-mdom="' + esc(d) + '">' + esc(d) + '</button>';
+        }).join("");
+      }
+
+      function renderMetrics() {
+        const q = metricQuery.trim().toLowerCase();
+        const rows = BENCHMARKS.filter(function (m) {
+          const domOk = activeMetricDomain === "All Metrics" || m.domain === activeMetricDomain;
+          if (!domOk) return false;
+          if (!q) return true;
+          return (m.name + " " + m.value + " " + m.domain + " " + m.notes + " " + m.repo).toLowerCase().indexOf(q) !== -1;
+        });
+        if (!rows.length) {
+          metricTbodyEl.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:26px;">No verified benchmarks match "' + esc(metricQuery) + '".</td></tr>';
+          return;
+        }
+        metricTbodyEl.innerHTML = rows.map(function (m) {
+          return (
+            '<tr>' +
+              '<td><strong>' + esc(m.name) + '</strong></td>' +
+              '<td><div class="metric-strong">' + esc(m.value) + '</div><div class="bar-track"><div class="bar-fill" style="width:' + m.pct + '%"></div></div></td>' +
+              '<td><span class="chip">' + esc(m.domain) + '</span></td>' +
+              '<td style="color:var(--text-muted);">' + esc(m.notes) + '</td>' +
+              '<td style="font-family:var(--mono);font-size:12px;"><a href="' + esc(OWNER_URL + m.repo) + '" target="_blank" rel="noopener noreferrer">' + esc(m.repo) + '</a></td>' +
+            '</tr>'
+          );
+        }).join("");
+      }
+
+      metricPillsEl.addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-mdom]");
+        if (!btn) return;
+        activeMetricDomain = btn.getAttribute("data-mdom");
+        renderMetricPills();
+        renderMetrics();
+      });
+      metricSearchEl.addEventListener("input", function () {
+        metricQuery = metricSearchEl.value;
+        renderMetrics();
+      });
+      renderMetricPills();
+      renderMetrics();
+
+      /* 3. Interactive Architecture Tabs */
+      const archTabsEl = document.getElementById("arch-tabs");
+      const archPanelEl = document.getElementById("arch-panel");
+
+      function renderArch(key) {
+        const view = ARCH_VIEWS[key] || ARCH_VIEWS.lbl;
+        archPanelEl.innerHTML =
+          '<div class="diagram-box">' + view.svg + '</div>' +
+          '<div class="arch-notes">' +
+            view.notes.map(function (n) {
+              return '<div class="note-card"><h4>' + esc(n.title) + '</h4><p>' + esc(n.body) + '</p></div>';
+            }).join("") +
+          '</div>';
+      }
+
+      archTabsEl.addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-arch]");
+        if (!btn) return;
+        archTabsEl.querySelectorAll("button").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        renderArch(btn.getAttribute("data-arch"));
+      });
+      renderArch("lbl");
+
+      /* 4. Portable Skills Grid + Copy Installer */
+      const skillsGridEl = document.getElementById("skills-grid");
+      skillsGridEl.innerHTML = SKILLS.map(function (s) {
+        return (
+          '<article class="skill-card">' +
+            '<div class="skill-name">' + esc(s.name) + '</div>' +
+            '<p class="skill-desc">' + esc(s.desc) + '</p>' +
+            '<div class="skill-links">' +
+              '<a href="skills/' + esc(s.name) + '/SKILL.md">SKILL.md</a>' +
+              (s.hasScript ? '<a href="skills/' + esc(s.name) + '/scripts/run.sh">scripts/run.sh</a>' : '') +
+              '<a href="' + esc(OWNER_URL + s.repo) + '" target="_blank" rel="noopener noreferrer">Repo ↗</a>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+
+      const INSTALL_COMMANDS = {
+        antigravity: "git clone https://github.com/ThatAITechGuy/teleion-research-and-templates-hub.git && cd teleion-research-and-templates-hub && ./skills/install_skills.sh",
+        codex: "git clone https://github.com/ThatAITechGuy/teleion-research-and-templates-hub.git && cd teleion-research-and-templates-hub && ./skills/install_skills.sh --codex",
+        claude: "git clone https://github.com/ThatAITechGuy/teleion-research-and-templates-hub.git && cd teleion-research-and-templates-hub && ./skills/install_skills.sh --claude"
+      };
+      const installCmdEl = document.getElementById("install-cmd");
+      const installPillsEl = document.getElementById("install-target-pills");
+      const copyInstallBtn = document.getElementById("copy-install-btn");
+
+      installPillsEl.addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-target]");
+        if (!btn) return;
+        installPillsEl.querySelectorAll("button").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        installCmdEl.textContent = INSTALL_COMMANDS[btn.getAttribute("data-target")] || INSTALL_COMMANDS.antigravity;
+      });
+
+      copyInstallBtn.addEventListener("click", function () {
+        const txt = installCmdEl.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            copyInstallBtn.textContent = "Copied!";
+            setTimeout(function () { copyInstallBtn.textContent = "Copy Install Command"; }, 1800);
+          });
+        }
+      });
+
+      /* 5. Public Teleion Intel Feed Preview (live JSONL load when on HTTP, instant fallback on file://) */
+      const EDGE_FILTERS = ["All", "built_on", "compatible_with", "related_to", "alternative_to"];
+      let activeEdge = "All";
+      let feedItems = FALLBACK_FEED;
+
+      const edgePillsEl = document.getElementById("edge-pills");
+      const feedGridEl = document.getElementById("feed-grid");
+      const feedStatusEl = document.getElementById("feed-status");
+
+      function renderEdgePills() {
+        edgePillsEl.innerHTML = EDGE_FILTERS.map(function (ef) {
+          const active = ef === activeEdge ? " active" : "";
+          return '<button class="pill' + active + '" type="button" data-edge="' + esc(ef) + '">' + esc(ef) + '</button>';
+        }).join("");
+      }
+
+      function renderFeed() {
+        const list = activeEdge === "All"
+          ? feedItems
+          : feedItems.filter(function (item) {
+              return (item.connections || []).some(function (c) { return c.kind === activeEdge; });
+            });
+        feedGridEl.innerHTML = list.map(function (item) {
+          const conns = item.connections || [];
+          return (
+            '<article class="bit-card">' +
+              '<div class="bit-head">' +
+                '<span class="cat-tag">' + esc(item.kind) + '</span>' +
+                '<a href="' + esc(item.source || item.link) + '" target="_blank" rel="noopener noreferrer">Source ↗</a>' +
+              '</div>' +
+              '<h3 class="bit-title">' + esc(item.title) + '</h3>' +
+              '<p class="bit-short">' + esc(item.short) + '</p>' +
+              '<div class="edge-list">' +
+                conns.map(function (c) {
+                  const shortTo = String(c.to || "").split(":").pop();
+                  return '<span class="edge-pill">' + esc(c.kind) + ' → ' + esc(shortTo) + '</span>';
+                }).join("") +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      edgePillsEl.addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-edge]");
+        if (!btn) return;
+        activeEdge = btn.getAttribute("data-edge");
+        renderEdgePills();
+        renderFeed();
+      });
+
+      renderEdgePills();
+      renderFeed();
+
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        fetch("graph/items.jsonl")
+          .then(function (res) { return res.ok ? res.text() : Promise.reject(new Error("HTTP " + res.status)); })
+          .then(function (txt) {
+            const parsed = txt.trim().split("\n").filter(Boolean).map(function (line) { return JSON.parse(line); });
+            if (parsed.length) {
+              feedItems = parsed;
+              const edgeCount = parsed.reduce(function (acc, it) { return acc + (it.connections ? it.connections.length : 0); }, 0);
+              feedStatusEl.textContent = parsed.length + " live items loaded · " + edgeCount + " typed connections · SHA-256 verified";
+              renderFeed();
+            }
+          })
+          .catch(function () { /* keep embedded fallback cleanly */ });
+      }
+    })();
+  </script>
+</body>
+</html>

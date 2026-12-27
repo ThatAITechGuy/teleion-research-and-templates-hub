@@ -1,0 +1,92 @@
+{
+  "name": "09 · Wet Hair + Water Drips + Cyber Tokyo BG",
+  "subtitle": "Full Cyber-Tokyo BG swap + wet glossy hair + water dripping off body + cyan eyes + cyber HUD border",
+  "backend": "human_pro",
+  "ema_alpha": 0.68,
+  "clothes": {
+    "enabled": true,
+    "tint_rgb": [22, 165, 225],
+    "strength": 0.85,
+    "contrast": 1.55,
+    "ambient": 0.06,
+    "sheen": 0.68,
+    "specular_thresh": 0.38,
+    "detail_boost": 1.6
+  },
+  "hair": {
+    "enabled": true,
+    "tint_rgb": [48, 85, 145],
+    "strength": 0.55,
+    "contrast": 1.45,
+    "ambient": 0.04,
+    "sheen": 0.72,
+    "specular_thresh": 0.36,
+    "detail_boost": 1.7,
+    "wet_look": 0.88
+  },
+  "skin": {
+    "enabled": true,
+    "ssss_warmth": 0.14,
+    "micro_detail": 0.45,
+    "luminance_lift": 1.03
+  },
+  "eyes": {
+    "enabled": true,
+    "sclera_brighten": 0.16,
+    "iris_clarity": 1.75,
+    "iris_brightness": 1.28,
+    "iris_tint_rgb": [45, 240, 255],
+    "iris_tint_strength": 0.68,
+    "catchlight": 0.72,
+    "brow_contrast": 0.18
+  },
+  "lips": {
+    "enabled": true,
+    "color_rgb": [72, 28, 138],
+    "strength": 0.66,
+    "gloss": 0.78
+  },
+  "water_drips": {
+    "enabled": true,
+    "count": 72,
+    "speed": 5.5,
+    "alpha": 0.80,
+    "color_rgb": [225, 248, 255]
+  },
+  "background": {
+    "enabled": true,
+    "mode": "cyber_tokyo"
+  },
+  "rain": {
+    "enabled": true,
+    "drops": 115,
+    "mist": 0.16,
+    "alpha": 0.36
+  },
+  "aura": {
+    "enabled": true,
+    "base_intensity": 0.25,
+    "beat_gain": 0.55,
+    "outer_radius": 11.0,
+    "inner_radius": 2.2,
+    "outer_rgb": [40, 210, 255],
+    "inner_rgb": [195, 250, 255]
+  },
+  "border": {
+    "enabled": true,
+    "style": "cyber_hud",
+    "primary_rgb": [55, 240, 255],
+    "secondary_rgb": [210, 65, 255]
+  },
+  "grade": {
+    "saturation": 1.10,
+    "contrast": 1.08,
+    "exposure": 1.01,
+    "beat_flash": 0.04,
+    "sharpen": 0.30,
+    "vignette": 0.18
+  },
+  "audio_sync": {
+    "beat_zoom": 0.022
+  }
+}

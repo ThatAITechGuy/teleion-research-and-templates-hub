@@ -1,0 +1,80 @@
+{
+  "name": "01 · Emerald Silk + Violet Hair PRO",
+  "subtitle": "Dual layer swap + 478pt eye/iris sparkle + surgical lips + micro-skin + Phonk beat aura",
+  "backend": "human_pro",
+  "ema_alpha": 0.68,
+  "clothes": {
+    "enabled": true,
+    "tint_rgb": [24, 188, 118],
+    "strength": 0.88,
+    "contrast": 1.48,
+    "ambient": 0.08,
+    "sheen": 0.48,
+    "specular_thresh": 0.44,
+    "detail_boost": 1.5
+  },
+  "hair": {
+    "enabled": true,
+    "tint_rgb": [172, 74, 245],
+    "strength": 0.72,
+    "contrast": 1.38,
+    "ambient": 0.06,
+    "sheen": 0.55,
+    "specular_thresh": 0.42,
+    "detail_boost": 1.6
+  },
+  "skin": {
+    "enabled": true,
+    "ssss_warmth": 0.16,
+    "micro_detail": 0.42,
+    "luminance_lift": 1.03
+  },
+  "eyes": {
+    "enabled": true,
+    "sclera_brighten": 0.14,
+    "iris_clarity": 1.6,
+    "iris_brightness": 1.22,
+    "iris_tint_rgb": [95, 225, 195],
+    "iris_tint_strength": 0.22,
+    "catchlight": 0.62,
+    "brow_contrast": 0.15
+  },
+  "lips": {
+    "enabled": true,
+    "color_rgb": [212, 38, 92],
+    "strength": 0.54,
+    "gloss": 0.58
+  },
+  "background": {
+    "enabled": true,
+    "bokeh_radius": 21,
+    "tint_rgb": [165, 195, 245],
+    "brightness": 0.74,
+    "strength": 0.72
+  },
+  "aura": {
+    "enabled": true,
+    "base_intensity": 0.32,
+    "beat_gain": 0.68,
+    "outer_radius": 13.0,
+    "inner_radius": 2.4,
+    "outer_rgb": [175, 65, 255],
+    "inner_rgb": [45, 245, 175]
+  },
+  "sparks": {
+    "enabled": true,
+    "count": 28,
+    "color_rgb": [140, 255, 210]
+  },
+  "grade": {
+    "saturation": 1.09,
+    "contrast": 1.06,
+    "exposure": 1.01,
+    "beat_flash": 0.04,
+    "sharpen": 0.30,
+    "vignette": 0.22
+  },
+  "audio_sync": {
+    "beat_zoom": 0.022
+  }
+}

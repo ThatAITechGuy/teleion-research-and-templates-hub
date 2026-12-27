@@ -1,0 +1,9 @@
+{
+  "story_id": "paper-to-story-sub-millisecond-sparse-attention-for-real-time-e",
+  "harness": "paper-to-story",
+  "all_passed": true,
+  "verified_claim_count": 8,
+  "total_claim_count": 8,
+  "source_sha256": "be2c03fac61f3925bc7d1aa963eb4286f3e6ec584f8f72cb386ec994c4e6e689",
+  "failed_claim_ids": []
+}

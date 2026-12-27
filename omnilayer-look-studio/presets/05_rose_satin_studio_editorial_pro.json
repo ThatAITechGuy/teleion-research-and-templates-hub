@@ -1,0 +1,60 @@
+{
+  "name": "05 · Rose Satin Studio Editorial PRO",
+  "subtitle": "Rose-gold satin dress + warm chestnut highlights + ultra-crisp skin/eye portrait grade",
+  "backend": "human_pro",
+  "ema_alpha": 0.68,
+  "clothes": {
+    "enabled": true,
+    "tint_rgb": [235, 130, 165],
+    "strength": 0.84,
+    "contrast": 1.40,
+    "ambient": 0.10,
+    "sheen": 0.52,
+    "specular_thresh": 0.44,
+    "detail_boost": 1.4
+  },
+  "hair": {
+    "enabled": true,
+    "tint_rgb": [195, 118, 92],
+    "strength": 0.45,
+    "contrast": 1.28,
+    "ambient": 0.07,
+    "sheen": 0.50,
+    "specular_thresh": 0.42,
+    "detail_boost": 1.5
+  },
+  "skin": {
+    "enabled": true,
+    "ssss_warmth": 0.22,
+    "micro_detail": 0.44,
+    "luminance_lift": 1.05
+  },
+  "eyes": {
+    "enabled": true,
+    "sclera_brighten": 0.15,
+    "iris_clarity": 1.65,
+    "iris_brightness": 1.22,
+    "catchlight": 0.65,
+    "brow_contrast": 0.12
+  },
+  "lips": {
+    "enabled": true,
+    "color_rgb": [222, 65, 108],
+    "strength": 0.48,
+    "gloss": 0.58
+  },
+  "background": {
+    "enabled": true,
+    "bokeh_radius": 27,
+    "tint_rgb": [245, 205, 220],
+    "brightness": 0.84,
+    "strength": 0.72
+  },
+  "grade": {
+    "saturation": 1.06,
+    "contrast": 1.04,
+    "exposure": 1.02,
+    "sharpen": 0.30,
+    "vignette": 0.18
+  }
+}

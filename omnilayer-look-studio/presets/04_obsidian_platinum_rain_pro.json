@@ -1,0 +1,79 @@
+{
+  "name": "04 · Obsidian Chrome + Midnight Rain PRO",
+  "subtitle": "Wet chrome-black outfit + silver-platinum hair + animated rain & mist + cool wet relight",
+  "backend": "human_pro",
+  "ema_alpha": 0.68,
+  "clothes": {
+    "enabled": true,
+    "tint_rgb": [70, 92, 118],
+    "strength": 0.76,
+    "contrast": 1.65,
+    "ambient": 0.05,
+    "sheen": 0.72,
+    "specular_thresh": 0.38,
+    "detail_boost": 1.6
+  },
+  "hair": {
+    "enabled": true,
+    "tint_rgb": [205, 218, 238],
+    "strength": 0.62,
+    "contrast": 1.42,
+    "ambient": 0.08,
+    "sheen": 0.65,
+    "specular_thresh": 0.42,
+    "detail_boost": 1.6
+  },
+  "skin": {
+    "enabled": true,
+    "ssss_warmth": 0.14,
+    "micro_detail": 0.44,
+    "luminance_lift": 1.02
+  },
+  "eyes": {
+    "enabled": true,
+    "sclera_brighten": 0.14,
+    "iris_clarity": 1.6,
+    "iris_brightness": 1.24,
+    "catchlight": 0.66,
+    "brow_contrast": 0.16
+  },
+  "lips": {
+    "enabled": true,
+    "color_rgb": [195, 36, 68],
+    "strength": 0.50,
+    "gloss": 0.65
+  },
+  "background": {
+    "enabled": true,
+    "bokeh_radius": 19,
+    "tint_rgb": [120, 170, 225],
+    "brightness": 0.68,
+    "strength": 0.74
+  },
+  "rain": {
+    "enabled": true,
+    "drops": 190,
+    "mist": 0.26,
+    "alpha": 0.46
+  },
+  "aura": {
+    "enabled": true,
+    "base_intensity": 0.22,
+    "beat_gain": 0.45,
+    "outer_radius": 10.0,
+    "inner_radius": 2.0,
+    "outer_rgb": [95, 200, 255],
+    "inner_rgb": [210, 240, 255]
+  },
+  "grade": {
+    "saturation": 1.02,
+    "contrast": 1.08,
+    "exposure": 1.00,
+    "beat_flash": 0.04,
+    "sharpen": 0.30,
+    "vignette": 0.25
+  },
+  "audio_sync": {
+    "beat_zoom": 0.018
+  }
+}

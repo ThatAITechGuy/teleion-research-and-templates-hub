@@ -1,0 +1,565 @@
+{
+  "harness": "paper-to-story",
+  "story_id": "paper-to-story-sub-millisecond-sparse-attention-for-real-time-e",
+  "title": "Sub-Millisecond Sparse Attention for Real-Time Edge Audio Synthesis",
+  "subtitle": "Verified Academic Research Paper Storyboard \u00b7 8 Source-Anchored Claims",
+  "logline": "Published on March 14, 2026, this study introduces Windowed Block-Sparse Attention (WBSA) for deterministic audio synthesis on consumer ARM processors.",
+  "source_title": "Sub-Millisecond Sparse Attention for Real-Time Edge Audio Synthesis",
+  "generated_at": "2026-12-27T18:19:59Z",
+  "total_duration_s": 61.08,
+  "hooks": [
+    {
+      "variant_id": "H-01",
+      "strategy": "contrarian_metric",
+      "title": "Lead With Measured Evidence",
+      "spoken_line": "Published on March 14, 2026, this study introduces Windowed Block-Sparse Attention (WBSA) for deterministic audio synthesis on consumer ARM processors.",
+      "visual_opener": "Animated headline metric card locking onto primary verified measurement.",
+      "duration_s": 9.29,
+      "claim_ids": [
+        "C-01"
+      ]
+    },
+    {
+      "variant_id": "H-02",
+      "strategy": "curiosity_gap",
+      "title": "Frame The Core Question",
+      "spoken_line": "Why does Sub-Millisecond Sparse Attention for Real-Time Edge Audio Synthesis matter? Across 12 benchmark genres, WBSA cuts per-frame inference latency from 4.",
+      "visual_opener": "Split-frame problem setup revealing measured outcome after beat pause.",
+      "duration_s": 10.94,
+      "claim_ids": [
+        "C-01",
+        "C-02"
+      ]
+    },
+    {
+      "variant_id": "H-03",
+      "strategy": "visual_immersion",
+      "title": "Enter Through Primary Artifact",
+      "spoken_line": "Step inside the source record: 0 in April 2026 to enable reproducible offline audio production workflows.",
+      "visual_opener": "Slow macro push-in over structured diagram and primary citation anchor.",
+      "duration_s": 7.22,
+      "claim_ids": [
+        "C-08"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "B-01",
+      "phase": "hook",
+      "title": "Abstract \u2014 Hook",
+      "summary": "Published on March 14, 2026, this study introduces Windowed Block-Sparse Attention (WBSA) for deterministic audio synthesis on consumer ARM ",
+      "target_duration_s": 9.29,
+      "tension_score": 0.76,
+      "claim_ids": [
+        "C-01"
+      ]
+    },
+    {
+      "beat_id": "B-02",
+      "phase": "setup",
+      "title": "Abstract \u2014 Setup",
+      "summary": "Across 12 benchmark genres, WBSA cuts per-frame inference latency from 4.",
+      "target_duration_s": 5.57,
+      "tension_score": 0.48,
+      "claim_ids": [
+        "C-02"
+      ]
+    },
+    {
+      "beat_id": "B-03",
+      "phase": "escalation",
+      "title": "Methodology \u2014 Escalation",
+      "summary": "Our architecture partitions 2048-sample audio frames into 32 non-overlapping spectral tiles and routes only the top 4 harmonic energy bands ",
+      "target_duration_s": 10.53,
+      "tension_score": 0.66,
+      "claim_ids": [
+        "C-03"
+      ]
+    },
+    {
+      "beat_id": "B-04",
+      "phase": "pivot",
+      "title": "Methodology \u2014 Pivot",
+      "summary": "Each synthesis pass runs deterministically from a fixed 64-bit seed with strict sub-140Hz mono phase locking to guarantee zero club-system p",
+      "target_duration_s": 10.94,
+      "tension_score": 0.82,
+      "claim_ids": [
+        "C-04"
+      ]
+    },
+    {
+      "beat_id": "B-05",
+      "phase": "proof",
+      "title": "Measured Results \u2014 Proof",
+      "summary": "In single-thread ARM CPU benchmarks run in February 2026, WBSA achieved 6.",
+      "target_duration_s": 5.98,
+      "tension_score": 0.94,
+      "claim_ids": [
+        "C-05"
+      ]
+    },
+    {
+      "beat_id": "B-06",
+      "phase": "resolution",
+      "title": "Measured Results \u2014 Resolution",
+      "summary": "67x speedup over baseline dense transformers and reduced peak memory footprint from 412MB to 58MB.",
+      "target_duration_s": 6.81,
+      "tension_score": 0.62,
+      "claim_ids": [
+        "C-06"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C-01",
+      "text": "Published on March 14, 2026, this study introduces Windowed Block-Sparse Attention (WBSA) for deterministic audio synthesis on consumer ARM processors.",
+      "category": "metric",
+      "anchor": {
+        "source_id": "sub-millisecond-sparse-attention-for-real-time-e",
+        "locator": "Abstract",
+        "quote_excerpt": "Published on March 14, 2026, this study introduces Windowed Block-Sparse Attention (WBSA) for deterministic audio synthesis on consumer ARM processors.",
+        "char_start": 84,
+        "char_end": 235,
+        "url": ""
+      },
+      "numeric_values": [
+        "14",
+        "2026"
+      ],
+      "date_mentions": [
+        "March 14, 2026"
+      ],
+      "verified": true
+    },
+    {
+      "claim_id": "C-02",
+      "text": "Across 12 benchmark genres, WBSA cuts per-frame inference latency from 4.",
+      "category": "metric",
+      "anchor": {
+        "source_id": "sub-millisecond-sparse-attention-for-real-time-e",
+        "locator": "Abstract",
+        "quote_excerpt": "Across 12 benchmark genres, WBSA cuts per-frame inference latency from 4.",
+        "char_start": 236,
+        "char_end": 309,
+        "url": ""
+      },
+      "numeric_values": [
+        "12",
+        "4"
+      ],
+      "date_mentions": [],
+      "verified": true
+    },
+    {
+      "claim_id": "C-03",
+      "text": "Our architecture partitions 2048-sample audio frames into 32 non-overlapping spectral tiles and routes only the top 4 harmonic energy bands per frame.",
+      "category": "metric",
+      "anchor": {
+        "source_id": "sub-millisecond-sparse-attention-for-real-time-e",
+        "locator": "Methodology",
+        "quote_excerpt": "Our architecture partitions 2048-sample audio frames into 32 non-overlapping spectral tiles and routes only the top 4 harmonic energy bands per frame.",
+        "char_start": 429,
+        "char_end": 579,
+        "url": ""
+      },
+      "numeric_values": [
+        "2048",
+        "32",
+        "4"
+      ],
+      "date_mentions": [
+        "2048"
+      ],
+      "verified": true
+    },
+    {
+      "claim_id": "C-04",
+      "text": "Each synthesis pass runs deterministically from a fixed 64-bit seed with strict sub-140Hz mono phase locking to guarantee zero club-system phase cancellation.",
+      "category": "metric",
+      "anchor": {
+        "source_id": "sub-millisecond-sparse-attention-for-real-time-e",
+        "locator": "Methodology",
+        "quote_excerpt": "Each synthesis pass runs deterministically from a fixed 64-bit seed with strict sub-140Hz mono phase locking to guarantee zero club-system phase cancellation.",
+        "char_start": 580,
+        "char_end": 738,
+        "url": ""
+      },
+      "numeric_values": [
+        "64",
+        "140Hz"
+      ],
+      "date_mentions": [],
+      "verified": true
+    },
+    {
+      "claim_id": "C-05",
+      "text": "In single-thread ARM CPU benchmarks run in February 2026, WBSA achieved 6.",
+      "category": "metric",
+      "anchor": {
+        "source_id": "sub-millisecond-sparse-attention-for-real-time-e",
+        "locator": "Measured Results",
+        "quote_excerpt": "In single-thread ARM CPU benchmarks run in February 2026, WBSA achieved 6.",
+        "char_start": 761,
+        "char_end": 835,
+        "url": ""
+      },
+      "numeric_values": [
+        "2026",
+        "6"
+      ],
+      "date_mentions": [
+        "2026"
+      ],
+      "verified": true
+    },
+    {
+      "claim_id": "C-06",
+      "text": "67x speedup over baseline dense transformers and reduced peak memory footprint from 412MB to 58MB.",
+      "category": "metric",
+      "anchor": {
+        "source_id": "sub-millisecond-sparse-attention-for-real-time-e",
+        "locator": "Measured Results",
+        "quote_excerpt": "67x speedup over baseline dense transformers and reduced peak memory footprint from 412MB to 58MB.",
+        "char_start": 835,
+        "char_end": 933,
+        "url": ""
+      },
+      "numeric_values": [
+        "67x",
+        "412MB",
+        "58MB"
+      ],
+      "date_mentions": [],
+      "verified": true
+    },
+    {
+      "claim_id": "C-07",
+      "text": "Listener blind tests across 480 audio clips recorded an average perceptual clarity score of 4.",
+      "category": "metric",
+      "anchor": {
+        "source_id": "sub-millisecond-sparse-attention-for-real-time-e",
+        "locator": "Measured Results",
+        "quote_excerpt": "Listener blind tests across 480 audio clips recorded an average perceptual clarity score of 4.",
+        "char_start": 934,
+        "char_end": 1028,
+        "url": ""
+      },
+      "numeric_values": [
+        "480",
+        "4"
+      ],
+      "date_mentions": [],
+      "verified": true
+    },
+    {
+      "claim_id": "C-08",
+      "text": "0 in April 2026 to enable reproducible offline audio production workflows.",
+      "category": "metric",
+      "anchor": {
+        "source_id": "sub-millisecond-sparse-attention-for-real-time-e",
+        "locator": "Impact and Availability",
+        "quote_excerpt": "0 in April 2026 to enable reproducible offline audio production workflows.",
+        "char_start": 1225,
+        "char_end": 1299,
+        "url": ""
+      },
+      "numeric_values": [
+        "0",
+        "2026"
+      ],
+      "date_mentions": [
+        "2026"
+      ],
+      "verified": true
+    }
+  ],
+  "shots": [
+    {
+      "shot_number": 1,
+      "beat_id": "B-01",
+      "label": "Abstract (Metric)",
+      "in_s": 0.0,
+      "out_s": 9.29,
+      "duration_s": 9.29,
+      "camera_move": "Measured technical push-in",
+      "visual_treatment": "Academic Research Paper structured card anchored to Abstract",
+      "action": "Display verified excerpt from Abstract.",
+      "narration": "Published on March 14, 2026, this study introduces Windowed Block-Sparse Attention (WBSA) for deterministic audio synthesis on consumer ARM processors.",
+      "sound_cues": [
+        "Music: minimal analytical pulse (-20 dB)",
+        "SFX: subtle citation lock tick"
+      ],
+      "lower_third": {
+        "line1": "Sub-Millisecond Sparse Attention for Real-Time Edge Audio Synthesis",
+        "line2": "Abstract \u00b7 C-01",
+        "date_label": "March 14, 2026",
+        "source_credit": "sample_input.md",
+        "style": "technical"
+      },
+      "asset_ref": "A-01",
+      "frame_svg": "",
+      "claim_ids": [
+        "C-01"
+      ],
+      "metadata": {
+        "headline_metric": "14"
+      }
+    },
+    {
+      "shot_number": 2,
+      "beat_id": "B-02",
+      "label": "Abstract (Metric)",
+      "in_s": 9.29,
+      "out_s": 14.86,
+      "duration_s": 5.57,
+      "camera_move": "Annotated callout pan",
+      "visual_treatment": "Academic Research Paper structured card anchored to Abstract",
+      "action": "Display verified excerpt from Abstract.",
+      "narration": "Across 12 benchmark genres, WBSA cuts per-frame inference latency from 4.",
+      "sound_cues": [
+        "Music: minimal analytical pulse (-20 dB)",
+        "SFX: subtle citation lock tick"
+      ],
+      "lower_third": {
+        "line1": "Sub-Millisecond Sparse Attention for Real-Time Edge Audio Synthesis",
+        "line2": "Abstract \u00b7 C-02",
+        "date_label": "",
+        "source_credit": "sample_input.md",
+        "style": "technical"
+      },
+      "asset_ref": "A-02",
+      "frame_svg": "",
+      "claim_ids": [
+        "C-02"
+      ],
+      "metadata": {
+        "headline_metric": "12"
+      }
+    },
+    {
+      "shot_number": 3,
+      "beat_id": "B-03",
+      "label": "Methodology (Metric)",
+      "in_s": 14.86,
+      "out_s": 25.39,
+      "duration_s": 10.53,
+      "camera_move": "Measured technical push-in",
+      "visual_treatment": "Academic Research Paper structured card anchored to Methodology",
+      "action": "Display verified excerpt from Methodology.",
+      "narration": "Our architecture partitions 2048-sample audio frames into 32 non-overlapping spectral tiles and routes only the top 4 harmonic energy bands per frame.",
+      "sound_cues": [
+        "Music: minimal analytical pulse (-20 dB)",
+        "SFX: subtle citation lock tick"
+      ],
+      "lower_third": {
+        "line1": "Sub-Millisecond Sparse Attention for Real-Time Edge Audio Synthesis",
+        "line2": "Methodology \u00b7 C-03",
+        "date_label": "2048",
+        "source_credit": "sample_input.md",
+        "style": "technical"
+      },
+      "asset_ref": "A-03",
+      "frame_svg": "",
+      "claim_ids": [
+        "C-03"
+      ],
+      "metadata": {
+        "headline_metric": "2048"
+      }
+    },
+    {
+      "shot_number": 4,
+      "beat_id": "B-04",
+      "label": "Methodology (Metric)",
+      "in_s": 25.39,
+      "out_s": 36.33,
+      "duration_s": 10.94,
+      "camera_move": "Annotated callout pan",
+      "visual_treatment": "Academic Research Paper structured card anchored to Methodology",
+      "action": "Display verified excerpt from Methodology.",
+      "narration": "Each synthesis pass runs deterministically from a fixed 64-bit seed with strict sub-140Hz mono phase locking to guarantee zero club-system phase cancellation.",
+      "sound_cues": [
+        "Music: minimal analytical pulse (-20 dB)",
+        "SFX: subtle citation lock tick"
+      ],
+      "lower_third": {
+        "line1": "Sub-Millisecond Sparse Attention for Real-Time Edge Audio Synthesis",
+        "line2": "Methodology \u00b7 C-04",
+        "date_label": "",
+        "source_credit": "sample_input.md",
+        "style": "technical"
+      },
+      "asset_ref": "A-04",
+      "frame_svg": "",
+      "claim_ids": [
+        "C-04"
+      ],
+      "metadata": {
+        "headline_metric": "64"
+      }
+    },
+    {
+      "shot_number": 5,
+      "beat_id": "B-05",
+      "label": "Measured Results (Metric)",
+      "in_s": 36.33,
+      "out_s": 42.31,
+      "duration_s": 5.98,
+      "camera_move": "Measured technical push-in",
+      "visual_treatment": "Academic Research Paper structured card anchored to Measured Results",
+      "action": "Display verified excerpt from Measured Results.",
+      "narration": "In single-thread ARM CPU benchmarks run in February 2026, WBSA achieved 6.",
+      "sound_cues": [
+        "Music: minimal analytical pulse (-20 dB)",
+        "SFX: subtle citation lock tick"
+      ],
+      "lower_third": {
+        "line1": "Sub-Millisecond Sparse Attention for Real-Time Edge Audio Synthesis",
+        "line2": "Measured Results \u00b7 C-05",
+        "date_label": "2026",
+        "source_credit": "sample_input.md",
+        "style": "technical"
+      },
+      "asset_ref": "A-05",
+      "frame_svg": "",
+      "claim_ids": [
+        "C-05"
+      ],
+      "metadata": {
+        "headline_metric": "2026"
+      }
+    },
+    {
+      "shot_number": 6,
+      "beat_id": "B-06",
+      "label": "Measured Results (Metric)",
+      "in_s": 42.31,
+      "out_s": 49.12,
+      "duration_s": 6.81,
+      "camera_move": "Annotated callout pan",
+      "visual_treatment": "Academic Research Paper structured card anchored to Measured Results",
+      "action": "Display verified excerpt from Measured Results.",
+      "narration": "67x speedup over baseline dense transformers and reduced peak memory footprint from 412MB to 58MB.",
+      "sound_cues": [
+        "Music: minimal analytical pulse (-20 dB)",
+        "SFX: subtle citation lock tick"
+      ],
+      "lower_third": {
+        "line1": "Sub-Millisecond Sparse Attention for Real-Time Edge Audio Synthesis",
+        "line2": "Measured Results \u00b7 C-06",
+        "date_label": "",
+        "source_credit": "sample_input.md",
+        "style": "technical"
+      },
+      "asset_ref": "A-06",
+      "frame_svg": "",
+      "claim_ids": [
+        "C-06"
+      ],
+      "metadata": {
+        "headline_metric": "67x"
+      }
+    },
+    {
+      "shot_number": 7,
+      "beat_id": "B-06",
+      "label": "Measured Results (Metric)",
+      "in_s": 49.12,
+      "out_s": 55.93,
+      "duration_s": 6.81,
+      "camera_move": "Measured technical push-in",
+      "visual_treatment": "Academic Research Paper structured card anchored to Measured Results",
+      "action": "Display verified excerpt from Measured Results.",
+      "narration": "Listener blind tests across 480 audio clips recorded an average perceptual clarity score of 4.",
+      "sound_cues": [
+        "Music: minimal analytical pulse (-20 dB)",
+        "SFX: subtle citation lock tick"
+      ],
+      "lower_third": {
+        "line1": "Sub-Millisecond Sparse Attention for Real-Time Edge Audio Synthesis",
+        "line2": "Measured Results \u00b7 C-07",
+        "date_label": "",
+        "source_credit": "sample_input.md",
+        "style": "technical"
+      },
+      "asset_ref": "A-07",
+      "frame_svg": "",
+      "claim_ids": [
+        "C-07"
+      ],
+      "metadata": {
+        "headline_metric": "480"
+      }
+    },
+    {
+      "shot_number": 8,
+      "beat_id": "B-06",
+      "label": "Impact and Availability (Metric)",
+      "in_s": 55.93,
+      "out_s": 61.08,
+      "duration_s": 5.15,
+      "camera_move": "Annotated callout pan",
+      "visual_treatment": "Academic Research Paper structured card anchored to Impact and Availability",
+      "action": "Display verified excerpt from Impact and Availability.",
+      "narration": "0 in April 2026 to enable reproducible offline audio production workflows.",
+      "sound_cues": [
+        "Music: minimal analytical pulse (-20 dB)",
+        "SFX: subtle citation lock tick"
+      ],
+      "lower_third": {
+        "line1": "Sub-Millisecond Sparse Attention for Real-Time Edge Audio Synthesis",
+        "line2": "Impact and Availability \u00b7 C-08",
+        "date_label": "2026",
+        "source_credit": "sample_input.md",
+        "style": "technical"
+      },
+      "asset_ref": "A-08",
+      "frame_svg": "",
+      "claim_ids": [
+        "C-08"
+      ],
+      "metadata": {
+        "headline_metric": "0"
+      }
+    }
+  ],
+  "audio_map": [
+    {
+      "cue_type": "music",
+      "timestamp_s": 0.0,
+      "duration_s": 61.08,
+      "description": "Clean analytical documentary pulse",
+      "level_db": -20.0
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "A-01",
+      "kind": "diagram",
+      "path_or_url": "sample_input.md",
+      "caption": "Primary source artifact: Sub-Millisecond Sparse Attention for Real-Time Edge Audio Synthesis",
+      "credit": "sample_input.md",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "provenance": {
+    "source_path": "sample_input.md",
+    "source_url": "",
+    "source_sha256": "be2c03fac61f3925bc7d1aa963eb4286f3e6ec584f8f72cb386ec994c4e6e689",
+    "source_bytes": 1300,
+    "source_license": "CC-BY-4.0",
+    "attribution": "Sub-Millisecond Sparse Attention for Real-Time Edge Audio Synthesis (Academic Research Paper)",
+    "ingested_at": "2026-12-27T18:19:59Z",
+    "verified_claim_count": 8,
+    "total_claim_count": 8,
+    "all_claims_verified": true,
+    "failed_claim_ids": []
+  },
+  "schema_version": "1.0.0",
+  "metadata": {
+    "domain": "Academic Research Paper",
+    "section_count": 5
+  }
+}

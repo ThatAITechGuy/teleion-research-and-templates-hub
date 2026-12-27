@@ -1,0 +1,39 @@
+{
+  "name": "08 · Cyber-Anime Cel Hybrid (Universal)",
+  "subtitle": "Works on Humans, Dogs, Spartans & Animations — bilateral cel shading + crisp ink + neon aura",
+  "backend": "universal_depth",
+  "fg_depth_thresh": 0.38,
+  "ema_alpha": 0.65,
+  "foreground_detail": 0.25,
+  "background": {
+    "enabled": true,
+    "bokeh_radius": 13,
+    "tint_rgb": [130, 155, 245],
+    "brightness": 0.72,
+    "strength": 0.62
+  },
+  "cel_style": {
+    "enabled": true,
+    "strength": 0.82
+  },
+  "aura": {
+    "enabled": true,
+    "base_intensity": 0.42,
+    "beat_gain": 0.75,
+    "outer_radius": 12.0,
+    "inner_radius": 2.2,
+    "outer_rgb": [255, 55, 215],
+    "inner_rgb": [55, 245, 220]
+  },
+  "grade": {
+    "saturation": 1.24,
+    "contrast": 1.12,
+    "exposure": 1.02,
+    "beat_flash": 0.05,
+    "sharpen": 0.22,
+    "vignette": 0.22
+  },
+  "audio_sync": {
+    "beat_zoom": 0.022
+  }
+}

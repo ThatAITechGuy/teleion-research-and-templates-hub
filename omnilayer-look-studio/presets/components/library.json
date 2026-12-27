@@ -1,0 +1,118 @@
+{
+  "description": "Modular OmniLayer v2.1 Component Library (12 clothes x 10 hair x 8 eyes/lips x 8 atmospheres x 6 skins x 4 fidelity tiers = 30,720+ clean composable looks!)",
+  "fidelity_tiers": {
+    "ultra_natural": {
+      "ema_alpha": 0.76,
+      "strength_scale": 0.72,
+      "mask_defaults": { "guided_radius": 11, "edge_erode_px": 1, "feather_px": 5, "lab_lum_lock": 0.84 },
+      "fidelity_guard": { "enabled": true, "guided_fg_radius": 11, "edge_pullback": 0.70, "face_pullback": 0.60, "shadow_pullback": 0.58, "detail_restore": 0.82, "global_original_mix": 0.24 }
+    },
+    "balanced_pro": {
+      "ema_alpha": 0.72,
+      "strength_scale": 1.0,
+      "mask_defaults": { "guided_radius": 9, "edge_erode_px": 1, "feather_px": 3, "lab_lum_lock": 0.70 },
+      "fidelity_guard": { "enabled": true, "guided_fg_radius": 9, "edge_pullback": 0.58, "face_pullback": 0.44, "shadow_pullback": 0.45, "detail_restore": 0.68, "global_original_mix": 0.12 }
+    },
+    "bold_stylized": {
+      "ema_alpha": 0.68,
+      "strength_scale": 1.12,
+      "mask_defaults": { "guided_radius": 7, "edge_erode_px": 1, "feather_px": 2, "lab_lum_lock": 0.45 },
+      "fidelity_guard": { "enabled": true, "guided_fg_radius": 7, "edge_pullback": 0.38, "face_pullback": 0.25, "shadow_pullback": 0.28, "detail_restore": 0.50, "global_original_mix": 0.05 }
+    },
+    "wild_mutation": {
+      "ema_alpha": 0.65,
+      "strength_scale": 1.18,
+      "mask_defaults": { "guided_radius": 5, "edge_erode_px": 0, "feather_px": 2, "lab_lum_lock": 0.20 },
+      "fidelity_guard": { "enabled": true, "guided_fg_radius": 5, "edge_pullback": 0.22, "face_pullback": 0.15, "shadow_pullback": 0.18, "detail_restore": 0.42, "global_original_mix": 0.0 }
+    }
+  },
+  "clothes": {
+    "original": { "enabled": false },
+    "emerald_silk": { "enabled": true, "tint_rgb": [26, 178, 118], "strength": 0.78, "contrast": 1.32, "ambient": 0.06, "sheen": 0.36, "specular_thresh": 0.48, "detail_boost": 1.25 },
+    "crimson_velvet": { "enabled": true, "tint_rgb": [196, 28, 54], "strength": 0.78, "contrast": 1.34, "ambient": 0.05, "sheen": 0.32, "specular_thresh": 0.48, "detail_boost": 1.28 },
+    "sapphire_satin": { "enabled": true, "tint_rgb": [32, 108, 224], "strength": 0.78, "contrast": 1.34, "ambient": 0.06, "sheen": 0.42, "specular_thresh": 0.46, "detail_boost": 1.30 },
+    "obsidian_chrome": { "enabled": true, "tint_rgb": [68, 86, 110], "strength": 0.72, "contrast": 1.48, "ambient": 0.04, "sheen": 0.58, "specular_thresh": 0.40, "detail_boost": 1.40 },
+    "rose_champagne": { "enabled": true, "tint_rgb": [228, 132, 162], "strength": 0.72, "contrast": 1.26, "ambient": 0.08, "sheen": 0.40, "specular_thresh": 0.46, "detail_boost": 1.22 },
+    "royal_gold_brocade": { "enabled": true, "tint_rgb": [224, 176, 78], "strength": 0.76, "contrast": 1.38, "ambient": 0.06, "sheen": 0.54, "specular_thresh": 0.42, "detail_boost": 1.35 },
+    "amethyst_velvet": { "enabled": true, "tint_rgb": [132, 54, 198], "strength": 0.78, "contrast": 1.32, "ambient": 0.06, "sheen": 0.38, "specular_thresh": 0.46, "detail_boost": 1.25 },
+    "midnight_teal": { "enabled": true, "tint_rgb": [20, 146, 158], "strength": 0.76, "contrast": 1.30, "ambient": 0.06, "sheen": 0.36, "specular_thresh": 0.48, "detail_boost": 1.25 },
+    "pearl_ivory": { "enabled": true, "tint_rgb": [228, 224, 214], "strength": 0.68, "contrast": 1.22, "ambient": 0.09, "sheen": 0.46, "specular_thresh": 0.46, "detail_boost": 1.25 },
+    "burgundy_wine": { "enabled": true, "tint_rgb": [142, 24, 52], "strength": 0.80, "contrast": 1.36, "ambient": 0.05, "sheen": 0.34, "specular_thresh": 0.48, "detail_boost": 1.28 },
+    "sunset_coral": { "enabled": true, "tint_rgb": [235, 96, 72], "strength": 0.74, "contrast": 1.28, "ambient": 0.07, "sheen": 0.36, "specular_thresh": 0.48, "detail_boost": 1.25 }
+  },
+  "hair": {
+    "original": { "enabled": false },
+    "violet_gloss": { "enabled": true, "tint_rgb": [158, 76, 224], "strength": 0.56, "contrast": 1.24, "ambient": 0.04, "sheen": 0.38, "specular_thresh": 0.46, "detail_boost": 1.30 },
+    "amber_honey": { "enabled": true, "tint_rgb": [218, 154, 72], "strength": 0.50, "contrast": 1.22, "ambient": 0.05, "sheen": 0.42, "specular_thresh": 0.44, "detail_boost": 1.30 },
+    "ice_platinum": { "enabled": true, "tint_rgb": [196, 212, 232], "strength": 0.58, "contrast": 1.30, "ambient": 0.06, "sheen": 0.48, "specular_thresh": 0.42, "detail_boost": 1.35 },
+    "cherry_burgundy": { "enabled": true, "tint_rgb": [168, 36, 72], "strength": 0.56, "contrast": 1.26, "ambient": 0.04, "sheen": 0.40, "specular_thresh": 0.45, "detail_boost": 1.30 },
+    "cyber_cyan": { "enabled": true, "tint_rgb": [54, 208, 238], "strength": 0.60, "contrast": 1.28, "ambient": 0.05, "sheen": 0.46, "specular_thresh": 0.42, "detail_boost": 1.35 },
+    "wet_obsidian": { "enabled": true, "tint_rgb": [54, 62, 82], "strength": 0.42, "contrast": 1.32, "ambient": 0.03, "sheen": 0.55, "specular_thresh": 0.40, "detail_boost": 1.45, "wet_look": 0.72 },
+    "copper_flame": { "enabled": true, "tint_rgb": [214, 98, 48], "strength": 0.54, "contrast": 1.25, "ambient": 0.05, "sheen": 0.42, "specular_thresh": 0.44, "detail_boost": 1.32 },
+    "rose_balayage": { "enabled": true, "tint_rgb": [214, 118, 152], "strength": 0.46, "contrast": 1.20, "ambient": 0.05, "sheen": 0.40, "specular_thresh": 0.46, "detail_boost": 1.28 },
+    "silver_lilac": { "enabled": true, "tint_rgb": [182, 162, 224], "strength": 0.54, "contrast": 1.26, "ambient": 0.06, "sheen": 0.46, "specular_thresh": 0.44, "detail_boost": 1.32 }
+  },
+  "skin": {
+    "natural_micro": { "enabled": true, "ssss_warmth": 0.10, "micro_detail": 0.24, "luminance_lift": 1.01 },
+    "warm_editorial": { "enabled": true, "ssss_warmth": 0.16, "micro_detail": 0.28, "luminance_lift": 1.02 },
+    "celestial_gold": { "enabled": true, "tint_rgb": [248, 198, 92], "tint_strength": 0.64, "metallic": 0.78, "micro_detail": 0.42 },
+    "liquid_chrome": { "enabled": true, "tint_rgb": [205, 222, 242], "tint_strength": 0.66, "metallic": 0.90, "micro_detail": 0.46 },
+    "avatar_biolum": { "enabled": true, "tint_rgb": [62, 168, 248], "tint_strength": 0.68, "metallic": 0.22, "texture_mode": "biolum_shimmer", "micro_detail": 0.40 },
+    "porcelain_cool": { "enabled": true, "ssss_warmth": 0.06, "micro_detail": 0.26, "luminance_lift": 1.03 }
+  },
+  "eyes_lips": {
+    "emerald_rose": {
+      "eyes": { "enabled": true, "sclera_brighten": 0.10, "iris_clarity": 1.35, "iris_brightness": 1.14, "iris_tint_rgb": [90, 210, 185], "iris_tint_strength": 0.18, "catchlight": 0.46, "brow_contrast": 0.10 },
+      "lips": { "enabled": true, "color_rgb": [205, 44, 88], "strength": 0.42, "gloss": 0.44 }
+    },
+    "sapphire_berry": {
+      "eyes": { "enabled": true, "sclera_brighten": 0.12, "iris_clarity": 1.40, "iris_brightness": 1.16, "iris_tint_rgb": [72, 188, 248], "iris_tint_strength": 0.30, "catchlight": 0.50, "brow_contrast": 0.12 },
+      "lips": { "enabled": true, "color_rgb": [168, 36, 98], "strength": 0.46, "gloss": 0.48 }
+    },
+    "amber_ruby": {
+      "eyes": { "enabled": true, "sclera_brighten": 0.10, "iris_clarity": 1.40, "iris_brightness": 1.16, "iris_tint_rgb": [238, 178, 68], "iris_tint_strength": 0.30, "catchlight": 0.48, "brow_contrast": 0.10 },
+      "lips": { "enabled": true, "color_rgb": [198, 26, 48], "strength": 0.48, "gloss": 0.52 }
+    },
+    "violet_plum": {
+      "eyes": { "enabled": true, "sclera_brighten": 0.12, "iris_clarity": 1.45, "iris_brightness": 1.18, "iris_tint_rgb": [178, 92, 245], "iris_tint_strength": 0.38, "catchlight": 0.52, "brow_contrast": 0.12 },
+      "lips": { "enabled": true, "color_rgb": [132, 30, 88], "strength": 0.48, "gloss": 0.50 }
+    },
+    "crimson_obsidian": {
+      "eyes": { "enabled": true, "sclera_brighten": 0.14, "iris_clarity": 1.55, "iris_brightness": 1.24, "iris_tint_rgb": [245, 38, 64], "iris_tint_strength": 0.65, "catchlight": 0.60, "brow_contrast": 0.16 },
+      "lips": { "enabled": true, "color_rgb": [56, 16, 42], "strength": 0.62, "gloss": 0.68 }
+    },
+    "ice_teal": {
+      "eyes": { "enabled": true, "sclera_brighten": 0.12, "iris_clarity": 1.45, "iris_brightness": 1.20, "iris_tint_rgb": [58, 232, 242], "iris_tint_strength": 0.45, "catchlight": 0.55, "brow_contrast": 0.12 },
+      "lips": { "enabled": true, "color_rgb": [42, 168, 152], "strength": 0.50, "gloss": 0.60 }
+    },
+    "natural_editorial": {
+      "eyes": { "enabled": true, "sclera_brighten": 0.08, "iris_clarity": 1.25, "iris_brightness": 1.10, "catchlight": 0.36, "brow_contrast": 0.08 },
+      "lips": { "enabled": true, "color_rgb": [198, 58, 86], "strength": 0.30, "gloss": 0.34 }
+    },
+    "gold_crimson": {
+      "eyes": { "enabled": true, "sclera_brighten": 0.12, "iris_clarity": 1.50, "iris_brightness": 1.22, "iris_tint_rgb": [250, 196, 52], "iris_tint_strength": 0.58, "catchlight": 0.58, "brow_contrast": 0.12 },
+      "lips": { "enabled": true, "color_rgb": [208, 24, 46], "strength": 0.56, "gloss": 0.62 }
+    }
+  },
+  "atmosphere": {
+    "original_clean": { "background": { "enabled": false }, "grade": { "saturation": 1.03, "contrast": 1.02, "exposure": 1.0, "sharpen": 0.14, "vignette": 0.08 } },
+    "studio_bokeh_cool": { "background": { "enabled": true, "bokeh_radius": 13, "tint_rgb": [205, 218, 240], "brightness": 0.86, "strength": 0.46 }, "grade": { "saturation": 1.04, "contrast": 1.03, "exposure": 1.0, "sharpen": 0.18, "vignette": 0.14 } },
+    "studio_bokeh_warm": { "background": { "enabled": true, "bokeh_radius": 15, "tint_rgb": [242, 212, 188], "brightness": 0.88, "strength": 0.48 }, "grade": { "saturation": 1.05, "contrast": 1.03, "exposure": 1.01, "sharpen": 0.16, "vignette": 0.14 } },
+    "cyber_tokyo_wet": { "background": { "enabled": true, "mode": "cyber_tokyo" }, "rain": { "enabled": true, "drops": 95, "mist": 0.12, "alpha": 0.30 }, "grade": { "saturation": 1.08, "contrast": 1.06, "exposure": 1.01, "sharpen": 0.22, "vignette": 0.16 } },
+    "synth_grid_neon": { "background": { "enabled": true, "mode": "synth_grid" }, "aura": { "enabled": true, "base_intensity": 0.24, "beat_gain": 0.50, "outer_radius": 10.0, "inner_radius": 2.0, "outer_rgb": [245, 65, 210], "inner_rgb": [45, 245, 205] }, "grade": { "saturation": 1.10, "contrast": 1.06, "exposure": 1.01, "sharpen": 0.22, "vignette": 0.16 } },
+    "ember_forge_sparks": { "background": { "enabled": true, "mode": "ember_forge" }, "sparks": { "enabled": true, "count": 42, "color_rgb": [255, 148, 42] }, "grade": { "saturation": 1.08, "contrast": 1.06, "exposure": 1.01, "sharpen": 0.22, "vignette": 0.20 } },
+    "starfield_nebula": { "background": { "enabled": true, "mode": "starfield_nebula" }, "grade": { "saturation": 1.08, "contrast": 1.05, "exposure": 1.01, "sharpen": 0.20, "vignette": 0.16 } },
+    "midnight_rain": { "background": { "enabled": true, "bokeh_radius": 15, "tint_rgb": [155, 188, 228], "brightness": 0.78, "strength": 0.58 }, "rain": { "enabled": true, "drops": 135, "mist": 0.18, "alpha": 0.36 }, "grade": { "saturation": 1.01, "contrast": 1.05, "exposure": 1.0, "sharpen": 0.20, "vignette": 0.18 } }
+  },
+  "fluid_fx": {
+    "water_drips": { "key": "water_drips", "cfg": { "enabled": true, "count": 56, "speed": 5.0, "alpha": 0.76, "color_rgb": [228, 248, 255] } },
+    "gel_emerald": { "key": "glowing_gel", "cfg": { "enabled": true, "count": 44, "speed": 2.8, "alpha": 0.85, "color_rgb": [42, 255, 205] } },
+    "gel_gold": { "key": "glowing_gel", "cfg": { "enabled": true, "count": 38, "speed": 2.4, "alpha": 0.82, "color_rgb": [255, 195, 55] } },
+    "gel_magenta": { "key": "glowing_gel", "cfg": { "enabled": true, "count": 44, "speed": 2.8, "alpha": 0.85, "color_rgb": [255, 65, 220] } }
+  },
+  "borders": {
+    "cyber_hud": { "enabled": true, "style": "cyber_hud", "primary_rgb": [55, 240, 255], "secondary_rgb": [205, 70, 255] },
+    "gold_cinema": { "enabled": true, "style": "gold_cinema" },
+    "neon_pulse": { "enabled": true, "style": "neon_pulse", "primary_rgb": [42, 255, 205], "secondary_rgb": [255, 55, 210] }
+  }
+}

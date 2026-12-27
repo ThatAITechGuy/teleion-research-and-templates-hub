@@ -1,0 +1,90 @@
+{
+  "name": "11 · Celestial Gold Skin + Ember Forge BG",
+  "subtitle": "Metallic celestial gold skin + molten gold eyes + crimson lips + gold gel drips + volcanic BG + gold border",
+  "backend": "human_pro",
+  "ema_alpha": 0.68,
+  "clothes": {
+    "enabled": true,
+    "tint_rgb": [48, 36, 46],
+    "strength": 0.78,
+    "contrast": 1.55,
+    "ambient": 0.04,
+    "sheen": 0.58,
+    "specular_thresh": 0.42,
+    "detail_boost": 1.6
+  },
+  "hair": {
+    "enabled": true,
+    "tint_rgb": [248, 185, 62],
+    "strength": 0.75,
+    "contrast": 1.42,
+    "ambient": 0.07,
+    "sheen": 0.72,
+    "specular_thresh": 0.38,
+    "detail_boost": 1.7,
+    "wet_look": 0.55
+  },
+  "skin": {
+    "enabled": true,
+    "tint_rgb": [248, 198, 92],
+    "tint_strength": 0.72,
+    "metallic": 0.85,
+    "micro_detail": 0.48
+  },
+  "eyes": {
+    "enabled": true,
+    "sclera_brighten": 0.14,
+    "iris_clarity": 1.75,
+    "iris_brightness": 1.32,
+    "iris_tint_rgb": [255, 190, 45],
+    "iris_tint_strength": 0.78,
+    "catchlight": 0.75,
+    "brow_contrast": 0.16
+  },
+  "lips": {
+    "enabled": true,
+    "color_rgb": [205, 22, 42],
+    "strength": 0.72,
+    "gloss": 0.80
+  },
+  "glowing_gel": {
+    "enabled": true,
+    "count": 40,
+    "speed": 2.4,
+    "alpha": 0.84,
+    "color_rgb": [255, 195, 55]
+  },
+  "background": {
+    "enabled": true,
+    "mode": "ember_forge"
+  },
+  "sparks": {
+    "enabled": true,
+    "count": 55,
+    "color_rgb": [255, 145, 38]
+  },
+  "aura": {
+    "enabled": true,
+    "base_intensity": 0.28,
+    "beat_gain": 0.55,
+    "outer_radius": 12.0,
+    "inner_radius": 2.2,
+    "outer_rgb": [255, 110, 25],
+    "inner_rgb": [255, 225, 110]
+  },
+  "border": {
+    "enabled": true,
+    "style": "gold_cinema"
+  },
+  "grade": {
+    "saturation": 1.12,
+    "contrast": 1.10,
+    "exposure": 1.02,
+    "beat_flash": 0.05,
+    "sharpen": 0.32,
+    "vignette": 0.22
+  },
+  "audio_sync": {
+    "beat_zoom": 0.020
+  }
+}

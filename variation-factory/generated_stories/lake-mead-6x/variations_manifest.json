@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0.0",
+  "source_story_id": "article-lake-mead-keeps-dropping",
+  "source_title": "Lake Mead Keeps Dropping",
+  "source_attribution": "NASA Earth Observatory \u2014 Lake Mead Keeps Dropping (2022)",
+  "source_sha256": "cec0fc2ca25d22b84f4835f189ca3ffaeefba32ad177c9591da2c520950600d1",
+  "profile_count": 6,
+  "comparison_html": "variations_comparison.html",
+  "profiles": [
+    {
+      "id": "youtube_doc_16x9",
+      "name": "YouTube Documentary 16:9",
+      "platform": "YouTube",
+      "aspect_ratio": "16:9",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "target_wpm": 145,
+      "tone": "measured_authoritative",
+      "hook_duration_s": 6.81,
+      "total_duration_s": 95.43,
+      "shot_count": 8,
+      "safe_zone": {
+        "top_pct": 5.0,
+        "bottom_pct": 12.0,
+        "left_pct": 5.0,
+        "right_pct": 5.0,
+        "notes": "Standard 16:9 title-safe margin clearing YouTube scrub bar at bottom."
+      },
+      "lower_third_style": "documentary",
+      "provenance_verified": true,
+      "verified_claims": 8,
+      "dir": "youtube_doc_16x9",
+      "files": [
+        "story_variation.json",
+        "narration.md",
+        "captions.en.srt",
+        "captions.en.vtt"
+      ]
+    },
+    {
+      "id": "viral_short_9x16",
+      "name": "Viral Short 9:16 (Reels / Shorts / TikTok)",
+      "platform": "Shorts / Reels / TikTok",
+      "aspect_ratio": "9:16",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "target_wpm": 175,
+      "tone": "ultra_punchy_retention",
+      "hook_duration_s": 1.93,
+      "total_duration_s": 33.01,
+      "shot_count": 6,
+      "safe_zone": {
+        "top_pct": 14.0,
+        "bottom_pct": 22.0,
+        "left_pct": 6.0,
+        "right_pct": 18.0,
+        "notes": "Clears vertical status bar, bottom caption drawer, and right-hand action stack."
+      },
+      "lower_third_style": "kinetic_caption",
+      "provenance_verified": true,
+      "verified_claims": 8,
+      "dir": "viral_short_9x16",
+      "files": [
+        "story_variation.json",
+        "narration.md",
+        "captions.en.srt",
+        "captions.en.vtt"
+      ]
+    },
+    {
+      "id": "technical_deep_dive",
+      "name": "Technical Deep Dive",
+      "platform": "YouTube Tech / Developer Docs",
+      "aspect_ratio": "16:9",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "target_wpm": 135,
+      "tone": "engineer_explainer",
+      "hook_duration_s": 7.42,
+      "total_duration_s": 103.32,
+      "shot_count": 8,
+      "safe_zone": {
+        "top_pct": 6.0,
+        "bottom_pct": 14.0,
+        "left_pct": 6.0,
+        "right_pct": 6.0,
+        "notes": "Leaves generous frame area for benchmark charts, equations, and architecture overlays."
+      },
+      "lower_third_style": "technical",
+      "provenance_verified": true,
+      "verified_claims": 8,
+      "dir": "technical_deep_dive",
+      "files": [
+        "story_variation.json",
+        "narration.md",
+        "captions.en.srt",
+        "captions.en.vtt"
+      ]
+    },
+    {
+      "id": "archival_broadcast",
+      "name": "Archival Broadcast",
+      "platform": "Broadcast / Historical Archive",
+      "aspect_ratio": "4:3",
+      "resolution": [
+        1440,
+        1080
+      ],
+      "target_wpm": 130,
+      "tone": "archival_chronicle",
+      "hook_duration_s": 7.72,
+      "total_duration_s": 107.47,
+      "shot_count": 8,
+      "safe_zone": {
+        "top_pct": 8.0,
+        "bottom_pct": 16.0,
+        "left_pct": 8.0,
+        "right_pct": 8.0,
+        "notes": "SMPTE broadcast action/title safe bounds for 4:3 dated lower-third plates."
+      },
+      "lower_third_style": "archival",
+      "provenance_verified": true,
+      "verified_claims": 8,
+      "dir": "archival_broadcast",
+      "files": [
+        "story_variation.json",
+        "narration.md",
+        "captions.en.srt",
+        "captions.en.vtt"
+      ]
+    },
+    {
+      "id": "cinematic_teaser",
+      "name": "Cinematic 30s Teaser",
+      "platform": "Trailer / Hero Embed",
+      "aspect_ratio": "2.39:1",
+      "resolution": [
+        2560,
+        1072
+      ],
+      "target_wpm": 150,
+      "tone": "high_tension_trailer",
+      "hook_duration_s": 3.75,
+      "total_duration_s": 23.95,
+      "shot_count": 5,
+      "safe_zone": {
+        "top_pct": 10.0,
+        "bottom_pct": 10.0,
+        "left_pct": 6.0,
+        "right_pct": 6.0,
+        "notes": "2.39:1 scope framing for centered cinematic title cards and letterbox-safe subtitles."
+      },
+      "lower_third_style": "cinematic_title_card",
+      "provenance_verified": true,
+      "verified_claims": 8,
+      "dir": "cinematic_teaser",
+      "files": [
+        "story_variation.json",
+        "narration.md",
+        "captions.en.srt",
+        "captions.en.vtt"
+      ]
+    },
+    {
+      "id": "social_carousel_thread",
+      "name": "10-Slide Social Carousel & Thread",
+      "platform": "X / Bluesky / LinkedIn / Instagram Carousel",
+      "aspect_ratio": "4:5",
+      "resolution": [
+        1080,
+        1350
+      ],
+      "target_wpm": 150,
+      "tone": "scannable_editorial",
+      "hook_duration_s": 2.18,
+      "total_duration_s": 60.0,
+      "shot_count": 10,
+      "safe_zone": {
+        "top_pct": 8.0,
+        "bottom_pct": 10.0,
+        "left_pct": 7.0,
+        "right_pct": 7.0,
+        "notes": "4:5 editorial typography margins ensuring clean swipe arrows and page dots."
+      },
+      "lower_third_style": "editorial_card",
+      "provenance_verified": true,
+      "verified_claims": 8,
+      "dir": "social_carousel_thread",
+      "files": [
+        "story_variation.json",
+        "narration.md",
+        "captions.en.srt",
+        "captions.en.vtt",
+        "carousel_slides.json",
+        "thread.md"
+      ]
+    }
+  ]
+}

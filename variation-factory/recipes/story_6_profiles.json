@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0.0",
+  "description": "6-Profile Multi-Platform Story Variation Transformer recipes",
+  "profiles": [
+    {
+      "id": "youtube_doc_16x9",
+      "name": "YouTube Documentary 16:9",
+      "platform": "YouTube",
+      "aspect_ratio": "16:9",
+      "resolution": [1920, 1080],
+      "target_wpm": 145,
+      "tone": "measured_authoritative",
+      "preferred_hook_strategy": "contrarian_metric",
+      "hook_max_duration_s": 7.5,
+      "max_total_duration_s": 120.0,
+      "target_shots": 8,
+      "lower_third_style": "documentary",
+      "require_dated_lower_thirds": false,
+      "caption_max_chars": 64,
+      "camera_directive_prefix": "Documentary",
+      "audio_profile": {
+        "music_mood": "Minimal documentary pulse (warm sub + muted keys)",
+        "music_level_db": -19.0,
+        "sfx_density": "measured"
+      },
+      "safe_zone": {
+        "top_pct": 5.0,
+        "bottom_pct": 12.0,
+        "left_pct": 5.0,
+        "right_pct": 5.0,
+        "notes": "Standard 16:9 title-safe margin clearing YouTube scrub bar at bottom."
+      }
+    },
+    {
+      "id": "viral_short_9x16",
+      "name": "Viral Short 9:16 (Reels / Shorts / TikTok)",
+      "platform": "Shorts / Reels / TikTok",
+      "aspect_ratio": "9:16",
+      "resolution": [1080, 1920],
+      "target_wpm": 175,
+      "tone": "ultra_punchy_retention",
+      "preferred_hook_strategy": "contrarian_metric",
+      "hook_max_duration_s": 2.2,
+      "max_total_duration_s": 48.0,
+      "target_shots": 6,
+      "lower_third_style": "kinetic_caption",
+      "require_dated_lower_thirds": false,
+      "caption_max_chars": 32,
+      "camera_directive_prefix": "Vertical Whip-Zoom",
+      "audio_profile": {
+        "music_mood": "Punchy rhythmic bed with instant hook riser",
+        "music_level_db": -16.0,
+        "sfx_density": "high"
+      },
+      "safe_zone": {
+        "top_pct": 14.0,
+        "bottom_pct": 22.0,
+        "left_pct": 6.0,
+        "right_pct": 18.0,
+        "notes": "Clears vertical status bar, bottom caption drawer, and right-hand action stack."
+      }
+    },
+    {
+      "id": "technical_deep_dive",
+      "name": "Technical Deep Dive",
+      "platform": "YouTube Tech / Developer Docs",
+      "aspect_ratio": "16:9",
+      "resolution": [1920, 1080],
+      "target_wpm": 135,
+      "tone": "engineer_explainer",
+      "preferred_hook_strategy": "curiosity_gap",
+      "hook_max_duration_s": 8.5,
+      "max_total_duration_s": 135.0,
+      "target_shots": 8,
+      "lower_third_style": "technical",
+      "require_dated_lower_thirds": false,
+      "caption_max_chars": 72,
+      "camera_directive_prefix": "Annotated Telemetry",
+      "audio_profile": {
+        "music_mood": "Subtle ambient modular synth bed (non-intrusive)",
+        "music_level_db": -22.0,
+        "sfx_density": "telemetry_ticks"
+      },
+      "safe_zone": {
+        "top_pct": 6.0,
+        "bottom_pct": 14.0,
+        "left_pct": 6.0,
+        "right_pct": 6.0,
+        "notes": "Leaves generous frame area for benchmark charts, equations, and architecture overlays."
+      }
+    },
+    {
+      "id": "archival_broadcast",
+      "name": "Archival Broadcast",
+      "platform": "Broadcast / Historical Archive",
+      "aspect_ratio": "4:3",
+      "resolution": [1440, 1080],
+      "target_wpm": 130,
+      "tone": "archival_chronicle",
+      "preferred_hook_strategy": "visual_immersion",
+      "hook_max_duration_s": 9.0,
+      "max_total_duration_s": 140.0,
+      "target_shots": 8,
+      "lower_third_style": "archival",
+      "require_dated_lower_thirds": true,
+      "caption_max_chars": 56,
+      "camera_directive_prefix": "Ken Burns Archival",
+      "audio_profile": {
+        "music_mood": "Sparse cello & warm archival room tone",
+        "music_level_db": -21.0,
+        "sfx_density": "minimal_archival"
+      },
+      "safe_zone": {
+        "top_pct": 8.0,
+        "bottom_pct": 16.0,
+        "left_pct": 8.0,
+        "right_pct": 8.0,
+        "notes": "SMPTE broadcast action/title safe bounds for 4:3 dated lower-third plates."
+      }
+    },
+    {
+      "id": "cinematic_teaser",
+      "name": "Cinematic 30s Teaser",
+      "platform": "Trailer / Hero Embed",
+      "aspect_ratio": "2.39:1",
+      "resolution": [2560, 1072],
+      "target_wpm": 150,
+      "tone": "high_tension_trailer",
+      "preferred_hook_strategy": "visual_immersion",
+      "hook_max_duration_s": 4.5,
+      "max_total_duration_s": 30.0,
+      "target_shots": 5,
+      "lower_third_style": "cinematic_title_card",
+      "require_dated_lower_thirds": false,
+      "caption_max_chars": 48,
+      "camera_directive_prefix": "Anamorphic Push",
+      "audio_profile": {
+        "music_mood": "Dramatic orchestral & sub-braam swell building to sharp silence cut",
+        "music_level_db": -14.0,
+        "sfx_density": "trailer_swells"
+      },
+      "safe_zone": {
+        "top_pct": 10.0,
+        "bottom_pct": 10.0,
+        "left_pct": 6.0,
+        "right_pct": 6.0,
+        "notes": "2.39:1 scope framing for centered cinematic title cards and letterbox-safe subtitles."
+      }
+    },
+    {
+      "id": "social_carousel_thread",
+      "name": "10-Slide Social Carousel & Thread",
+      "platform": "X / Bluesky / LinkedIn / Instagram Carousel",
+      "aspect_ratio": "4:5",
+      "resolution": [1080, 1350],
+      "target_wpm": 150,
+      "tone": "scannable_editorial",
+      "preferred_hook_strategy": "contrarian_metric",
+      "hook_max_duration_s": 5.0,
+      "max_total_duration_s": 60.0,
+      "target_shots": 10,
+      "carousel_slide_count": 10,
+      "lower_third_style": "editorial_card",
+      "require_dated_lower_thirds": false,
+      "caption_max_chars": 260,
+      "camera_directive_prefix": "Static Editorial Card",
+      "audio_profile": {
+        "music_mood": "Optional muted ambient loop for reel-carousel export",
+        "music_level_db": -24.0,
+        "sfx_density": "none"
+      },
+      "safe_zone": {
+        "top_pct": 8.0,
+        "bottom_pct": 10.0,
+        "left_pct": 7.0,
+        "right_pct": 7.0,
+        "notes": "4:5 editorial typography margins ensuring clean swipe arrows and page dots."
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "name": "03 · Sapphire Cyber Neon PRO",
+  "subtitle": "Electric sapphire outfit + ice-cyan hair + high-energy beat neon aura",
+  "backend": "human_pro",
+  "ema_alpha": 0.68,
+  "clothes": {
+    "enabled": true,
+    "tint_rgb": [36, 128, 255],
+    "strength": 0.88,
+    "contrast": 1.50,
+    "ambient": 0.08,
+    "sheen": 0.55,
+    "specular_thresh": 0.42,
+    "detail_boost": 1.5
+  },
+  "hair": {
+    "enabled": true,
+    "tint_rgb": [62, 230, 255],
+    "strength": 0.68,
+    "contrast": 1.38,
+    "ambient": 0.07,
+    "sheen": 0.62,
+    "specular_thresh": 0.40,
+    "detail_boost": 1.6
+  },
+  "skin": {
+    "enabled": true,
+    "ssss_warmth": 0.12,
+    "micro_detail": 0.42,
+    "luminance_lift": 1.02
+  },
+  "eyes": {
+    "enabled": true,
+    "sclera_brighten": 0.15,
+    "iris_clarity": 1.65,
+    "iris_brightness": 1.25,
+    "iris_tint_rgb": [80, 220, 255],
+    "iris_tint_strength": 0.28,
+    "catchlight": 0.68,
+    "brow_contrast": 0.16
+  },
+  "lips": {
+    "enabled": true,
+    "color_rgb": [230, 50, 145],
+    "strength": 0.52,
+    "gloss": 0.60
+  },
+  "background": {
+    "enabled": true,
+    "bokeh_radius": 23,
+    "tint_rgb": [95, 130, 235],
+    "brightness": 0.62,
+    "strength": 0.78
+  },
+  "aura": {
+    "enabled": true,
+    "base_intensity": 0.45,
+    "beat_gain": 0.85,
+    "outer_radius": 14.0,
+    "inner_radius": 2.6,
+    "outer_rgb": [255, 45, 210],
+    "inner_rgb": [45, 240, 255]
+  },
+  "grade": {
+    "saturation": 1.12,
+    "contrast": 1.08,
+    "exposure": 1.01,
+    "beat_flash": 0.05,
+    "sharpen": 0.30,
+    "vignette": 0.26
+  },
+  "audio_sync": {
+    "beat_zoom": 0.026
+  }
+}

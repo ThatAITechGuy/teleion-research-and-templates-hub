@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:02,180
+Water levels are at their lowest since 1937.
+
+2
+00:00:02,180 --> 00:00:06,010
+As of July 18, 2022, Lake Mead was filled to just 27 percent of capacity.
+
+3
+00:00:06,010 --> 00:00:12,910
+Continuing a 22-year downward trend, water levels in Lake Mead stand at their lowest since April 1937, when the reservoir was still being filled for the first time.
+
+4
+00:00:12,910 --> 00:00:17,920
+The natural-color images above were acquired on July 6, 2000, and July 3, 2022, by Landsat 7 and Landsat 8.
+
+5
+00:00:17,920 --> 00:00:24,820
+The light-colored fringes along the shorelines in 2021 and 2022 are mineralized areas of the lakeshore that were formerly underwater when the reservoir was filled closer to capacity.
+
+6
+00:00:24,820 --> 00:00:35,960
+As of July 18, 2022, the water elevation at the Hoover Dam was 1041.30 feet (317.4 meters) above sea level; the water elevation at the end of July 2000 (around the time of the Landsat 7 image above) was 1199.97 feet (341 meters).
+
+7
+00:00:35,960 --> 00:00:43,090
+At maximum capacity, Lake Mead would reach an elevation 1,220 feet (372 meters) near the dam and would hold 9.3 trillion gallons (36 trillion liters) of water.
+
+8
+00:00:43,090 --> 00:00:48,810
+USBR announced in August 2021 that state water allocations would be cut in 2022; further modeling and negotiation is underway for 2023 allocations.
+
+9
+00:00:48,810 --> 00:00:56,180
+In June 2022, USBR issued an emergency request to the Colorado River basin states to reduce water usage by 2 million to 4 million acre-feet over the next 18 months.
+
+10
+00:00:56,180 --> 00:01:00,000
+8/8 claims anchored verbatim to original source spans. License: Public Domain (NASA Earth Observatory).

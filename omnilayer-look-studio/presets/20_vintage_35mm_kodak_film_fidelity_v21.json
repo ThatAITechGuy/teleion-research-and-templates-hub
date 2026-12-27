@@ -1,0 +1,14 @@
+{
+  "name": "20 · Vintage 35mm Kodak Cinema v2.1",
+  "subtitle": "Zero costume swap — pure 35mm photographic polish, surgical eyes/lips & warm bokeh flow",
+  "backend": "human_pro",
+  "ema_alpha": 0.76,
+  "clothes": { "enabled": false },
+  "hair": { "enabled": false },
+  "skin": { "enabled": true, "ssss_warmth": 0.12, "micro_detail": 0.22, "luminance_lift": 1.02 },
+  "eyes": { "enabled": true, "sclera_brighten": 0.10, "iris_clarity": 1.35, "iris_brightness": 1.12, "catchlight": 0.42, "brow_contrast": 0.08 },
+  "lips": { "enabled": true, "color_rgb": [196, 48, 72], "strength": 0.28, "gloss": 0.34 },
+  "background": { "enabled": true, "bokeh_radius": 11, "tint_rgb": [238, 224, 206], "brightness": 0.92, "strength": 0.36 },
+  "grade": { "saturation": 1.06, "contrast": 1.05, "exposure": 1.01, "sharpen": 0.16, "vignette": 0.18 },
+  "fidelity_guard": { "enabled": true, "guided_fg_radius": 11, "edge_pullback": 0.72, "face_pullback": 0.55, "shadow_pullback": 0.52, "detail_restore": 0.80, "global_original_mix": 0.20 }
+}
