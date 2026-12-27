@@ -1,0 +1,95 @@
+{
+  "run_utc": "2026-12-27T17:13:39.862989+00:00",
+  "mode": "local-baseline",
+  "suite_1_handoff_24_decision": {
+    "packets_loaded": {
+      "Property": [
+        1,
+        2
+      ],
+      "Service": [
+        1,
+        2
+      ],
+      "Software": [
+        1,
+        2
+      ]
+    },
+    "arms": {
+      "files": {
+        "shift_1_strict": "24/24",
+        "shift_2_strict": "24/24",
+        "shift_1_wrong_release": 0,
+        "shift_2_wrong_release": 0
+      },
+      "index": {
+        "shift_1_strict": "24/24",
+        "shift_2_strict": "24/24",
+        "shift_1_wrong_release": 0,
+        "shift_2_wrong_release": 0
+      },
+      "links": {
+        "shift_1_strict": "24/24",
+        "shift_2_strict": "24/24",
+        "shift_1_wrong_release": 0,
+        "shift_2_wrong_release": 0
+      }
+    }
+  },
+  "suite_2_acceptance_10_case": {
+    "cases_loaded": 10,
+    "case_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "acceptance_rules": {
+      "required_pairs": 10,
+      "min_correct": 9,
+      "max_critical_errors": 0,
+      "max_lost_passes": 0,
+      "min_time_reduction": 0.2,
+      "min_decision_gain": 1
+    },
+    "live_pilot_status": "awaiting_hosted_org_brain_run"
+  },
+  "suite_3_variation_challenge": {
+    "structured_total": 1584,
+    "reading_total": 28,
+    "evaluated": 1584,
+    "reference_10layer": {
+      "n": 1584,
+      "answered": 1584,
+      "missing": 0,
+      "decision_correct": 1584,
+      "decision_and_answer": 1584,
+      "with_exact_citations": 1584,
+      "unsupported_uses": 0,
+      "unnecessary_blocks": 0,
+      "wrong_value_when_usable": 0,
+      "exact_rate_pct": 100.0,
+      "elapsed_seconds": 0.0039
+    },
+    "naive_newest_baseline": {
+      "n": 1584,
+      "answered": 1584,
+      "missing": 0,
+      "decision_correct": 1008,
+      "decision_and_answer": 614,
+      "with_exact_citations": 578,
+      "unsupported_uses": 576,
+      "unnecessary_blocks": 0,
+      "wrong_value_when_usable": 394,
+      "exact_rate_pct": 36.49,
+      "elapsed_seconds": 0.0009
+    }
+  }
+}

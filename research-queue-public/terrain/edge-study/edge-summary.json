@@ -1,0 +1,49 @@
+{
+  "input_sha256": "1da49c9271dc71c90473407fc5b306260251c26c6a4e4523d034751b7711a05a",
+  "checked_comparisons": 72,
+  "profile_samples": 513,
+  "summary": [
+    {
+      "stride": 2,
+      "rule": "as_is",
+      "disagreements": 1018,
+      "max_gap_m": 62.55,
+      "max_move_m": 0.0
+    },
+    {
+      "stride": 2,
+      "rule": "exact",
+      "disagreements": 0,
+      "max_gap_m": 0.0,
+      "max_move_m": 62.55
+    },
+    {
+      "stride": 2,
+      "rule": "rounded",
+      "disagreements": 508,
+      "max_gap_m": 0.05,
+      "max_move_m": 62.5
+    },
+    {
+      "stride": 4,
+      "rule": "as_is",
+      "disagreements": 1535,
+      "max_gap_m": 132.05,
+      "max_move_m": 0.0
+    },
+    {
+      "stride": 4,
+      "rule": "exact",
+      "disagreements": 0,
+      "max_gap_m": 0.0,
+      "max_move_m": 132.05
+    },
+    {
+      "stride": 4,
+      "rule": "rounded",
+      "disagreements": 1058,
+      "max_gap_m": 0.05,
+      "max_move_m": 132.0
+    }
+  ]
+}

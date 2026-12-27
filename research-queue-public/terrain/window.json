@@ -1,0 +1,16 @@
+{
+  "source": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N51_00_W117_00_DEM/Copernicus_DSM_COG_30_N51_00_W117_00_DEM.tif",
+  "sha256": "ddb10850e2a485ffab5a989cd7c142baad3cb90ac2a343a148616275730c19df",
+  "header_bytes": 8192,
+  "tile_offset": 948684,
+  "block_bytes": 2647722,
+  "ranged_bytes": 2655914,
+  "whole_bytes": 3596410,
+  "saved_bytes": 940496,
+  "saved_percent": 26.151,
+  "matches": [
+    128,
+    512
+  ],
+  "mismatched_samples": 0
+}
