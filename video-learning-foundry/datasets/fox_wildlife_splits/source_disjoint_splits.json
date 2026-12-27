@@ -1,0 +1,85 @@
+{
+  "protocol": "strict_source_disjoint_stratified",
+  "seed": 42,
+  "stratify_key": "provider",
+  "counts": {
+    "train": 3,
+    "val": 1,
+    "test": 1
+  },
+  "unique_sources": {
+    "train": 3,
+    "val": 1,
+    "test": 1
+  },
+  "leakage_checks_passed": true,
+  "diversity_entropy_bits": -0.0,
+  "splits": {
+    "train": [
+      {
+        "source_id": "archive:scm-350046-c4iforjully31stewpleads-letus",
+        "provider": "internet_archive",
+        "title": "C4I for July 30, Stew's news pleads: Let US pray!",
+        "creator": "Patricia",
+        "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "media_type": "video",
+        "date_created": "2013-07-29",
+        "page_url": "https://archive.org/details/scm-350046-c4iforjully31stewpleads-letus",
+        "metadata_url": "https://archive.org/metadata/scm-350046-c4iforjully31stewpleads-letus",
+        "query": "red fox wildlife"
+      },
+      {
+        "source_id": "archive:FoxAndTheCat2015",
+        "provider": "internet_archive",
+        "title": "Fox And The Cat 2015",
+        "creator": "Will Clancy",
+        "license": "http://creativecommons.org/licenses/by-nd/3.0/",
+        "media_type": "video",
+        "date_created": "",
+        "page_url": "https://archive.org/details/FoxAndTheCat2015",
+        "metadata_url": "https://archive.org/metadata/FoxAndTheCat2015",
+        "query": "red fox wildlife"
+      },
+      {
+        "source_id": "archive:PigeonsAndMagpie6thNov2016",
+        "provider": "internet_archive",
+        "title": "Pigeons And Magpie 6th Nov 2016",
+        "creator": "Will Clancy",
+        "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+        "media_type": "video",
+        "date_created": "",
+        "page_url": "https://archive.org/details/PigeonsAndMagpie6thNov2016",
+        "metadata_url": "https://archive.org/metadata/PigeonsAndMagpie6thNov2016",
+        "query": "red fox wildlife"
+      }
+    ],
+    "val": [
+      {
+        "source_id": "archive:PatternsOfTheWild",
+        "provider": "internet_archive",
+        "title": "Patterns Of The Wild",
+        "creator": "USDA",
+        "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+        "media_type": "video",
+        "date_created": "1966-01-01",
+        "page_url": "https://archive.org/details/PatternsOfTheWild",
+        "metadata_url": "https://archive.org/metadata/PatternsOfTheWild",
+        "query": "red fox wildlife"
+      }
+    ],
+    "test": [
+      {
+        "source_id": "archive:a-perfect-planet",
+        "provider": "internet_archive",
+        "title": "A Perfect Planet \u2605 BBC Earth Series with Subtitles",
+        "creator": "BBC",
+        "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "media_type": "video",
+        "date_created": "2021-01-03",
+        "page_url": "https://archive.org/details/a-perfect-planet",
+        "metadata_url": "https://archive.org/metadata/a-perfect-planet",
+        "query": "red fox wildlife"
+      }
+    ]
+  }
+}
