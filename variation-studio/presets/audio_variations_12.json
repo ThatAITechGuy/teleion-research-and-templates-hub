@@ -1,0 +1,499 @@
+{
+  "schema_version": "1.0.0",
+  "engine_compatibility": {
+    "phonk_studio": "phonk_layers/engine.py",
+    "sample_rate_hz": 48000,
+    "stems": ["808_sub", "cowbell_lead", "drums", "vocal_chop", "fx_glue"],
+    "mastering_target": {"integrated_lufs": -14.0, "true_peak_db": -1.0}
+  },
+  "count": 12,
+  "audio_variations": [
+    {
+      "index": 0,
+      "id": "tokyo_drift_144",
+      "name": "Tokyo Drift Midnight",
+      "style": "DRIFT PHONK • 144 BPM • F PHRYGIAN",
+      "bpm": 144.0,
+      "key": "F",
+      "scale": "Phrygian",
+      "root_midi": 53,
+      "duration_s": 30.0,
+      "swing": 0.02,
+      "drop_bars": [2, 10],
+      "mood": "High-velocity nocturnal street drift with crisp cowbell hooks and gliding 808 sub.",
+      "params": {
+        "bass_drive": 3.9, "bass_hard_clip": 0.28, "bass_lp": 780.0, "bass_glide_ms": 38.0,
+        "cowbell_ratio": 1.4815, "cowbell_detune_cents": 12.0, "cowbell_brightness": 1.12,
+        "cowbell_grit": 2.15, "cowbell_chord_mix": 0.34, "cowbell_delay_wet": 0.26,
+        "kick_steps": [0, 3, 6, 10, 12], "snare_steps": [4, 12], "perc_steps": [14],
+        "triplet_hat_rolls": [[6, 6], [14, 6]],
+        "kick_decay": 0.13, "kick_drive": 2.7, "snare_tone_hz": 225.0,
+        "snare_decay": 0.135, "snare_crunch": 2.2, "snare_lofi_bits": null,
+        "vocal_base_hz": 138.0, "vocal_formant_shift": 0.92, "vocal_grit": 2.1,
+        "drone_lp": 660.0, "drone_level": 0.20, "vhs_level": 0.022,
+        "vhs_crackle": 0.00018, "flutter_ms": 0.9, "reverb_wet": 0.20,
+        "sidechain_depth": 0.72, "sidechain_release": 0.105
+      },
+      "stem_gains": {"808_sub": 0.94, "cowbell_lead": 0.88, "drums": 1.00, "vocal_chop": 0.62, "fx_glue": 0.72},
+      "stem_dsp": {
+        "808_sub": {"gain": 0.94, "filter_hz": 780.0, "saturation": 3.9, "ducking": 0.72},
+        "cowbell_lead": {"gain": 0.88, "filter_hz": 3200.0, "saturation": 2.15, "ducking": 0.32},
+        "drums": {"gain": 1.00, "filter_hz": 10200.0, "saturation": 2.7, "ducking": 0.0},
+        "vocal_chop": {"gain": 0.62, "filter_hz": 2950.0, "saturation": 2.1, "ducking": 0.42},
+        "fx_glue": {"gain": 0.72, "filter_hz": 2200.0, "saturation": 1.15, "ducking": 0.58}
+      },
+      "visual_shader_hooks": [
+        {"stem": "808_sub", "target_param": "depthStrength", "gain": 0.22, "curve": "exp", "layer_id": "L3_stereo_vr180"},
+        {"stem": "cowbell_lead", "target_param": "hairGlow", "gain": 0.45, "curve": "linear", "layer_id": "L1c_hair_optics"},
+        {"stem": "drums", "target_param": "lightPower", "gain": 0.35, "curve": "punch", "layer_id": "L2_neural_uv_brush"},
+        {"stem": "fx_glue", "target_param": "bgDim", "gain": -0.18, "curve": "smooth", "layer_id": "L0_bg_plate"}
+      ]
+    },
+    {
+      "index": 1,
+      "id": "memphis_tape_124",
+      "name": "Memphis Tape Underground",
+      "style": "MEMPHIS DARK PHONK • 124 BPM • C PHRYGIAN",
+      "bpm": 124.0,
+      "key": "C",
+      "scale": "Phrygian",
+      "root_midi": 48,
+      "duration_s": 30.0,
+      "swing": 0.15,
+      "drop_bars": [2, 8],
+      "mood": "Swung 1990s Memphis cassette grit with 8-bit crunched snare, warm flutter, and dark vocal chops.",
+      "params": {
+        "bass_drive": 3.4, "bass_hard_clip": 0.18, "bass_lp": 520.0, "bass_glide_ms": 58.0,
+        "cowbell_ratio": 1.472, "cowbell_detune_cents": 19.0, "cowbell_brightness": 0.82,
+        "cowbell_grit": 2.45, "cowbell_chord_mix": 0.56, "cowbell_delay_wet": 0.34,
+        "kick_steps": [0, 5, 7, 10, 14], "snare_steps": [4, 12], "perc_steps": [6, 15],
+        "triplet_hat_rolls": [[5, 6], [13, 6]],
+        "kick_decay": 0.155, "kick_drive": 2.35, "snare_tone_hz": 192.0,
+        "snare_decay": 0.165, "snare_crunch": 2.45, "snare_lofi_bits": 8,
+        "vocal_base_hz": 112.0, "vocal_formant_shift": 0.82, "vocal_grit": 2.65,
+        "drone_lp": 450.0, "drone_level": 0.28, "vhs_level": 0.048,
+        "vhs_crackle": 0.00052, "flutter_ms": 2.2, "reverb_wet": 0.30,
+        "sidechain_depth": 0.65, "sidechain_release": 0.125
+      },
+      "stem_gains": {"808_sub": 0.90, "cowbell_lead": 0.78, "drums": 0.95, "vocal_chop": 0.88, "fx_glue": 0.92},
+      "stem_dsp": {
+        "808_sub": {"gain": 0.90, "filter_hz": 520.0, "saturation": 3.4, "ducking": 0.65},
+        "cowbell_lead": {"gain": 0.78, "filter_hz": 2450.0, "saturation": 2.45, "ducking": 0.30},
+        "drums": {"gain": 0.95, "filter_hz": 8600.0, "saturation": 2.45, "ducking": 0.0},
+        "vocal_chop": {"gain": 0.88, "filter_hz": 2300.0, "saturation": 2.65, "ducking": 0.38},
+        "fx_glue": {"gain": 0.92, "filter_hz": 1800.0, "saturation": 1.45, "ducking": 0.52}
+      },
+      "visual_shader_hooks": [
+        {"stem": "808_sub", "target_param": "elastic", "gain": 0.30, "curve": "smooth", "layer_id": "L1a_soft_tissue"},
+        {"stem": "vocal_chop", "target_param": "hairGlow", "gain": 0.52, "curve": "linear", "layer_id": "L1c_hair_optics"},
+        {"stem": "fx_glue", "target_param": "grain", "gain": 0.38, "curve": "linear", "layer_id": "L2_neural_uv_brush"},
+        {"stem": "drums", "target_param": "exposure", "gain": 0.14, "curve": "punch", "layer_id": "L2_neural_uv_brush"}
+      ]
+    },
+    {
+      "index": 2,
+      "id": "brazilian_funk_hybrid_132",
+      "name": "Brazilian Funk Hybrid",
+      "style": "BRAZILIAN FUNK × PHONK • 132 BPM • D PHRYGIAN",
+      "bpm": 132.0,
+      "key": "D",
+      "scale": "Phrygian",
+      "root_midi": 50,
+      "duration_s": 30.0,
+      "swing": 0.045,
+      "drop_bars": [2, 9],
+      "mood": "Syncopated tamborzão bounce fused with hard-clipped phonk sub and bright cutting cowbell.",
+      "params": {
+        "bass_drive": 4.6, "bass_hard_clip": 0.44, "bass_lp": 960.0, "bass_glide_ms": 28.0,
+        "cowbell_ratio": 1.495, "cowbell_detune_cents": 8.0, "cowbell_brightness": 1.24,
+        "cowbell_grit": 2.55, "cowbell_chord_mix": 0.25, "cowbell_delay_wet": 0.24,
+        "kick_steps": [0, 3, 6, 8, 11, 14], "snare_steps": [4, 12], "perc_steps": [2, 6, 10, 14, 15],
+        "triplet_hat_rolls": [[10, 6], [15, 3]],
+        "kick_decay": 0.12, "kick_drive": 3.0, "snare_tone_hz": 248.0,
+        "snare_decay": 0.125, "snare_crunch": 2.3, "snare_lofi_bits": 10,
+        "vocal_base_hz": 164.0, "vocal_formant_shift": 1.08, "vocal_grit": 2.35,
+        "drone_lp": 740.0, "drone_level": 0.17, "vhs_level": 0.016,
+        "vhs_crackle": 0.00010, "flutter_ms": 0.55, "reverb_wet": 0.18,
+        "sidechain_depth": 0.78, "sidechain_release": 0.095
+      },
+      "stem_gains": {"808_sub": 1.00, "cowbell_lead": 0.92, "drums": 1.02, "vocal_chop": 0.76, "fx_glue": 0.66},
+      "stem_dsp": {
+        "808_sub": {"gain": 1.00, "filter_hz": 960.0, "saturation": 4.6, "ducking": 0.78},
+        "cowbell_lead": {"gain": 0.92, "filter_hz": 3800.0, "saturation": 2.55, "ducking": 0.34},
+        "drums": {"gain": 1.02, "filter_hz": 11000.0, "saturation": 3.0, "ducking": 0.0},
+        "vocal_chop": {"gain": 0.76, "filter_hz": 3100.0, "saturation": 2.35, "ducking": 0.44},
+        "fx_glue": {"gain": 0.66, "filter_hz": 2400.0, "saturation": 1.2, "ducking": 0.60}
+      },
+      "visual_shader_hooks": [
+        {"stem": "808_sub", "target_param": "relief", "gain": 0.28, "curve": "punch", "layer_id": "L3_stereo_vr180"},
+        {"stem": "drums", "target_param": "clothMetallic", "gain": 0.42, "curve": "punch", "layer_id": "L1d_wardrobe_chrome"},
+        {"stem": "cowbell_lead", "target_param": "accChrome", "gain": 0.40, "curve": "linear", "layer_id": "L1d_wardrobe_chrome"},
+        {"stem": "vocal_chop", "target_param": "lipTint", "gain": 0.35, "curve": "linear", "layer_id": "L1b_skin_sss"}
+      ]
+    },
+    {
+      "index": 3,
+      "id": "midnight_rain_lofi_92",
+      "name": "Midnight Rain Lo-Fi",
+      "style": "LO-FI PHONK CHILL • 92 BPM • A MINOR",
+      "bpm": 92.0,
+      "key": "A",
+      "scale": "Minor",
+      "root_midi": 45,
+      "duration_s": 30.0,
+      "swing": 0.18,
+      "drop_bars": [2, 6],
+      "mood": "Late-night rain-window lo-fi pocket with muffled warm 808, dusty VHS crackle, and soft chords.",
+      "params": {
+        "bass_drive": 1.9, "bass_hard_clip": 0.05, "bass_lp": 360.0, "bass_glide_ms": 74.0,
+        "cowbell_ratio": 1.465, "cowbell_detune_cents": 22.0, "cowbell_brightness": 0.62,
+        "cowbell_grit": 1.35, "cowbell_chord_mix": 0.68, "cowbell_delay_wet": 0.44,
+        "kick_steps": [0, 7, 10], "snare_steps": [4, 12], "perc_steps": [14],
+        "triplet_hat_rolls": [[12, 3]],
+        "kick_decay": 0.175, "kick_drive": 1.65, "snare_tone_hz": 175.0,
+        "snare_decay": 0.18, "snare_crunch": 1.55, "snare_lofi_bits": 9,
+        "vocal_base_hz": 118.0, "vocal_formant_shift": 0.86, "vocal_grit": 1.45,
+        "drone_lp": 390.0, "drone_level": 0.34, "vhs_level": 0.062,
+        "vhs_crackle": 0.00075, "flutter_ms": 2.9, "reverb_wet": 0.42,
+        "sidechain_depth": 0.48, "sidechain_release": 0.165
+      },
+      "stem_gains": {"808_sub": 0.84, "cowbell_lead": 0.66, "drums": 0.82, "vocal_chop": 0.64, "fx_glue": 0.98},
+      "stem_dsp": {
+        "808_sub": {"gain": 0.84, "filter_hz": 360.0, "saturation": 1.9, "ducking": 0.48},
+        "cowbell_lead": {"gain": 0.66, "filter_hz": 1950.0, "saturation": 1.35, "ducking": 0.24},
+        "drums": {"gain": 0.82, "filter_hz": 6400.0, "saturation": 1.65, "ducking": 0.0},
+        "vocal_chop": {"gain": 0.64, "filter_hz": 2000.0, "saturation": 1.45, "ducking": 0.28},
+        "fx_glue": {"gain": 0.98, "filter_hz": 1600.0, "saturation": 1.10, "ducking": 0.36}
+      },
+      "visual_shader_hooks": [
+        {"stem": "fx_glue", "target_param": "halation", "gain": 0.34, "curve": "smooth", "layer_id": "L2_neural_uv_brush"},
+        {"stem": "808_sub", "target_param": "skinWarm", "gain": 0.20, "curve": "smooth", "layer_id": "L1b_skin_sss"},
+        {"stem": "cowbell_lead", "target_param": "lightPower", "gain": 0.22, "curve": "linear", "layer_id": "L2_neural_uv_brush"}
+      ]
+    },
+    {
+      "index": 4,
+      "id": "autobahn_turbo_148",
+      "name": "Autobahn Turbo Night",
+      "style": "MOTORSPORT DRIFT • 148 BPM • G PHRYGIAN",
+      "bpm": 148.0,
+      "key": "G",
+      "scale": "Phrygian",
+      "root_midi": 55,
+      "duration_s": 30.0,
+      "swing": 0.01,
+      "drop_bars": [2, 10],
+      "mood": "Relentless highway pursuit energy with razor-tight kicks, snappy sub glides, and bright metallic lead.",
+      "params": {
+        "bass_drive": 4.2, "bass_hard_clip": 0.34, "bass_lp": 860.0, "bass_glide_ms": 26.0,
+        "cowbell_ratio": 1.488, "cowbell_detune_cents": 9.5, "cowbell_brightness": 1.28,
+        "cowbell_grit": 2.35, "cowbell_chord_mix": 0.30, "cowbell_delay_wet": 0.22,
+        "kick_steps": [0, 3, 6, 8, 10, 12], "snare_steps": [4, 12], "perc_steps": [7, 15],
+        "triplet_hat_rolls": [[6, 6], [14, 6]],
+        "kick_decay": 0.115, "kick_drive": 2.95, "snare_tone_hz": 240.0,
+        "snare_decay": 0.12, "snare_crunch": 2.4, "snare_lofi_bits": null,
+        "vocal_base_hz": 146.0, "vocal_formant_shift": 0.98, "vocal_grit": 2.25,
+        "drone_lp": 780.0, "drone_level": 0.18, "vhs_level": 0.014,
+        "vhs_crackle": 0.00009, "flutter_ms": 0.45, "reverb_wet": 0.16,
+        "sidechain_depth": 0.76, "sidechain_release": 0.088
+      },
+      "stem_gains": {"808_sub": 0.96, "cowbell_lead": 0.94, "drums": 1.04, "vocal_chop": 0.58, "fx_glue": 0.68},
+      "stem_dsp": {
+        "808_sub": {"gain": 0.96, "filter_hz": 860.0, "saturation": 4.2, "ducking": 0.76},
+        "cowbell_lead": {"gain": 0.94, "filter_hz": 4100.0, "saturation": 2.35, "ducking": 0.34},
+        "drums": {"gain": 1.04, "filter_hz": 11600.0, "saturation": 2.95, "ducking": 0.0},
+        "vocal_chop": {"gain": 0.58, "filter_hz": 3000.0, "saturation": 2.25, "ducking": 0.46},
+        "fx_glue": {"gain": 0.68, "filter_hz": 2600.0, "saturation": 1.25, "ducking": 0.62}
+      },
+      "visual_shader_hooks": [
+        {"stem": "drums", "target_param": "anisotropicBloom", "gain": 0.56, "curve": "punch", "layer_id": "L2_neural_uv_brush"},
+        {"stem": "808_sub", "target_param": "depthStrength", "gain": 0.26, "curve": "exp", "layer_id": "L3_stereo_vr180"},
+        {"stem": "cowbell_lead", "target_param": "accChrome", "gain": 0.48, "curve": "linear", "layer_id": "L1d_wardrobe_chrome"},
+        {"stem": "fx_glue", "target_param": "wetClearcoat", "gain": 0.28, "curve": "smooth", "layer_id": "L1d_wardrobe_chrome"}
+      ]
+    },
+    {
+      "index": 5,
+      "id": "atmospheric_ambient_drift_108",
+      "name": "Atmospheric Ambient Drift",
+      "style": "AMBIENT WAVE PHONK • 108 BPM • Eb MINOR",
+      "bpm": 108.0,
+      "key": "Eb",
+      "scale": "Minor",
+      "root_midi": 51,
+      "duration_s": 30.0,
+      "swing": 0.06,
+      "drop_bars": [2, 7],
+      "mood": "Expansive dark-wave soundscape with cavernous reverb, wide harmonic drone, and hypnotic vocal fog.",
+      "params": {
+        "bass_drive": 2.4, "bass_hard_clip": 0.10, "bass_lp": 480.0, "bass_glide_ms": 82.0,
+        "cowbell_ratio": 1.478, "cowbell_detune_cents": 16.0, "cowbell_brightness": 0.88,
+        "cowbell_grit": 1.55, "cowbell_chord_mix": 0.72, "cowbell_delay_wet": 0.52,
+        "kick_steps": [0, 6, 10], "snare_steps": [4, 12], "perc_steps": [15],
+        "triplet_hat_rolls": [[14, 6]],
+        "kick_decay": 0.165, "kick_drive": 1.9, "snare_tone_hz": 198.0,
+        "snare_decay": 0.19, "snare_crunch": 1.7, "snare_lofi_bits": null,
+        "vocal_base_hz": 124.0, "vocal_formant_shift": 0.88, "vocal_grit": 1.65,
+        "drone_lp": 820.0, "drone_level": 0.42, "vhs_level": 0.028,
+        "vhs_crackle": 0.00022, "flutter_ms": 1.85, "reverb_wet": 0.56,
+        "sidechain_depth": 0.58, "sidechain_release": 0.155
+      },
+      "stem_gains": {"808_sub": 0.88, "cowbell_lead": 0.76, "drums": 0.84, "vocal_chop": 0.82, "fx_glue": 1.02},
+      "stem_dsp": {
+        "808_sub": {"gain": 0.88, "filter_hz": 480.0, "saturation": 2.4, "ducking": 0.58},
+        "cowbell_lead": {"gain": 0.76, "filter_hz": 2800.0, "saturation": 1.55, "ducking": 0.26},
+        "drums": {"gain": 0.84, "filter_hz": 8800.0, "saturation": 1.9, "ducking": 0.0},
+        "vocal_chop": {"gain": 0.82, "filter_hz": 2500.0, "saturation": 1.65, "ducking": 0.34},
+        "fx_glue": {"gain": 1.02, "filter_hz": 3100.0, "saturation": 1.10, "ducking": 0.44}
+      },
+      "visual_shader_hooks": [
+        {"stem": "fx_glue", "target_param": "biolumPulse", "gain": 0.58, "curve": "smooth", "layer_id": "L1c_hair_optics"},
+        {"stem": "vocal_chop", "target_param": "causticIntensity", "gain": 0.46, "curve": "smooth", "layer_id": "L2_neural_uv_brush"},
+        {"stem": "808_sub", "target_param": "physGain", "gain": 0.34, "curve": "linear", "layer_id": "L1a_soft_tissue"}
+      ]
+    },
+    {
+      "index": 6,
+      "id": "cowbell_rage_156",
+      "name": "Cowbell Rage Overdrive",
+      "style": "AGGRESSIVE PHONK • 156 BPM • F# PHRYGIAN",
+      "bpm": 156.0,
+      "key": "F#",
+      "scale": "Phrygian",
+      "root_midi": 54,
+      "duration_s": 30.0,
+      "swing": 0.0,
+      "drop_bars": [2, 10],
+      "mood": "Maximum adrenaline overdrive with clipped 808 wall, searing cowbell lead, and punishing sidechain.",
+      "params": {
+        "bass_drive": 5.4, "bass_hard_clip": 0.64, "bass_lp": 1120.0, "bass_glide_ms": 22.0,
+        "cowbell_ratio": 1.502, "cowbell_detune_cents": 14.0, "cowbell_brightness": 1.38,
+        "cowbell_grit": 3.10, "cowbell_chord_mix": 0.42, "cowbell_delay_wet": 0.20,
+        "kick_steps": [0, 3, 6, 10, 12, 14], "snare_steps": [4, 12], "perc_steps": [2, 7, 15],
+        "triplet_hat_rolls": [[6, 6], [10, 6], [14, 6]],
+        "kick_decay": 0.105, "kick_drive": 3.45, "snare_tone_hz": 258.0,
+        "snare_decay": 0.115, "snare_crunch": 3.05, "snare_lofi_bits": 10,
+        "vocal_base_hz": 154.0, "vocal_formant_shift": 1.12, "vocal_grit": 2.95,
+        "drone_lp": 880.0, "drone_level": 0.16, "vhs_level": 0.018,
+        "vhs_crackle": 0.00014, "flutter_ms": 0.35, "reverb_wet": 0.14,
+        "sidechain_depth": 0.86, "sidechain_release": 0.078
+      },
+      "stem_gains": {"808_sub": 1.04, "cowbell_lead": 1.00, "drums": 1.06, "vocal_chop": 0.68, "fx_glue": 0.62},
+      "stem_dsp": {
+        "808_sub": {"gain": 1.04, "filter_hz": 1120.0, "saturation": 5.4, "ducking": 0.86},
+        "cowbell_lead": {"gain": 1.00, "filter_hz": 4600.0, "saturation": 3.1, "ducking": 0.40},
+        "drums": {"gain": 1.06, "filter_hz": 12400.0, "saturation": 3.45, "ducking": 0.0},
+        "vocal_chop": {"gain": 0.68, "filter_hz": 3300.0, "saturation": 2.95, "ducking": 0.50},
+        "fx_glue": {"gain": 0.62, "filter_hz": 2500.0, "saturation": 1.5, "ducking": 0.68}
+      },
+      "visual_shader_hooks": [
+        {"stem": "cowbell_lead", "target_param": "hairGlow", "gain": 0.72, "curve": "punch", "layer_id": "L1c_hair_optics"},
+        {"stem": "808_sub", "target_param": "chromaticAberration", "gain": 0.32, "curve": "exp", "layer_id": "L2_neural_uv_brush"},
+        {"stem": "drums", "target_param": "sharp", "gain": 0.30, "curve": "punch", "layer_id": "L2_neural_uv_brush"},
+        {"stem": "vocal_chop", "target_param": "lightPower", "gain": 0.42, "curve": "linear", "layer_id": "L2_neural_uv_brush"}
+      ]
+    },
+    {
+      "index": 7,
+      "id": "deep_sub_minimal_128",
+      "name": "Deep Sub Minimal",
+      "style": "MINIMAL SUB PHONK • 128 BPM • E MINOR",
+      "bpm": 128.0,
+      "key": "E",
+      "scale": "Minor",
+      "root_midi": 40,
+      "duration_s": 30.0,
+      "swing": 0.03,
+      "drop_bars": [2, 8],
+      "mood": "Subterranean pure sub-bass pressure with surgical rim ticks and hypnotic sparse lead pings.",
+      "params": {
+        "bass_drive": 2.2, "bass_hard_clip": 0.08, "bass_lp": 310.0, "bass_glide_ms": 66.0,
+        "cowbell_ratio": 1.480, "cowbell_detune_cents": 6.0, "cowbell_brightness": 0.94,
+        "cowbell_grit": 1.50, "cowbell_chord_mix": 0.14, "cowbell_delay_wet": 0.38,
+        "kick_steps": [0, 6, 10], "snare_steps": [4, 12], "perc_steps": [3, 11, 14],
+        "triplet_hat_rolls": [[14, 3]],
+        "kick_decay": 0.15, "kick_drive": 2.1, "snare_tone_hz": 205.0,
+        "snare_decay": 0.11, "snare_crunch": 1.8, "snare_lofi_bits": null,
+        "vocal_base_hz": 108.0, "vocal_formant_shift": 0.80, "vocal_grit": 1.75,
+        "drone_lp": 340.0, "drone_level": 0.24, "vhs_level": 0.012,
+        "vhs_crackle": 0.00008, "flutter_ms": 0.6, "reverb_wet": 0.28,
+        "sidechain_depth": 0.74, "sidechain_release": 0.115
+      },
+      "stem_gains": {"808_sub": 1.06, "cowbell_lead": 0.62, "drums": 0.88, "vocal_chop": 0.48, "fx_glue": 0.74},
+      "stem_dsp": {
+        "808_sub": {"gain": 1.06, "filter_hz": 310.0, "saturation": 2.2, "ducking": 0.74},
+        "cowbell_lead": {"gain": 0.62, "filter_hz": 2600.0, "saturation": 1.5, "ducking": 0.28},
+        "drums": {"gain": 0.88, "filter_hz": 9200.0, "saturation": 2.1, "ducking": 0.0},
+        "vocal_chop": {"gain": 0.48, "filter_hz": 2100.0, "saturation": 1.75, "ducking": 0.36},
+        "fx_glue": {"gain": 0.74, "filter_hz": 1700.0, "saturation": 1.05, "ducking": 0.50}
+      },
+      "visual_shader_hooks": [
+        {"stem": "808_sub", "target_param": "contourDensity", "gain": 0.45, "curve": "exp", "layer_id": "L2_neural_uv_brush"},
+        {"stem": "808_sub", "target_param": "relief", "gain": 0.32, "curve": "smooth", "layer_id": "L3_stereo_vr180"},
+        {"stem": "drums", "target_param": "edgeConf", "gain": 0.24, "curve": "punch", "layer_id": "L3_stereo_vr180"}
+      ]
+    },
+    {
+      "index": 8,
+      "id": "cyber_neon_glitch_138",
+      "name": "Cyber-Neon Glitch",
+      "style": "CYBERPHONK GLITCH • 138 BPM • B PHRYGIAN",
+      "bpm": 138.0,
+      "key": "B",
+      "scale": "Phrygian",
+      "root_midi": 47,
+      "duration_s": 30.0,
+      "swing": 0.015,
+      "drop_bars": [2, 9],
+      "mood": "Bitcrushed futuristic arcade phonk with detuned holographic lead, 6-bit snare snap, and hyper rolls.",
+      "params": {
+        "bass_drive": 4.1, "bass_hard_clip": 0.38, "bass_lp": 920.0, "bass_glide_ms": 30.0,
+        "cowbell_ratio": 1.515, "cowbell_detune_cents": 24.0, "cowbell_brightness": 1.34,
+        "cowbell_grit": 2.70, "cowbell_chord_mix": 0.46, "cowbell_delay_wet": 0.36,
+        "kick_steps": [0, 3, 6, 10, 13], "snare_steps": [4, 12], "perc_steps": [5, 11, 15],
+        "triplet_hat_rolls": [[2, 6], [6, 6], [14, 6]],
+        "kick_decay": 0.12, "kick_drive": 2.85, "snare_tone_hz": 265.0,
+        "snare_decay": 0.125, "snare_crunch": 2.65, "snare_lofi_bits": 6,
+        "vocal_base_hz": 172.0, "vocal_formant_shift": 1.18, "vocal_grit": 2.60,
+        "drone_lp": 940.0, "drone_level": 0.22, "vhs_level": 0.026,
+        "vhs_crackle": 0.00032, "flutter_ms": 1.35, "reverb_wet": 0.24,
+        "sidechain_depth": 0.76, "sidechain_release": 0.092
+      },
+      "stem_gains": {"808_sub": 0.94, "cowbell_lead": 0.96, "drums": 0.98, "vocal_chop": 0.74, "fx_glue": 0.80},
+      "stem_dsp": {
+        "808_sub": {"gain": 0.94, "filter_hz": 920.0, "saturation": 4.1, "ducking": 0.76},
+        "cowbell_lead": {"gain": 0.96, "filter_hz": 4400.0, "saturation": 2.7, "ducking": 0.36},
+        "drums": {"gain": 0.98, "filter_hz": 11800.0, "saturation": 2.85, "ducking": 0.0},
+        "vocal_chop": {"gain": 0.74, "filter_hz": 3400.0, "saturation": 2.6, "ducking": 0.44},
+        "fx_glue": {"gain": 0.80, "filter_hz": 2900.0, "saturation": 1.4, "ducking": 0.56}
+      },
+      "visual_shader_hooks": [
+        {"stem": "cowbell_lead", "target_param": "clothHolo", "gain": 0.65, "curve": "linear", "layer_id": "L1d_wardrobe_chrome"},
+        {"stem": "drums", "target_param": "chromaticAberration", "gain": 0.36, "curve": "punch", "layer_id": "L2_neural_uv_brush"},
+        {"stem": "vocal_chop", "target_param": "hairHue", "gain": 0.22, "curve": "linear", "layer_id": "L1c_hair_optics"},
+        {"stem": "808_sub", "target_param": "stereoAccent", "gain": 0.38, "curve": "exp", "layer_id": "L3_stereo_vr180"}
+      ]
+    },
+    {
+      "index": 9,
+      "id": "industrial_grime_140",
+      "name": "Industrial Grime Forge",
+      "style": "INDUSTRIAL PHONK • 140 BPM • C# LOCRIAN",
+      "bpm": 140.0,
+      "key": "C#",
+      "scale": "Locrian",
+      "root_midi": 49,
+      "duration_s": 30.0,
+      "swing": 0.025,
+      "drop_bars": [2, 10],
+      "mood": "Molten foundry percussion with brutal distorted kicks, metallic clang rimshots, and volcanic sub grit.",
+      "params": {
+        "bass_drive": 5.1, "bass_hard_clip": 0.58, "bass_lp": 1040.0, "bass_glide_ms": 34.0,
+        "cowbell_ratio": 1.462, "cowbell_detune_cents": 28.0, "cowbell_brightness": 1.06,
+        "cowbell_grit": 3.25, "cowbell_chord_mix": 0.48, "cowbell_delay_wet": 0.26,
+        "kick_steps": [0, 3, 6, 8, 12, 14], "snare_steps": [4, 12], "perc_steps": [1, 6, 9, 14],
+        "triplet_hat_rolls": [[10, 6]],
+        "kick_decay": 0.14, "kick_drive": 3.55, "snare_tone_hz": 182.0,
+        "snare_decay": 0.155, "snare_crunch": 3.2, "snare_lofi_bits": 7,
+        "vocal_base_hz": 102.0, "vocal_formant_shift": 0.76, "vocal_grit": 3.15,
+        "drone_lp": 560.0, "drone_level": 0.30, "vhs_level": 0.036,
+        "vhs_crackle": 0.00042, "flutter_ms": 1.1, "reverb_wet": 0.26,
+        "sidechain_depth": 0.80, "sidechain_release": 0.098
+      },
+      "stem_gains": {"808_sub": 1.02, "cowbell_lead": 0.86, "drums": 1.06, "vocal_chop": 0.72, "fx_glue": 0.84},
+      "stem_dsp": {
+        "808_sub": {"gain": 1.02, "filter_hz": 1040.0, "saturation": 5.1, "ducking": 0.80},
+        "cowbell_lead": {"gain": 0.86, "filter_hz": 3000.0, "saturation": 3.25, "ducking": 0.35},
+        "drums": {"gain": 1.06, "filter_hz": 10400.0, "saturation": 3.55, "ducking": 0.0},
+        "vocal_chop": {"gain": 0.72, "filter_hz": 2400.0, "saturation": 3.15, "ducking": 0.42},
+        "fx_glue": {"gain": 0.84, "filter_hz": 2000.0, "saturation": 1.7, "ducking": 0.58}
+      },
+      "visual_shader_hooks": [
+        {"stem": "808_sub", "target_param": "thermalPalette", "gain": 0.44, "curve": "exp", "layer_id": "L2_neural_uv_brush"},
+        {"stem": "drums", "target_param": "lightPower", "gain": 0.50, "curve": "punch", "layer_id": "L2_neural_uv_brush"},
+        {"stem": "cowbell_lead", "target_param": "rough", "gain": -0.22, "curve": "linear", "layer_id": "L1d_wardrobe_chrome"}
+      ]
+    },
+    {
+      "index": 10,
+      "id": "sunset_vapor_phonk_112",
+      "name": "Sunset Vapor-Phonk",
+      "style": "VAPORWAVE PHONK • 112 BPM • F MINOR / Ab MAJOR",
+      "bpm": 112.0,
+      "key": "Ab",
+      "scale": "Major / Relative F Minor",
+      "root_midi": 44,
+      "duration_s": 30.0,
+      "swing": 0.09,
+      "drop_bars": [2, 8],
+      "mood": "Sun-bleached coastal cassette nostalgia with lush detuned chord stabs, glossy flutter, and warm glide.",
+      "params": {
+        "bass_drive": 2.6, "bass_hard_clip": 0.12, "bass_lp": 620.0, "bass_glide_ms": 62.0,
+        "cowbell_ratio": 1.484, "cowbell_detune_cents": 21.0, "cowbell_brightness": 1.04,
+        "cowbell_grit": 1.68, "cowbell_chord_mix": 0.74, "cowbell_delay_wet": 0.48,
+        "kick_steps": [0, 6, 10, 14], "snare_steps": [4, 12], "perc_steps": [7, 15],
+        "triplet_hat_rolls": [[14, 6]],
+        "kick_decay": 0.15, "kick_drive": 2.05, "snare_tone_hz": 212.0,
+        "snare_decay": 0.175, "snare_crunch": 1.85, "snare_lofi_bits": 11,
+        "vocal_base_hz": 144.0, "vocal_formant_shift": 1.04, "vocal_grit": 1.72,
+        "drone_lp": 880.0, "drone_level": 0.34, "vhs_level": 0.038,
+        "vhs_crackle": 0.00038, "flutter_ms": 2.55, "reverb_wet": 0.44,
+        "sidechain_depth": 0.62, "sidechain_release": 0.135
+      },
+      "stem_gains": {"808_sub": 0.90, "cowbell_lead": 0.86, "drums": 0.88, "vocal_chop": 0.78, "fx_glue": 0.96},
+      "stem_dsp": {
+        "808_sub": {"gain": 0.90, "filter_hz": 620.0, "saturation": 2.6, "ducking": 0.62},
+        "cowbell_lead": {"gain": 0.86, "filter_hz": 3100.0, "saturation": 1.68, "ducking": 0.28},
+        "drums": {"gain": 0.88, "filter_hz": 9000.0, "saturation": 2.05, "ducking": 0.0},
+        "vocal_chop": {"gain": 0.78, "filter_hz": 2800.0, "saturation": 1.72, "ducking": 0.34},
+        "fx_glue": {"gain": 0.96, "filter_hz": 2700.0, "saturation": 1.2, "ducking": 0.48}
+      },
+      "visual_shader_hooks": [
+        {"stem": "cowbell_lead", "target_param": "halation", "gain": 0.42, "curve": "smooth", "layer_id": "L2_neural_uv_brush"},
+        {"stem": "fx_glue", "target_param": "skinWarm", "gain": 0.26, "curve": "smooth", "layer_id": "L1b_skin_sss"},
+        {"stem": "808_sub", "target_param": "hairLift", "gain": 0.24, "curve": "linear", "layer_id": "L1c_hair_optics"}
+      ]
+    },
+    {
+      "index": 11,
+      "id": "cinematic_orchestral_phonk_120",
+      "name": "Cinematic Orchestral Phonk",
+      "style": "EPIC CINEMA PHONK • 120 BPM • D HARMONIC MINOR",
+      "bpm": 120.0,
+      "key": "D",
+      "scale": "Harmonic Minor",
+      "root_midi": 50,
+      "duration_s": 30.0,
+      "swing": 0.03,
+      "drop_bars": [2, 8],
+      "mood": "Widescreen trailer-scale phonk with towering harmonic drone brass, dramatic risers, and bold sub impacts.",
+      "params": {
+        "bass_drive": 3.5, "bass_hard_clip": 0.22, "bass_lp": 700.0, "bass_glide_ms": 48.0,
+        "cowbell_ratio": 1.486, "cowbell_detune_cents": 15.0, "cowbell_brightness": 1.18,
+        "cowbell_grit": 2.05, "cowbell_chord_mix": 0.82, "cowbell_delay_wet": 0.40,
+        "kick_steps": [0, 3, 8, 11], "snare_steps": [4, 12], "perc_steps": [6, 14, 15],
+        "triplet_hat_rolls": [[12, 6]],
+        "kick_decay": 0.16, "kick_drive": 2.65, "snare_tone_hz": 208.0,
+        "snare_decay": 0.185, "snare_crunch": 2.15, "snare_lofi_bits": null,
+        "vocal_base_hz": 130.0, "vocal_formant_shift": 0.94, "vocal_grit": 1.95,
+        "drone_lp": 1080.0, "drone_level": 0.46, "vhs_level": 0.012,
+        "vhs_crackle": 0.00006, "flutter_ms": 0.75, "reverb_wet": 0.46,
+        "sidechain_depth": 0.68, "sidechain_release": 0.125
+      },
+      "stem_gains": {"808_sub": 0.98, "cowbell_lead": 0.90, "drums": 0.96, "vocal_chop": 0.70, "fx_glue": 1.04},
+      "stem_dsp": {
+        "808_sub": {"gain": 0.98, "filter_hz": 700.0, "saturation": 3.5, "ducking": 0.68},
+        "cowbell_lead": {"gain": 0.90, "filter_hz": 3600.0, "saturation": 2.05, "ducking": 0.30},
+        "drums": {"gain": 0.96, "filter_hz": 10600.0, "saturation": 2.65, "ducking": 0.0},
+        "vocal_chop": {"gain": 0.70, "filter_hz": 2900.0, "saturation": 1.95, "ducking": 0.38},
+        "fx_glue": {"gain": 1.04, "filter_hz": 3400.0, "saturation": 1.25, "ducking": 0.50}
+      },
+      "visual_shader_hooks": [
+        {"stem": "fx_glue", "target_param": "stereoAccent", "gain": 0.48, "curve": "smooth", "layer_id": "L3_stereo_vr180"},
+        {"stem": "808_sub", "target_param": "depthStrength", "gain": 0.24, "curve": "exp", "layer_id": "L3_stereo_vr180"},
+        {"stem": "cowbell_lead", "target_param": "lightPower", "gain": 0.38, "curve": "linear", "layer_id": "L2_neural_uv_brush"},
+        {"stem": "drums", "target_param": "anisotropicBloom", "gain": 0.40, "curve": "punch", "layer_id": "L2_neural_uv_brush"}
+      ]
+    }
+  ]
+}

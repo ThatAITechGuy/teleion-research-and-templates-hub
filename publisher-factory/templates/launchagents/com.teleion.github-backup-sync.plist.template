@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Opt-in macOS LaunchAgent template for calm, incremental GitHub backup sync.
+  Zero secrets; passes sanitizer.py with strict_local_paths=True.
+
+  Review before enabling. To install manually when ready:
+    mkdir -p "$HOME/.local/state/teleion-backup-sync/logs" "$HOME/Library/LaunchAgents"
+    sed "s|__HOME__|$HOME|g" \
+      "$HOME/projects/github-teleion-publisher/templates/launchagents/com.teleion.github-backup-sync.plist.template" \
+      > "$HOME/Library/LaunchAgents/com.teleion.github-backup-sync.plist"
+    launchctl load "$HOME/Library/LaunchAgents/com.teleion.github-backup-sync.plist"
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.teleion.github-backup-sync</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>LC_ALL</key>
+		<string>en_US.UTF-8</string>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+		<key>PYTHONUNBUFFERED</key>
+		<string>1</string>
+	</dict>
+	<key>LowPriorityIO</key>
+	<true/>
+	<key>Nice</key>
+	<integer>10</integer>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/opt/homebrew/bin/python3</string>
+		<string>__HOME__/projects/github-teleion-publisher/backup_sync_agent.py</string>
+		<string>--github-owner</string>
+		<string>ThatAITechGuy</string>
+		<string>--pace-seconds</string>
+		<string>60</string>
+		<string>--max-repos-per-run</string>
+		<string>3</string>
+		<string>--live</string>
+	</array>
+	<key>RunAtLoad</key>
+	<false/>
+	<key>StandardErrorPath</key>
+	<string>__HOME__/.local/state/teleion-backup-sync/logs/launchd.err.log</string>
+	<key>StandardOutPath</key>
+	<string>__HOME__/.local/state/teleion-backup-sync/logs/launchd.out.log</string>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>3</integer>
+		<key>Minute</key>
+		<integer>17</integer>
+	</dict>
+	<key>WorkingDirectory</key>
+	<string>__HOME__/projects/github-teleion-publisher</string>
+</dict>
+</plist>

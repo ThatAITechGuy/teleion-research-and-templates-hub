@@ -1,0 +1,685 @@
+{
+  "schema_version": "1.0.0",
+  "engine_compatibility": {
+    "neural_scene_lab": "observatory/look/src/look_prism.js",
+    "architecture_spec": "RADICAL_LAYERED_ARCHITECTURE.md v2.0",
+    "semantic_classes": ["hair", "face", "body", "clothing", "other", "background"],
+    "elasticity_models": ["kinematic", "spring", "learned_lag"],
+    "orbit_clamp_deg": {"yaw": [-18.0, 18.0], "pitch": [-12.0, 12.0]}
+  },
+  "count": 24,
+  "looks": [
+    {
+      "index": 0,
+      "id": "00_original_setpoint",
+      "name": "00 · Original Setpoint",
+      "short": "SETPOINT",
+      "category": "cinema_grade",
+      "description": "Calibrated reference camera lock preserving resting SSIM 0.9775 / PSNR 34.71 dB fidelity baseline.",
+      "palette": ["#dce7f2", "#47a8bd", "#0b141f"],
+      "elasticity_model": "spring",
+      "physGain": 1.0,
+      "recommended_audio_id": "tokyo_drift_144",
+      "uniforms": {
+        "hairHue": 0.0, "hairSat": 1.0, "hairGlow": 0.0, "hairLift": 0.0,
+        "lipTint": 0.0, "skinMicro": 0.0, "skinWarm": 0.32,
+        "clothHue": 0.0, "clothSat": 1.0, "clothMetallic": 0.0, "clothHolo": 0.0,
+        "accChrome": 0.0, "lightPower": 0.0, "lightX": -0.49, "lightY": 0.7, "rough": 0.57,
+        "smoothNorm": 0.0, "celSteps": 0.0, "noir": 0.0, "clay": 0.0, "wire": false,
+        "sharp": 0.0, "exposure": 1.0, "bgDim": 1.0,
+        "relief": 1.0, "depthStrength": 0.29, "volume": 0.32, "skin": 0.32, "elastic": 0.32,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "setpoint", "halation": 0.0, "grain": 0.0, "chromaticAberration": 0.0,
+        "causticIntensity": 0.0, "thermalPalette": 0.0, "contourDensity": 0.0,
+        "halftoneDot": 0.0, "wetClearcoat": 0.0, "biolumPulse": 0.0, "stereoAccent": 0.0,
+        "vignette": 0.0, "colorTempK": 6500, "lutStyle": "neutral_linear", "anisotropicBloom": 0.0
+      }
+    },
+    {
+      "index": 1,
+      "id": "01_platinum_neon_hair",
+      "name": "01 · Platinum / Neon Glow Hair",
+      "short": "NEON HAIR",
+      "category": "neon_cyber",
+      "description": "Selective hair-channel platinum lift and cyan-electric strand bloom with zero face/background bleed.",
+      "palette": ["#5bf7ff", "#a78bfa", "#10182b"],
+      "elasticity_model": "spring",
+      "physGain": 1.15,
+      "recommended_audio_id": "cyber_neon_glitch_138",
+      "uniforms": {
+        "hairHue": 0.55, "hairSat": 1.65, "hairGlow": 0.85, "hairLift": 0.58,
+        "lipTint": 0.12, "skinMicro": 0.15, "skinWarm": 0.35,
+        "clothHue": 0.0, "clothSat": 1.05, "clothMetallic": 0.1, "clothHolo": 0.0,
+        "accChrome": 0.25, "lightPower": 0.22, "lightX": -0.35, "lightY": 0.85, "rough": 0.45,
+        "smoothNorm": 0.1, "celSteps": 0.0, "noir": 0.0, "clay": 0.0, "wire": false,
+        "sharp": 0.12, "exposure": 1.02, "bgDim": 0.78,
+        "relief": 1.02, "depthStrength": 0.30, "volume": 0.34, "skin": 0.32, "elastic": 0.36,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "neon_cyber", "halation": 0.34, "grain": 0.06, "chromaticAberration": 0.12,
+        "causticIntensity": 0.0, "thermalPalette": 0.0, "contourDensity": 0.0,
+        "halftoneDot": 0.0, "wetClearcoat": 0.18, "biolumPulse": 0.22, "stereoAccent": 0.10,
+        "vignette": 0.22, "colorTempK": 7200, "lutStyle": "neon_cool", "anisotropicBloom": 0.35
+      }
+    },
+    {
+      "index": 2,
+      "id": "02_crimson_velvet_skin",
+      "name": "02 · Crimson Velvet Lip & Skin Detail",
+      "short": "VELVET SKIN",
+      "category": "cinema_grade",
+      "description": "Chroma-guarded velvet crimson lip isolation paired with warm subsurface skin micro-detail.",
+      "palette": ["#d91b42", "#f4b995", "#241118"],
+      "elasticity_model": "learned_lag",
+      "physGain": 0.95,
+      "recommended_audio_id": "sunset_vapor_phonk_112",
+      "uniforms": {
+        "hairHue": 0.02, "hairSat": 1.1, "hairGlow": 0.08, "hairLift": 0.05,
+        "lipTint": 0.95, "skinMicro": 0.88, "skinWarm": 0.78,
+        "clothHue": 0.0, "clothSat": 0.9, "clothMetallic": 0.1, "clothHolo": 0.0,
+        "accChrome": 0.2, "lightPower": 0.38, "lightX": -0.25, "lightY": 0.55, "rough": 0.36,
+        "smoothNorm": 0.0, "celSteps": 0.0, "noir": 0.0, "clay": 0.0, "wire": false,
+        "sharp": 0.28, "exposure": 1.04, "bgDim": 0.88,
+        "relief": 1.0, "depthStrength": 0.29, "volume": 0.35, "skin": 0.42, "elastic": 0.30,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "portrait_beauty", "halation": 0.18, "grain": 0.08, "chromaticAberration": 0.02,
+        "causticIntensity": 0.0, "thermalPalette": 0.0, "contourDensity": 0.0,
+        "halftoneDot": 0.0, "wetClearcoat": 0.12, "biolumPulse": 0.0, "stereoAccent": 0.05,
+        "vignette": 0.18, "colorTempK": 5800, "lutStyle": "kodak_portra", "anisotropicBloom": 0.12
+      }
+    },
+    {
+      "index": 3,
+      "id": "03_cyber_chrome_cobalt",
+      "name": "03 · Cyber Chrome Chain & Cobalt",
+      "short": "CYBER COBALT",
+      "category": "neon_cyber",
+      "description": "High-metallic cobalt textile weave with full mirror-chrome specular on the accessory class.",
+      "palette": ["#2b7cff", "#c7e7ff", "#0a1126"],
+      "elasticity_model": "spring",
+      "physGain": 1.1,
+      "recommended_audio_id": "autobahn_turbo_148",
+      "uniforms": {
+        "hairHue": 0.62, "hairSat": 1.15, "hairGlow": 0.18, "hairLift": 0.12,
+        "lipTint": 0.18, "skinMicro": 0.25, "skinWarm": 0.28,
+        "clothHue": 0.62, "clothSat": 1.85, "clothMetallic": 0.82, "clothHolo": 0.15,
+        "accChrome": 1.0, "lightPower": 0.52, "lightX": 0.45, "lightY": 0.9, "rough": 0.24,
+        "smoothNorm": 0.15, "celSteps": 0.0, "noir": 0.0, "clay": 0.0, "wire": false,
+        "sharp": 0.18, "exposure": 1.03, "bgDim": 0.72,
+        "relief": 1.04, "depthStrength": 0.32, "volume": 0.34, "skin": 0.30, "elastic": 0.32,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "cyber_chrome", "halation": 0.22, "grain": 0.05, "chromaticAberration": 0.16,
+        "causticIntensity": 0.0, "thermalPalette": 0.0, "contourDensity": 0.0,
+        "halftoneDot": 0.0, "wetClearcoat": 0.45, "biolumPulse": 0.0, "stereoAccent": 0.18,
+        "vignette": 0.28, "colorTempK": 7800, "lutStyle": "steel_cobalt", "anisotropicBloom": 0.48
+      }
+    },
+    {
+      "index": 4,
+      "id": "04_sunset_rim_cinema",
+      "name": "04 · Sunset Rim Directional Light",
+      "short": "SUNSET RIM",
+      "category": "cinema_grade",
+      "description": "Low-angle golden-hour directional lamp with warm rim scattering and deep twilight background dim.",
+      "palette": ["#ff9944", "#ff4d6d", "#1c0f1a"],
+      "elasticity_model": "learned_lag",
+      "physGain": 1.05,
+      "recommended_audio_id": "sunset_vapor_phonk_112",
+      "uniforms": {
+        "hairHue": 0.08, "hairSat": 1.35, "hairGlow": 0.42, "hairLift": 0.22,
+        "lipTint": 0.35, "skinMicro": 0.3, "skinWarm": 0.88,
+        "clothHue": 0.04, "clothSat": 1.15, "clothMetallic": 0.2, "clothHolo": 0.0,
+        "accChrome": 0.45, "lightPower": 0.88, "lightX": 1.48, "lightY": 0.36, "rough": 0.32,
+        "smoothNorm": 0.08, "celSteps": 0.0, "noir": 0.0, "clay": 0.0, "wire": false,
+        "sharp": 0.08, "exposure": 1.06, "bgDim": 0.62,
+        "relief": 1.05, "depthStrength": 0.31, "volume": 0.36, "skin": 0.36, "elastic": 0.34,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "golden_hour", "halation": 0.42, "grain": 0.10, "chromaticAberration": 0.05,
+        "causticIntensity": 0.0, "thermalPalette": 0.0, "contourDensity": 0.0,
+        "halftoneDot": 0.0, "wetClearcoat": 0.15, "biolumPulse": 0.0, "stereoAccent": 0.12,
+        "vignette": 0.30, "colorTempK": 4300, "lutStyle": "amber_cinema", "anisotropicBloom": 0.38
+      }
+    },
+    {
+      "index": 5,
+      "id": "05_marble_clay_normals",
+      "name": "05 · Smooth Clay / Marble Normals",
+      "short": "MARBLE CLAY",
+      "category": "neural_material",
+      "description": "Sculptural Carrara marble veining over finite-difference smoothed depth normals for geometric audit.",
+      "palette": ["#eae4dc", "#b5a99a", "#1c1d21"],
+      "elasticity_model": "kinematic",
+      "physGain": 0.45,
+      "recommended_audio_id": "cinematic_orchestral_phonk_120",
+      "uniforms": {
+        "hairHue": 0.0, "hairSat": 0.1, "hairGlow": 0.05, "hairLift": 0.2,
+        "lipTint": 0.0, "skinMicro": 0.0, "skinWarm": 0.45,
+        "clothHue": 0.0, "clothSat": 0.1, "clothMetallic": 0.15, "clothHolo": 0.0,
+        "accChrome": 0.35, "lightPower": 1.0, "lightX": -0.78, "lightY": 0.82, "rough": 0.34,
+        "smoothNorm": 0.92, "celSteps": 0.0, "noir": 0.0, "clay": 1.0, "wire": false,
+        "sharp": 0.0, "exposure": 1.05, "bgDim": 0.52,
+        "relief": 1.12, "depthStrength": 0.35, "volume": 0.38, "skin": 0.12, "elastic": 0.10,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "sculpt_marble", "halation": 0.06, "grain": 0.04, "chromaticAberration": 0.0,
+        "causticIntensity": 0.0, "thermalPalette": 0.0, "contourDensity": 0.0,
+        "halftoneDot": 0.0, "wetClearcoat": 0.24, "biolumPulse": 0.0, "stereoAccent": 0.22,
+        "vignette": 0.34, "colorTempK": 5600, "lutStyle": "gallery_stone", "anisotropicBloom": 0.04
+      }
+    },
+    {
+      "index": 6,
+      "id": "06_comic_cel_ink",
+      "name": "06 · High-Sharpness Comic / Cel",
+      "short": "COMIC CEL",
+      "category": "cel_anime",
+      "description": "Quantized 4.5-step cel shading with graphic novel ink contours extracted from depth and albedo gradients.",
+      "palette": ["#ff47a3", "#38bdf8", "#111322"],
+      "elasticity_model": "spring",
+      "physGain": 1.25,
+      "recommended_audio_id": "brazilian_funk_hybrid_132",
+      "uniforms": {
+        "hairHue": 0.82, "hairSat": 1.55, "hairGlow": 0.25, "hairLift": 0.14,
+        "lipTint": 0.8, "skinMicro": 0.4, "skinWarm": 0.5,
+        "clothHue": 0.56, "clothSat": 1.6, "clothMetallic": 0.0, "clothHolo": 0.0,
+        "accChrome": 0.5, "lightPower": 0.42, "lightX": -0.6, "lightY": 0.75, "rough": 0.5,
+        "smoothNorm": 0.2, "celSteps": 4.5, "noir": 0.0, "clay": 0.0, "wire": false,
+        "sharp": 0.45, "exposure": 1.06, "bgDim": 0.82,
+        "relief": 1.0, "depthStrength": 0.28, "volume": 0.30, "skin": 0.26, "elastic": 0.38,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "comic_cel", "halation": 0.04, "grain": 0.06, "chromaticAberration": 0.08,
+        "causticIntensity": 0.0, "thermalPalette": 0.0, "contourDensity": 0.15,
+        "halftoneDot": 0.32, "wetClearcoat": 0.0, "biolumPulse": 0.0, "stereoAccent": 0.08,
+        "vignette": 0.15, "colorTempK": 6400, "lutStyle": "pop_ink", "anisotropicBloom": 0.08
+      }
+    },
+    {
+      "index": 7,
+      "id": "07_wireframe_quadtree_mesh",
+      "name": "07 · Wireframe / Quadtree Inspect",
+      "short": "MESH ONLY",
+      "category": "diagnostic_mesh",
+      "description": "T-junction-free L3-L7 balanced-fan quadtree diagnostic wireframe overlaid on muted normal clay.",
+      "palette": ["#38f0d6", "#7aa2f7", "#060e17"],
+      "elasticity_model": "kinematic",
+      "physGain": 0.8,
+      "recommended_audio_id": "deep_sub_minimal_128",
+      "uniforms": {
+        "hairHue": 0.0, "hairSat": 0.4, "hairGlow": 0.1, "hairLift": 0.0,
+        "lipTint": 0.0, "skinMicro": 0.0, "skinWarm": 0.2,
+        "clothHue": 0.0, "clothSat": 0.4, "clothMetallic": 0.0, "clothHolo": 0.0,
+        "accChrome": 0.0, "lightPower": 0.5, "lightX": -0.5, "lightY": 0.7, "rough": 0.5,
+        "smoothNorm": 0.3, "celSteps": 0.0, "noir": 0.4, "clay": 0.45, "wire": true,
+        "sharp": 0.0, "exposure": 0.92, "bgDim": 0.32,
+        "relief": 1.15, "depthStrength": 0.36, "volume": 0.32, "skin": 0.32, "elastic": 0.32,
+        "bgFill": 1.0, "edgeConf": 0.25
+      },
+      "shader_fx": {
+        "mode_tag": "quadtree_inspect", "halation": 0.0, "grain": 0.0, "chromaticAberration": 0.0,
+        "causticIntensity": 0.0, "thermalPalette": 0.0, "contourDensity": 0.35,
+        "halftoneDot": 0.0, "wetClearcoat": 0.0, "biolumPulse": 0.15, "stereoAccent": 0.28,
+        "vignette": 0.20, "colorTempK": 7500, "lutStyle": "diagnostic_cyan", "anisotropicBloom": 0.12
+      }
+    },
+    {
+      "index": 8,
+      "id": "08_noir_selective_bloom",
+      "name": "08 · Noir Rim + Selective Hair Bloom",
+      "short": "NOIR BLOOM",
+      "category": "monochrome_silver",
+      "description": "High-contrast monochrome noir isolating neon magenta hair glow and sharp architectural rim light.",
+      "palette": ["#ff2e93", "#e2e8f0", "#07090f"],
+      "elasticity_model": "spring",
+      "physGain": 1.05,
+      "recommended_audio_id": "memphis_tape_124",
+      "uniforms": {
+        "hairHue": 0.92, "hairSat": 1.95, "hairGlow": 0.92, "hairLift": 0.36,
+        "lipTint": 0.75, "skinMicro": 0.45, "skinWarm": 0.2,
+        "clothHue": 0.0, "clothSat": 0.0, "clothMetallic": 0.2, "clothHolo": 0.0,
+        "accChrome": 0.65, "lightPower": 0.78, "lightX": 1.22, "lightY": 0.62, "rough": 0.38,
+        "smoothNorm": 0.12, "celSteps": 0.0, "noir": 1.0, "clay": 0.0, "wire": false,
+        "sharp": 0.22, "exposure": 1.04, "bgDim": 0.45,
+        "relief": 1.04, "depthStrength": 0.31, "volume": 0.32, "skin": 0.32, "elastic": 0.34,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "noir_selective", "halation": 0.36, "grain": 0.22, "chromaticAberration": 0.04,
+        "causticIntensity": 0.0, "thermalPalette": 0.0, "contourDensity": 0.0,
+        "halftoneDot": 0.0, "wetClearcoat": 0.18, "biolumPulse": 0.18, "stereoAccent": 0.14,
+        "vignette": 0.45, "colorTempK": 6800, "lutStyle": "sin_city_noir", "anisotropicBloom": 0.30
+      }
+    },
+    {
+      "index": 9,
+      "id": "09_holographic_iridescent",
+      "name": "09 · Holographic Iridescent Fabric",
+      "short": "HOLO FABRIC",
+      "category": "neural_material",
+      "description": "View-dependent cosine diffraction iridescence and micro-sparkle across clothing with chrome trim.",
+      "palette": ["#7cf7ff", "#f472b6", "#16112b"],
+      "elasticity_model": "learned_lag",
+      "physGain": 1.12,
+      "recommended_audio_id": "cyber_neon_glitch_138",
+      "uniforms": {
+        "hairHue": 0.76, "hairSat": 1.35, "hairGlow": 0.3, "hairLift": 0.15,
+        "lipTint": 0.42, "skinMicro": 0.35, "skinWarm": 0.42,
+        "clothHue": 0.48, "clothSat": 1.75, "clothMetallic": 0.65, "clothHolo": 1.0,
+        "accChrome": 0.95, "lightPower": 0.58, "lightX": -0.82, "lightY": 0.92, "rough": 0.18,
+        "smoothNorm": 0.08, "celSteps": 0.0, "noir": 0.0, "clay": 0.0, "wire": false,
+        "sharp": 0.16, "exposure": 1.04, "bgDim": 0.75,
+        "relief": 1.06, "depthStrength": 0.31, "volume": 0.34, "skin": 0.32, "elastic": 0.36,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "holo_iridescence", "halation": 0.28, "grain": 0.04, "chromaticAberration": 0.18,
+        "causticIntensity": 0.14, "thermalPalette": 0.0, "contourDensity": 0.0,
+        "halftoneDot": 0.0, "wetClearcoat": 0.62, "biolumPulse": 0.15, "stereoAccent": 0.20,
+        "vignette": 0.20, "colorTempK": 7000, "lutStyle": "prism_foil", "anisotropicBloom": 0.52
+      }
+    },
+    {
+      "index": 10,
+      "id": "10_archival_broadsheet_1909",
+      "name": "10 · Archival Broadsheet Halftone",
+      "short": "BROADSHEET",
+      "category": "archival_broadsheet",
+      "description": "1909 Chronicling America newsprint halftone screen, warm rag-paper tooth, and letterpress ink edges.",
+      "palette": ["#e6d8b5", "#6e5539", "#1d1812"],
+      "elasticity_model": "kinematic",
+      "physGain": 0.35,
+      "recommended_audio_id": "midnight_rain_lofi_92",
+      "uniforms": {
+        "hairHue": 0.09, "hairSat": 0.32, "hairGlow": 0.0, "hairLift": 0.06,
+        "lipTint": 0.15, "skinMicro": 0.55, "skinWarm": 0.62,
+        "clothHue": 0.08, "clothSat": 0.25, "clothMetallic": 0.0, "clothHolo": 0.0,
+        "accChrome": 0.12, "lightPower": 0.44, "lightX": -0.68, "lightY": 0.72, "rough": 0.82,
+        "smoothNorm": 0.05, "celSteps": 6.0, "noir": 0.78, "clay": 0.12, "wire": false,
+        "sharp": 0.42, "exposure": 0.98, "bgDim": 0.74,
+        "relief": 0.85, "depthStrength": 0.22, "volume": 0.22, "skin": 0.15, "elastic": 0.15,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "archival_broadsheet", "halation": 0.05, "grain": 0.46, "chromaticAberration": 0.0,
+        "causticIntensity": 0.0, "thermalPalette": 0.0, "contourDensity": 0.22,
+        "halftoneDot": 0.88, "wetClearcoat": 0.0, "biolumPulse": 0.0, "stereoAccent": 0.0,
+        "vignette": 0.52, "colorTempK": 4100, "lutStyle": "sepia_newsprint_1909", "anisotropicBloom": 0.0
+      }
+    },
+    {
+      "index": 11,
+      "id": "11_infrared_thermal_flir",
+      "name": "11 · Infrared Thermal FLIR",
+      "short": "THERMAL IR",
+      "category": "infrared_thermal",
+      "description": "Ironbow radiometric thermal false-color keyed to face/body heat emission and cool background void.",
+      "palette": ["#fff04d", "#ff3b1f", "#1b063b"],
+      "elasticity_model": "learned_lag",
+      "physGain": 1.0,
+      "recommended_audio_id": "industrial_grime_140",
+      "uniforms": {
+        "hairHue": 0.74, "hairSat": 1.8, "hairGlow": 0.32, "hairLift": 0.12,
+        "lipTint": 0.65, "skinMicro": 0.35, "skinWarm": 1.0,
+        "clothHue": 0.78, "clothSat": 1.6, "clothMetallic": 0.25, "clothHolo": 0.18,
+        "accChrome": 0.15, "lightPower": 0.64, "lightX": 0.0, "lightY": 0.35, "rough": 0.42,
+        "smoothNorm": 0.35, "celSteps": 0.0, "noir": 0.0, "clay": 0.0, "wire": false,
+        "sharp": 0.24, "exposure": 1.08, "bgDim": 0.26,
+        "relief": 1.08, "depthStrength": 0.34, "volume": 0.36, "skin": 0.40, "elastic": 0.32,
+        "bgFill": 1.0, "edgeConf": 0.18
+      },
+      "shader_fx": {
+        "mode_tag": "infrared_thermal", "halation": 0.45, "grain": 0.16, "chromaticAberration": 0.06,
+        "causticIntensity": 0.0, "thermalPalette": 1.0, "contourDensity": 0.28,
+        "halftoneDot": 0.0, "wetClearcoat": 0.0, "biolumPulse": 0.25, "stereoAccent": 0.16,
+        "vignette": 0.38, "colorTempK": 3600, "lutStyle": "flir_ironbow", "anisotropicBloom": 0.22
+      }
+    },
+    {
+      "index": 12,
+      "id": "12_silver_gelatin_tri_x",
+      "name": "12 · Silver Gelatin Tri-X 400",
+      "short": "SILVER 400",
+      "category": "monochrome_silver",
+      "description": "True darkroom silver-gelatin tonal curve with selenium deep shadows, crisp micro-contrast, and halide grain.",
+      "palette": ["#f5f4f0", "#7c828a", "#090a0c"],
+      "elasticity_model": "spring",
+      "physGain": 0.9,
+      "recommended_audio_id": "atmospheric_ambient_drift_108",
+      "uniforms": {
+        "hairHue": 0.0, "hairSat": 0.0, "hairGlow": 0.04, "hairLift": 0.08,
+        "lipTint": 0.25, "skinMicro": 0.68, "skinWarm": 0.18,
+        "clothHue": 0.0, "clothSat": 0.0, "clothMetallic": 0.12, "clothHolo": 0.0,
+        "accChrome": 0.48, "lightPower": 0.68, "lightX": -0.92, "lightY": 0.65, "rough": 0.44,
+        "smoothNorm": 0.04, "celSteps": 0.0, "noir": 0.96, "clay": 0.0, "wire": false,
+        "sharp": 0.34, "exposure": 1.02, "bgDim": 0.56,
+        "relief": 1.02, "depthStrength": 0.30, "volume": 0.32, "skin": 0.30, "elastic": 0.28,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "silver_gelatin", "halation": 0.16, "grain": 0.38, "chromaticAberration": 0.0,
+        "causticIntensity": 0.0, "thermalPalette": 0.0, "contourDensity": 0.0,
+        "halftoneDot": 0.0, "wetClearcoat": 0.08, "biolumPulse": 0.0, "stereoAccent": 0.08,
+        "vignette": 0.42, "colorTempK": 6100, "lutStyle": "tri_x_selenium", "anisotropicBloom": 0.08
+      }
+    },
+    {
+      "index": 13,
+      "id": "13_bioluminescent_forest",
+      "name": "13 · Bioluminescent Fernwater Forest",
+      "short": "BIOLUM GLEN",
+      "category": "bioluminescent_forest",
+      "description": "Nocturnal Fernwater canopy ambiance with living cyan-emerald spore luminescence across hair and rims.",
+      "palette": ["#2effa8", "#00d4ff", "#041a17"],
+      "elasticity_model": "spring",
+      "physGain": 1.2,
+      "recommended_audio_id": "atmospheric_ambient_drift_108",
+      "uniforms": {
+        "hairHue": 0.44, "hairSat": 1.75, "hairGlow": 0.78, "hairLift": 0.32,
+        "lipTint": 0.08, "skinMicro": 0.22, "skinWarm": 0.24,
+        "clothHue": 0.41, "clothSat": 1.4, "clothMetallic": 0.18, "clothHolo": 0.35,
+        "accChrome": 0.38, "lightPower": 0.46, "lightX": -0.32, "lightY": 0.94, "rough": 0.38,
+        "smoothNorm": 0.14, "celSteps": 0.0, "noir": 0.0, "clay": 0.0, "wire": false,
+        "sharp": 0.10, "exposure": 1.01, "bgDim": 0.48,
+        "relief": 1.06, "depthStrength": 0.33, "volume": 0.35, "skin": 0.34, "elastic": 0.40,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "bioluminescent_forest", "halation": 0.50, "grain": 0.12, "chromaticAberration": 0.06,
+        "causticIntensity": 0.24, "thermalPalette": 0.0, "contourDensity": 0.0,
+        "halftoneDot": 0.0, "wetClearcoat": 0.35, "biolumPulse": 0.94, "stereoAccent": 0.22,
+        "vignette": 0.36, "colorTempK": 8200, "lutStyle": "fernwater_nocturne", "anisotropicBloom": 0.40
+      }
+    },
+    {
+      "index": 14,
+      "id": "14_wet_asphalt_motorsport",
+      "name": "14 · Wet Asphalt Night Motorsport",
+      "short": "NIGHT RACE",
+      "category": "wet_asphalt_motorsport",
+      "description": "Rain-slicked midnight circuit sheen with sodium/tail-light reflections, automotive clearcoat, and anamorphic streak.",
+      "palette": ["#ff2a4b", "#ffb020", "#080b12"],
+      "elasticity_model": "learned_lag",
+      "physGain": 1.18,
+      "recommended_audio_id": "tokyo_drift_144",
+      "uniforms": {
+        "hairHue": 0.96, "hairSat": 1.45, "hairGlow": 0.48, "hairLift": 0.18,
+        "lipTint": 0.52, "skinMicro": 0.32, "skinWarm": 0.48,
+        "clothHue": 0.60, "clothSat": 1.25, "clothMetallic": 0.72, "clothHolo": 0.12,
+        "accChrome": 0.92, "lightPower": 0.82, "lightX": 1.18, "lightY": 0.42, "rough": 0.16,
+        "smoothNorm": 0.10, "celSteps": 0.0, "noir": 0.0, "clay": 0.0, "wire": false,
+        "sharp": 0.24, "exposure": 1.05, "bgDim": 0.50,
+        "relief": 1.08, "depthStrength": 0.34, "volume": 0.36, "skin": 0.32, "elastic": 0.38,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "wet_asphalt_motorsport", "halation": 0.56, "grain": 0.14, "chromaticAberration": 0.14,
+        "causticIntensity": 0.10, "thermalPalette": 0.0, "contourDensity": 0.0,
+        "halftoneDot": 0.0, "wetClearcoat": 0.95, "biolumPulse": 0.0, "stereoAccent": 0.24,
+        "vignette": 0.38, "colorTempK": 4900, "lutStyle": "wangan_midnight", "anisotropicBloom": 0.82
+      }
+    },
+    {
+      "index": 15,
+      "id": "15_underwater_caustic_reef",
+      "name": "15 · Underwater Caustic Refraction",
+      "short": "CAUSTIC SEA",
+      "category": "underwater_caustic",
+      "description": "Submerged turquoise optical absorption overlaid with shimmering refractive Voronoi caustic filaments.",
+      "palette": ["#1ef0ff", "#1077c3", "#031629"],
+      "elasticity_model": "spring",
+      "physGain": 1.35,
+      "recommended_audio_id": "atmospheric_ambient_drift_108",
+      "uniforms": {
+        "hairHue": 0.52, "hairSat": 1.4, "hairGlow": 0.44, "hairLift": 0.26,
+        "lipTint": 0.05, "skinMicro": 0.18, "skinWarm": 0.16,
+        "clothHue": 0.54, "clothSat": 1.55, "clothMetallic": 0.22, "clothHolo": 0.42,
+        "accChrome": 0.55, "lightPower": 0.62, "lightX": 0.12, "lightY": 1.18, "rough": 0.28,
+        "smoothNorm": 0.22, "celSteps": 0.0, "noir": 0.0, "clay": 0.0, "wire": false,
+        "sharp": 0.06, "exposure": 1.03, "bgDim": 0.64,
+        "relief": 1.05, "depthStrength": 0.33, "volume": 0.34, "skin": 0.38, "elastic": 0.46,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "underwater_caustic", "halation": 0.30, "grain": 0.06, "chromaticAberration": 0.20,
+        "causticIntensity": 0.96, "thermalPalette": 0.0, "contourDensity": 0.0,
+        "halftoneDot": 0.0, "wetClearcoat": 0.72, "biolumPulse": 0.30, "stereoAccent": 0.26,
+        "vignette": 0.32, "colorTempK": 9400, "lutStyle": "pelagic_teal", "anisotropicBloom": 0.26
+      }
+    },
+    {
+      "index": 16,
+      "id": "16_topographic_contour_gis",
+      "name": "16 · Topographic Contour Elevation",
+      "short": "TOPO CONTOUR",
+      "category": "topographic_contour",
+      "description": "Cartographic USGS/DEM elevation isolines traced across calibrated depth relief with amber-teal hypsometric tints.",
+      "palette": ["#38e8c6", "#f5a524", "#08141c"],
+      "elasticity_model": "kinematic",
+      "physGain": 0.6,
+      "recommended_audio_id": "deep_sub_minimal_128",
+      "uniforms": {
+        "hairHue": 0.48, "hairSat": 1.2, "hairGlow": 0.22, "hairLift": 0.10,
+        "lipTint": 0.0, "skinMicro": 0.12, "skinWarm": 0.36,
+        "clothHue": 0.51, "clothSat": 1.15, "clothMetallic": 0.28, "clothHolo": 0.0,
+        "accChrome": 0.40, "lightPower": 0.56, "lightX": -0.75, "lightY": 0.85, "rough": 0.52,
+        "smoothNorm": 0.48, "celSteps": 8.0, "noir": 0.22, "clay": 0.32, "wire": false,
+        "sharp": 0.36, "exposure": 1.0, "bgDim": 0.36,
+        "relief": 1.22, "depthStrength": 0.40, "volume": 0.38, "skin": 0.20, "elastic": 0.18,
+        "bgFill": 1.0, "edgeConf": 0.35
+      },
+      "shader_fx": {
+        "mode_tag": "topographic_contour", "halation": 0.12, "grain": 0.04, "chromaticAberration": 0.02,
+        "causticIntensity": 0.0, "thermalPalette": 0.0, "contourDensity": 0.96,
+        "halftoneDot": 0.0, "wetClearcoat": 0.0, "biolumPulse": 0.12, "stereoAccent": 0.34,
+        "vignette": 0.24, "colorTempK": 6800, "lutStyle": "usgs_hypsometric", "anisotropicBloom": 0.10
+      }
+    },
+    {
+      "index": 17,
+      "id": "17_vr180_stereo_depth_accent",
+      "name": "17 · VR180 Stereo Depth Accent",
+      "short": "VR180 STEREO",
+      "category": "vr180_depth_accent",
+      "description": "Ortho-stereo DIBR depth-pop rim accent with background occlusion fill and WebXR dome convergence safety.",
+      "palette": ["#60f2ff", "#ff5fa2", "#090f1d"],
+      "elasticity_model": "learned_lag",
+      "physGain": 1.0,
+      "recommended_audio_id": "cinematic_orchestral_phonk_120",
+      "uniforms": {
+        "hairHue": 0.54, "hairSat": 1.25, "hairGlow": 0.30, "hairLift": 0.14,
+        "lipTint": 0.28, "skinMicro": 0.34, "skinWarm": 0.44,
+        "clothHue": 0.58, "clothSat": 1.35, "clothMetallic": 0.35, "clothHolo": 0.22,
+        "accChrome": 0.62, "lightPower": 0.60, "lightX": -0.42, "lightY": 0.78, "rough": 0.34,
+        "smoothNorm": 0.16, "celSteps": 0.0, "noir": 0.0, "clay": 0.0, "wire": false,
+        "sharp": 0.14, "exposure": 1.04, "bgDim": 0.60,
+        "relief": 1.28, "depthStrength": 0.44, "volume": 0.44, "skin": 0.34, "elastic": 0.34,
+        "bgFill": 1.0, "edgeConf": 0.12
+      },
+      "shader_fx": {
+        "mode_tag": "vr180_depth_accent", "halation": 0.18, "grain": 0.02, "chromaticAberration": 0.04,
+        "causticIntensity": 0.0, "thermalPalette": 0.0, "contourDensity": 0.10,
+        "halftoneDot": 0.0, "wetClearcoat": 0.24, "biolumPulse": 0.14, "stereoAccent": 0.98,
+        "vignette": 0.16, "colorTempK": 6500, "lutStyle": "webxr_clarity", "anisotropicBloom": 0.20
+      }
+    },
+    {
+      "index": 18,
+      "id": "18_basalt_wet_heat_neural",
+      "name": "18 · Basalt Wet×Heat Neural Shader",
+      "short": "BASALT HEAT",
+      "category": "neural_material",
+      "description": "Inspired by basalt-response-v1 (-90.8% MAE): wet volcanic obsidian roughness with bilinear molten heat glow.",
+      "palette": ["#ff5a1f", "#383c47", "#0a090c"],
+      "elasticity_model": "learned_lag",
+      "physGain": 0.85,
+      "recommended_audio_id": "industrial_grime_140",
+      "uniforms": {
+        "hairHue": 0.05, "hairSat": 1.65, "hairGlow": 0.56, "hairLift": 0.12,
+        "lipTint": 0.40, "skinMicro": 0.52, "skinWarm": 0.82,
+        "clothHue": 0.04, "clothSat": 0.45, "clothMetallic": 0.68, "clothHolo": 0.0,
+        "accChrome": 0.72, "lightPower": 0.84, "lightX": 0.95, "lightY": 0.28, "rough": 0.19,
+        "smoothNorm": 0.22, "celSteps": 0.0, "noir": 0.0, "clay": 0.18, "wire": false,
+        "sharp": 0.26, "exposure": 1.02, "bgDim": 0.40,
+        "relief": 1.14, "depthStrength": 0.36, "volume": 0.38, "skin": 0.28, "elastic": 0.26,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "basalt_neural_material", "halation": 0.48, "grain": 0.12, "chromaticAberration": 0.04,
+        "causticIntensity": 0.0, "thermalPalette": 0.36, "contourDensity": 0.14,
+        "halftoneDot": 0.0, "wetClearcoat": 0.88, "biolumPulse": 0.34, "stereoAccent": 0.18,
+        "vignette": 0.40, "colorTempK": 4000, "lutStyle": "basalt_ember", "anisotropicBloom": 0.44
+      }
+    },
+    {
+      "index": 19,
+      "id": "19_tokyo_cyberpunk_rain",
+      "name": "19 · Tokyo Cyberpunk Neon Rain",
+      "short": "CYBER RAIN",
+      "category": "neon_cyber",
+      "description": "Dual cyan-magenta rain-soaked alleyway lighting with glossy micro-droplet clearcoat and chromatic edge split.",
+      "palette": ["#ff2e88", "#00f0ff", "#09071a"],
+      "elasticity_model": "spring",
+      "physGain": 1.22,
+      "recommended_audio_id": "cowbell_rage_156",
+      "uniforms": {
+        "hairHue": 0.86, "hairSat": 1.85, "hairGlow": 0.88, "hairLift": 0.40,
+        "lipTint": 0.72, "skinMicro": 0.28, "skinWarm": 0.30,
+        "clothHue": 0.52, "clothSat": 1.75, "clothMetallic": 0.64, "clothHolo": 0.55,
+        "accChrome": 0.96, "lightPower": 0.76, "lightX": -1.15, "lightY": 0.66, "rough": 0.17,
+        "smoothNorm": 0.06, "celSteps": 0.0, "noir": 0.0, "clay": 0.0, "wire": false,
+        "sharp": 0.20, "exposure": 1.05, "bgDim": 0.54,
+        "relief": 1.06, "depthStrength": 0.33, "volume": 0.36, "skin": 0.34, "elastic": 0.40,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "cyberpunk_rain", "halation": 0.58, "grain": 0.10, "chromaticAberration": 0.28,
+        "causticIntensity": 0.12, "thermalPalette": 0.0, "contourDensity": 0.0,
+        "halftoneDot": 0.0, "wetClearcoat": 0.90, "biolumPulse": 0.40, "stereoAccent": 0.22,
+        "vignette": 0.36, "colorTempK": 7600, "lutStyle": "shibuya_neon", "anisotropicBloom": 0.76
+      }
+    },
+    {
+      "index": 20,
+      "id": "20_anime_sakura_cel",
+      "name": "20 · Anime Sakura Studio Cel",
+      "short": "SAKURA CEL",
+      "category": "cel_anime",
+      "description": "Soft 3-band theatrical anime shading with rose-petal bloom, pastel warm wrap light, and crisp edge ink.",
+      "palette": ["#ff9ec4", "#ffe3ef", "#231426"],
+      "elasticity_model": "spring",
+      "physGain": 1.3,
+      "recommended_audio_id": "sunset_vapor_phonk_112",
+      "uniforms": {
+        "hairHue": 0.94, "hairSat": 1.25, "hairGlow": 0.48, "hairLift": 0.45,
+        "lipTint": 0.48, "skinMicro": 0.08, "skinWarm": 0.68,
+        "clothHue": 0.88, "clothSat": 1.20, "clothMetallic": 0.0, "clothHolo": 0.15,
+        "accChrome": 0.30, "lightPower": 0.50, "lightX": -0.45, "lightY": 0.88, "rough": 0.58,
+        "smoothNorm": 0.42, "celSteps": 3.0, "noir": 0.0, "clay": 0.0, "wire": false,
+        "sharp": 0.22, "exposure": 1.08, "bgDim": 0.88,
+        "relief": 0.96, "depthStrength": 0.26, "volume": 0.30, "skin": 0.36, "elastic": 0.44,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "anime_sakura", "halation": 0.38, "grain": 0.04, "chromaticAberration": 0.03,
+        "causticIntensity": 0.0, "thermalPalette": 0.0, "contourDensity": 0.08,
+        "halftoneDot": 0.10, "wetClearcoat": 0.0, "biolumPulse": 0.10, "stereoAccent": 0.06,
+        "vignette": 0.14, "colorTempK": 5400, "lutStyle": "sakura_pastel", "anisotropicBloom": 0.24
+      }
+    },
+    {
+      "index": 21,
+      "id": "21_anamorphic_35mm_teal_amber",
+      "name": "21 · Anamorphic 35mm Teal & Amber",
+      "short": "35MM TEAL",
+      "category": "cinema_grade",
+      "description": "Feature-film teal shadow / warm skin split tone with physical 36mm lens halation and horizontal blue flare.",
+      "palette": ["#f2a65a", "#1c8a9e", "#08161d"],
+      "elasticity_model": "learned_lag",
+      "physGain": 1.0,
+      "recommended_audio_id": "cinematic_orchestral_phonk_120",
+      "uniforms": {
+        "hairHue": 0.06, "hairSat": 1.12, "hairGlow": 0.16, "hairLift": 0.08,
+        "lipTint": 0.32, "skinMicro": 0.48, "skinWarm": 0.72,
+        "clothHue": 0.53, "clothSat": 1.32, "clothMetallic": 0.24, "clothHolo": 0.0,
+        "accChrome": 0.52, "lightPower": 0.66, "lightX": 0.88, "lightY": 0.58, "rough": 0.36,
+        "smoothNorm": 0.06, "celSteps": 0.0, "noir": 0.0, "clay": 0.0, "wire": false,
+        "sharp": 0.16, "exposure": 1.03, "bgDim": 0.68,
+        "relief": 1.04, "depthStrength": 0.31, "volume": 0.34, "skin": 0.34, "elastic": 0.32,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "anamorphic_35mm", "halation": 0.44, "grain": 0.20, "chromaticAberration": 0.08,
+        "causticIntensity": 0.0, "thermalPalette": 0.0, "contourDensity": 0.0,
+        "halftoneDot": 0.0, "wetClearcoat": 0.20, "biolumPulse": 0.0, "stereoAccent": 0.14,
+        "vignette": 0.34, "colorTempK": 5200, "lutStyle": "kodak_2383_teal_amber", "anisotropicBloom": 0.72
+      }
+    },
+    {
+      "index": 22,
+      "id": "22_vaporwave_vhs_chroma",
+      "name": "22 · Vaporwave VHS Chroma Drift",
+      "short": "VHS VAPOR",
+      "category": "neon_cyber",
+      "description": "Analog cassette chroma-shift drift with violet-peach sunset tint, tracking shimmer, and dreamy soft bloom.",
+      "palette": ["#ff71ce", "#01cdfe", "#1b0e2e"],
+      "elasticity_model": "spring",
+      "physGain": 1.15,
+      "recommended_audio_id": "memphis_tape_124",
+      "uniforms": {
+        "hairHue": 0.84, "hairSat": 1.65, "hairGlow": 0.64, "hairLift": 0.34,
+        "lipTint": 0.58, "skinMicro": 0.12, "skinWarm": 0.56,
+        "clothHue": 0.72, "clothSat": 1.60, "clothMetallic": 0.25, "clothHolo": 0.48,
+        "accChrome": 0.55, "lightPower": 0.48, "lightX": -0.72, "lightY": 0.52, "rough": 0.42,
+        "smoothNorm": 0.18, "celSteps": 0.0, "noir": 0.0, "clay": 0.0, "wire": false,
+        "sharp": 0.04, "exposure": 1.05, "bgDim": 0.66,
+        "relief": 1.0, "depthStrength": 0.28, "volume": 0.32, "skin": 0.32, "elastic": 0.38,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "vaporwave_vhs", "halation": 0.52, "grain": 0.34, "chromaticAberration": 0.36,
+        "causticIntensity": 0.0, "thermalPalette": 0.0, "contourDensity": 0.0,
+        "halftoneDot": 0.08, "wetClearcoat": 0.14, "biolumPulse": 0.22, "stereoAccent": 0.10,
+        "vignette": 0.40, "colorTempK": 4700, "lutStyle": "vhs_palms_1994", "anisotropicBloom": 0.46
+      }
+    },
+    {
+      "index": 23,
+      "id": "23_oxidized_copper_patina",
+      "name": "23 · Oxidized Copper & Bronze Patina",
+      "short": "COPPER PATINA",
+      "category": "neural_material",
+      "description": "Aged verdigris turquoise oxidation across cloth paired with burnished warm bronze metallic specular highlights.",
+      "palette": ["#4cd3b8", "#c87d4b", "#141819"],
+      "elasticity_model": "learned_lag",
+      "physGain": 0.75,
+      "recommended_audio_id": "brazilian_funk_hybrid_132",
+      "uniforms": {
+        "hairHue": 0.07, "hairSat": 1.25, "hairGlow": 0.18, "hairLift": 0.16,
+        "lipTint": 0.30, "skinMicro": 0.42, "skinWarm": 0.64,
+        "clothHue": 0.46, "clothSat": 1.38, "clothMetallic": 0.86, "clothHolo": 0.18,
+        "accChrome": 0.88, "lightPower": 0.72, "lightX": 0.78, "lightY": 0.76, "rough": 0.26,
+        "smoothNorm": 0.18, "celSteps": 0.0, "noir": 0.0, "clay": 0.10, "wire": false,
+        "sharp": 0.20, "exposure": 1.03, "bgDim": 0.58,
+        "relief": 1.10, "depthStrength": 0.34, "volume": 0.36, "skin": 0.28, "elastic": 0.24,
+        "bgFill": 1.0, "edgeConf": 0.0
+      },
+      "shader_fx": {
+        "mode_tag": "oxidized_copper", "halation": 0.16, "grain": 0.10, "chromaticAberration": 0.02,
+        "causticIntensity": 0.0, "thermalPalette": 0.0, "contourDensity": 0.06,
+        "halftoneDot": 0.0, "wetClearcoat": 0.42, "biolumPulse": 0.0, "stereoAccent": 0.16,
+        "vignette": 0.28, "colorTempK": 5500, "lutStyle": "verdigris_bronze", "anisotropicBloom": 0.30
+      }
+    }
+  ]
+}

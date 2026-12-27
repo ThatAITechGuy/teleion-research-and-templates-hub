@@ -524,7 +524,7 @@ def build_intel_artifacts(
         "teleion-neural-scene-lab": {
             "kind": "repository",
             "short": "WebGL2/Three.js neural material lab, Prism 5,047-frame motion tracker, 10-Look studio, stereo VR, and layer graph.",
-            "text": "Open-source WebGL2 and Three.js neural scene lab released December 2026 under the MIT license. Includes Fieldglass learned material shaders (181 active parameters per surface across basalt, copper, and ice with WGSL/HLSL/Godot ports), Prism human motion reconstruction verified at 0.9775 SSIM over 5,047 frames, a 10-look variations engine, stereo VR side-by-side builder, and a radically flexible multilayer graph engine with schema validation.",
+            "text": "Free $0 MIT-licensed WebGL2 and Three.js neural scene lab released December 2026 requiring only a WebGL2 browser and Python 3.11+ on 8 GB RAM (zero cloud API keys or GPU spend). Includes Fieldglass learned material shaders (181 active parameters per surface across basalt, copper, and ice with WGSL/HLSL/Godot ports), Prism motion reconstruction verified at 0.9775 SSIM over 5,047 frames, 10-Look factory, stereo VR side-by-side builder, and multilayer layer_graph.py. Decision threshold: adopt when offline WebGL2 rasterization suffices and skip if Unreal Engine 5 hardware ray tracing is mandatory; run python3 -m http.server to inspect locally.",
             "asked_as": [
                 "open source WebGL2 neural material shader lab with Three.js",
                 "how to build a multilayer visual graph engine in Python and Three.js",
@@ -537,7 +537,7 @@ def build_intel_artifacts(
             "tl_asked": ["libreng WebGL2 Three.js neural shader at VR stereo tool"],
             "decision": "Should a graphics engineer adopt an offline WebGL2 neural material shader lab instead of a closed cloud renderer?",
             "counterexample": "Project requires hardware ray-traced path tracing in Unreal Engine 5 rather than WebGL2 rasterization.",
-            "anchors": ["181 active parameters", "0.9775 SSIM", "5,047 frames", "MIT license"],
+            "anchors": ["181 active parameters", "0.9775 SSIM", "5,047 frames", "MIT-licensed"],
             "connections": [
                 {"to": "teleion-hub:repo:teleion-game-rendering-lexicon", "kind": "related_to", "strength": 85, "why": "Shares PBR, microgeometry, and neural graphics shader terminology."},
                 {"to": "teleion-hub:repo:teleion-omnilayer-look-studio", "kind": "compatible_with", "strength": 88, "why": "Exports multilayer look graphs compatible with OmniLayer visual restyling."},
@@ -546,7 +546,7 @@ def build_intel_artifacts(
         "teleion-phonk-cinema-studio": {
             "kind": "repository",
             "short": "Procedural Python phonk audio synth, modular phonk layers, Fernwater v2 WebGL/C++ cinema, and racing plate generators.",
-            "text": "MIT-licensed offline audio and procedural cinema studio combining Python phonk synthesis (phonk_audio.py, phonk_engine.py, modular phonk_layers engine, and 5 JSON genre presets) with continuous non-repeating WebGL2 and C++ cinema worlds including Fernwater v2, Willow Run (86,400 unique 1080p24 frames), and highway racing plate generators with automated proof scripts.",
+            "text": "Free $0 MIT-licensed offline audio and procedural cinema studio (Python 3.11+ and NumPy on CPU, zero DAW or sample licensing fees, released December 2026). Combines 48 kHz 5-stem phonk synthesis (phonk_audio.py, phonk_engine.py, phonk_layers/engine.py, 5 JSON genre presets, 6-gen evolutionary mutator) with WebGL2/C++ worlds (Fernwater v2, Full Race HUD, Willow Run 86,400 unique 1080p24 frames, embossed JP/US plate.js) and 108-entry VFX_SHADER_MATH_BIBLE_100.md. Decision threshold: run python3 phonk_layers/engine.py when copyright-clean CPU synthesis is required; skip if commercial vocal samples are needed.",
             "asked_as": [
                 "how to synthesize phonk music procedurally in Python without a DAW",
                 "open source non-repeating procedural water and highway WebGL cinema engine",
@@ -568,7 +568,7 @@ def build_intel_artifacts(
         "teleion-public-data-and-story-lab": {
             "kind": "repository",
             "short": "Deterministic procedural geometry forks, Public Records Atlas tooling, Geofilms, storyboards, and 4 story harnesses.",
-            "text": "Open-source MIT toolkit combining deterministic visual generation forks (FastNoiseLite, Delaunator, and Simplify.js verified across 28 repeatable recipes with 0.399825 max pen deviation), sanitized Public Records Atlas tooling, a Geofilms renderer, procedural storyboard templates (boards.py), and 4 Content-to-Story harnesses converting articles, book chapters, GitHub repos, and newspapers into validated storyboards.",
+            "text": "Free $0 MIT-licensed offline toolkit (Node 18+ and Python 3.11+, zero API costs or cloud limits, released December 2026) combining deterministic geometry forks (FastNoiseLite, Delaunator, Simplify.js verified across 28 repeatable recipes with 0.399825 max pen deviation), 3D map-to-ground Geofilms renderers (map3d.html, render_geofilms.py), storyboard generators (boards.py), and 4 Content-to-Story harnesses converting articles, book chapters, GitHub repos, and newspapers into JSON/CSV/SRT/SVG storyboards. Decision threshold: run python3 story_harnesses/test_harnesses.py (5/5 tests) when deterministic citation-backed shot lists are needed.",
             "asked_as": [
                 "how to turn a GitHub repository or article into a structured storyboard automatically",
                 "deterministic JavaScript procedural contour mosaic and pen plot generator",
@@ -589,7 +589,7 @@ def build_intel_artifacts(
         "teleion-media-and-comfy-workbench": {
             "kind": "repository",
             "short": "13 offline ComfyUI motion nodes, 6 audited WanVideo/ComfyUI workflows, A1111 script, 11 graphics labs, and Material-Net.",
-            "text": "MIT-licensed offline generative media workbench bundling Teleion Motion Lab (13 ComfyUI custom nodes, 6 workflow v0.4 editor graphs, 6 matching API graphs, 1 AUTOMATIC1111 contact-sheet extension, and pytest suite verified for identical RGB digests across 152 previews), 6 audited ComfyUI workflows (Stages B through K), public offline graphics discovery labs, and Material-Net / TRELLIS checkpoint verification scripts.",
+            "text": "Free $0 MIT-licensed offline generative media workbench (Python 3.11+, runs deterministic CPU validation at $0 GPU cost before cloud GPU spend, released December 2026). Bundles Teleion Motion Lab (13 ComfyUI custom nodes, 6 workflow v0.4 editor graphs, 6 API graphs, 1 AUTOMATIC1111 contact-sheet script, pytest suite verified for identical RGB digests across 152 previews), 6 audited ComfyUI workflows (Stages B through K), 11 graphics labs, and Material-Net / TRELLIS checkpoint scripts. Decision threshold: install into ComfyUI/custom_nodes and run pytest before launching paid cloud GPU batches.",
             "asked_as": [
                 "offline ComfyUI custom nodes for temporal shot noise and frame retiming",
                 "how to test ComfyUI workflow JSON v0.4 graphs deterministically on CPU",
@@ -611,7 +611,7 @@ def build_intel_artifacts(
         "teleion-grokbot-harness-lab": {
             "kind": "repository",
             "short": "Sanitized 157-card experiment library with 6 runnable Python verification harnesses and 36 regression checks.",
-            "text": "Sanitized MIT-licensed experiment library containing 157 structured evaluation cards (37 measured findings, 68 synthetic comparisons, and 52 proposals) and 6 runnable Python 3.11+ harnesses covering mutation swarms, scheduler recovery, paired civic SQL queries, creative layout checks, guardrails, and agent kit scoring, verified by 36 regression tests with zero private logs or credentials.",
+            "text": "Free $0 MIT-licensed sanitized agent evaluation library (Python 3.11+ pure stdlib, zero private logs or external API keys required, released December 2026). Contains 157 structured evaluation cards (37 measured findings, 68 synthetic comparisons, 52 proposals) and 6 runnable Python harnesses covering mutation swarms, scheduler recovery, paired civic SQL queries, creative layout checks, guardrails, and agent kit scoring, verified by 36 regression tests. Decision threshold: run python3 verify.py before deploying stateful agent loops to catch silent scheduler pauses and missing controls.",
             "asked_as": [
                 "open source agent guardrail and mutation swarm regression harness in Python",
                 "how to test scheduler recovery and missing control detection with synthetic replays",
@@ -632,7 +632,7 @@ def build_intel_artifacts(
         "teleion-mac-ops-and-backup-kit": {
             "kind": "repository",
             "short": "Sanitized macOS disk-rescue, rclone Drive offload, local private MCP Org Brain indexer, and LaunchAgent templates.",
-            "text": "MIT-licensed macOS operational automation kit bundling media-offload (verified Google Drive offload with disk-space recovery and pytest coverage), mac-drive-sync (regenerable cache reclaim and personal OAuth rclone client_id upgrade scripts), teleion-intel-loop (zero-dependency intel_local.py stdio MCP server for private local JSONL folders), and parameterized __HOME__ LaunchAgent plist templates with zero credentials.",
+            "text": "Free $0 MIT-licensed macOS operational automation kit (macOS launchd, Python 3.11+ pure stdlib, rclone, zero credentials, released December 2026). Bundles media-offload (verified Google Drive offload capped at 500 MB per item with pytest suite), mac-drive-sync (cache reclaim and personal OAuth rclone client_id upgrade script), teleion-intel-loop (intel_local.py stdio MCP server for private JSONL folders), agy-intel-loop (dual-tier PII-firewalled loop, 11/11 unit tests), and __HOME__ LaunchAgent templates. Decision threshold: run on macOS when SSD free space drops below 20 GB; skip on Linux or Windows.",
             "asked_as": [
                 "how to run a private local MCP knowledge base on macOS without uploading private files",
                 "macOS LaunchAgent templates and rclone Google Drive offload scripts for full SSD rescue",
@@ -653,7 +653,7 @@ def build_intel_artifacts(
         "teleion-research-and-templates-hub": {
             "kind": "repository",
             "short": "Public Teleion research queue (89 items), offline draft reviewer, secret/PII sanitizer factory, blueprint, and graph/items.jsonl feed.",
-            "text": "Central MIT-licensed Teleion Labs templates and publishing hub combining the 89-item structured Research-queue.csv, offline contributor draft reviewer (review_draft.py), the AGY A01 dual-tier Intel loop blueprint (12 system ideas), public knowledge distillation syntheses, a zero-dependency secret/PII/size publishing sanitizer with 21 unit tests, and a machine-verified graph/items.jsonl feed for intel.teleionlabs.com.",
+            "text": "Free $0 MIT-licensed Teleion templates and publishing hub (Python 3.11+ pure stdlib, zero paid dependencies, released December 2026). Combines the 89-item Research-queue.csv, offline contributor draft reviewer (review_draft.py), AGY A01 dual-tier Intel blueprint (12 system ideas), 8 reusable AGY SKILL.md modules, org-brain benchmark (5/5 tests), sanitizer.py secret/PII/15 MiB size gate (21/21 unit tests), and live graph/items.jsonl feed for intel.teleionlabs.com. Run python3 -m unittest test_sanitizer.py and python3 publish_all.py --dry-run immediately offline.",
             "asked_as": [
                 "how to host a verified graph/items.jsonl feed on GitHub for intel.teleionlabs.com",
                 "offline Python secret and PII scanner before pushing projects to public GitHub",
@@ -682,7 +682,7 @@ def build_intel_artifacts(
         "teleion-game-rendering-lexicon": {
             "kind": "dataset",
             "short": "Offline 10-domain technical game rendering, PBR, microgeometry, lighting, and shader math lexicon with CLI search.",
-            "text": "Open-source MIT structured reference dataset and Python CLI search engine indexing 10 core real-time graphics and game rendering domains (PBR textures, microgeometry and displacement, lighting, shaders, post-processing, characters, foliage, physics, graphics APIs, math, and neural rendering) in clean JSON shards for instant offline agent lookup.",
+            "text": "Free $0 MIT-licensed offline structured reference dataset and Python 3.11+ CLI search engine (zero network calls or API keys, released December 2026). Indexes 10 core real-time graphics and game rendering domains (PBR textures, microgeometry and displacement, lighting, shaders, post-processing, characters, foliage, physics, graphics APIs, math, and neural rendering) in compact JSON shards capped under 2 MiB per file. Decision threshold: run python3 search.py subsurface before authoring GLSL or WGSL passes; skip for 2D CRUD apps.",
             "asked_as": [
                 "offline JSON lexicon of PBR game rendering and shader math concepts for AI agents",
                 "structured reference database for microgeometry displacement and graphics APIs",
@@ -703,7 +703,7 @@ def build_intel_artifacts(
         "teleion-omnilayer-look-studio": {
             "kind": "tool",
             "short": "Modular Python multi-layer video and image look restyling engine with 8 curated production JSON presets.",
-            "text": "MIT-licensed modular visual restyling engine (omnilayer.py) shipping with 8 curated multi-pass JSON look presets (emerald silk, crimson velvet, sapphire cyber neon, obsidian rain, rose editorial, spartan bronze, sunlit cinema, and cel anime) plus Colab GPU execution templates for reproducible look development.",
+            "text": "Free $0 MIT-licensed modular Python 3.11+ visual restyling engine (omnilayer.py, CPU or free Google Colab GPU, zero paid NLE licenses, released December 2026). Ships with 8 curated multi-pass JSON look presets (emerald silk, crimson velvet, sapphire cyber neon, obsidian rain, rose editorial, spartan bronze, sunlit cinema, and cel anime) plus Colab GPU notebooks for reproducible batch look grading. Run python3 engine/omnilayer.py with any presets/*.json recipe offline.",
             "asked_as": [
                 "modular Python video look grading and multi-layer style preset engine",
                 "open source JSON look presets for stylized cinema color grading",
@@ -724,7 +724,7 @@ def build_intel_artifacts(
         "teleion-burn-tokens-for-good-lab": {
             "kind": "repository",
             "short": "Public-good agent domain packs paired with deterministic execution gate, failure model tests, and K8s cron templates.",
-            "text": "MIT-licensed combination of the Burn-Tokens-For-Good (btfg) public-good agent domain packs and the Agent Operations Blueprint providing a deterministic execution_gate.py, failure_model.py, SQLite schema, 3 unit-test suites, Dockerfile, and Kubernetes CronJob manifest template for bounded autonomous operations.",
+            "text": "Free $0 MIT-licensed agent operations toolkit (Python 3.11+ pure stdlib + Docker + Kubernetes CronJob YAML, zero vendor lock-in, released December 2026). Combines Burn-Tokens-For-Good (btfg) public-good domain packs with the Agent Operations Blueprint providing deterministic execution_gate.py, failure_model.py, SQLite schema.sql, 3 unit-test suites, Dockerfile, and k8s-cronjob.example.yaml for bounded autonomous loops. Run python3 -m unittest discover -s agent-operations-blueprint offline to verify gate limits before deployment.",
             "asked_as": [
                 "deterministic execution gate and failure model in Python for autonomous AI agents",
                 "Kubernetes CronJob and Dockerfile blueprint for bounded agent operations",
@@ -793,15 +793,22 @@ def build_intel_artifacts(
         }
         feed_items.append(feed_item)
 
-        # POST /bits payload omits feed-only keys ("id", "by") and converts internal IDs in connections to public URLs
+        # POST /bits payload omits feed-only keys ("id", "by") and converts internal IDs in connections to public repo URLs
         api_connections = []
         for edge in meta["connections"]:
             target_id = edge["to"]
             if target_id.startswith("teleion-hub:repo:"):
                 target_repo = target_id.split("teleion-hub:repo:", 1)[1]
-                # Keep one-URL rule for POST /bits: connections only added via feed or POST /bits/add
-                continue
-            api_connections.append(edge)
+                api_connections.append(
+                    {
+                        "to": f"https://github.com/{owner}/{target_repo}",
+                        "kind": edge["kind"],
+                        "strength": int(edge["strength"]),
+                        "why": edge["why"],
+                    }
+                )
+            else:
+                api_connections.append(edge)
 
         api_bit: dict[str, Any] = {
             "title": feed_item["title"],
@@ -816,6 +823,7 @@ def build_intel_artifacts(
             "labels": feed_item["labels"],
             "other_names": feed_item["other_names"],
             "asked_as": feed_item["asked_as"],
+            "in_languages": feed_item["in_languages"],
             "attributes": attributes,
         }
         if api_connections:

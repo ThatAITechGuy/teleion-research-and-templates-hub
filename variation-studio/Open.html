@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Teleion Variation Studio — Layer-Between-Layer &amp; 24×12×4 Explorer</title>
+<style>
+  :root {
+    --bg: #050a12;
+    --panel: #0b1322;
+    --panel-2: #101b30;
+    --border: #1e2f4d;
+    --text: #e6eefb;
+    --muted: #8ea4c8;
+    --cyan: #38e8c6;
+    --magenta: #ff4d94;
+    --amber: #f5a524;
+    --blue: #4f9cff;
+    --danger: #ff5c72;
+    --radius: 10px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: var(--sans); font-size: 13px; line-height: 1.45;
+    min-height: 100vh;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 12px 18px;
+    background: linear-gradient(90deg, #081224 0%, #0e1a33 55%, #161229 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--cyan), var(--magenta));
+    box-shadow: 0 0 12px rgba(56, 232, 198, 0.7);
+  }
+  .brand h1 { margin: 0; font-size: 16px; letter-spacing: 0.4px; }
+  .brand .sub { font-size: 11px; color: var(--muted); }
+  .header-stats { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(56, 232, 198, 0.08); border: 1px solid rgba(56, 232, 198, 0.3);
+    font-family: var(--mono); font-size: 11px; color: var(--cyan);
+  }
+  .pill.mag {
+    background: rgba(255, 77, 148, 0.1); border-color: rgba(255, 77, 148, 0.35); color: #ff86b6;
+  }
+  .pill.amb {
+    background: rgba(245, 165, 36, 0.1); border-color: rgba(245, 165, 36, 0.35); color: #fbbf24;
+  }
+  .workspace {
+    display: grid;
+    grid-template-columns: 340px minmax(360px, 1fr) 390px;
+    gap: 12px;
+    padding: 12px;
+    max-width: 1920px;
+    margin: 0 auto;
+  }
+  @media (max-width: 1240px) {
+    .workspace { grid-template-columns: 1fr 1fr; }
+    .col-right { grid-column: 1 / -1; }
+  }
+  @media (max-width: 820px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .panel-title {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.7px;
+    color: var(--cyan); border-bottom: 1px solid var(--border); padding-bottom: 6px;
+  }
+  .muted { color: var(--muted); font-size: 11px; }
+  .mono { font-family: var(--mono); }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 4px; }
+  button, select, input[type="text"], input[type="number"] {
+    font-family: inherit; font-size: 12px; color: var(--text);
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 8px; cursor: pointer;
+  }
+  input[type="text"], input[type="number"] { cursor: text; }
+  button:hover { border-color: var(--cyan); }
+  button.active {
+    background: rgba(56, 232, 198, 0.16); border-color: var(--cyan); color: var(--cyan);
+  }
+  button.primary {
+    background: linear-gradient(135deg, #169888, #2d72d9); border-color: #38e8c6;
+    color: #fff; font-weight: 600;
+  }
+  button.primary:hover { filter: brightness(1.1); }
+  button.danger { border-color: rgba(255, 92, 114, 0.5); color: #ff8c9b; }
+  button.danger:hover { background: rgba(255, 92, 114, 0.16); }
+  button.sm { padding: 3px 6px; font-size: 11px; }
+  .look-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    max-height: 360px; overflow-y: auto; padding-right: 4px;
+  }
+  .look-card {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 7px;
+    padding: 7px; cursor: pointer; transition: border-color 0.15s, transform 0.1s;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .look-card:hover { border-color: var(--blue); }
+  .look-card.active { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(56,232,198,0.45); }
+  .swatches { display: flex; height: 8px; border-radius: 4px; overflow: hidden; }
+  .swatches span { flex: 1; }
+  .look-name { font-weight: 600; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .look-meta { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); font-family: var(--mono); }
+  .audio-list {
+    display: flex; flex-direction: column; gap: 5px;
+    max-height: 260px; overflow-y: auto; padding-right: 4px;
+  }
+  .audio-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 7px 9px; background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 7px; cursor: pointer;
+  }
+  .audio-item:hover { border-color: var(--magenta); }
+  .audio-item.active { border-color: var(--magenta); background: rgba(255, 77, 148, 0.12); }
+  .harness-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .harness-btn { text-align: left; padding: 7px 8px; display: flex; flex-direction: column; gap: 2px; }
+  .harness-btn strong { font-size: 11.5px; color: var(--text); }
+  .harness-btn span { font-size: 10px; color: var(--muted); }
+  .canvas-wrap {
+    position: relative; background: #03070e; border: 1px solid var(--border);
+    border-radius: 9px; overflow: hidden; display: flex; flex-direction: column;
+  }
+  canvas#stage {
+    width: 100%; height: 360px; display: block; cursor: crosshair;
+  }
+  .canvas-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 6px; padding: 7px 10px; background: rgba(8, 15, 28, 0.92);
+    border-top: 1px solid var(--border);
+  }
+  .stem-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .stem-box {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 7px;
+    padding: 7px; display: flex; flex-direction: column; gap: 4px; align-items: stretch;
+  }
+  .stem-box label { font-family: var(--mono); font-size: 10px; color: var(--muted); text-align: center; }
+  .stem-meter {
+    height: 6px; background: #091221; border-radius: 3px; overflow: hidden;
+  }
+  .stem-meter > div {
+    height: 100%; width: 50%; background: linear-gradient(90deg, var(--cyan), var(--magenta));
+    transition: width 0.08s linear;
+  }
+  input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+  .control-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .control-row > * { flex: 1; min-width: 90px; }
+  .stack-list {
+    display: flex; flex-direction: column; gap: 7px;
+    max-height: 460px; overflow-y: auto; padding-right: 4px;
+  }
+  .layer-card {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .layer-card.custom-layer { border-left: 3px solid var(--amber); }
+  .layer-card.disabled { opacity: 0.55; }
+  .layer-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .layer-head-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .layer-title { font-weight: 600; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .layer-id { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+  .layer-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .mask-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip {
+    font-family: var(--mono); font-size: 10px; padding: 2px 6px; border-radius: 999px;
+    border: 1px solid var(--border); background: #091221; color: var(--muted); cursor: pointer;
+    user-select: none;
+  }
+  .chip.on { background: rgba(56, 232, 198, 0.16); border-color: var(--cyan); color: var(--cyan); }
+  .insert-drawer {
+    background: #081223; border: 1px dashed var(--amber); border-radius: 7px;
+    padding: 8px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .code-box {
+    background: #040912; border: 1px solid var(--border); border-radius: 7px;
+    padding: 8px; font-family: var(--mono); font-size: 11px; color: #b7d5ff;
+    white-space: pre-wrap; word-break: break-all; max-height: 170px; overflow-y: auto;
+  }
+  .binding-list { display: flex; flex-direction: column; gap: 4px; max-height: 120px; overflow-y: auto; }
+  .binding-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 4px 7px; background: #091221; border: 1px solid var(--border); border-radius: 6px;
+    font-family: var(--mono); font-size: 10.5px;
+  }
+  .toast {
+    position: fixed; bottom: 16px; right: 16px; z-index: 99;
+    background: #0f2238; border: 1px solid var(--cyan); color: var(--text);
+    padding: 8px 14px; border-radius: 8px; font-size: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5); opacity: 0; pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+  .col-left, .col-mid, .col-right { display: flex; flex-direction: column; gap: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <div>
+      <h1>Teleion Variation Studio</h1>
+      <div class="sub">Universal Layer-Between-Layer (LBL) × 24 Visual Looks × 12 Phonk Audio Variations × 4 Story Harnesses</div>
+    </div>
+  </div>
+  <div class="header-stats">
+    <span class="pill" id="statMatrix">24 × 12 × 4 = 1,152 Base Recipes</span>
+    <span class="pill mag" id="statLayers">7 Active Layers</span>
+    <span class="pill amb" id="statHash">SHA-256: computing...</span>
+  </div>
+</header>
+
+<main class="workspace">
+  <!-- LEFT COLUMN: 24 LOOKS + 12 AUDIO + 4 HARNESSES -->
+  <section class="col-left">
+    <div class="panel">
+      <div class="panel-title">
+        <span>1. Visual Look Presets (24)</span>
+        <span class="muted mono" id="lookCountLabel">24 shown</span>
+      </div>
+      <div class="filter-row" id="lookCategoryFilters"></div>
+      <div class="look-grid" id="lookGrid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>2. Phonk Audio-Visual Presets (12)</span>
+        <span class="muted mono" id="audioBpmLabel">144 BPM</span>
+      </div>
+      <div class="audio-list" id="audioList"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>3. Content-to-Story Harness (4)</span>
+        <span class="muted">Source-Verified</span>
+      </div>
+      <div class="harness-grid" id="harnessGrid"></div>
+      <div class="muted mono" id="harnessStructure"></div>
+    </div>
+  </section>
+
+  <!-- CENTER COLUMN: LIVE STAGE + 5-STEM MIXER + MUTATOR -->
+  <section class="col-mid">
+    <div class="panel">
+      <div class="panel-title">
+        <span>Live Procedural LBL Stage</span>
+        <span class="muted">Click canvas to paint UV-stable triangle override</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="stage" width="760" height="440"></canvas>
+        <div class="canvas-bar">
+          <div class="filter-row" id="viewModes">
+            <button class="sm active" data-vmode="composite">Composite</button>
+            <button class="sm" data-vmode="masks">6-Class Masks</button>
+            <button class="sm" data-vmode="wire">Quadtree Mesh</button>
+            <button class="sm" data-vmode="stereo">VR180 Stereo</button>
+          </div>
+          <div class="filter-row">
+            <button class="sm" id="btnAudition">Audition 5-Stem Pulse</button>
+            <button class="sm danger" id="btnClearUV">Clear UV Overrides (<span id="uvCount">0</span>)</button>
+          </div>
+        </div>
+      </div>
+      <div class="muted" id="activeLookDesc"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>5-Stem Phonk Reactive Mixer &amp; Bindings</span>
+        <span class="muted mono">-14 LUFS / -1 dBTP</span>
+      </div>
+      <div class="stem-grid" id="stemGrid"></div>
+      <div class="control-row">
+        <select id="bindStem"></select>
+        <select id="bindParam"></select>
+        <input type="number" id="bindGain" value="0.35" step="0.05" min="-1.5" max="1.5" title="Modulation Gain" />
+        <button class="sm primary" id="btnAddBinding">+ Bind Audio</button>
+      </div>
+      <div class="binding-list" id="bindingList"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>Deterministic Parametric Mutator</span>
+        <span class="muted mono" id="lineageLabel">Gen 0 · Seed 42</span>
+      </div>
+      <div class="control-row">
+        <div>
+          <label class="muted">Seed</label>
+          <input type="number" id="mutateSeed" value="42" />
+        </div>
+        <div>
+          <label class="muted">Intensity (<span id="intensityVal">0.25</span>)</label>
+          <input type="range" id="mutateIntensity" min="0" max="1" step="0.05" value="0.25" />
+        </div>
+      </div>
+      <div class="control-row">
+        <button class="primary" id="btnMutate">Mutate Seed</button>
+        <button id="btnRandomSeed">Random Seed</button>
+        <button id="btnResetPreset">Reset to Base</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT COLUMN: ARBITRARY LBL STACK EDITOR + JSON/CLI EXPORT -->
+  <section class="col-right">
+    <div class="panel">
+      <div class="panel-title">
+        <span>Layer-Between-Layer (LBL) Stack Editor</span>
+        <button class="sm primary" id="btnInsertTop">+ Insert at Top</button>
+      </div>
+      <div class="muted">Insert any layer between any two layers, reorder freely, toggle 6 semantic masks, or switch physics elasticity (`kinematic`, `spring`, `learned_lag`).</div>
+      <div id="insertDrawerHost"></div>
+      <div class="stack-list" id="stackList"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>Export Recipe JSON &amp; CLI Command</span>
+        <div class="filter-row">
+          <button class="sm primary" id="btnExportJson">Download JSON</button>
+          <button class="sm" id="btnCopyJson">Copy JSON</button>
+          <button class="sm" id="btnCopyCli">Copy CLI</button>
+        </div>
+      </div>
+      <label class="muted">Runnable Python CLI Command:</label>
+      <div class="code-box" id="cliPreview"></div>
+      <label class="muted">Live Recipe JSON Preview (Schema v1.0.0):</label>
+      <div class="code-box" id="jsonPreview"></div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script id="preset-visual-looks" type="application/json">
+{"schema_version":"1.0.0","engine_compatibility":{"neural_scene_lab":"observatory/look/src/look_prism.js","architecture_spec":"RADICAL_LAYERED_ARCHITECTURE.md v2.0","semantic_classes":["hair","face","body","clothing","other","background"],"elasticity_models":["kinematic","spring","learned_lag"],"orbit_clamp_deg":{"yaw":[-18.0,18.0],"pitch":[-12.0,12.0]}},"count":24,"looks":[{"index":0,"id":"00_original_setpoint","name":"00 \u00b7 Original Setpoint","short":"SETPOINT","category":"cinema_grade","description":"Calibrated reference camera lock preserving resting SSIM 0.9775 / PSNR 34.71 dB fidelity baseline.","palette":["#dce7f2","#47a8bd","#0b141f"],"elasticity_model":"spring","physGain":1.0,"recommended_audio_id":"tokyo_drift_144","uniforms":{"hairHue":0.0,"hairSat":1.0,"hairGlow":0.0,"hairLift":0.0,"lipTint":0.0,"skinMicro":0.0,"skinWarm":0.32,"clothHue":0.0,"clothSat":1.0,"clothMetallic":0.0,"clothHolo":0.0,"accChrome":0.0,"lightPower":0.0,"lightX":-0.49,"lightY":0.7,"rough":0.57,"smoothNorm":0.0,"celSteps":0.0,"noir":0.0,"clay":0.0,"wire":false,"sharp":0.0,"exposure":1.0,"bgDim":1.0,"relief":1.0,"depthStrength":0.29,"volume":0.32,"skin":0.32,"elastic":0.32,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"setpoint","halation":0.0,"grain":0.0,"chromaticAberration":0.0,"causticIntensity":0.0,"thermalPalette":0.0,"contourDensity":0.0,"halftoneDot":0.0,"wetClearcoat":0.0,"biolumPulse":0.0,"stereoAccent":0.0,"vignette":0.0,"colorTempK":6500,"lutStyle":"neutral_linear","anisotropicBloom":0.0}},{"index":1,"id":"01_platinum_neon_hair","name":"01 \u00b7 Platinum / Neon Glow Hair","short":"NEON HAIR","category":"neon_cyber","description":"Selective hair-channel platinum lift and cyan-electric strand bloom with zero face/background bleed.","palette":["#5bf7ff","#a78bfa","#10182b"],"elasticity_model":"spring","physGain":1.15,"recommended_audio_id":"cyber_neon_glitch_138","uniforms":{"hairHue":0.55,"hairSat":1.65,"hairGlow":0.85,"hairLift":0.58,"lipTint":0.12,"skinMicro":0.15,"skinWarm":0.35,"clothHue":0.0,"clothSat":1.05,"clothMetallic":0.1,"clothHolo":0.0,"accChrome":0.25,"lightPower":0.22,"lightX":-0.35,"lightY":0.85,"rough":0.45,"smoothNorm":0.1,"celSteps":0.0,"noir":0.0,"clay":0.0,"wire":false,"sharp":0.12,"exposure":1.02,"bgDim":0.78,"relief":1.02,"depthStrength":0.3,"volume":0.34,"skin":0.32,"elastic":0.36,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"neon_cyber","halation":0.34,"grain":0.06,"chromaticAberration":0.12,"causticIntensity":0.0,"thermalPalette":0.0,"contourDensity":0.0,"halftoneDot":0.0,"wetClearcoat":0.18,"biolumPulse":0.22,"stereoAccent":0.1,"vignette":0.22,"colorTempK":7200,"lutStyle":"neon_cool","anisotropicBloom":0.35}},{"index":2,"id":"02_crimson_velvet_skin","name":"02 \u00b7 Crimson Velvet Lip & Skin Detail","short":"VELVET SKIN","category":"cinema_grade","description":"Chroma-guarded velvet crimson lip isolation paired with warm subsurface skin micro-detail.","palette":["#d91b42","#f4b995","#241118"],"elasticity_model":"learned_lag","physGain":0.95,"recommended_audio_id":"sunset_vapor_phonk_112","uniforms":{"hairHue":0.02,"hairSat":1.1,"hairGlow":0.08,"hairLift":0.05,"lipTint":0.95,"skinMicro":0.88,"skinWarm":0.78,"clothHue":0.0,"clothSat":0.9,"clothMetallic":0.1,"clothHolo":0.0,"accChrome":0.2,"lightPower":0.38,"lightX":-0.25,"lightY":0.55,"rough":0.36,"smoothNorm":0.0,"celSteps":0.0,"noir":0.0,"clay":0.0,"wire":false,"sharp":0.28,"exposure":1.04,"bgDim":0.88,"relief":1.0,"depthStrength":0.29,"volume":0.35,"skin":0.42,"elastic":0.3,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"portrait_beauty","halation":0.18,"grain":0.08,"chromaticAberration":0.02,"causticIntensity":0.0,"thermalPalette":0.0,"contourDensity":0.0,"halftoneDot":0.0,"wetClearcoat":0.12,"biolumPulse":0.0,"stereoAccent":0.05,"vignette":0.18,"colorTempK":5800,"lutStyle":"kodak_portra","anisotropicBloom":0.12}},{"index":3,"id":"03_cyber_chrome_cobalt","name":"03 \u00b7 Cyber Chrome Chain & Cobalt","short":"CYBER COBALT","category":"neon_cyber","description":"High-metallic cobalt textile weave with full mirror-chrome specular on the accessory class.","palette":["#2b7cff","#c7e7ff","#0a1126"],"elasticity_model":"spring","physGain":1.1,"recommended_audio_id":"autobahn_turbo_148","uniforms":{"hairHue":0.62,"hairSat":1.15,"hairGlow":0.18,"hairLift":0.12,"lipTint":0.18,"skinMicro":0.25,"skinWarm":0.28,"clothHue":0.62,"clothSat":1.85,"clothMetallic":0.82,"clothHolo":0.15,"accChrome":1.0,"lightPower":0.52,"lightX":0.45,"lightY":0.9,"rough":0.24,"smoothNorm":0.15,"celSteps":0.0,"noir":0.0,"clay":0.0,"wire":false,"sharp":0.18,"exposure":1.03,"bgDim":0.72,"relief":1.04,"depthStrength":0.32,"volume":0.34,"skin":0.3,"elastic":0.32,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"cyber_chrome","halation":0.22,"grain":0.05,"chromaticAberration":0.16,"causticIntensity":0.0,"thermalPalette":0.0,"contourDensity":0.0,"halftoneDot":0.0,"wetClearcoat":0.45,"biolumPulse":0.0,"stereoAccent":0.18,"vignette":0.28,"colorTempK":7800,"lutStyle":"steel_cobalt","anisotropicBloom":0.48}},{"index":4,"id":"04_sunset_rim_cinema","name":"04 \u00b7 Sunset Rim Directional Light","short":"SUNSET RIM","category":"cinema_grade","description":"Low-angle golden-hour directional lamp with warm rim scattering and deep twilight background dim.","palette":["#ff9944","#ff4d6d","#1c0f1a"],"elasticity_model":"learned_lag","physGain":1.05,"recommended_audio_id":"sunset_vapor_phonk_112","uniforms":{"hairHue":0.08,"hairSat":1.35,"hairGlow":0.42,"hairLift":0.22,"lipTint":0.35,"skinMicro":0.3,"skinWarm":0.88,"clothHue":0.04,"clothSat":1.15,"clothMetallic":0.2,"clothHolo":0.0,"accChrome":0.45,"lightPower":0.88,"lightX":1.48,"lightY":0.36,"rough":0.32,"smoothNorm":0.08,"celSteps":0.0,"noir":0.0,"clay":0.0,"wire":false,"sharp":0.08,"exposure":1.06,"bgDim":0.62,"relief":1.05,"depthStrength":0.31,"volume":0.36,"skin":0.36,"elastic":0.34,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"golden_hour","halation":0.42,"grain":0.1,"chromaticAberration":0.05,"causticIntensity":0.0,"thermalPalette":0.0,"contourDensity":0.0,"halftoneDot":0.0,"wetClearcoat":0.15,"biolumPulse":0.0,"stereoAccent":0.12,"vignette":0.3,"colorTempK":4300,"lutStyle":"amber_cinema","anisotropicBloom":0.38}},{"index":5,"id":"05_marble_clay_normals","name":"05 \u00b7 Smooth Clay / Marble Normals","short":"MARBLE CLAY","category":"neural_material","description":"Sculptural Carrara marble veining over finite-difference smoothed depth normals for geometric audit.","palette":["#eae4dc","#b5a99a","#1c1d21"],"elasticity_model":"kinematic","physGain":0.45,"recommended_audio_id":"cinematic_orchestral_phonk_120","uniforms":{"hairHue":0.0,"hairSat":0.1,"hairGlow":0.05,"hairLift":0.2,"lipTint":0.0,"skinMicro":0.0,"skinWarm":0.45,"clothHue":0.0,"clothSat":0.1,"clothMetallic":0.15,"clothHolo":0.0,"accChrome":0.35,"lightPower":1.0,"lightX":-0.78,"lightY":0.82,"rough":0.34,"smoothNorm":0.92,"celSteps":0.0,"noir":0.0,"clay":1.0,"wire":false,"sharp":0.0,"exposure":1.05,"bgDim":0.52,"relief":1.12,"depthStrength":0.35,"volume":0.38,"skin":0.12,"elastic":0.1,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"sculpt_marble","halation":0.06,"grain":0.04,"chromaticAberration":0.0,"causticIntensity":0.0,"thermalPalette":0.0,"contourDensity":0.0,"halftoneDot":0.0,"wetClearcoat":0.24,"biolumPulse":0.0,"stereoAccent":0.22,"vignette":0.34,"colorTempK":5600,"lutStyle":"gallery_stone","anisotropicBloom":0.04}},{"index":6,"id":"06_comic_cel_ink","name":"06 \u00b7 High-Sharpness Comic / Cel","short":"COMIC CEL","category":"cel_anime","description":"Quantized 4.5-step cel shading with graphic novel ink contours extracted from depth and albedo gradients.","palette":["#ff47a3","#38bdf8","#111322"],"elasticity_model":"spring","physGain":1.25,"recommended_audio_id":"brazilian_funk_hybrid_132","uniforms":{"hairHue":0.82,"hairSat":1.55,"hairGlow":0.25,"hairLift":0.14,"lipTint":0.8,"skinMicro":0.4,"skinWarm":0.5,"clothHue":0.56,"clothSat":1.6,"clothMetallic":0.0,"clothHolo":0.0,"accChrome":0.5,"lightPower":0.42,"lightX":-0.6,"lightY":0.75,"rough":0.5,"smoothNorm":0.2,"celSteps":4.5,"noir":0.0,"clay":0.0,"wire":false,"sharp":0.45,"exposure":1.06,"bgDim":0.82,"relief":1.0,"depthStrength":0.28,"volume":0.3,"skin":0.26,"elastic":0.38,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"comic_cel","halation":0.04,"grain":0.06,"chromaticAberration":0.08,"causticIntensity":0.0,"thermalPalette":0.0,"contourDensity":0.15,"halftoneDot":0.32,"wetClearcoat":0.0,"biolumPulse":0.0,"stereoAccent":0.08,"vignette":0.15,"colorTempK":6400,"lutStyle":"pop_ink","anisotropicBloom":0.08}},{"index":7,"id":"07_wireframe_quadtree_mesh","name":"07 \u00b7 Wireframe / Quadtree Inspect","short":"MESH ONLY","category":"diagnostic_mesh","description":"T-junction-free L3-L7 balanced-fan quadtree diagnostic wireframe overlaid on muted normal clay.","palette":["#38f0d6","#7aa2f7","#060e17"],"elasticity_model":"kinematic","physGain":0.8,"recommended_audio_id":"deep_sub_minimal_128","uniforms":{"hairHue":0.0,"hairSat":0.4,"hairGlow":0.1,"hairLift":0.0,"lipTint":0.0,"skinMicro":0.0,"skinWarm":0.2,"clothHue":0.0,"clothSat":0.4,"clothMetallic":0.0,"clothHolo":0.0,"accChrome":0.0,"lightPower":0.5,"lightX":-0.5,"lightY":0.7,"rough":0.5,"smoothNorm":0.3,"celSteps":0.0,"noir":0.4,"clay":0.45,"wire":true,"sharp":0.0,"exposure":0.92,"bgDim":0.32,"relief":1.15,"depthStrength":0.36,"volume":0.32,"skin":0.32,"elastic":0.32,"bgFill":1.0,"edgeConf":0.25},"shader_fx":{"mode_tag":"quadtree_inspect","halation":0.0,"grain":0.0,"chromaticAberration":0.0,"causticIntensity":0.0,"thermalPalette":0.0,"contourDensity":0.35,"halftoneDot":0.0,"wetClearcoat":0.0,"biolumPulse":0.15,"stereoAccent":0.28,"vignette":0.2,"colorTempK":7500,"lutStyle":"diagnostic_cyan","anisotropicBloom":0.12}},{"index":8,"id":"08_noir_selective_bloom","name":"08 \u00b7 Noir Rim + Selective Hair Bloom","short":"NOIR BLOOM","category":"monochrome_silver","description":"High-contrast monochrome noir isolating neon magenta hair glow and sharp architectural rim light.","palette":["#ff2e93","#e2e8f0","#07090f"],"elasticity_model":"spring","physGain":1.05,"recommended_audio_id":"memphis_tape_124","uniforms":{"hairHue":0.92,"hairSat":1.95,"hairGlow":0.92,"hairLift":0.36,"lipTint":0.75,"skinMicro":0.45,"skinWarm":0.2,"clothHue":0.0,"clothSat":0.0,"clothMetallic":0.2,"clothHolo":0.0,"accChrome":0.65,"lightPower":0.78,"lightX":1.22,"lightY":0.62,"rough":0.38,"smoothNorm":0.12,"celSteps":0.0,"noir":1.0,"clay":0.0,"wire":false,"sharp":0.22,"exposure":1.04,"bgDim":0.45,"relief":1.04,"depthStrength":0.31,"volume":0.32,"skin":0.32,"elastic":0.34,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"noir_selective","halation":0.36,"grain":0.22,"chromaticAberration":0.04,"causticIntensity":0.0,"thermalPalette":0.0,"contourDensity":0.0,"halftoneDot":0.0,"wetClearcoat":0.18,"biolumPulse":0.18,"stereoAccent":0.14,"vignette":0.45,"colorTempK":6800,"lutStyle":"sin_city_noir","anisotropicBloom":0.3}},{"index":9,"id":"09_holographic_iridescent","name":"09 \u00b7 Holographic Iridescent Fabric","short":"HOLO FABRIC","category":"neural_material","description":"View-dependent cosine diffraction iridescence and micro-sparkle across clothing with chrome trim.","palette":["#7cf7ff","#f472b6","#16112b"],"elasticity_model":"learned_lag","physGain":1.12,"recommended_audio_id":"cyber_neon_glitch_138","uniforms":{"hairHue":0.76,"hairSat":1.35,"hairGlow":0.3,"hairLift":0.15,"lipTint":0.42,"skinMicro":0.35,"skinWarm":0.42,"clothHue":0.48,"clothSat":1.75,"clothMetallic":0.65,"clothHolo":1.0,"accChrome":0.95,"lightPower":0.58,"lightX":-0.82,"lightY":0.92,"rough":0.18,"smoothNorm":0.08,"celSteps":0.0,"noir":0.0,"clay":0.0,"wire":false,"sharp":0.16,"exposure":1.04,"bgDim":0.75,"relief":1.06,"depthStrength":0.31,"volume":0.34,"skin":0.32,"elastic":0.36,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"holo_iridescence","halation":0.28,"grain":0.04,"chromaticAberration":0.18,"causticIntensity":0.14,"thermalPalette":0.0,"contourDensity":0.0,"halftoneDot":0.0,"wetClearcoat":0.62,"biolumPulse":0.15,"stereoAccent":0.2,"vignette":0.2,"colorTempK":7000,"lutStyle":"prism_foil","anisotropicBloom":0.52}},{"index":10,"id":"10_archival_broadsheet_1909","name":"10 \u00b7 Archival Broadsheet Halftone","short":"BROADSHEET","category":"archival_broadsheet","description":"1909 Chronicling America newsprint halftone screen, warm rag-paper tooth, and letterpress ink edges.","palette":["#e6d8b5","#6e5539","#1d1812"],"elasticity_model":"kinematic","physGain":0.35,"recommended_audio_id":"midnight_rain_lofi_92","uniforms":{"hairHue":0.09,"hairSat":0.32,"hairGlow":0.0,"hairLift":0.06,"lipTint":0.15,"skinMicro":0.55,"skinWarm":0.62,"clothHue":0.08,"clothSat":0.25,"clothMetallic":0.0,"clothHolo":0.0,"accChrome":0.12,"lightPower":0.44,"lightX":-0.68,"lightY":0.72,"rough":0.82,"smoothNorm":0.05,"celSteps":6.0,"noir":0.78,"clay":0.12,"wire":false,"sharp":0.42,"exposure":0.98,"bgDim":0.74,"relief":0.85,"depthStrength":0.22,"volume":0.22,"skin":0.15,"elastic":0.15,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"archival_broadsheet","halation":0.05,"grain":0.46,"chromaticAberration":0.0,"causticIntensity":0.0,"thermalPalette":0.0,"contourDensity":0.22,"halftoneDot":0.88,"wetClearcoat":0.0,"biolumPulse":0.0,"stereoAccent":0.0,"vignette":0.52,"colorTempK":4100,"lutStyle":"sepia_newsprint_1909","anisotropicBloom":0.0}},{"index":11,"id":"11_infrared_thermal_flir","name":"11 \u00b7 Infrared Thermal FLIR","short":"THERMAL IR","category":"infrared_thermal","description":"Ironbow radiometric thermal false-color keyed to face/body heat emission and cool background void.","palette":["#fff04d","#ff3b1f","#1b063b"],"elasticity_model":"learned_lag","physGain":1.0,"recommended_audio_id":"industrial_grime_140","uniforms":{"hairHue":0.74,"hairSat":1.8,"hairGlow":0.32,"hairLift":0.12,"lipTint":0.65,"skinMicro":0.35,"skinWarm":1.0,"clothHue":0.78,"clothSat":1.6,"clothMetallic":0.25,"clothHolo":0.18,"accChrome":0.15,"lightPower":0.64,"lightX":0.0,"lightY":0.35,"rough":0.42,"smoothNorm":0.35,"celSteps":0.0,"noir":0.0,"clay":0.0,"wire":false,"sharp":0.24,"exposure":1.08,"bgDim":0.26,"relief":1.08,"depthStrength":0.34,"volume":0.36,"skin":0.4,"elastic":0.32,"bgFill":1.0,"edgeConf":0.18},"shader_fx":{"mode_tag":"infrared_thermal","halation":0.45,"grain":0.16,"chromaticAberration":0.06,"causticIntensity":0.0,"thermalPalette":1.0,"contourDensity":0.28,"halftoneDot":0.0,"wetClearcoat":0.0,"biolumPulse":0.25,"stereoAccent":0.16,"vignette":0.38,"colorTempK":3600,"lutStyle":"flir_ironbow","anisotropicBloom":0.22}},{"index":12,"id":"12_silver_gelatin_tri_x","name":"12 \u00b7 Silver Gelatin Tri-X 400","short":"SILVER 400","category":"monochrome_silver","description":"True darkroom silver-gelatin tonal curve with selenium deep shadows, crisp micro-contrast, and halide grain.","palette":["#f5f4f0","#7c828a","#090a0c"],"elasticity_model":"spring","physGain":0.9,"recommended_audio_id":"atmospheric_ambient_drift_108","uniforms":{"hairHue":0.0,"hairSat":0.0,"hairGlow":0.04,"hairLift":0.08,"lipTint":0.25,"skinMicro":0.68,"skinWarm":0.18,"clothHue":0.0,"clothSat":0.0,"clothMetallic":0.12,"clothHolo":0.0,"accChrome":0.48,"lightPower":0.68,"lightX":-0.92,"lightY":0.65,"rough":0.44,"smoothNorm":0.04,"celSteps":0.0,"noir":0.96,"clay":0.0,"wire":false,"sharp":0.34,"exposure":1.02,"bgDim":0.56,"relief":1.02,"depthStrength":0.3,"volume":0.32,"skin":0.3,"elastic":0.28,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"silver_gelatin","halation":0.16,"grain":0.38,"chromaticAberration":0.0,"causticIntensity":0.0,"thermalPalette":0.0,"contourDensity":0.0,"halftoneDot":0.0,"wetClearcoat":0.08,"biolumPulse":0.0,"stereoAccent":0.08,"vignette":0.42,"colorTempK":6100,"lutStyle":"tri_x_selenium","anisotropicBloom":0.08}},{"index":13,"id":"13_bioluminescent_forest","name":"13 \u00b7 Bioluminescent Fernwater Forest","short":"BIOLUM GLEN","category":"bioluminescent_forest","description":"Nocturnal Fernwater canopy ambiance with living cyan-emerald spore luminescence across hair and rims.","palette":["#2effa8","#00d4ff","#041a17"],"elasticity_model":"spring","physGain":1.2,"recommended_audio_id":"atmospheric_ambient_drift_108","uniforms":{"hairHue":0.44,"hairSat":1.75,"hairGlow":0.78,"hairLift":0.32,"lipTint":0.08,"skinMicro":0.22,"skinWarm":0.24,"clothHue":0.41,"clothSat":1.4,"clothMetallic":0.18,"clothHolo":0.35,"accChrome":0.38,"lightPower":0.46,"lightX":-0.32,"lightY":0.94,"rough":0.38,"smoothNorm":0.14,"celSteps":0.0,"noir":0.0,"clay":0.0,"wire":false,"sharp":0.1,"exposure":1.01,"bgDim":0.48,"relief":1.06,"depthStrength":0.33,"volume":0.35,"skin":0.34,"elastic":0.4,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"bioluminescent_forest","halation":0.5,"grain":0.12,"chromaticAberration":0.06,"causticIntensity":0.24,"thermalPalette":0.0,"contourDensity":0.0,"halftoneDot":0.0,"wetClearcoat":0.35,"biolumPulse":0.94,"stereoAccent":0.22,"vignette":0.36,"colorTempK":8200,"lutStyle":"fernwater_nocturne","anisotropicBloom":0.4}},{"index":14,"id":"14_wet_asphalt_motorsport","name":"14 \u00b7 Wet Asphalt Night Motorsport","short":"NIGHT RACE","category":"wet_asphalt_motorsport","description":"Rain-slicked midnight circuit sheen with sodium/tail-light reflections, automotive clearcoat, and anamorphic streak.","palette":["#ff2a4b","#ffb020","#080b12"],"elasticity_model":"learned_lag","physGain":1.18,"recommended_audio_id":"tokyo_drift_144","uniforms":{"hairHue":0.96,"hairSat":1.45,"hairGlow":0.48,"hairLift":0.18,"lipTint":0.52,"skinMicro":0.32,"skinWarm":0.48,"clothHue":0.6,"clothSat":1.25,"clothMetallic":0.72,"clothHolo":0.12,"accChrome":0.92,"lightPower":0.82,"lightX":1.18,"lightY":0.42,"rough":0.16,"smoothNorm":0.1,"celSteps":0.0,"noir":0.0,"clay":0.0,"wire":false,"sharp":0.24,"exposure":1.05,"bgDim":0.5,"relief":1.08,"depthStrength":0.34,"volume":0.36,"skin":0.32,"elastic":0.38,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"wet_asphalt_motorsport","halation":0.56,"grain":0.14,"chromaticAberration":0.14,"causticIntensity":0.1,"thermalPalette":0.0,"contourDensity":0.0,"halftoneDot":0.0,"wetClearcoat":0.95,"biolumPulse":0.0,"stereoAccent":0.24,"vignette":0.38,"colorTempK":4900,"lutStyle":"wangan_midnight","anisotropicBloom":0.82}},{"index":15,"id":"15_underwater_caustic_reef","name":"15 \u00b7 Underwater Caustic Refraction","short":"CAUSTIC SEA","category":"underwater_caustic","description":"Submerged turquoise optical absorption overlaid with shimmering refractive Voronoi caustic filaments.","palette":["#1ef0ff","#1077c3","#031629"],"elasticity_model":"spring","physGain":1.35,"recommended_audio_id":"atmospheric_ambient_drift_108","uniforms":{"hairHue":0.52,"hairSat":1.4,"hairGlow":0.44,"hairLift":0.26,"lipTint":0.05,"skinMicro":0.18,"skinWarm":0.16,"clothHue":0.54,"clothSat":1.55,"clothMetallic":0.22,"clothHolo":0.42,"accChrome":0.55,"lightPower":0.62,"lightX":0.12,"lightY":1.18,"rough":0.28,"smoothNorm":0.22,"celSteps":0.0,"noir":0.0,"clay":0.0,"wire":false,"sharp":0.06,"exposure":1.03,"bgDim":0.64,"relief":1.05,"depthStrength":0.33,"volume":0.34,"skin":0.38,"elastic":0.46,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"underwater_caustic","halation":0.3,"grain":0.06,"chromaticAberration":0.2,"causticIntensity":0.96,"thermalPalette":0.0,"contourDensity":0.0,"halftoneDot":0.0,"wetClearcoat":0.72,"biolumPulse":0.3,"stereoAccent":0.26,"vignette":0.32,"colorTempK":9400,"lutStyle":"pelagic_teal","anisotropicBloom":0.26}},{"index":16,"id":"16_topographic_contour_gis","name":"16 \u00b7 Topographic Contour Elevation","short":"TOPO CONTOUR","category":"topographic_contour","description":"Cartographic USGS/DEM elevation isolines traced across calibrated depth relief with amber-teal hypsometric tints.","palette":["#38e8c6","#f5a524","#08141c"],"elasticity_model":"kinematic","physGain":0.6,"recommended_audio_id":"deep_sub_minimal_128","uniforms":{"hairHue":0.48,"hairSat":1.2,"hairGlow":0.22,"hairLift":0.1,"lipTint":0.0,"skinMicro":0.12,"skinWarm":0.36,"clothHue":0.51,"clothSat":1.15,"clothMetallic":0.28,"clothHolo":0.0,"accChrome":0.4,"lightPower":0.56,"lightX":-0.75,"lightY":0.85,"rough":0.52,"smoothNorm":0.48,"celSteps":8.0,"noir":0.22,"clay":0.32,"wire":false,"sharp":0.36,"exposure":1.0,"bgDim":0.36,"relief":1.22,"depthStrength":0.4,"volume":0.38,"skin":0.2,"elastic":0.18,"bgFill":1.0,"edgeConf":0.35},"shader_fx":{"mode_tag":"topographic_contour","halation":0.12,"grain":0.04,"chromaticAberration":0.02,"causticIntensity":0.0,"thermalPalette":0.0,"contourDensity":0.96,"halftoneDot":0.0,"wetClearcoat":0.0,"biolumPulse":0.12,"stereoAccent":0.34,"vignette":0.24,"colorTempK":6800,"lutStyle":"usgs_hypsometric","anisotropicBloom":0.1}},{"index":17,"id":"17_vr180_stereo_depth_accent","name":"17 \u00b7 VR180 Stereo Depth Accent","short":"VR180 STEREO","category":"vr180_depth_accent","description":"Ortho-stereo DIBR depth-pop rim accent with background occlusion fill and WebXR dome convergence safety.","palette":["#60f2ff","#ff5fa2","#090f1d"],"elasticity_model":"learned_lag","physGain":1.0,"recommended_audio_id":"cinematic_orchestral_phonk_120","uniforms":{"hairHue":0.54,"hairSat":1.25,"hairGlow":0.3,"hairLift":0.14,"lipTint":0.28,"skinMicro":0.34,"skinWarm":0.44,"clothHue":0.58,"clothSat":1.35,"clothMetallic":0.35,"clothHolo":0.22,"accChrome":0.62,"lightPower":0.6,"lightX":-0.42,"lightY":0.78,"rough":0.34,"smoothNorm":0.16,"celSteps":0.0,"noir":0.0,"clay":0.0,"wire":false,"sharp":0.14,"exposure":1.04,"bgDim":0.6,"relief":1.28,"depthStrength":0.44,"volume":0.44,"skin":0.34,"elastic":0.34,"bgFill":1.0,"edgeConf":0.12},"shader_fx":{"mode_tag":"vr180_depth_accent","halation":0.18,"grain":0.02,"chromaticAberration":0.04,"causticIntensity":0.0,"thermalPalette":0.0,"contourDensity":0.1,"halftoneDot":0.0,"wetClearcoat":0.24,"biolumPulse":0.14,"stereoAccent":0.98,"vignette":0.16,"colorTempK":6500,"lutStyle":"webxr_clarity","anisotropicBloom":0.2}},{"index":18,"id":"18_basalt_wet_heat_neural","name":"18 \u00b7 Basalt Wet\u00d7Heat Neural Shader","short":"BASALT HEAT","category":"neural_material","description":"Inspired by basalt-response-v1 (-90.8% MAE): wet volcanic obsidian roughness with bilinear molten heat glow.","palette":["#ff5a1f","#383c47","#0a090c"],"elasticity_model":"learned_lag","physGain":0.85,"recommended_audio_id":"industrial_grime_140","uniforms":{"hairHue":0.05,"hairSat":1.65,"hairGlow":0.56,"hairLift":0.12,"lipTint":0.4,"skinMicro":0.52,"skinWarm":0.82,"clothHue":0.04,"clothSat":0.45,"clothMetallic":0.68,"clothHolo":0.0,"accChrome":0.72,"lightPower":0.84,"lightX":0.95,"lightY":0.28,"rough":0.19,"smoothNorm":0.22,"celSteps":0.0,"noir":0.0,"clay":0.18,"wire":false,"sharp":0.26,"exposure":1.02,"bgDim":0.4,"relief":1.14,"depthStrength":0.36,"volume":0.38,"skin":0.28,"elastic":0.26,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"basalt_neural_material","halation":0.48,"grain":0.12,"chromaticAberration":0.04,"causticIntensity":0.0,"thermalPalette":0.36,"contourDensity":0.14,"halftoneDot":0.0,"wetClearcoat":0.88,"biolumPulse":0.34,"stereoAccent":0.18,"vignette":0.4,"colorTempK":4000,"lutStyle":"basalt_ember","anisotropicBloom":0.44}},{"index":19,"id":"19_tokyo_cyberpunk_rain","name":"19 \u00b7 Tokyo Cyberpunk Neon Rain","short":"CYBER RAIN","category":"neon_cyber","description":"Dual cyan-magenta rain-soaked alleyway lighting with glossy micro-droplet clearcoat and chromatic edge split.","palette":["#ff2e88","#00f0ff","#09071a"],"elasticity_model":"spring","physGain":1.22,"recommended_audio_id":"cowbell_rage_156","uniforms":{"hairHue":0.86,"hairSat":1.85,"hairGlow":0.88,"hairLift":0.4,"lipTint":0.72,"skinMicro":0.28,"skinWarm":0.3,"clothHue":0.52,"clothSat":1.75,"clothMetallic":0.64,"clothHolo":0.55,"accChrome":0.96,"lightPower":0.76,"lightX":-1.15,"lightY":0.66,"rough":0.17,"smoothNorm":0.06,"celSteps":0.0,"noir":0.0,"clay":0.0,"wire":false,"sharp":0.2,"exposure":1.05,"bgDim":0.54,"relief":1.06,"depthStrength":0.33,"volume":0.36,"skin":0.34,"elastic":0.4,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"cyberpunk_rain","halation":0.58,"grain":0.1,"chromaticAberration":0.28,"causticIntensity":0.12,"thermalPalette":0.0,"contourDensity":0.0,"halftoneDot":0.0,"wetClearcoat":0.9,"biolumPulse":0.4,"stereoAccent":0.22,"vignette":0.36,"colorTempK":7600,"lutStyle":"shibuya_neon","anisotropicBloom":0.76}},{"index":20,"id":"20_anime_sakura_cel","name":"20 \u00b7 Anime Sakura Studio Cel","short":"SAKURA CEL","category":"cel_anime","description":"Soft 3-band theatrical anime shading with rose-petal bloom, pastel warm wrap light, and crisp edge ink.","palette":["#ff9ec4","#ffe3ef","#231426"],"elasticity_model":"spring","physGain":1.3,"recommended_audio_id":"sunset_vapor_phonk_112","uniforms":{"hairHue":0.94,"hairSat":1.25,"hairGlow":0.48,"hairLift":0.45,"lipTint":0.48,"skinMicro":0.08,"skinWarm":0.68,"clothHue":0.88,"clothSat":1.2,"clothMetallic":0.0,"clothHolo":0.15,"accChrome":0.3,"lightPower":0.5,"lightX":-0.45,"lightY":0.88,"rough":0.58,"smoothNorm":0.42,"celSteps":3.0,"noir":0.0,"clay":0.0,"wire":false,"sharp":0.22,"exposure":1.08,"bgDim":0.88,"relief":0.96,"depthStrength":0.26,"volume":0.3,"skin":0.36,"elastic":0.44,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"anime_sakura","halation":0.38,"grain":0.04,"chromaticAberration":0.03,"causticIntensity":0.0,"thermalPalette":0.0,"contourDensity":0.08,"halftoneDot":0.1,"wetClearcoat":0.0,"biolumPulse":0.1,"stereoAccent":0.06,"vignette":0.14,"colorTempK":5400,"lutStyle":"sakura_pastel","anisotropicBloom":0.24}},{"index":21,"id":"21_anamorphic_35mm_teal_amber","name":"21 \u00b7 Anamorphic 35mm Teal & Amber","short":"35MM TEAL","category":"cinema_grade","description":"Feature-film teal shadow / warm skin split tone with physical 36mm lens halation and horizontal blue flare.","palette":["#f2a65a","#1c8a9e","#08161d"],"elasticity_model":"learned_lag","physGain":1.0,"recommended_audio_id":"cinematic_orchestral_phonk_120","uniforms":{"hairHue":0.06,"hairSat":1.12,"hairGlow":0.16,"hairLift":0.08,"lipTint":0.32,"skinMicro":0.48,"skinWarm":0.72,"clothHue":0.53,"clothSat":1.32,"clothMetallic":0.24,"clothHolo":0.0,"accChrome":0.52,"lightPower":0.66,"lightX":0.88,"lightY":0.58,"rough":0.36,"smoothNorm":0.06,"celSteps":0.0,"noir":0.0,"clay":0.0,"wire":false,"sharp":0.16,"exposure":1.03,"bgDim":0.68,"relief":1.04,"depthStrength":0.31,"volume":0.34,"skin":0.34,"elastic":0.32,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"anamorphic_35mm","halation":0.44,"grain":0.2,"chromaticAberration":0.08,"causticIntensity":0.0,"thermalPalette":0.0,"contourDensity":0.0,"halftoneDot":0.0,"wetClearcoat":0.2,"biolumPulse":0.0,"stereoAccent":0.14,"vignette":0.34,"colorTempK":5200,"lutStyle":"kodak_2383_teal_amber","anisotropicBloom":0.72}},{"index":22,"id":"22_vaporwave_vhs_chroma","name":"22 \u00b7 Vaporwave VHS Chroma Drift","short":"VHS VAPOR","category":"neon_cyber","description":"Analog cassette chroma-shift drift with violet-peach sunset tint, tracking shimmer, and dreamy soft bloom.","palette":["#ff71ce","#01cdfe","#1b0e2e"],"elasticity_model":"spring","physGain":1.15,"recommended_audio_id":"memphis_tape_124","uniforms":{"hairHue":0.84,"hairSat":1.65,"hairGlow":0.64,"hairLift":0.34,"lipTint":0.58,"skinMicro":0.12,"skinWarm":0.56,"clothHue":0.72,"clothSat":1.6,"clothMetallic":0.25,"clothHolo":0.48,"accChrome":0.55,"lightPower":0.48,"lightX":-0.72,"lightY":0.52,"rough":0.42,"smoothNorm":0.18,"celSteps":0.0,"noir":0.0,"clay":0.0,"wire":false,"sharp":0.04,"exposure":1.05,"bgDim":0.66,"relief":1.0,"depthStrength":0.28,"volume":0.32,"skin":0.32,"elastic":0.38,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"vaporwave_vhs","halation":0.52,"grain":0.34,"chromaticAberration":0.36,"causticIntensity":0.0,"thermalPalette":0.0,"contourDensity":0.0,"halftoneDot":0.08,"wetClearcoat":0.14,"biolumPulse":0.22,"stereoAccent":0.1,"vignette":0.4,"colorTempK":4700,"lutStyle":"vhs_palms_1994","anisotropicBloom":0.46}},{"index":23,"id":"23_oxidized_copper_patina","name":"23 \u00b7 Oxidized Copper & Bronze Patina","short":"COPPER PATINA","category":"neural_material","description":"Aged verdigris turquoise oxidation across cloth paired with burnished warm bronze metallic specular highlights.","palette":["#4cd3b8","#c87d4b","#141819"],"elasticity_model":"learned_lag","physGain":0.75,"recommended_audio_id":"brazilian_funk_hybrid_132","uniforms":{"hairHue":0.07,"hairSat":1.25,"hairGlow":0.18,"hairLift":0.16,"lipTint":0.3,"skinMicro":0.42,"skinWarm":0.64,"clothHue":0.46,"clothSat":1.38,"clothMetallic":0.86,"clothHolo":0.18,"accChrome":0.88,"lightPower":0.72,"lightX":0.78,"lightY":0.76,"rough":0.26,"smoothNorm":0.18,"celSteps":0.0,"noir":0.0,"clay":0.1,"wire":false,"sharp":0.2,"exposure":1.03,"bgDim":0.58,"relief":1.1,"depthStrength":0.34,"volume":0.36,"skin":0.28,"elastic":0.24,"bgFill":1.0,"edgeConf":0.0},"shader_fx":{"mode_tag":"oxidized_copper","halation":0.16,"grain":0.1,"chromaticAberration":0.02,"causticIntensity":0.0,"thermalPalette":0.0,"contourDensity":0.06,"halftoneDot":0.0,"wetClearcoat":0.42,"biolumPulse":0.0,"stereoAccent":0.16,"vignette":0.28,"colorTempK":5500,"lutStyle":"verdigris_bronze","anisotropicBloom":0.3}}]}
+</script>
+<script id="preset-audio-variations" type="application/json">
+{"schema_version":"1.0.0","engine_compatibility":{"phonk_studio":"phonk_layers/engine.py","sample_rate_hz":48000,"stems":["808_sub","cowbell_lead","drums","vocal_chop","fx_glue"],"mastering_target":{"integrated_lufs":-14.0,"true_peak_db":-1.0}},"count":12,"audio_variations":[{"index":0,"id":"tokyo_drift_144","name":"Tokyo Drift Midnight","style":"DRIFT PHONK \u2022 144 BPM \u2022 F PHRYGIAN","bpm":144.0,"key":"F","scale":"Phrygian","root_midi":53,"duration_s":30.0,"swing":0.02,"drop_bars":[2,10],"mood":"High-velocity nocturnal street drift with crisp cowbell hooks and gliding 808 sub.","params":{"bass_drive":3.9,"bass_hard_clip":0.28,"bass_lp":780.0,"bass_glide_ms":38.0,"cowbell_ratio":1.4815,"cowbell_detune_cents":12.0,"cowbell_brightness":1.12,"cowbell_grit":2.15,"cowbell_chord_mix":0.34,"cowbell_delay_wet":0.26,"kick_steps":[0,3,6,10,12],"snare_steps":[4,12],"perc_steps":[14],"triplet_hat_rolls":[[6,6],[14,6]],"kick_decay":0.13,"kick_drive":2.7,"snare_tone_hz":225.0,"snare_decay":0.135,"snare_crunch":2.2,"snare_lofi_bits":null,"vocal_base_hz":138.0,"vocal_formant_shift":0.92,"vocal_grit":2.1,"drone_lp":660.0,"drone_level":0.2,"vhs_level":0.022,"vhs_crackle":0.00018,"flutter_ms":0.9,"reverb_wet":0.2,"sidechain_depth":0.72,"sidechain_release":0.105},"stem_gains":{"808_sub":0.94,"cowbell_lead":0.88,"drums":1.0,"vocal_chop":0.62,"fx_glue":0.72},"stem_dsp":{"808_sub":{"gain":0.94,"filter_hz":780.0,"saturation":3.9,"ducking":0.72},"cowbell_lead":{"gain":0.88,"filter_hz":3200.0,"saturation":2.15,"ducking":0.32},"drums":{"gain":1.0,"filter_hz":10200.0,"saturation":2.7,"ducking":0.0},"vocal_chop":{"gain":0.62,"filter_hz":2950.0,"saturation":2.1,"ducking":0.42},"fx_glue":{"gain":0.72,"filter_hz":2200.0,"saturation":1.15,"ducking":0.58}},"visual_shader_hooks":[{"stem":"808_sub","target_param":"depthStrength","gain":0.22,"curve":"exp","layer_id":"L3_stereo_vr180"},{"stem":"cowbell_lead","target_param":"hairGlow","gain":0.45,"curve":"linear","layer_id":"L1c_hair_optics"},{"stem":"drums","target_param":"lightPower","gain":0.35,"curve":"punch","layer_id":"L2_neural_uv_brush"},{"stem":"fx_glue","target_param":"bgDim","gain":-0.18,"curve":"smooth","layer_id":"L0_bg_plate"}]},{"index":1,"id":"memphis_tape_124","name":"Memphis Tape Underground","style":"MEMPHIS DARK PHONK \u2022 124 BPM \u2022 C PHRYGIAN","bpm":124.0,"key":"C","scale":"Phrygian","root_midi":48,"duration_s":30.0,"swing":0.15,"drop_bars":[2,8],"mood":"Swung 1990s Memphis cassette grit with 8-bit crunched snare, warm flutter, and dark vocal chops.","params":{"bass_drive":3.4,"bass_hard_clip":0.18,"bass_lp":520.0,"bass_glide_ms":58.0,"cowbell_ratio":1.472,"cowbell_detune_cents":19.0,"cowbell_brightness":0.82,"cowbell_grit":2.45,"cowbell_chord_mix":0.56,"cowbell_delay_wet":0.34,"kick_steps":[0,5,7,10,14],"snare_steps":[4,12],"perc_steps":[6,15],"triplet_hat_rolls":[[5,6],[13,6]],"kick_decay":0.155,"kick_drive":2.35,"snare_tone_hz":192.0,"snare_decay":0.165,"snare_crunch":2.45,"snare_lofi_bits":8,"vocal_base_hz":112.0,"vocal_formant_shift":0.82,"vocal_grit":2.65,"drone_lp":450.0,"drone_level":0.28,"vhs_level":0.048,"vhs_crackle":0.00052,"flutter_ms":2.2,"reverb_wet":0.3,"sidechain_depth":0.65,"sidechain_release":0.125},"stem_gains":{"808_sub":0.9,"cowbell_lead":0.78,"drums":0.95,"vocal_chop":0.88,"fx_glue":0.92},"stem_dsp":{"808_sub":{"gain":0.9,"filter_hz":520.0,"saturation":3.4,"ducking":0.65},"cowbell_lead":{"gain":0.78,"filter_hz":2450.0,"saturation":2.45,"ducking":0.3},"drums":{"gain":0.95,"filter_hz":8600.0,"saturation":2.45,"ducking":0.0},"vocal_chop":{"gain":0.88,"filter_hz":2300.0,"saturation":2.65,"ducking":0.38},"fx_glue":{"gain":0.92,"filter_hz":1800.0,"saturation":1.45,"ducking":0.52}},"visual_shader_hooks":[{"stem":"808_sub","target_param":"elastic","gain":0.3,"curve":"smooth","layer_id":"L1a_soft_tissue"},{"stem":"vocal_chop","target_param":"hairGlow","gain":0.52,"curve":"linear","layer_id":"L1c_hair_optics"},{"stem":"fx_glue","target_param":"grain","gain":0.38,"curve":"linear","layer_id":"L2_neural_uv_brush"},{"stem":"drums","target_param":"exposure","gain":0.14,"curve":"punch","layer_id":"L2_neural_uv_brush"}]},{"index":2,"id":"brazilian_funk_hybrid_132","name":"Brazilian Funk Hybrid","style":"BRAZILIAN FUNK \u00d7 PHONK \u2022 132 BPM \u2022 D PHRYGIAN","bpm":132.0,"key":"D","scale":"Phrygian","root_midi":50,"duration_s":30.0,"swing":0.045,"drop_bars":[2,9],"mood":"Syncopated tamborz\u00e3o bounce fused with hard-clipped phonk sub and bright cutting cowbell.","params":{"bass_drive":4.6,"bass_hard_clip":0.44,"bass_lp":960.0,"bass_glide_ms":28.0,"cowbell_ratio":1.495,"cowbell_detune_cents":8.0,"cowbell_brightness":1.24,"cowbell_grit":2.55,"cowbell_chord_mix":0.25,"cowbell_delay_wet":0.24,"kick_steps":[0,3,6,8,11,14],"snare_steps":[4,12],"perc_steps":[2,6,10,14,15],"triplet_hat_rolls":[[10,6],[15,3]],"kick_decay":0.12,"kick_drive":3.0,"snare_tone_hz":248.0,"snare_decay":0.125,"snare_crunch":2.3,"snare_lofi_bits":10,"vocal_base_hz":164.0,"vocal_formant_shift":1.08,"vocal_grit":2.35,"drone_lp":740.0,"drone_level":0.17,"vhs_level":0.016,"vhs_crackle":0.0001,"flutter_ms":0.55,"reverb_wet":0.18,"sidechain_depth":0.78,"sidechain_release":0.095},"stem_gains":{"808_sub":1.0,"cowbell_lead":0.92,"drums":1.02,"vocal_chop":0.76,"fx_glue":0.66},"stem_dsp":{"808_sub":{"gain":1.0,"filter_hz":960.0,"saturation":4.6,"ducking":0.78},"cowbell_lead":{"gain":0.92,"filter_hz":3800.0,"saturation":2.55,"ducking":0.34},"drums":{"gain":1.02,"filter_hz":11000.0,"saturation":3.0,"ducking":0.0},"vocal_chop":{"gain":0.76,"filter_hz":3100.0,"saturation":2.35,"ducking":0.44},"fx_glue":{"gain":0.66,"filter_hz":2400.0,"saturation":1.2,"ducking":0.6}},"visual_shader_hooks":[{"stem":"808_sub","target_param":"relief","gain":0.28,"curve":"punch","layer_id":"L3_stereo_vr180"},{"stem":"drums","target_param":"clothMetallic","gain":0.42,"curve":"punch","layer_id":"L1d_wardrobe_chrome"},{"stem":"cowbell_lead","target_param":"accChrome","gain":0.4,"curve":"linear","layer_id":"L1d_wardrobe_chrome"},{"stem":"vocal_chop","target_param":"lipTint","gain":0.35,"curve":"linear","layer_id":"L1b_skin_sss"}]},{"index":3,"id":"midnight_rain_lofi_92","name":"Midnight Rain Lo-Fi","style":"LO-FI PHONK CHILL \u2022 92 BPM \u2022 A MINOR","bpm":92.0,"key":"A","scale":"Minor","root_midi":45,"duration_s":30.0,"swing":0.18,"drop_bars":[2,6],"mood":"Late-night rain-window lo-fi pocket with muffled warm 808, dusty VHS crackle, and soft chords.","params":{"bass_drive":1.9,"bass_hard_clip":0.05,"bass_lp":360.0,"bass_glide_ms":74.0,"cowbell_ratio":1.465,"cowbell_detune_cents":22.0,"cowbell_brightness":0.62,"cowbell_grit":1.35,"cowbell_chord_mix":0.68,"cowbell_delay_wet":0.44,"kick_steps":[0,7,10],"snare_steps":[4,12],"perc_steps":[14],"triplet_hat_rolls":[[12,3]],"kick_decay":0.175,"kick_drive":1.65,"snare_tone_hz":175.0,"snare_decay":0.18,"snare_crunch":1.55,"snare_lofi_bits":9,"vocal_base_hz":118.0,"vocal_formant_shift":0.86,"vocal_grit":1.45,"drone_lp":390.0,"drone_level":0.34,"vhs_level":0.062,"vhs_crackle":0.00075,"flutter_ms":2.9,"reverb_wet":0.42,"sidechain_depth":0.48,"sidechain_release":0.165},"stem_gains":{"808_sub":0.84,"cowbell_lead":0.66,"drums":0.82,"vocal_chop":0.64,"fx_glue":0.98},"stem_dsp":{"808_sub":{"gain":0.84,"filter_hz":360.0,"saturation":1.9,"ducking":0.48},"cowbell_lead":{"gain":0.66,"filter_hz":1950.0,"saturation":1.35,"ducking":0.24},"drums":{"gain":0.82,"filter_hz":6400.0,"saturation":1.65,"ducking":0.0},"vocal_chop":{"gain":0.64,"filter_hz":2000.0,"saturation":1.45,"ducking":0.28},"fx_glue":{"gain":0.98,"filter_hz":1600.0,"saturation":1.1,"ducking":0.36}},"visual_shader_hooks":[{"stem":"fx_glue","target_param":"halation","gain":0.34,"curve":"smooth","layer_id":"L2_neural_uv_brush"},{"stem":"808_sub","target_param":"skinWarm","gain":0.2,"curve":"smooth","layer_id":"L1b_skin_sss"},{"stem":"cowbell_lead","target_param":"lightPower","gain":0.22,"curve":"linear","layer_id":"L2_neural_uv_brush"}]},{"index":4,"id":"autobahn_turbo_148","name":"Autobahn Turbo Night","style":"MOTORSPORT DRIFT \u2022 148 BPM \u2022 G PHRYGIAN","bpm":148.0,"key":"G","scale":"Phrygian","root_midi":55,"duration_s":30.0,"swing":0.01,"drop_bars":[2,10],"mood":"Relentless highway pursuit energy with razor-tight kicks, snappy sub glides, and bright metallic lead.","params":{"bass_drive":4.2,"bass_hard_clip":0.34,"bass_lp":860.0,"bass_glide_ms":26.0,"cowbell_ratio":1.488,"cowbell_detune_cents":9.5,"cowbell_brightness":1.28,"cowbell_grit":2.35,"cowbell_chord_mix":0.3,"cowbell_delay_wet":0.22,"kick_steps":[0,3,6,8,10,12],"snare_steps":[4,12],"perc_steps":[7,15],"triplet_hat_rolls":[[6,6],[14,6]],"kick_decay":0.115,"kick_drive":2.95,"snare_tone_hz":240.0,"snare_decay":0.12,"snare_crunch":2.4,"snare_lofi_bits":null,"vocal_base_hz":146.0,"vocal_formant_shift":0.98,"vocal_grit":2.25,"drone_lp":780.0,"drone_level":0.18,"vhs_level":0.014,"vhs_crackle":9e-05,"flutter_ms":0.45,"reverb_wet":0.16,"sidechain_depth":0.76,"sidechain_release":0.088},"stem_gains":{"808_sub":0.96,"cowbell_lead":0.94,"drums":1.04,"vocal_chop":0.58,"fx_glue":0.68},"stem_dsp":{"808_sub":{"gain":0.96,"filter_hz":860.0,"saturation":4.2,"ducking":0.76},"cowbell_lead":{"gain":0.94,"filter_hz":4100.0,"saturation":2.35,"ducking":0.34},"drums":{"gain":1.04,"filter_hz":11600.0,"saturation":2.95,"ducking":0.0},"vocal_chop":{"gain":0.58,"filter_hz":3000.0,"saturation":2.25,"ducking":0.46},"fx_glue":{"gain":0.68,"filter_hz":2600.0,"saturation":1.25,"ducking":0.62}},"visual_shader_hooks":[{"stem":"drums","target_param":"anisotropicBloom","gain":0.56,"curve":"punch","layer_id":"L2_neural_uv_brush"},{"stem":"808_sub","target_param":"depthStrength","gain":0.26,"curve":"exp","layer_id":"L3_stereo_vr180"},{"stem":"cowbell_lead","target_param":"accChrome","gain":0.48,"curve":"linear","layer_id":"L1d_wardrobe_chrome"},{"stem":"fx_glue","target_param":"wetClearcoat","gain":0.28,"curve":"smooth","layer_id":"L1d_wardrobe_chrome"}]},{"index":5,"id":"atmospheric_ambient_drift_108","name":"Atmospheric Ambient Drift","style":"AMBIENT WAVE PHONK \u2022 108 BPM \u2022 Eb MINOR","bpm":108.0,"key":"Eb","scale":"Minor","root_midi":51,"duration_s":30.0,"swing":0.06,"drop_bars":[2,7],"mood":"Expansive dark-wave soundscape with cavernous reverb, wide harmonic drone, and hypnotic vocal fog.","params":{"bass_drive":2.4,"bass_hard_clip":0.1,"bass_lp":480.0,"bass_glide_ms":82.0,"cowbell_ratio":1.478,"cowbell_detune_cents":16.0,"cowbell_brightness":0.88,"cowbell_grit":1.55,"cowbell_chord_mix":0.72,"cowbell_delay_wet":0.52,"kick_steps":[0,6,10],"snare_steps":[4,12],"perc_steps":[15],"triplet_hat_rolls":[[14,6]],"kick_decay":0.165,"kick_drive":1.9,"snare_tone_hz":198.0,"snare_decay":0.19,"snare_crunch":1.7,"snare_lofi_bits":null,"vocal_base_hz":124.0,"vocal_formant_shift":0.88,"vocal_grit":1.65,"drone_lp":820.0,"drone_level":0.42,"vhs_level":0.028,"vhs_crackle":0.00022,"flutter_ms":1.85,"reverb_wet":0.56,"sidechain_depth":0.58,"sidechain_release":0.155},"stem_gains":{"808_sub":0.88,"cowbell_lead":0.76,"drums":0.84,"vocal_chop":0.82,"fx_glue":1.02},"stem_dsp":{"808_sub":{"gain":0.88,"filter_hz":480.0,"saturation":2.4,"ducking":0.58},"cowbell_lead":{"gain":0.76,"filter_hz":2800.0,"saturation":1.55,"ducking":0.26},"drums":{"gain":0.84,"filter_hz":8800.0,"saturation":1.9,"ducking":0.0},"vocal_chop":{"gain":0.82,"filter_hz":2500.0,"saturation":1.65,"ducking":0.34},"fx_glue":{"gain":1.02,"filter_hz":3100.0,"saturation":1.1,"ducking":0.44}},"visual_shader_hooks":[{"stem":"fx_glue","target_param":"biolumPulse","gain":0.58,"curve":"smooth","layer_id":"L1c_hair_optics"},{"stem":"vocal_chop","target_param":"causticIntensity","gain":0.46,"curve":"smooth","layer_id":"L2_neural_uv_brush"},{"stem":"808_sub","target_param":"physGain","gain":0.34,"curve":"linear","layer_id":"L1a_soft_tissue"}]},{"index":6,"id":"cowbell_rage_156","name":"Cowbell Rage Overdrive","style":"AGGRESSIVE PHONK \u2022 156 BPM \u2022 F# PHRYGIAN","bpm":156.0,"key":"F#","scale":"Phrygian","root_midi":54,"duration_s":30.0,"swing":0.0,"drop_bars":[2,10],"mood":"Maximum adrenaline overdrive with clipped 808 wall, searing cowbell lead, and punishing sidechain.","params":{"bass_drive":5.4,"bass_hard_clip":0.64,"bass_lp":1120.0,"bass_glide_ms":22.0,"cowbell_ratio":1.502,"cowbell_detune_cents":14.0,"cowbell_brightness":1.38,"cowbell_grit":3.1,"cowbell_chord_mix":0.42,"cowbell_delay_wet":0.2,"kick_steps":[0,3,6,10,12,14],"snare_steps":[4,12],"perc_steps":[2,7,15],"triplet_hat_rolls":[[6,6],[10,6],[14,6]],"kick_decay":0.105,"kick_drive":3.45,"snare_tone_hz":258.0,"snare_decay":0.115,"snare_crunch":3.05,"snare_lofi_bits":10,"vocal_base_hz":154.0,"vocal_formant_shift":1.12,"vocal_grit":2.95,"drone_lp":880.0,"drone_level":0.16,"vhs_level":0.018,"vhs_crackle":0.00014,"flutter_ms":0.35,"reverb_wet":0.14,"sidechain_depth":0.86,"sidechain_release":0.078},"stem_gains":{"808_sub":1.04,"cowbell_lead":1.0,"drums":1.06,"vocal_chop":0.68,"fx_glue":0.62},"stem_dsp":{"808_sub":{"gain":1.04,"filter_hz":1120.0,"saturation":5.4,"ducking":0.86},"cowbell_lead":{"gain":1.0,"filter_hz":4600.0,"saturation":3.1,"ducking":0.4},"drums":{"gain":1.06,"filter_hz":12400.0,"saturation":3.45,"ducking":0.0},"vocal_chop":{"gain":0.68,"filter_hz":3300.0,"saturation":2.95,"ducking":0.5},"fx_glue":{"gain":0.62,"filter_hz":2500.0,"saturation":1.5,"ducking":0.68}},"visual_shader_hooks":[{"stem":"cowbell_lead","target_param":"hairGlow","gain":0.72,"curve":"punch","layer_id":"L1c_hair_optics"},{"stem":"808_sub","target_param":"chromaticAberration","gain":0.32,"curve":"exp","layer_id":"L2_neural_uv_brush"},{"stem":"drums","target_param":"sharp","gain":0.3,"curve":"punch","layer_id":"L2_neural_uv_brush"},{"stem":"vocal_chop","target_param":"lightPower","gain":0.42,"curve":"linear","layer_id":"L2_neural_uv_brush"}]},{"index":7,"id":"deep_sub_minimal_128","name":"Deep Sub Minimal","style":"MINIMAL SUB PHONK \u2022 128 BPM \u2022 E MINOR","bpm":128.0,"key":"E","scale":"Minor","root_midi":40,"duration_s":30.0,"swing":0.03,"drop_bars":[2,8],"mood":"Subterranean pure sub-bass pressure with surgical rim ticks and hypnotic sparse lead pings.","params":{"bass_drive":2.2,"bass_hard_clip":0.08,"bass_lp":310.0,"bass_glide_ms":66.0,"cowbell_ratio":1.48,"cowbell_detune_cents":6.0,"cowbell_brightness":0.94,"cowbell_grit":1.5,"cowbell_chord_mix":0.14,"cowbell_delay_wet":0.38,"kick_steps":[0,6,10],"snare_steps":[4,12],"perc_steps":[3,11,14],"triplet_hat_rolls":[[14,3]],"kick_decay":0.15,"kick_drive":2.1,"snare_tone_hz":205.0,"snare_decay":0.11,"snare_crunch":1.8,"snare_lofi_bits":null,"vocal_base_hz":108.0,"vocal_formant_shift":0.8,"vocal_grit":1.75,"drone_lp":340.0,"drone_level":0.24,"vhs_level":0.012,"vhs_crackle":8e-05,"flutter_ms":0.6,"reverb_wet":0.28,"sidechain_depth":0.74,"sidechain_release":0.115},"stem_gains":{"808_sub":1.06,"cowbell_lead":0.62,"drums":0.88,"vocal_chop":0.48,"fx_glue":0.74},"stem_dsp":{"808_sub":{"gain":1.06,"filter_hz":310.0,"saturation":2.2,"ducking":0.74},"cowbell_lead":{"gain":0.62,"filter_hz":2600.0,"saturation":1.5,"ducking":0.28},"drums":{"gain":0.88,"filter_hz":9200.0,"saturation":2.1,"ducking":0.0},"vocal_chop":{"gain":0.48,"filter_hz":2100.0,"saturation":1.75,"ducking":0.36},"fx_glue":{"gain":0.74,"filter_hz":1700.0,"saturation":1.05,"ducking":0.5}},"visual_shader_hooks":[{"stem":"808_sub","target_param":"contourDensity","gain":0.45,"curve":"exp","layer_id":"L2_neural_uv_brush"},{"stem":"808_sub","target_param":"relief","gain":0.32,"curve":"smooth","layer_id":"L3_stereo_vr180"},{"stem":"drums","target_param":"edgeConf","gain":0.24,"curve":"punch","layer_id":"L3_stereo_vr180"}]},{"index":8,"id":"cyber_neon_glitch_138","name":"Cyber-Neon Glitch","style":"CYBERPHONK GLITCH \u2022 138 BPM \u2022 B PHRYGIAN","bpm":138.0,"key":"B","scale":"Phrygian","root_midi":47,"duration_s":30.0,"swing":0.015,"drop_bars":[2,9],"mood":"Bitcrushed futuristic arcade phonk with detuned holographic lead, 6-bit snare snap, and hyper rolls.","params":{"bass_drive":4.1,"bass_hard_clip":0.38,"bass_lp":920.0,"bass_glide_ms":30.0,"cowbell_ratio":1.515,"cowbell_detune_cents":24.0,"cowbell_brightness":1.34,"cowbell_grit":2.7,"cowbell_chord_mix":0.46,"cowbell_delay_wet":0.36,"kick_steps":[0,3,6,10,13],"snare_steps":[4,12],"perc_steps":[5,11,15],"triplet_hat_rolls":[[2,6],[6,6],[14,6]],"kick_decay":0.12,"kick_drive":2.85,"snare_tone_hz":265.0,"snare_decay":0.125,"snare_crunch":2.65,"snare_lofi_bits":6,"vocal_base_hz":172.0,"vocal_formant_shift":1.18,"vocal_grit":2.6,"drone_lp":940.0,"drone_level":0.22,"vhs_level":0.026,"vhs_crackle":0.00032,"flutter_ms":1.35,"reverb_wet":0.24,"sidechain_depth":0.76,"sidechain_release":0.092},"stem_gains":{"808_sub":0.94,"cowbell_lead":0.96,"drums":0.98,"vocal_chop":0.74,"fx_glue":0.8},"stem_dsp":{"808_sub":{"gain":0.94,"filter_hz":920.0,"saturation":4.1,"ducking":0.76},"cowbell_lead":{"gain":0.96,"filter_hz":4400.0,"saturation":2.7,"ducking":0.36},"drums":{"gain":0.98,"filter_hz":11800.0,"saturation":2.85,"ducking":0.0},"vocal_chop":{"gain":0.74,"filter_hz":3400.0,"saturation":2.6,"ducking":0.44},"fx_glue":{"gain":0.8,"filter_hz":2900.0,"saturation":1.4,"ducking":0.56}},"visual_shader_hooks":[{"stem":"cowbell_lead","target_param":"clothHolo","gain":0.65,"curve":"linear","layer_id":"L1d_wardrobe_chrome"},{"stem":"drums","target_param":"chromaticAberration","gain":0.36,"curve":"punch","layer_id":"L2_neural_uv_brush"},{"stem":"vocal_chop","target_param":"hairHue","gain":0.22,"curve":"linear","layer_id":"L1c_hair_optics"},{"stem":"808_sub","target_param":"stereoAccent","gain":0.38,"curve":"exp","layer_id":"L3_stereo_vr180"}]},{"index":9,"id":"industrial_grime_140","name":"Industrial Grime Forge","style":"INDUSTRIAL PHONK \u2022 140 BPM \u2022 C# LOCRIAN","bpm":140.0,"key":"C#","scale":"Locrian","root_midi":49,"duration_s":30.0,"swing":0.025,"drop_bars":[2,10],"mood":"Molten foundry percussion with brutal distorted kicks, metallic clang rimshots, and volcanic sub grit.","params":{"bass_drive":5.1,"bass_hard_clip":0.58,"bass_lp":1040.0,"bass_glide_ms":34.0,"cowbell_ratio":1.462,"cowbell_detune_cents":28.0,"cowbell_brightness":1.06,"cowbell_grit":3.25,"cowbell_chord_mix":0.48,"cowbell_delay_wet":0.26,"kick_steps":[0,3,6,8,12,14],"snare_steps":[4,12],"perc_steps":[1,6,9,14],"triplet_hat_rolls":[[10,6]],"kick_decay":0.14,"kick_drive":3.55,"snare_tone_hz":182.0,"snare_decay":0.155,"snare_crunch":3.2,"snare_lofi_bits":7,"vocal_base_hz":102.0,"vocal_formant_shift":0.76,"vocal_grit":3.15,"drone_lp":560.0,"drone_level":0.3,"vhs_level":0.036,"vhs_crackle":0.00042,"flutter_ms":1.1,"reverb_wet":0.26,"sidechain_depth":0.8,"sidechain_release":0.098},"stem_gains":{"808_sub":1.02,"cowbell_lead":0.86,"drums":1.06,"vocal_chop":0.72,"fx_glue":0.84},"stem_dsp":{"808_sub":{"gain":1.02,"filter_hz":1040.0,"saturation":5.1,"ducking":0.8},"cowbell_lead":{"gain":0.86,"filter_hz":3000.0,"saturation":3.25,"ducking":0.35},"drums":{"gain":1.06,"filter_hz":10400.0,"saturation":3.55,"ducking":0.0},"vocal_chop":{"gain":0.72,"filter_hz":2400.0,"saturation":3.15,"ducking":0.42},"fx_glue":{"gain":0.84,"filter_hz":2000.0,"saturation":1.7,"ducking":0.58}},"visual_shader_hooks":[{"stem":"808_sub","target_param":"thermalPalette","gain":0.44,"curve":"exp","layer_id":"L2_neural_uv_brush"},{"stem":"drums","target_param":"lightPower","gain":0.5,"curve":"punch","layer_id":"L2_neural_uv_brush"},{"stem":"cowbell_lead","target_param":"rough","gain":-0.22,"curve":"linear","layer_id":"L1d_wardrobe_chrome"}]},{"index":10,"id":"sunset_vapor_phonk_112","name":"Sunset Vapor-Phonk","style":"VAPORWAVE PHONK \u2022 112 BPM \u2022 F MINOR / Ab MAJOR","bpm":112.0,"key":"Ab","scale":"Major / Relative F Minor","root_midi":44,"duration_s":30.0,"swing":0.09,"drop_bars":[2,8],"mood":"Sun-bleached coastal cassette nostalgia with lush detuned chord stabs, glossy flutter, and warm glide.","params":{"bass_drive":2.6,"bass_hard_clip":0.12,"bass_lp":620.0,"bass_glide_ms":62.0,"cowbell_ratio":1.484,"cowbell_detune_cents":21.0,"cowbell_brightness":1.04,"cowbell_grit":1.68,"cowbell_chord_mix":0.74,"cowbell_delay_wet":0.48,"kick_steps":[0,6,10,14],"snare_steps":[4,12],"perc_steps":[7,15],"triplet_hat_rolls":[[14,6]],"kick_decay":0.15,"kick_drive":2.05,"snare_tone_hz":212.0,"snare_decay":0.175,"snare_crunch":1.85,"snare_lofi_bits":11,"vocal_base_hz":144.0,"vocal_formant_shift":1.04,"vocal_grit":1.72,"drone_lp":880.0,"drone_level":0.34,"vhs_level":0.038,"vhs_crackle":0.00038,"flutter_ms":2.55,"reverb_wet":0.44,"sidechain_depth":0.62,"sidechain_release":0.135},"stem_gains":{"808_sub":0.9,"cowbell_lead":0.86,"drums":0.88,"vocal_chop":0.78,"fx_glue":0.96},"stem_dsp":{"808_sub":{"gain":0.9,"filter_hz":620.0,"saturation":2.6,"ducking":0.62},"cowbell_lead":{"gain":0.86,"filter_hz":3100.0,"saturation":1.68,"ducking":0.28},"drums":{"gain":0.88,"filter_hz":9000.0,"saturation":2.05,"ducking":0.0},"vocal_chop":{"gain":0.78,"filter_hz":2800.0,"saturation":1.72,"ducking":0.34},"fx_glue":{"gain":0.96,"filter_hz":2700.0,"saturation":1.2,"ducking":0.48}},"visual_shader_hooks":[{"stem":"cowbell_lead","target_param":"halation","gain":0.42,"curve":"smooth","layer_id":"L2_neural_uv_brush"},{"stem":"fx_glue","target_param":"skinWarm","gain":0.26,"curve":"smooth","layer_id":"L1b_skin_sss"},{"stem":"808_sub","target_param":"hairLift","gain":0.24,"curve":"linear","layer_id":"L1c_hair_optics"}]},{"index":11,"id":"cinematic_orchestral_phonk_120","name":"Cinematic Orchestral Phonk","style":"EPIC CINEMA PHONK \u2022 120 BPM \u2022 D HARMONIC MINOR","bpm":120.0,"key":"D","scale":"Harmonic Minor","root_midi":50,"duration_s":30.0,"swing":0.03,"drop_bars":[2,8],"mood":"Widescreen trailer-scale phonk with towering harmonic drone brass, dramatic risers, and bold sub impacts.","params":{"bass_drive":3.5,"bass_hard_clip":0.22,"bass_lp":700.0,"bass_glide_ms":48.0,"cowbell_ratio":1.486,"cowbell_detune_cents":15.0,"cowbell_brightness":1.18,"cowbell_grit":2.05,"cowbell_chord_mix":0.82,"cowbell_delay_wet":0.4,"kick_steps":[0,3,8,11],"snare_steps":[4,12],"perc_steps":[6,14,15],"triplet_hat_rolls":[[12,6]],"kick_decay":0.16,"kick_drive":2.65,"snare_tone_hz":208.0,"snare_decay":0.185,"snare_crunch":2.15,"snare_lofi_bits":null,"vocal_base_hz":130.0,"vocal_formant_shift":0.94,"vocal_grit":1.95,"drone_lp":1080.0,"drone_level":0.46,"vhs_level":0.012,"vhs_crackle":6e-05,"flutter_ms":0.75,"reverb_wet":0.46,"sidechain_depth":0.68,"sidechain_release":0.125},"stem_gains":{"808_sub":0.98,"cowbell_lead":0.9,"drums":0.96,"vocal_chop":0.7,"fx_glue":1.04},"stem_dsp":{"808_sub":{"gain":0.98,"filter_hz":700.0,"saturation":3.5,"ducking":0.68},"cowbell_lead":{"gain":0.9,"filter_hz":3600.0,"saturation":2.05,"ducking":0.3},"drums":{"gain":0.96,"filter_hz":10600.0,"saturation":2.65,"ducking":0.0},"vocal_chop":{"gain":0.7,"filter_hz":2900.0,"saturation":1.95,"ducking":0.38},"fx_glue":{"gain":1.04,"filter_hz":3400.0,"saturation":1.25,"ducking":0.5}},"visual_shader_hooks":[{"stem":"fx_glue","target_param":"stereoAccent","gain":0.48,"curve":"smooth","layer_id":"L3_stereo_vr180"},{"stem":"808_sub","target_param":"depthStrength","gain":0.24,"curve":"exp","layer_id":"L3_stereo_vr180"},{"stem":"cowbell_lead","target_param":"lightPower","gain":0.38,"curve":"linear","layer_id":"L2_neural_uv_brush"},{"stem":"drums","target_param":"anisotropicBloom","gain":0.4,"curve":"punch","layer_id":"L2_neural_uv_brush"}]}]}
+</script>
+
+<script>
+(() => {
+  'use strict';
+
+  const SEMANTIC_CLASSES = ['hair', 'face', 'body', 'clothing', 'other', 'background'];
+  const ELASTICITY_MODELS = ['kinematic', 'spring', 'learned_lag'];
+  const PHONK_STEMS = ['808_sub', 'cowbell_lead', 'drums', 'vocal_chop', 'fx_glue'];
+  const LAYER_KINDS = [
+    'post_fx', 'neural_material', 'physics', 'semantic_grade',
+    'uv_brush', 'audio_reactive', 'stereo_vr', 'story_overlay', 'plate', 'custom'
+  ];
+  const BINDABLE_PARAMS = [
+    'depthStrength', 'hairGlow', 'lightPower', 'clothHolo', 'clothMetallic',
+    'accChrome', 'halation', 'chromaticAberration', 'causticIntensity',
+    'biolumPulse', 'stereoAccent', 'contourDensity', 'bgDim', 'exposure', 'relief'
+  ];
+  const STORY_HARNESSES = [
+    { id: 'article-to-story', title: 'Article-to-Story', tag: 'Documentary', structure: 'Hook -> Verified Facts -> Visual Evidence -> Takeaway' },
+    { id: 'book-chapter-to-story', title: 'Book-Chapter-to-Story', tag: 'Tension Episode', structure: 'Scene Extraction -> Character & Dialogue -> Tension Curve -> Visual Metaphors' },
+    { id: 'github-project-to-story', title: 'GitHub-Project-to-Story', tag: 'Dev Explainer', structure: 'Problem -> Architecture -> Measured Benchmark -> Live Demo' },
+    { id: 'newspaper-to-story', title: 'Newspaper-to-Story', tag: 'Archival Ken Burns', structure: 'Masthead & Dateline -> Verified Quotes -> Ken Burns Zoom Boxes -> Lower-Thirds' }
+  ];
+
+  const visualData = JSON.parse(document.getElementById('preset-visual-looks').textContent);
+  const audioData = JSON.parse(document.getElementById('preset-audio-variations').textContent);
+  const VISUAL_LOOKS = visualData.looks;
+  const AUDIO_VARIATIONS = audioData.audio_variations;
+
+  const deepClone = (obj) => JSON.parse(JSON.stringify(obj));
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const round4 = (v) => Math.round(v * 10000) / 10000;
+
+  // Mulberry32 deterministic PRNG for reproducible browser seed mutation
+  function mulberry32(seed) {
+    let a = (seed >>> 0) || 1;
+    return function() {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function buildDefaultStack(look) {
+    const u = look.uniforms;
+    const fx = look.shader_fx || {};
+    const el = look.elasticity_model || 'spring';
+    return [
+      { id: 'L0_bg_plate', name: 'L0 · Background Plate & Occlusion-Fill', kind: 'plate', semantic_masks: ['background'], elasticity_model: 'kinematic', enabled: true, opacity: 1.0, blend_mode: 'normal', params: { bgFill: u.bgFill, bgDim: u.bgDim }, custom: false },
+      { id: 'L1a_soft_tissue', name: 'L1a · Subskin & Soft-Tissue Elasticity', kind: 'physics', semantic_masks: ['body', 'face'], elasticity_model: el, enabled: true, opacity: 1.0, blend_mode: 'normal', params: { elastic: u.elastic, skin: u.skin, volume: u.volume, physGain: look.physGain || 1.0 }, custom: false },
+      { id: 'L1b_skin_sss', name: 'L1b · Skin Micro-Detail & SSS', kind: 'semantic_grade', semantic_masks: ['face', 'body'], elasticity_model: el, enabled: true, opacity: 1.0, blend_mode: 'normal', params: { skinMicro: u.skinMicro, skinWarm: u.skinWarm, lipTint: u.lipTint }, custom: false },
+      { id: 'L1c_hair_optics', name: 'L1c · Hair Strand Physics & Bloom', kind: 'semantic_grade', semantic_masks: ['hair'], elasticity_model: el, enabled: true, opacity: 1.0, blend_mode: u.hairGlow > 0.35 ? 'screen' : 'normal', params: { hairHue: u.hairHue, hairSat: u.hairSat, hairGlow: u.hairGlow, hairLift: u.hairLift }, custom: false },
+      { id: 'L1d_wardrobe_chrome', name: 'L1d · Wardrobe Iridescence & Chrome', kind: 'neural_material', semantic_masks: ['clothing', 'other'], elasticity_model: el, enabled: true, opacity: 1.0, blend_mode: 'normal', params: { clothHue: u.clothHue, clothSat: u.clothSat, clothMetallic: u.clothMetallic, clothHolo: u.clothHolo, accChrome: u.accChrome }, custom: false },
+      { id: 'L2_neural_uv_brush', name: 'L2 · Neural Materials & UV Brush', kind: 'uv_brush', semantic_masks: [...SEMANTIC_CLASSES], elasticity_model: el, enabled: true, opacity: 1.0, blend_mode: 'normal', params: { lightPower: u.lightPower, lightX: u.lightX, lightY: u.lightY, rough: u.rough, smoothNorm: u.smoothNorm, celSteps: u.celSteps, noir: u.noir, clay: u.clay, sharp: u.sharp, exposure: u.exposure, ...deepClone(fx) }, custom: false },
+      { id: 'L3_stereo_vr180', name: 'L3 · Ortho-Stereo DIBR & VR180 Dome', kind: 'stereo_vr', semantic_masks: [...SEMANTIC_CLASSES], elasticity_model: 'kinematic', enabled: true, opacity: 1.0, blend_mode: 'normal', params: { relief: u.relief, depthStrength: u.depthStrength, edgeConf: u.edgeConf, stereoAccent: fx.stereoAccent || 0 }, custom: false }
+    ];
+  }
+
+  const state = {
+    categoryFilter: 'all',
+    visualIndex: 0,
+    audioIndex: 0,
+    storyHarness: 'article-to-story',
+    viewMode: 'composite',
+    look: deepClone(VISUAL_LOOKS[0]),
+    audio: deepClone(AUDIO_VARIATIONS[0]),
+    layers: buildDefaultStack(VISUAL_LOOKS[0]),
+    bindings: deepClone(AUDIO_VARIATIONS[0].visual_shader_hooks || []),
+    uvOverrides: [],
+    stemGains: deepClone(AUDIO_VARIATIONS[0].stem_gains),
+    stemEnergies: { '808_sub': 0.5, cowbell_lead: 0.4, drums: 0.6, vocal_chop: 0.3, fx_glue: 0.4 },
+    generation: 0,
+    seed: 42,
+    intensity: 0.25,
+    insertAfterId: undefined,
+    customCounter: 1,
+    auditionOn: false,
+    audioCtx: null,
+    nextStepAt: 0,
+    stepIdx: 0
+  };
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function loadSelection(vIdx, aIdx, resetLineage = true) {
+    state.visualIndex = vIdx;
+    state.audioIndex = aIdx;
+    state.look = deepClone(VISUAL_LOOKS[vIdx]);
+    state.audio = deepClone(AUDIO_VARIATIONS[aIdx]);
+    state.layers = buildDefaultStack(state.look);
+    state.bindings = deepClone(state.audio.visual_shader_hooks || []);
+    state.stemGains = deepClone(state.audio.stem_gains);
+    if (resetLineage) {
+      state.generation = 0;
+    }
+    state.insertAfterId = undefined;
+    renderAll();
+  }
+
+  function buildRecipeObject() {
+    const baseId = `${state.look.id}__${state.audio.id}__${state.storyHarness}`;
+    const recipeId = state.generation > 0 ? `${baseId}__mut_s${state.seed}_g${state.generation}` : baseId;
+    const layersOut = state.layers.map((l) => {
+      const layerBindings = state.bindings.filter((b) => b.layer_id === l.id);
+      const layerUV = l.id === 'L2_neural_uv_brush' ? state.uvOverrides : [];
+      return {
+        id: l.id,
+        name: l.name,
+        kind: l.kind,
+        semantic_masks: l.semantic_masks,
+        elasticity_model: l.elasticity_model,
+        enabled: l.enabled,
+        opacity: round4(l.opacity),
+        blend_mode: l.blend_mode || 'normal',
+        params: l.params || {},
+        audio_bindings: layerBindings,
+        uv_overrides: layerUV,
+        metadata: { custom: !!l.custom }
+      };
+    });
+    const knownLayerIds = new Set(state.layers.map((l) => l.id));
+    const globalBindings = state.bindings.filter((b) => !b.layer_id || !knownLayerIds.has(b.layer_id));
+    const globalUV = knownLayerIds.has('L2_neural_uv_brush') ? [] : state.uvOverrides;
+    const audioCopy = deepClone(state.audio);
+    audioCopy.stem_gains = deepClone(state.stemGains);
+    return {
+      schema_version: '1.0.0',
+      recipe_id: recipeId,
+      seed: state.seed,
+      story_harness: state.storyHarness,
+      camera_setpoint: { yaw: 0.0, pitch: 0.0, distance: 1.8 },
+      visual_look: state.look,
+      audio_variation: audioCopy,
+      layer_stack: {
+        layers: layersOut,
+        global_audio_bindings: globalBindings,
+        global_uv_overrides: globalUV
+      },
+      mutation_lineage: {
+        generation: state.generation,
+        seed: state.seed,
+        intensity: state.generation > 0 ? state.intensity : 0.0
+      }
+    };
+  }
+
+  function buildCliCommand() {
+    const parts = [
+      'python3 -m engine.variation_engine',
+      `--visual ${state.look.id}`,
+      `--audio ${state.audio.id}`,
+      `--harness ${state.storyHarness}`
+    ];
+    const firstCustomIdx = state.layers.findIndex((l) => l.custom);
+    if (firstCustomIdx >= 0) {
+      const cl = state.layers[firstCustomIdx];
+      const prevId = firstCustomIdx > 0 ? state.layers[firstCustomIdx - 1].id : null;
+      if (prevId) parts.push(`--insert-after ${prevId}`);
+      parts.push(`--layer-id ${cl.id}`);
+      parts.push(`--layer-name "${cl.name.replace(/"/g, '')}"`);
+      parts.push(`--layer-kind ${cl.kind}`);
+      parts.push(`--masks ${cl.semantic_masks.join(',')}`);
+    }
+    if (state.generation > 0) {
+      parts.push(`--mutate-seed ${state.seed}`);
+      parts.push(`--intensity ${state.intensity}`);
+    }
+    parts.push(`--out ${state.look.id}_${state.audio.id}.json`);
+    return parts.join(' \\\n  ');
+  }
+
+  // Fallback synchronous FNV-1a-derived hex when SubtleCrypto is unavailable on file://
+  function fallbackHash(str) {
+    let h1 = 0xdeadbeef ^ str.length, h2 = 0x41c6ce57 ^ str.length;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return ((h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0')).slice(0, 12);
+  }
+
+  async function updateRecipeOutputs() {
+    const recipe = buildRecipeObject();
+    const jsonStr = JSON.stringify(recipe, null, 2);
+    document.getElementById('jsonPreview').textContent = jsonStr;
+    document.getElementById('cliPreview').textContent = buildCliCommand();
+    const enabledCount = state.layers.filter((l) => l.enabled).length;
+    document.getElementById('statLayers').textContent = `${enabledCount}/${state.layers.length} Layers Active`;
+    document.getElementById('uvCount').textContent = String(state.uvOverrides.length);
+    document.getElementById('lineageLabel').textContent = `Gen ${state.generation} · Seed ${state.seed}`;
+    document.getElementById('audioBpmLabel').textContent = `${state.audio.bpm} BPM · ${state.audio.key} ${state.audio.scale}`;
+    document.getElementById('activeLookDesc').textContent = `${state.look.name}: ${state.look.description}`;
+
+    const hashEl = document.getElementById('statHash');
+    try {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(jsonStr));
+        const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        hashEl.textContent = `SHA-256: ${hex.slice(0, 12)}...`;
+      } else {
+        hashEl.textContent = `Hash: ${fallbackHash(jsonStr)}`;
+      }
+    } catch {
+      hashEl.textContent = `Hash: ${fallbackHash(jsonStr)}`;
+    }
+  }
+
+  function renderCategoryFilters() {
+    const cats = ['all', ...Array.from(new Set(VISUAL_LOOKS.map((l) => l.category)))];
+    const host = document.getElementById('lookCategoryFilters');
+    host.innerHTML = '';
+    for (const c of cats) {
+      const btn = document.createElement('button');
+      btn.className = 'sm' + (state.categoryFilter === c ? ' active' : '');
+      btn.textContent = c.replace(/_/g, ' ');
+      btn.onclick = () => { state.categoryFilter = c; renderLookGrid(); renderCategoryFilters(); };
+      host.appendChild(btn);
+    }
+  }
+
+  function renderLookGrid() {
+    const host = document.getElementById('lookGrid');
+    host.innerHTML = '';
+    const filtered = VISUAL_LOOKS.filter((l) => state.categoryFilter === 'all' || l.category === state.categoryFilter);
+    document.getElementById('lookCountLabel').textContent = `${filtered.length}/24 shown`;
+    for (const look of filtered) {
+      const card = document.createElement('div');
+      card.className = 'look-card' + (look.index === state.visualIndex ? ' active' : '');
+      card.innerHTML = `
+        <div class="swatches">${(look.palette || ['#38e8c6', '#ff4d94', '#0b1322']).map((c) => `<span style="background:${c}"></span>`).join('')}</div>
+        <div class="look-name" title="${look.name}">${look.name}</div>
+        <div class="look-meta"><span>${look.short}</span><span>${look.elasticity_model}</span></div>
+      `;
+      card.onclick = () => loadSelection(look.index, state.audioIndex, true);
+      host.appendChild(card);
+    }
+  }
+
+  function renderAudioList() {
+    const host = document.getElementById('audioList');
+    host.innerHTML = '';
+    for (const a of AUDIO_VARIATIONS) {
+      const item = document.createElement('div');
+      item.className = 'audio-item' + (a.index === state.audioIndex ? ' active' : '');
+      item.innerHTML = `
+        <div>
+          <div style="font-weight:600;font-size:12px;">${a.name}</div>
+          <div class="muted mono">${a.bpm} BPM · ${a.key} ${a.scale} · ${(a.visual_shader_hooks || []).length} hooks</div>
+        </div>
+        <span class="pill" style="padding:2px 7px;">#${String(a.index + 1).padStart(2, '0')}</span>
+      `;
+      item.onclick = () => loadSelection(state.visualIndex, a.index, true);
+      host.appendChild(item);
+    }
+  }
+
+  function renderHarnessGrid() {
+    const host = document.getElementById('harnessGrid');
+    host.innerHTML = '';
+    for (const h of STORY_HARNESSES) {
+      const btn = document.createElement('button');
+      btn.className = 'harness-btn' + (state.storyHarness === h.id ? ' active' : '');
+      btn.innerHTML = `<strong>${h.title}</strong><span>${h.tag}</span>`;
+      btn.onclick = () => {
+        state.storyHarness = h.id;
+        renderHarnessGrid();
+        updateRecipeOutputs();
+      };
+      host.appendChild(btn);
+    }
+    const cur = STORY_HARNESSES.find((h) => h.id === state.storyHarness);
+    document.getElementById('harnessStructure').textContent = cur ? `Flow: ${cur.structure}` : '';
+  }
+
+  function renderStemMixer() {
+    const host = document.getElementById('stemGrid');
+    host.innerHTML = '';
+    for (const stem of PHONK_STEMS) {
+      const box = document.createElement('div');
+      box.className = 'stem-box';
+      const val = state.stemGains[stem] ?? 0.85;
+      box.innerHTML = `
+        <label>${stem}</label>
+        <div class="stem-meter"><div id="meter-${stem}" style="width:${Math.round(val * 70)}%"></div></div>
+        <input type="range" min="0" max="1.2" step="0.02" value="${val}" data-stem="${stem}" />
+        <div class="mono muted" style="text-align:center;" id="sval-${stem}">${val.toFixed(2)}</div>
+      `;
+      box.querySelector('input').oninput = (e) => {
+        const g = parseFloat(e.target.value);
+        state.stemGains[stem] = g;
+        document.getElementById(`sval-${stem}`).textContent = g.toFixed(2);
+        updateRecipeOutputs();
+      };
+      host.appendChild(box);
+    }
+  }
+
+  function renderBindings() {
+    const host = document.getElementById('bindingList');
+    host.innerHTML = '';
+    if (!state.bindings.length) {
+      host.innerHTML = '<div class="muted">No audio-reactive bindings attached. Add one above.</div>';
+      return;
+    }
+    state.bindings.forEach((b, idx) => {
+      const row = document.createElement('div');
+      row.className = 'binding-row';
+      row.innerHTML = `
+        <span><strong style="color:var(--magenta)">${b.stem}</strong> &rarr; <strong style="color:var(--cyan)">${b.target_param}</strong> (gain ${Number(b.gain).toFixed(2)}, ${b.curve || 'linear'})</span>
+        <button class="sm danger">×</button>
+      `;
+      row.querySelector('button').onclick = () => {
+        state.bindings.splice(idx, 1);
+        renderBindings();
+        updateRecipeOutputs();
+      };
+      host.appendChild(row);
+    });
+  }
+
+  function renderInsertDrawer() {
+    const host = document.getElementById('insertDrawerHost');
+    if (state.insertAfterId === undefined) {
+      host.innerHTML = '';
+      return;
+    }
+    const anchorLabel = state.insertAfterId === null ? 'TOP (Index 0)' : `AFTER ${state.insertAfterId}`;
+    const defaultId = `L_custom_${String(state.customCounter).padStart(2, '0')}`;
+    host.innerHTML = `
+      <div class="insert-drawer">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="color:var(--amber);font-size:11.5px;">Insert Layer-Between-Layer (${anchorLabel})</strong>
+          <button class="sm" id="cancelInsert">Cancel</button>
+        </div>
+        <div class="control-row">
+          <input type="text" id="newLayerId" value="${defaultId}" placeholder="layer_id" />
+          <input type="text" id="newLayerName" value="Custom Volumetric Accent ${state.customCounter}" placeholder="Layer Name" />
+        </div>
+        <div class="control-row">
+          <select id="newLayerKind">${LAYER_KINDS.map((k) => `<option value="${k}">${k}</option>`).join('')}</select>
+          <select id="newLayerElast">${ELASTICITY_MODELS.map((m) => `<option value="${m}">${m}</option>`).join('')}</select>
+          <button class="sm primary" id="confirmInsert">Insert Layer</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('cancelInsert').onclick = () => { state.insertAfterId = undefined; renderInsertDrawer(); };
+    document.getElementById('confirmInsert').onclick = () => {
+      const id = document.getElementById('newLayerId').value.trim().replace(/\s+/g, '_');
+      const name = document.getElementById('newLayerName').value.trim() || id;
+      const kind = document.getElementById('newLayerKind').value;
+      const elast = document.getElementById('newLayerElast').value;
+      if (!id || state.layers.some((l) => l.id === id)) {
+        showToast('Layer ID must be unique and non-empty.');
+        return;
+      }
+      const node = {
+        id, name, kind,
+        semantic_masks: ['hair', 'clothing', 'other'],
+        elasticity_model: elast,
+        enabled: true, opacity: 0.85, blend_mode: 'screen',
+        params: { glowBoost: 0.45, customPass: true },
+        custom: true
+      };
+      if (state.insertAfterId === null) {
+        state.layers.unshift(node);
+      } else {
+        const idx = state.layers.findIndex((l) => l.id === state.insertAfterId);
+        state.layers.splice(idx >= 0 ? idx + 1 : state.layers.length, 0, node);
+      }
+      state.customCounter += 1;
+      state.insertAfterId = undefined;
+      renderInsertDrawer();
+      renderStack();
+      updateRecipeOutputs();
+      showToast(`Inserted ${id} into LBL stack`);
+    };
+  }
+
+  function renderStack() {
+    const host = document.getElementById('stackList');
+    host.innerHTML = '';
+    state.layers.forEach((layer, idx) => {
+      const card = document.createElement('div');
+      card.className = 'layer-card' + (layer.custom ? ' custom-layer' : '') + (layer.enabled ? '' : ' disabled');
+      const maskHtml = SEMANTIC_CLASSES.map((m) => {
+        const on = layer.semantic_masks.includes(m);
+        return `<span class="chip ${on ? 'on' : ''}" data-mask="${m}">${m}</span>`;
+      }).join('');
+      card.innerHTML = `
+        <div class="layer-head">
+          <div class="layer-head-left">
+            <input type="checkbox" ${layer.enabled ? 'checked' : ''} title="Toggle Layer" />
+            <div style="min-width:0;">
+              <div class="layer-title" title="${layer.name}">${layer.name}</div>
+              <div class="layer-id">${layer.id} · ${layer.kind}</div>
+            </div>
+          </div>
+          <div class="layer-actions">
+            <button class="sm" data-act="up" ${idx === 0 ? 'disabled' : ''} title="Move Up">↑</button>
+            <button class="sm" data-act="down" ${idx === state.layers.length - 1 ? 'disabled' : ''} title="Move Down">↓</button>
+            <button class="sm" data-act="insert" title="Insert Layer Between">+ After</button>
+            <button class="sm danger" data-act="remove" ${state.layers.length <= 1 ? 'disabled' : ''} title="Remove Layer">×</button>
+          </div>
+        </div>
+        <div class="control-row">
+          <div style="flex:1.4;">
+            <label class="muted">Opacity (${layer.opacity.toFixed(2)})</label>
+            <input type="range" min="0" max="1" step="0.02" value="${layer.opacity}" data-op="1" />
+          </div>
+          <div style="flex:1;">
+            <label class="muted">Elasticity</label>
+            <select data-elast="1">${ELASTICITY_MODELS.map((m) => `<option value="${m}" ${layer.elasticity_model === m ? 'selected' : ''}>${m}</option>`).join('')}</select>
+          </div>
+        </div>
+        <div class="mask-chips">${maskHtml}</div>
+      `;
+
+      card.querySelector('input[type="checkbox"]').onchange = (e) => {
+        layer.enabled = e.target.checked;
+        renderStack();
+        updateRecipeOutputs();
+      };
+      card.querySelector('input[data-op]').oninput = (e) => {
+        layer.opacity = parseFloat(e.target.value);
+        card.querySelector('label').textContent = `Opacity (${layer.opacity.toFixed(2)})`;
+        updateRecipeOutputs();
+      };
+      card.querySelector('select[data-elast]').onchange = (e) => {
+        layer.elasticity_model = e.target.value;
+        updateRecipeOutputs();
+      };
+      card.querySelectorAll('.chip').forEach((chip) => {
+        chip.onclick = () => {
+          const m = chip.dataset.mask;
+          if (layer.semantic_masks.includes(m)) {
+            if (layer.semantic_masks.length > 1) {
+              layer.semantic_masks = layer.semantic_masks.filter((x) => x !== m);
+            }
+          } else {
+            layer.semantic_masks.push(m);
+          }
+          renderStack();
+          updateRecipeOutputs();
+        };
+      });
+      card.querySelector('[data-act="up"]').onclick = () => {
+        if (idx > 0) {
+          [state.layers[idx - 1], state.layers[idx]] = [state.layers[idx], state.layers[idx - 1]];
+          renderStack(); updateRecipeOutputs();
+        }
+      };
+      card.querySelector('[data-act="down"]').onclick = () => {
+        if (idx < state.layers.length - 1) {
+          [state.layers[idx + 1], state.layers[idx]] = [state.layers[idx], state.layers[idx + 1]];
+          renderStack(); updateRecipeOutputs();
+        }
+      };
+      card.querySelector('[data-act="insert"]').onclick = () => {
+        state.insertAfterId = layer.id;
+        renderInsertDrawer();
+      };
+      card.querySelector('[data-act="remove"]').onclick = () => {
+        if (state.layers.length > 1) {
+          state.layers.splice(idx, 1);
+          renderStack(); updateRecipeOutputs();
+        }
+      };
+      host.appendChild(card);
+    });
+  }
+
+  function mutateCurrentRecipe() {
+    const seed = parseInt(document.getElementById('mutateSeed').value, 10) || 42;
+    const intensity = clamp(parseFloat(document.getElementById('mutateIntensity').value) || 0.25, 0, 1);
+    state.seed = seed;
+    state.intensity = intensity;
+    const rng = mulberry32(seed + state.generation * 97);
+    const jitter = (v, lo, hi, wrap = false) => {
+      const d = (rng() * 2 - 1) * (hi - lo) * 0.35 * intensity;
+      return wrap ? round4(((v + d) % 1 + 1) % 1) : round4(clamp(v + d, lo, hi));
+    };
+    const u = state.look.uniforms;
+    u.hairHue = jitter(u.hairHue, 0, 1, true);
+    u.hairGlow = jitter(u.hairGlow, 0, 1);
+    u.clothHue = jitter(u.clothHue, 0, 1, true);
+    u.clothMetallic = jitter(u.clothMetallic, 0, 1);
+    u.clothHolo = jitter(u.clothHolo, 0, 1);
+    u.lightPower = jitter(u.lightPower, 0, 1);
+    u.lightX = jitter(u.lightX, -1.5, 1.5);
+    u.rough = jitter(u.rough, 0.12, 0.92);
+    u.bgDim = jitter(u.bgDim, 0.2, 1.0);
+    u.depthStrength = jitter(u.depthStrength, 0.16, 0.52);
+
+    const fx = state.look.shader_fx;
+    fx.halation = jitter(fx.halation || 0, 0, 0.88);
+    fx.anisotropicBloom = jitter(fx.anisotropicBloom || 0, 0, 0.92);
+    fx.chromaticAberration = jitter(fx.chromaticAberration || 0, 0, 0.42);
+
+    state.audio.bpm = Math.round(clamp(state.audio.bpm + (rng() * 2 - 1) * 12 * intensity, 78, 172) * 10) / 10;
+    for (const s of PHONK_STEMS) {
+      state.stemGains[s] = jitter(state.stemGains[s], 0.35, 1.15);
+    }
+    state.generation += 1;
+    renderStemMixer();
+    updateRecipeOutputs();
+    showToast(`Mutated Gen ${state.generation} (seed=${seed}, intensity=${intensity.toFixed(2)})`);
+  }
+
+  // Optional zero-dependency Web Audio API pulse synthesizer for auditioning BPM & 5 stems
+  function triggerStepAudio(now, step) {
+    const ctx = state.audioCtx;
+    if (!ctx) return;
+    const kickSteps = state.audio.params.kick_steps || [0, 3, 6, 10, 12];
+    const snareSteps = state.audio.params.snare_steps || [4, 12];
+    const rootMidi = state.audio.root_midi || 53;
+    const freq = 440 * Math.pow(2, (rootMidi - 69) / 12);
+
+    if (kickSteps.includes(step) && state.stemGains['808_sub'] > 0.05) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(115, now);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(36, freq * 0.5), now + 0.08);
+      gain.gain.setValueAtTime(0.22 * state.stemGains['808_sub'], now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.25);
+    }
+    if ((step % 2 === 0 || step === 3 || step === 11) && state.stemGains.cowbell_lead > 0.05) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      const semis = [0, 0, 1, 0, 3, 1, 0, -2][step % 8];
+      osc.frequency.setValueAtTime(freq * 4 * Math.pow(2, semis / 12), now);
+      gain.gain.setValueAtTime(0.08 * state.stemGains.cowbell_lead, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.12);
+    }
+    if (snareSteps.includes(step) && state.stemGains.drums > 0.05) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(210, now);
+      osc.frequency.exponentialRampToValueAtTime(95, now + 0.07);
+      gain.gain.setValueAtTime(0.08 * state.stemGains.drums, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.10);
+    }
+  }
+
+  // Real-time procedural canvas renderer reflecting all 24 looks, 6 masks, LBL stack & audio stems
+  const canvas = document.getElementById('stage');
+  const ctx2d = canvas.getContext('2d');
+
+  canvas.addEventListener('click', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const u = clamp((e.clientX - rect.left) / rect.width, 0.05, 0.95);
+    const v = clamp((e.clientY - rect.top) / rect.height, 0.05, 0.95);
+    const r = 0.045;
+    const tri = [
+      [round4(u), round4(clamp(v - r, 0, 1))],
+      [round4(clamp(u - r, 0, 1)), round4(clamp(v + r, 0, 1))],
+      [round4(clamp(u + r, 0, 1)), round4(clamp(v + r, 0, 1))]
+    ];
+    state.uvOverrides.push({
+      stroke_id: `uv_override_${String(state.uvOverrides.length).padStart(2, '0')}`,
+      uv_tri: tri,
+      overrides: { rgb: [56, 232, 198], glow: 0.78, smooth: 0.18 },
+      semantic_guard: v < 0.34 ? 'hair' : (v < 0.56 ? 'face' : 'clothing')
+    });
+    updateRecipeOutputs();
+    showToast(`Added UV-stable triangle override #${state.uvOverrides.length}`);
+  });
+
+  function hslFrom(h, s, l, a = 1) {
+    return `hsla(${Math.round(((h % 1) + 1) % 1 * 360)}, ${Math.round(clamp(s, 0, 1) * 100)}%, ${Math.round(clamp(l, 0, 1) * 100)}%, ${a})`;
+  }
+
+  function renderCanvas(ts) {
+    const t = ts * 0.001;
+    const bpm = state.audio.bpm || 128;
+    const beatPhase = (t * bpm / 60) % 4;
+    const step = Math.floor((beatPhase * 4) % 16);
+
+    if (state.auditionOn && state.audioCtx) {
+      if (state.audioCtx.currentTime >= state.nextStepAt) {
+        triggerStepAudio(state.audioCtx.currentTime, state.stepIdx % 16);
+        state.nextStepAt = state.audioCtx.currentTime + (60 / bpm) * 0.25;
+        state.stepIdx += 1;
+      }
+    }
+
+    // Synthetic 5-stem real-time pulse envelopes driven by BPM
+    const kickEnv = Math.pow(Math.max(0, 1 - ((beatPhase % 1) * 2.4)), 2.2);
+    const cbEnv = 0.5 + 0.5 * Math.sin(t * (bpm / 15));
+    const drumEnv = (step % 4 === 0) ? 0.95 : (step % 2 === 0 ? 0.55 : 0.28);
+    const voxEnv = 0.4 + 0.6 * Math.pow(Math.sin(t * 2.1 + 0.8), 2);
+    const fxEnv = 0.5 + 0.5 * Math.sin(t * 0.85);
+    const rawE = {
+      '808_sub': kickEnv * (state.stemGains['808_sub'] || 0),
+      cowbell_lead: cbEnv * (state.stemGains.cowbell_lead || 0),
+      drums: drumEnv * (state.stemGains.drums || 0),
+      vocal_chop: voxEnv * (state.stemGains.vocal_chop || 0),
+      fx_glue: fxEnv * (state.stemGains.fx_glue || 0)
+    };
+    state.stemEnergies = rawE;
+    for (const s of PHONK_STEMS) {
+      const mEl = document.getElementById(`meter-${s}`);
+      if (mEl) mEl.style.width = `${Math.round(clamp(rawE[s], 0, 1.15) * 85)}%`;
+    }
+
+    // Compute audio-reactive modulation offsets
+    const mod = {};
+    for (const b of state.bindings) {
+      const e = clamp(rawE[b.stem] || 0, 0, 1);
+      mod[b.target_param] = (mod[b.target_param] || 0) + e * (b.gain || 0) * 0.45;
+    }
+
+    const W = canvas.width, H = canvas.height;
+    const u = state.look.uniforms;
+    const fx = state.look.shader_fx || {};
+    const pal = state.look.palette || ['#38e8c6', '#ff4d94', '#08101c'];
+    const byId = Object.fromEntries(state.layers.map((l) => [l.id, l]));
+    const isLayerOn = (id) => !byId[id] || byId[id].enabled;
+    const layerOp = (id) => byId[id] ? (byId[id].enabled ? byId[id].opacity : 0) : 1;
+
+    ctx2d.clearRect(0, 0, W, H);
+
+    // L0 Background Plate
+    const bgOp = layerOp('L0_bg_plate');
+    const bgDim = clamp(u.bgDim + (mod.bgDim || 0), 0.15, 1.0);
+    const grad = ctx2d.createRadialGradient(
+      W * (0.5 + u.lightX * 0.18), H * (0.45 - u.lightY * 0.15), 24,
+      W * 0.5, H * 0.5, W * 0.65
+    );
+    grad.addColorStop(0, pal[2]);
+    grad.addColorStop(0.65, '#070d19');
+    grad.addColorStop(1, '#02050a');
+    ctx2d.fillStyle = grad;
+    ctx2d.globalAlpha = 0.4 + 0.6 * bgOp * bgDim;
+    ctx2d.fillRect(0, 0, W, H);
+    ctx2d.globalAlpha = 1;
+
+    // Subtle animated parallax grid / topographic contour / caustic background cue
+    const contour = clamp((fx.contourDensity || 0) + (mod.contourDensity || 0), 0, 1);
+    if (contour > 0.08) {
+      ctx2d.strokeStyle = pal[0];
+      ctx2d.lineWidth = 1;
+      for (let r = 28; r < 260; r += Math.max(12, 34 - contour * 20)) {
+        ctx2d.globalAlpha = 0.18 * contour;
+        ctx2d.beginPath();
+        ctx2d.ellipse(W * 0.5, H * 0.52, r * 1.45, r * 0.85, Math.sin(t * 0.4) * 0.08, 0, Math.PI * 2);
+        ctx2d.stroke();
+      }
+      ctx2d.globalAlpha = 1;
+    }
+
+    const sway = (isLayerOn('L1a_soft_tissue') ? layerOp('L1a_soft_tissue') : 0) * (u.elastic * 18) * Math.sin(t * 2.6 + kickEnv * 1.2);
+    const stereoShift = state.viewMode === 'stereo' ? 14 + (u.depthStrength + (mod.depthStrength || 0)) * 24 : 0;
+
+    function drawFigure(offsetX, tintOverride) {
+      const cx = W * 0.5 + offsetX + sway * 0.35;
+      const cy = H * 0.5;
+      ctx2d.save();
+
+      // Clothing (shoulders & torso)
+      if (isLayerOn('L1d_wardrobe_chrome')) {
+        ctx2d.globalAlpha = layerOp('L1d_wardrobe_chrome');
+        const cGrad = ctx2d.createLinearGradient(cx - 120, cy + 40, cx + 120, cy + 190);
+        if (tintOverride) {
+          cGrad.addColorStop(0, tintOverride.cloth); cGrad.addColorStop(1, tintOverride.cloth);
+        } else if (u.clay > 0.5) {
+          cGrad.addColorStop(0, '#ddd6cc'); cGrad.addColorStop(1, '#9c9286');
+        } else if (u.noir > 0.7) {
+          cGrad.addColorStop(0, '#2a2f3a'); cGrad.addColorStop(1, '#0d1016');
+        } else {
+          const holoShift = (u.clothHolo + (mod.clothHolo || 0)) * 0.35 * Math.sin(t * 1.9);
+          cGrad.addColorStop(0, hslFrom(u.clothHue + holoShift, clamp(u.clothSat * 0.55, 0, 1), 0.34 + u.clothMetallic * 0.18));
+          cGrad.addColorStop(1, hslFrom(u.clothHue + 0.12 + holoShift, clamp(u.clothSat * 0.65, 0, 1), 0.18 + u.clothMetallic * 0.12));
+        }
+        ctx2d.fillStyle = cGrad;
+        ctx2d.beginPath();
+        ctx2d.moveTo(cx - 125, H);
+        ctx2d.quadraticCurveTo(cx - 110, cy + 56, cx - 34, cy + 36);
+        ctx2d.lineTo(cx + 34, cy + 36);
+        ctx2d.quadraticCurveTo(cx + 110, cy + 56, cx + 125, H);
+        ctx2d.closePath();
+        ctx2d.fill();
+
+        // Chrome chain accessory ('other' semantic class)
+        if (u.accChrome > 0.08 || tintOverride) {
+          ctx2d.strokeStyle = tintOverride ? tintOverride.other : `rgba(218, 240, 255, ${clamp(u.accChrome + (mod.accChrome || 0), 0.2, 1)})`;
+          ctx2d.lineWidth = 4 + u.accChrome * 3;
+          ctx2d.beginPath();
+          ctx2d.arc(cx, cy + 56, 46, 0.25, Math.PI - 0.25);
+          ctx2d.stroke();
+        }
+      }
+
+      // Face & Body (L1b Skin SSS)
+      if (isLayerOn('L1b_skin_sss')) {
+        ctx2d.globalAlpha = layerOp('L1b_skin_sss');
+        const skinCol = tintOverride ? tintOverride.face : (
+          fx.thermalPalette > 0.5 ? '#ff7b29' :
+          u.clay > 0.5 ? '#e4ddd4' :
+          u.noir > 0.7 ? '#b7bec9' :
+          hslFrom(0.07 - u.skinWarm * 0.02, 0.34 + u.skinWarm * 0.22, 0.64)
+        );
+        ctx2d.fillStyle = skinCol;
+        ctx2d.beginPath();
+        ctx2d.ellipse(cx, cy - 34, 54, 70, 0, 0, Math.PI * 2);
+        ctx2d.fill();
+
+        // Crimson velvet lip isolation inside face mask
+        if (u.lipTint > 0.08 && !tintOverride) {
+          ctx2d.fillStyle = `rgba(186, 18, 48, ${clamp(u.lipTint, 0, 0.95)})`;
+          ctx2d.beginPath();
+          ctx2d.ellipse(cx, cy + 6, 16, 6, 0, 0, Math.PI * 2);
+          ctx2d.fill();
+        }
+      }
+
+      // Hair Optics & Selective Bloom (L1c)
+      if (isLayerOn('L1c_hair_optics')) {
+        ctx2d.globalAlpha = layerOp('L1c_hair_optics');
+        const glow = clamp(u.hairGlow + (mod.hairGlow || 0), 0, 1.2);
+        const hairCol = tintOverride ? tintOverride.hair : (
+          u.clay > 0.5 ? '#cfc7bc' :
+          hslFrom(u.hairHue, clamp(u.hairSat * 0.6, 0, 1), clamp(0.24 + u.hairLift * 0.45 + glow * 0.14, 0.14, 0.85))
+        );
+        ctx2d.shadowColor = tintOverride ? 'transparent' : hairCol;
+        ctx2d.shadowBlur = glow * 34;
+        ctx2d.fillStyle = hairCol;
+        ctx2d.beginPath();
+        ctx2d.arc(cx + sway * 0.35, cy - 58, 66, Math.PI * 0.85, Math.PI * 2.15);
+        ctx2d.quadraticCurveTo(cx + 82 + sway * 0.8, cy + 28, cx + 52 + sway * 0.6, cy + 48);
+        ctx2d.quadraticCurveTo(cx + 46, cy - 42, cx, cy - 76);
+        ctx2d.quadraticCurveTo(cx - 46, cy - 42, cx - 52 + sway * 0.6, cy + 48);
+        ctx2d.quadraticCurveTo(cx - 82 + sway * 0.8, cy + 28, cx - 64 + sway * 0.35, cy - 44);
+        ctx2d.closePath();
+        ctx2d.fill();
+        ctx2d.shadowBlur = 0;
+      }
+
+      // Cel outline / Quadtree Mesh overlay
+      if (u.celSteps > 0.5 || u.wire || state.viewMode === 'wire') {
+        ctx2d.strokeStyle = (u.wire || state.viewMode === 'wire') ? '#38e8c6' : '#090d14';
+        ctx2d.lineWidth = (u.wire || state.viewMode === 'wire') ? 1.1 : 2.5;
+        ctx2d.globalAlpha = (u.wire || state.viewMode === 'wire') ? 0.65 : 0.85;
+        ctx2d.beginPath();
+        ctx2d.ellipse(cx, cy - 34, 54, 70, 0, 0, Math.PI * 2);
+        ctx2d.stroke();
+        if (u.wire || state.viewMode === 'wire') {
+          for (let gx = -120; gx <= 120; gx += 24) {
+            ctx2d.beginPath();
+            ctx2d.moveTo(cx + gx, 40);
+            ctx2d.lineTo(cx + gx * 0.8, H - 10);
+            ctx2d.stroke();
+          }
+          for (let gy = 48; gy < H - 10; gy += 28) {
+            ctx2d.beginPath();
+            ctx2d.moveTo(cx - 135, gy);
+            ctx2d.lineTo(cx + 135, gy);
+            ctx2d.stroke();
+          }
+        }
+      }
+
+      ctx2d.restore();
+    }
+
+    if (state.viewMode === 'masks') {
+      drawFigure(0, { hair: '#ff40b8', face: '#ffd159', cloth: '#528cff', other: '#f27a26' });
+    } else if (state.viewMode === 'stereo') {
+      ctx2d.globalCompositeOperation = 'screen';
+      drawFigure(-stereoShift * 0.5, { hair: '#ff3b6b', face: '#ff3b6b', cloth: '#ff3b6b', other: '#ff3b6b' });
+      drawFigure(+stereoShift * 0.5, { hair: '#2cf5ff', face: '#2cf5ff', cloth: '#2cf5ff', other: '#2cf5ff' });
+      ctx2d.globalCompositeOperation = 'source-over';
+    } else {
+      drawFigure(0, null);
+    }
+
+    // Custom interposed layers glow strip + Caustics / Anamorphic Bloom / Halftone cues
+    const customLayers = state.layers.filter((l) => l.custom && l.enabled);
+    if (customLayers.length > 0) {
+      ctx2d.save();
+      ctx2d.globalCompositeOperation = 'screen';
+      customLayers.forEach((cl, idx) => {
+        ctx2d.globalAlpha = 0.22 * cl.opacity;
+        const g = ctx2d.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, idx % 2 === 0 ? '#38e8c6' : '#f5a524');
+        g.addColorStop(1, '#ff4d94');
+        ctx2d.fillStyle = g;
+        ctx2d.fillRect(0, 0, W, H);
+      });
+      ctx2d.restore();
+    }
+
+    const bloom = clamp((fx.anisotropicBloom || 0) + (mod.anisotropicBloom || 0), 0, 1);
+    if (bloom > 0.15) {
+      ctx2d.save();
+      ctx2d.globalCompositeOperation = 'screen';
+      const bGrad = ctx2d.createLinearGradient(W * 0.1, H * 0.42, W * 0.9, H * 0.42);
+      bGrad.addColorStop(0, 'transparent');
+      bGrad.addColorStop(0.5, pal[0]);
+      bGrad.addColorStop(1, 'transparent');
+      ctx2d.globalAlpha = 0.26 * bloom * (0.7 + 0.3 * kickEnv);
+      ctx2d.fillStyle = bGrad;
+      ctx2d.fillRect(0, H * 0.40, W, 14);
+      ctx2d.restore();
+    }
+
+    const caustic = clamp((fx.causticIntensity || 0) + (mod.causticIntensity || 0), 0, 1);
+    if (caustic > 0.12) {
+      ctx2d.save();
+      ctx2d.strokeStyle = '#60f2ff';
+      ctx2d.globalAlpha = 0.24 * caustic;
+      ctx2d.lineWidth = 1.6;
+      for (let i = 0; i < 6; i++) {
+        ctx2d.beginPath();
+        for (let x = 0; x <= W; x += 24) {
+          const y = (i + 1) * (H / 7) + Math.sin(x * 0.02 + t * 2.2 + i) * 14;
+          if (x === 0) ctx2d.moveTo(x, y); else ctx2d.lineTo(x, y);
+        }
+        ctx2d.stroke();
+      }
+      ctx2d.restore();
+    }
+
+    if ((fx.halftoneDot || 0) > 0.25) {
+      ctx2d.save();
+      ctx2d.fillStyle = 'rgba(20, 14, 8, 0.28)';
+      const sp = 14;
+      for (let y = 8; y < H; y += sp) {
+        for (let x = 8; x < W; x += sp) {
+          ctx2d.beginPath();
+          ctx2d.arc(x, y, 2.2 * fx.halftoneDot, 0, Math.PI * 2);
+          ctx2d.fill();
+        }
+      }
+      ctx2d.restore();
+    }
+
+    // Draw UV-stable polygon triangle overrides
+    for (const ov of state.uvOverrides) {
+      const pts = ov.uv_tri;
+      ctx2d.save();
+      ctx2d.beginPath();
+      ctx2d.moveTo(pts[0][0] * W, pts[0][1] * H);
+      ctx2d.lineTo(pts[1][0] * W, pts[1][1] * H);
+      ctx2d.lineTo(pts[2][0] * W, pts[2][1] * H);
+      ctx2d.closePath();
+      ctx2d.fillStyle = 'rgba(56, 232, 198, 0.38)';
+      ctx2d.strokeStyle = '#38e8c6';
+      ctx2d.lineWidth = 1.6;
+      ctx2d.fill();
+      ctx2d.stroke();
+      ctx2d.restore();
+    }
+
+    // Telemetry HUD overlay
+    ctx2d.fillStyle = 'rgba(5, 10, 18, 0.72)';
+    ctx2d.fillRect(10, 10, 325, 44);
+    ctx2d.strokeStyle = 'rgba(56, 232, 198, 0.35)';
+    ctx2d.strokeRect(10, 10, 325, 44);
+    ctx2d.fillStyle = '#e6eefb';
+    ctx2d.font = '600 11px ui-monospace, monospace';
+    ctx2d.fillText(`${state.look.short}  ×  ${state.audio.bpm} BPM ${state.audio.key}`, 18, 28);
+    ctx2d.fillStyle = '#8ea4c8';
+    ctx2d.font = '10px ui-monospace, monospace';
+    ctx2d.fillText(`HARNESS: ${state.storyHarness} | LAYERS: ${state.layers.length} | UV: ${state.uvOverrides.length}`, 18, 44);
+
+    requestAnimationFrame(renderCanvas);
+  }
+
+  function initControls() {
+    const stemSel = document.getElementById('bindStem');
+    stemSel.innerHTML = PHONK_STEMS.map((s) => `<option value="${s}">${s}</option>`).join('');
+    const paramSel = document.getElementById('bindParam');
+    paramSel.innerHTML = BINDABLE_PARAMS.map((p) => `<option value="${p}">${p}</option>`).join('');
+
+    document.getElementById('btnAddBinding').onclick = () => {
+      state.bindings.push({
+        stem: stemSel.value,
+        target_param: paramSel.value,
+        gain: parseFloat(document.getElementById('bindGain').value) || 0.35,
+        curve: 'linear',
+        layer_id: 'L2_neural_uv_brush'
+      });
+      renderBindings();
+      updateRecipeOutputs();
+      showToast(`Bound ${stemSel.value} -> ${paramSel.value}`);
+    };
+
+    document.getElementById('mutateIntensity').oninput = (e) => {
+      document.getElementById('intensityVal').textContent = parseFloat(e.target.value).toFixed(2);
+    };
+    document.getElementById('btnMutate').onclick = mutateCurrentRecipe;
+    document.getElementById('btnRandomSeed').onclick = () => {
+      document.getElementById('mutateSeed').value = String(Math.floor(1000 + Math.random() * 999000));
+      mutateCurrentRecipe();
+    };
+    document.getElementById('btnResetPreset').onclick = () => {
+      loadSelection(state.visualIndex, state.audioIndex, true);
+      showToast('Reset recipe to clean base preset');
+    };
+    document.getElementById('btnInsertTop').onclick = () => {
+      state.insertAfterId = null;
+      renderInsertDrawer();
+    };
+    document.getElementById('btnClearUV').onclick = () => {
+      state.uvOverrides = [];
+      updateRecipeOutputs();
+      showToast('Cleared UV polygon overrides');
+    };
+    document.querySelectorAll('#viewModes button').forEach((btn) => {
+      btn.onclick = () => {
+        state.viewMode = btn.dataset.vmode;
+        document.querySelectorAll('#viewModes button').forEach((b) => b.classList.toggle('active', b === btn));
+      };
+    });
+    document.getElementById('btnAudition').onclick = (e) => {
+      state.auditionOn = !state.auditionOn;
+      if (state.auditionOn) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC && !state.audioCtx) state.audioCtx = new AC();
+        if (state.audioCtx && state.audioCtx.state === 'suspended') state.audioCtx.resume();
+        state.nextStepAt = state.audioCtx ? state.audioCtx.currentTime : 0;
+        e.target.classList.add('active');
+        e.target.textContent = 'Stop 5-Stem Pulse';
+      } else {
+        e.target.classList.remove('active');
+        e.target.textContent = 'Audition 5-Stem Pulse';
+      }
+    };
+    document.getElementById('btnExportJson').onclick = () => {
+      const recipe = buildRecipeObject();
+      const blob = new Blob([JSON.stringify(recipe, null, 2) + '\n'], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${recipe.recipe_id}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${recipe.recipe_id}.json`);
+    };
+    document.getElementById('btnCopyJson').onclick = async () => {
+      const txt = JSON.stringify(buildRecipeObject(), null, 2);
+      try { await navigator.clipboard.writeText(txt); showToast('Copied Recipe JSON to clipboard'); }
+      catch { showToast('JSON preview ready to copy from panel'); }
+    };
+    document.getElementById('btnCopyCli').onclick = async () => {
+      const cmd = buildCliCommand();
+      try { await navigator.clipboard.writeText(cmd); showToast('Copied CLI command to clipboard'); }
+      catch { showToast('CLI command ready to copy from panel'); }
+    };
+  }
+
+  function renderAll() {
+    renderCategoryFilters();
+    renderLookGrid();
+    renderAudioList();
+    renderHarnessGrid();
+    renderStemMixer();
+    renderBindings();
+    renderInsertDrawer();
+    renderStack();
+    updateRecipeOutputs();
+  }
+
+  initControls();
+  renderAll();
+  requestAnimationFrame(renderCanvas);
+})();
+</script>
+</body>
+</html>

@@ -1,21 +1,20 @@
 {
-  "generated_utc": "2026-12-27T18:05:15.751548+00:00",
+  "generated_utc": "2026-12-27T18:17:03.070473+00:00",
   "owner": "ThatAITechGuy",
   "repository": "ThatAITechGuy/teleion-research-and-templates-hub",
-  "items_count": 10,
+  "items_count": 9,
   "shard_max_items": 1990,
   "kinds": {
     "repository": 8,
-    "dataset": 1,
-    "tool": 1
+    "dataset": 1
   },
-  "connections_count": 21,
-  "connections_sha256": "173132e9ee5e9a9a36aa9c577d6b4576a1d4ddff44e11861baa09668f9764aab",
+  "connections_count": 17,
+  "connections_sha256": "adb1c69c2a4ce7b7a90949c437330968ea38f4953a7b181086798015e9f2da1f",
   "shards": [
     {
       "file": "graph/items.jsonl",
-      "count": 10,
-      "sha256": "52078e37bc4b0613e3bdef772db5749719901d1f2821b21eef6ce8cec2832a2c",
+      "count": 9,
+      "sha256": "e6d712b8307d6423e913372e7093362ad5a4e43b192f7555fc258e7d173ae9bc",
       "raw_url": "https://raw.githubusercontent.com/ThatAITechGuy/teleion-research-and-templates-hub/main/graph/items.jsonl"
     }
   ]
