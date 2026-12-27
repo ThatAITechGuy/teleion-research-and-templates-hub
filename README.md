@@ -1,3 +1,15 @@
+<!-- TELEION_CAPSTONE_HERO -->
+![Teleion Research, Templates, Variation Studio & Creative QA Hub](assets/capstone_hero.jpg)
+
+> **Central Open-Source Templates, 1,152-Recipe Variation Studio, 31-Rule Creative QA Gate (`0 BLOCK / 0 WARN` post-remediation), 9 Reusable AGY Skills & Live `intel.teleionlabs.com` Graph Feed (`f_177bbb07ec483539ecb3`).**
+
+| Living Procedural Cinema (`98.5 PASS_ULTRAREAL`) | Physical PBR Calibration (`96.9 PASS_ULTRAREAL`) |
+|---|---|
+| ![Fernwater v2 24h Cycle](assets/gallery_ecosystem_fernwater.jpg) | ![Neural PBR Specimens](assets/gallery_ecosystem_pbr.jpg) |
+
+---
+<!-- /TELEION_CAPSTONE_HERO -->
+
 # Teleion Labs Open Showcase, Combinatorial Variation Factory, Agent Skills & Intel Graph Hub
 
 > Live open-source portfolio by **Teleion Labs** (`ThatAITechGuy/teleion-research-and-templates-hub`) — MIT Licensed, 100% Sanitized, Zero-CDN Interactive WebGL2/WebAudio Studios.

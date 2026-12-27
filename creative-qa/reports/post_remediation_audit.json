@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "ok": true,
+  "targets_scanned_count": 12,
+  "targets_scanned": [
+    "phonk-studio/cinema/continuous/race/Open.html",
+    "phonk-studio/cinema/continuous/race/render_showcase.py",
+    "phonk-studio/race-broadcast/race_commentary.py",
+    "phonk-studio/race-broadcast/race_broadcast_captions.en.srt",
+    "teleion-generation/atlas/week/story_harnesses/outputs/article_lake_mead/story.json",
+    "teleion-generation/atlas/week/story_harnesses/outputs/article_lake_mead/captions.en.srt",
+    "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/story.json",
+    "teleion-generation/atlas/week/story_harnesses/outputs/book_darwin_ch3/captions.en.srt",
+    "teleion-generation/atlas/week/story_harnesses/outputs/github_fastnoiselite/story.json",
+    "teleion-generation/atlas/week/story_harnesses/outputs/github_fastnoiselite/captions.en.srt",
+    "teleion-generation/atlas/week/story_harnesses/outputs/newspaper_chicago_lock/story.json",
+    "teleion-generation/atlas/week/story_harnesses/outputs/newspaper_chicago_lock/captions.en.srt"
+  ],
+  "block_count": 0,
+  "warn_count": 0,
+  "total_findings": 0,
+  "findings_by_domain": {},
+  "findings_by_code": {},
+  "findings": [],
+  "media_telemetry": []
+}
