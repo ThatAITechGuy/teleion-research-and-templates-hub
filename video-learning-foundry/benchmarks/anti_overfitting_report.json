@@ -1,0 +1,439 @@
+{
+  "schema_version": "2.0.0",
+  "protocol": "strict_leave_one_video_out_zero_leakage",
+  "total_real_videos_evaluated": 10,
+  "persistence_baseline_mae": 0.3944,
+  "overfit_to_final_unseen_mae_reduction_pct": 83.1,
+  "overfit_gap_reduction_pct": 99.38,
+  "stages": [
+    {
+      "label": "Iter 0: 1-Video Overfit Baseline (lam=0.01, no aug)",
+      "pool_videos": 1,
+      "augmented": false,
+      "lambda": 0.01,
+      "train_mae": 0.2094,
+      "unseen_video_test_mae": 2.7046,
+      "overfit_gap": 2.4951,
+      "per_clip": [
+        {
+          "file": "ytcc_0VPPYpdzte8.mp4",
+          "domain": "quadruped",
+          "lighting_bucket": "twilight_dark",
+          "fg_motion_mean_px": 0.0634,
+          "test_mae": 0.4999
+        },
+        {
+          "file": "ytcc_Tcvr7-o_6B0.mp4",
+          "domain": "quadruped",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.1691,
+          "test_mae": 0.6782
+        },
+        {
+          "file": "ytcc_Y_qKaD-H2IY.mp4",
+          "domain": "quadruped_more",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 1.5465,
+          "test_mae": 7.1218
+        },
+        {
+          "file": "ytcc_onWpH7yOA_M.mp4",
+          "domain": "quadruped_more",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.4776,
+          "test_mae": 1.222
+        },
+        {
+          "file": "ytcc_OfPS0zsu3x8.mp4",
+          "domain": "rain_water",
+          "lighting_bucket": "twilight_dark",
+          "fg_motion_mean_px": 0.6431,
+          "test_mae": 1.7463
+        },
+        {
+          "file": "ytcc_vPKlFpz-z3s.mp4",
+          "domain": "rain_water",
+          "lighting_bucket": "twilight_dark",
+          "fg_motion_mean_px": 0.6037,
+          "test_mae": 2.4087
+        },
+        {
+          "file": "ytcc_0Qk8ED0mm9s.mp4",
+          "domain": "river_nasa",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.2333,
+          "test_mae": 0.7321
+        },
+        {
+          "file": "ytcc_aUqxObnXiHY.mp4",
+          "domain": "river_nasa",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 1.236,
+          "test_mae": 4.5509
+        },
+        {
+          "file": "ytcc_AACbt51CGBw.mp4",
+          "domain": "vehicle",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 1.861,
+          "test_mae": 7.6626
+        },
+        {
+          "file": "ytcc_Gb_oH1Yqrv0.mp4",
+          "domain": "vehicle",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.2284,
+          "test_mae": 0.423
+        }
+      ]
+    },
+    {
+      "label": "Iter 1: 2-Video Pool + L2 Reg (lam=1.0)",
+      "pool_videos": 2,
+      "augmented": false,
+      "lambda": 1.0,
+      "train_mae": 0.2105,
+      "unseen_video_test_mae": 0.8035,
+      "overfit_gap": 0.593,
+      "per_clip": [
+        {
+          "file": "ytcc_0VPPYpdzte8.mp4",
+          "domain": "quadruped",
+          "lighting_bucket": "twilight_dark",
+          "fg_motion_mean_px": 0.0634,
+          "test_mae": 0.3908
+        },
+        {
+          "file": "ytcc_Tcvr7-o_6B0.mp4",
+          "domain": "quadruped",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.1691,
+          "test_mae": 0.6505
+        },
+        {
+          "file": "ytcc_Y_qKaD-H2IY.mp4",
+          "domain": "quadruped_more",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 1.5465,
+          "test_mae": 1.5447
+        },
+        {
+          "file": "ytcc_onWpH7yOA_M.mp4",
+          "domain": "quadruped_more",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.4776,
+          "test_mae": 0.4823
+        },
+        {
+          "file": "ytcc_OfPS0zsu3x8.mp4",
+          "domain": "rain_water",
+          "lighting_bucket": "twilight_dark",
+          "fg_motion_mean_px": 0.6431,
+          "test_mae": 0.5357
+        },
+        {
+          "file": "ytcc_vPKlFpz-z3s.mp4",
+          "domain": "rain_water",
+          "lighting_bucket": "twilight_dark",
+          "fg_motion_mean_px": 0.6037,
+          "test_mae": 0.3886
+        },
+        {
+          "file": "ytcc_0Qk8ED0mm9s.mp4",
+          "domain": "river_nasa",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.2333,
+          "test_mae": 0.128
+        },
+        {
+          "file": "ytcc_aUqxObnXiHY.mp4",
+          "domain": "river_nasa",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 1.236,
+          "test_mae": 1.094
+        },
+        {
+          "file": "ytcc_AACbt51CGBw.mp4",
+          "domain": "vehicle",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 1.861,
+          "test_mae": 2.4791
+        },
+        {
+          "file": "ytcc_Gb_oH1Yqrv0.mp4",
+          "domain": "vehicle",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.2284,
+          "test_mae": 0.3413
+        }
+      ]
+    },
+    {
+      "label": "Iter 2: 4-Video Pool + L2 Reg (lam=5.0)",
+      "pool_videos": 4,
+      "augmented": false,
+      "lambda": 5.0,
+      "train_mae": 0.3161,
+      "unseen_video_test_mae": 0.5114,
+      "overfit_gap": 0.1953,
+      "per_clip": [
+        {
+          "file": "ytcc_0VPPYpdzte8.mp4",
+          "domain": "quadruped",
+          "lighting_bucket": "twilight_dark",
+          "fg_motion_mean_px": 0.0634,
+          "test_mae": 0.3066
+        },
+        {
+          "file": "ytcc_Tcvr7-o_6B0.mp4",
+          "domain": "quadruped",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.1691,
+          "test_mae": 0.3731
+        },
+        {
+          "file": "ytcc_Y_qKaD-H2IY.mp4",
+          "domain": "quadruped_more",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 1.5465,
+          "test_mae": 1.1085
+        },
+        {
+          "file": "ytcc_onWpH7yOA_M.mp4",
+          "domain": "quadruped_more",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.4776,
+          "test_mae": 0.3335
+        },
+        {
+          "file": "ytcc_OfPS0zsu3x8.mp4",
+          "domain": "rain_water",
+          "lighting_bucket": "twilight_dark",
+          "fg_motion_mean_px": 0.6431,
+          "test_mae": 0.4282
+        },
+        {
+          "file": "ytcc_vPKlFpz-z3s.mp4",
+          "domain": "rain_water",
+          "lighting_bucket": "twilight_dark",
+          "fg_motion_mean_px": 0.6037,
+          "test_mae": 0.1198
+        },
+        {
+          "file": "ytcc_0Qk8ED0mm9s.mp4",
+          "domain": "river_nasa",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.2333,
+          "test_mae": 0.13
+        },
+        {
+          "file": "ytcc_aUqxObnXiHY.mp4",
+          "domain": "river_nasa",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 1.236,
+          "test_mae": 0.607
+        },
+        {
+          "file": "ytcc_AACbt51CGBw.mp4",
+          "domain": "vehicle",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 1.861,
+          "test_mae": 1.4083
+        },
+        {
+          "file": "ytcc_Gb_oH1Yqrv0.mp4",
+          "domain": "vehicle",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.2284,
+          "test_mae": 0.2994
+        }
+      ]
+    },
+    {
+      "label": "Iter 3: Full Multi-Video Pool (lam=12.0)",
+      "pool_videos": 9,
+      "augmented": false,
+      "lambda": 12.0,
+      "train_mae": 0.4341,
+      "unseen_video_test_mae": 0.4728,
+      "overfit_gap": 0.0387,
+      "per_clip": [
+        {
+          "file": "ytcc_0VPPYpdzte8.mp4",
+          "domain": "quadruped",
+          "lighting_bucket": "twilight_dark",
+          "fg_motion_mean_px": 0.0634,
+          "test_mae": 0.4103
+        },
+        {
+          "file": "ytcc_Tcvr7-o_6B0.mp4",
+          "domain": "quadruped",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.1691,
+          "test_mae": 0.3198
+        },
+        {
+          "file": "ytcc_Y_qKaD-H2IY.mp4",
+          "domain": "quadruped_more",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 1.5465,
+          "test_mae": 0.8813
+        },
+        {
+          "file": "ytcc_onWpH7yOA_M.mp4",
+          "domain": "quadruped_more",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.4776,
+          "test_mae": 0.3119
+        },
+        {
+          "file": "ytcc_OfPS0zsu3x8.mp4",
+          "domain": "rain_water",
+          "lighting_bucket": "twilight_dark",
+          "fg_motion_mean_px": 0.6431,
+          "test_mae": 0.4002
+        },
+        {
+          "file": "ytcc_vPKlFpz-z3s.mp4",
+          "domain": "rain_water",
+          "lighting_bucket": "twilight_dark",
+          "fg_motion_mean_px": 0.6037,
+          "test_mae": 0.1643
+        },
+        {
+          "file": "ytcc_0Qk8ED0mm9s.mp4",
+          "domain": "river_nasa",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.2333,
+          "test_mae": 0.1566
+        },
+        {
+          "file": "ytcc_aUqxObnXiHY.mp4",
+          "domain": "river_nasa",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 1.236,
+          "test_mae": 0.4644
+        },
+        {
+          "file": "ytcc_AACbt51CGBw.mp4",
+          "domain": "vehicle",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 1.861,
+          "test_mae": 1.3128
+        },
+        {
+          "file": "ytcc_Gb_oH1Yqrv0.mp4",
+          "domain": "vehicle",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.2284,
+          "test_mae": 0.3067
+        }
+      ]
+    },
+    {
+      "label": "Iter 4: Full Pool + Physics Augmentation (lam=32.0)",
+      "pool_videos": 9,
+      "augmented": true,
+      "lambda": 32.0,
+      "train_mae": 0.4415,
+      "unseen_video_test_mae": 0.457,
+      "overfit_gap": 0.0155,
+      "per_clip": [
+        {
+          "file": "ytcc_0VPPYpdzte8.mp4",
+          "domain": "quadruped",
+          "lighting_bucket": "twilight_dark",
+          "fg_motion_mean_px": 0.0634,
+          "test_mae": 0.4035
+        },
+        {
+          "file": "ytcc_Tcvr7-o_6B0.mp4",
+          "domain": "quadruped",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.1691,
+          "test_mae": 0.2935
+        },
+        {
+          "file": "ytcc_Y_qKaD-H2IY.mp4",
+          "domain": "quadruped_more",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 1.5465,
+          "test_mae": 0.7413
+        },
+        {
+          "file": "ytcc_onWpH7yOA_M.mp4",
+          "domain": "quadruped_more",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.4776,
+          "test_mae": 0.3191
+        },
+        {
+          "file": "ytcc_OfPS0zsu3x8.mp4",
+          "domain": "rain_water",
+          "lighting_bucket": "twilight_dark",
+          "fg_motion_mean_px": 0.6431,
+          "test_mae": 0.4045
+        },
+        {
+          "file": "ytcc_vPKlFpz-z3s.mp4",
+          "domain": "rain_water",
+          "lighting_bucket": "twilight_dark",
+          "fg_motion_mean_px": 0.6037,
+          "test_mae": 0.1645
+        },
+        {
+          "file": "ytcc_0Qk8ED0mm9s.mp4",
+          "domain": "river_nasa",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.2333,
+          "test_mae": 0.1428
+        },
+        {
+          "file": "ytcc_aUqxObnXiHY.mp4",
+          "domain": "river_nasa",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 1.236,
+          "test_mae": 0.4693
+        },
+        {
+          "file": "ytcc_AACbt51CGBw.mp4",
+          "domain": "vehicle",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 1.861,
+          "test_mae": 1.3224
+        },
+        {
+          "file": "ytcc_Gb_oH1Yqrv0.mp4",
+          "domain": "vehicle",
+          "lighting_bucket": "balanced_overcast",
+          "fg_motion_mean_px": 0.2284,
+          "test_mae": 0.3093
+        }
+      ]
+    }
+  ],
+  "lighting_error_breakdown": {
+    "balanced_overcast": 0.514,
+    "twilight_dark": 0.3242
+  },
+  "active_acquisition_recommendations": [
+    {
+      "hardest_clip": "ytcc_AACbt51CGBw.mp4",
+      "unseen_mae": 1.3224,
+      "blindspot": "vehicle / balanced_overcast",
+      "suggested_acquisition_cmd": "python3 acquire_media.py --query \"vehicle balanced overcast slow motion wildlife nature\" --domain vehicle --sources yt_cc,nasa,archive --download-videos 3"
+    },
+    {
+      "hardest_clip": "ytcc_Y_qKaD-H2IY.mp4",
+      "unseen_mae": 0.7413,
+      "blindspot": "quadruped_more / balanced_overcast",
+      "suggested_acquisition_cmd": "python3 acquire_media.py --query \"quadruped more balanced overcast slow motion wildlife nature\" --domain quadruped_more --sources yt_cc,nasa,archive --download-videos 3"
+    },
+    {
+      "hardest_clip": "ytcc_aUqxObnXiHY.mp4",
+      "unseen_mae": 0.4693,
+      "blindspot": "river_nasa / balanced_overcast",
+      "suggested_acquisition_cmd": "python3 acquire_media.py --query \"river nasa balanced overcast slow motion wildlife nature\" --domain river_nasa --sources yt_cc,nasa,archive --download-videos 3"
+    }
+  ]
+}

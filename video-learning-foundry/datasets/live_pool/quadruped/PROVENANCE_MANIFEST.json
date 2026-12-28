@@ -1,0 +1,142 @@
+{
+  "schema_version": "2.0.0",
+  "query": "red fox running wildlife",
+  "domain": "quadruped",
+  "sources_requested": [
+    "yt_cc",
+    "wikimedia"
+  ],
+  "total_items": 6,
+  "downloaded_videos": 3,
+  "errors": [],
+  "yt_dlp_cc_command_template": [
+    "uv",
+    "run",
+    "--with",
+    "yt-dlp",
+    "yt-dlp",
+    "https://www.youtube.com/results?search_query=red+fox+running+wildlife&sp=EgIwAQ%253D%253D",
+    "--playlist-end",
+    "16",
+    "--match-filter",
+    "license ~= '(?i)creative commons' & duration >= 4 & duration <= 75 & !is_live",
+    "--max-downloads",
+    "4",
+    "-f",
+    "best[height<=720][ext=mp4]/bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/best[height<=720]",
+    "--merge-output-format",
+    "mp4",
+    "--write-info-json",
+    "--restrict-filenames",
+    "--no-warnings",
+    "-o",
+    "datasets/yt_cc/ytcc_%(id)s.%(ext)s"
+  ],
+  "items": [
+    {
+      "source_id": "yt_cc:lhtIgMmNOa8",
+      "video_id": "lhtIgMmNOa8",
+      "provider": "yt_cc",
+      "title": "Foxes running",
+      "creator": "My Wildlife Life",
+      "license": "Creative Commons Attribution license (reuse allowed)",
+      "media_type": "video",
+      "duration_sec": 9,
+      "page_url": "https://www.youtube.com/watch?v=lhtIgMmNOa8",
+      "query": "red fox running wildlife",
+      "domain": "quadruped",
+      "downloaded": {
+        "local_file": "ytcc_lhtIgMmNOa8.mp4",
+        "size_bytes": 712175,
+        "sha256": "9b750d2474c098adf4602e7dde5c4ec3c5fc5cdcee00b09fd9736299844407f1",
+        "verified_license": "Creative Commons Attribution license (reuse allowed)",
+        "creator": "My Wildlife Life",
+        "title": "Foxes running",
+        "duration_sec": 8
+      }
+    },
+    {
+      "source_id": "yt_cc:Tcvr7-o_6B0",
+      "video_id": "Tcvr7-o_6B0",
+      "provider": "yt_cc",
+      "title": "Red Fox in the Swiss countryside",
+      "creator": "Bhanu and Ashwin's Channel",
+      "license": "Creative Commons Attribution license (reuse allowed)",
+      "media_type": "video",
+      "duration_sec": 31,
+      "page_url": "https://www.youtube.com/watch?v=Tcvr7-o_6B0",
+      "query": "red fox running wildlife",
+      "domain": "quadruped",
+      "downloaded": {
+        "local_file": "ytcc_Tcvr7-o_6B0.mp4",
+        "size_bytes": 8866527,
+        "sha256": "88f75a252a7417566bb3a726099d757012734f07111211bd8c74b3cb5ae60e3b",
+        "verified_license": "Creative Commons Attribution license (reuse allowed)",
+        "creator": "Bhanu and Ashwin's Channel",
+        "title": "Red Fox in the Swiss countryside",
+        "duration_sec": 31
+      }
+    },
+    {
+      "source_id": "yt_cc:W3K4huTFcuE",
+      "video_id": "W3K4huTFcuE",
+      "provider": "yt_cc",
+      "title": "Fox running??",
+      "creator": "Unknowns in the forest",
+      "license": "Creative Commons Attribution (verified on download via --match-filter)",
+      "media_type": "video",
+      "duration_sec": 4,
+      "page_url": "https://www.youtube.com/watch?v=W3K4huTFcuE",
+      "query": "red fox running wildlife",
+      "domain": "quadruped"
+    },
+    {
+      "source_id": "yt_cc:0VPPYpdzte8",
+      "video_id": "0VPPYpdzte8",
+      "provider": "yt_cc",
+      "title": "Red Fox & Wood Mouse Cross a Stream in Wicklow Mountains #trailcam",
+      "creator": "Nova Patch",
+      "license": "Creative Commons Attribution license (reuse allowed)",
+      "media_type": "video",
+      "duration_sec": 30,
+      "page_url": "https://www.youtube.com/watch?v=0VPPYpdzte8",
+      "query": "red fox running wildlife",
+      "domain": "quadruped",
+      "downloaded": {
+        "local_file": "ytcc_0VPPYpdzte8.mp4",
+        "size_bytes": 2158144,
+        "sha256": "23e86c3f1db7786dc0e61bc75bd67b8a315adaef7de02efb9cbdeeb69bfef9ef",
+        "verified_license": "Creative Commons Attribution license (reuse allowed)",
+        "creator": "Nova Patch",
+        "title": "Red Fox & Wood Mouse Cross a Stream in Wicklow Mountains #trailcam",
+        "duration_sec": 29
+      }
+    },
+    {
+      "source_id": "yt_cc:0GlF5zFodkQ",
+      "video_id": "0GlF5zFodkQ",
+      "provider": "yt_cc",
+      "title": "Running Fox",
+      "creator": "Giancarlo Albrecht",
+      "license": "Creative Commons Attribution (verified on download via --match-filter)",
+      "media_type": "video",
+      "duration_sec": 12,
+      "page_url": "https://www.youtube.com/watch?v=0GlF5zFodkQ",
+      "query": "red fox running wildlife",
+      "domain": "quadruped"
+    },
+    {
+      "source_id": "yt_cc:0pFLgRPq_bk",
+      "video_id": "0pFLgRPq_bk",
+      "provider": "yt_cc",
+      "title": "Dramatic fox jump",
+      "creator": "Wilderness Videos",
+      "license": "Creative Commons Attribution (verified on download via --match-filter)",
+      "media_type": "video",
+      "duration_sec": 26,
+      "page_url": "https://www.youtube.com/watch?v=0pFLgRPq_bk",
+      "query": "red fox running wildlife",
+      "domain": "quadruped"
+    }
+  ]
+}

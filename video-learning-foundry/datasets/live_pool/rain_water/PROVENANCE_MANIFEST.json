@@ -1,0 +1,132 @@
+{
+  "schema_version": "2.0.0",
+  "query": "rain falling on leaves nature",
+  "domain": "rain_water",
+  "sources_requested": [
+    "yt_cc"
+  ],
+  "total_items": 6,
+  "downloaded_videos": 2,
+  "errors": [],
+  "yt_dlp_cc_command_template": [
+    "uv",
+    "run",
+    "--with",
+    "yt-dlp",
+    "yt-dlp",
+    "https://www.youtube.com/results?search_query=rain+falling+on+leaves+nature&sp=EgIwAQ%253D%253D",
+    "--playlist-end",
+    "16",
+    "--match-filter",
+    "license ~= '(?i)creative commons' & duration >= 4 & duration <= 900 & !is_live",
+    "--max-downloads",
+    "4",
+    "-f",
+    "best[height<=720][ext=mp4]/bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/best[height<=720]",
+    "--merge-output-format",
+    "mp4",
+    "--write-info-json",
+    "--restrict-filenames",
+    "--no-warnings",
+    "-o",
+    "datasets/yt_cc/ytcc_%(id)s.%(ext)s"
+  ],
+  "items": [
+    {
+      "source_id": "yt_cc:Etr11SoeupM",
+      "video_id": "Etr11SoeupM",
+      "provider": "yt_cc",
+      "title": "Rain Falling on Leaves | Nature Sounds for Calm & Focus",
+      "creator": "Ja Ja Rein ",
+      "license": "Creative Commons Attribution (verified on download via --match-filter)",
+      "media_type": "video",
+      "duration_sec": 601,
+      "page_url": "https://www.youtube.com/watch?v=Etr11SoeupM",
+      "query": "rain falling on leaves nature",
+      "domain": "rain_water"
+    },
+    {
+      "source_id": "yt_cc:vPKlFpz-z3s",
+      "video_id": "vPKlFpz-z3s",
+      "provider": "yt_cc",
+      "title": "Rain Falling on Tree Leaves | Free Background Footage | Copyright Free #rain #copyrightfree ",
+      "creator": "NS FootageFlow",
+      "license": "Creative Commons Attribution license (reuse allowed)",
+      "media_type": "video",
+      "duration_sec": 11,
+      "page_url": "https://www.youtube.com/watch?v=vPKlFpz-z3s",
+      "query": "rain falling on leaves nature",
+      "domain": "rain_water",
+      "downloaded": {
+        "local_file": "ytcc_vPKlFpz-z3s.mp4",
+        "size_bytes": 548426,
+        "sha256": "e440cd76541b62a418cf5fdfd0e57927967cc7e14d0d1964a1f249e4bef863c5",
+        "verified_license": "Creative Commons Attribution license (reuse allowed)",
+        "creator": "NS FootageFlow",
+        "title": "Rain Falling on Tree Leaves | Free Background Footage | Copyright Free #rain #copyrightfree",
+        "duration_sec": 11
+      }
+    },
+    {
+      "source_id": "yt_cc:OfPS0zsu3x8",
+      "video_id": "OfPS0zsu3x8",
+      "provider": "yt_cc",
+      "title": "Rain Drops Falling Of Leaves Stock Footage",
+      "creator": "Played N Faved - Sound Effects & Stock Footage",
+      "license": "Creative Commons Attribution license (reuse allowed)",
+      "media_type": "video",
+      "duration_sec": 26,
+      "page_url": "https://www.youtube.com/watch?v=OfPS0zsu3x8",
+      "query": "rain falling on leaves nature",
+      "domain": "rain_water",
+      "downloaded": {
+        "local_file": "ytcc_OfPS0zsu3x8.mp4",
+        "size_bytes": 4095571,
+        "sha256": "9c02d6f85cecd6fdfd18c399f9ab56d3b1c96ea9b39227aea3c4209a46a8f682",
+        "verified_license": "Creative Commons Attribution license (reuse allowed)",
+        "creator": "Played N Faved - Sound Effects & Stock Footage",
+        "title": "Rain Drops Falling Of Leaves Stock Footage",
+        "duration_sec": 25
+      }
+    },
+    {
+      "source_id": "yt_cc:nCtYcM-rcl0",
+      "video_id": "nCtYcM-rcl0",
+      "provider": "yt_cc",
+      "title": "after rain fall leaves|beautiful nature clips|rain drops|relaxing music",
+      "creator": "KAVI NEWS",
+      "license": "Creative Commons Attribution (verified on download via --match-filter)",
+      "media_type": "video",
+      "duration_sec": 848,
+      "page_url": "https://www.youtube.com/watch?v=nCtYcM-rcl0",
+      "query": "rain falling on leaves nature",
+      "domain": "rain_water"
+    },
+    {
+      "source_id": "yt_cc:AlpflMUzWcQ",
+      "video_id": "AlpflMUzWcQ",
+      "provider": "yt_cc",
+      "title": "Rain on Large Tropical Leaves\ud83c\udf3f\ud83c\udf27\ufe0f | Real Nature Ambience for Sleep",
+      "creator": "Audio Wind",
+      "license": "Creative Commons Attribution (verified on download via --match-filter)",
+      "media_type": "video",
+      "duration_sec": 38,
+      "page_url": "https://www.youtube.com/watch?v=AlpflMUzWcQ",
+      "query": "rain falling on leaves nature",
+      "domain": "rain_water"
+    },
+    {
+      "source_id": "yt_cc:Ihqw9CuYxIE",
+      "video_id": "Ihqw9CuYxIE",
+      "provider": "yt_cc",
+      "title": "Nature's rain fall | Rain drops on the leaves | Meditation | Sleep sound",
+      "creator": "Majestic Nature",
+      "license": "Creative Commons Attribution (verified on download via --match-filter)",
+      "media_type": "video",
+      "duration_sec": 353,
+      "page_url": "https://www.youtube.com/watch?v=Ihqw9CuYxIE",
+      "query": "rain falling on leaves nature",
+      "domain": "rain_water"
+    }
+  ]
+}

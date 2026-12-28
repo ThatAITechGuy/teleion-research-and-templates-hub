@@ -1,0 +1,132 @@
+{
+  "schema_version": "2.0.0",
+  "query": "supercar racing track motorsport",
+  "domain": "vehicle",
+  "sources_requested": [
+    "yt_cc"
+  ],
+  "total_items": 6,
+  "downloaded_videos": 2,
+  "errors": [],
+  "yt_dlp_cc_command_template": [
+    "uv",
+    "run",
+    "--with",
+    "yt-dlp",
+    "yt-dlp",
+    "https://www.youtube.com/results?search_query=supercar+racing+track+motorsport&sp=EgIwAQ%253D%253D",
+    "--playlist-end",
+    "16",
+    "--match-filter",
+    "license ~= '(?i)creative commons' & duration >= 4 & duration <= 900 & !is_live",
+    "--max-downloads",
+    "4",
+    "-f",
+    "best[height<=720][ext=mp4]/bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/best[height<=720]",
+    "--merge-output-format",
+    "mp4",
+    "--write-info-json",
+    "--restrict-filenames",
+    "--no-warnings",
+    "-o",
+    "datasets/yt_cc/ytcc_%(id)s.%(ext)s"
+  ],
+  "items": [
+    {
+      "source_id": "yt_cc:k7q0BZlFhQQ",
+      "video_id": "k7q0BZlFhQQ",
+      "provider": "yt_cc",
+      "title": "The one we've been waiting for - Supercar Final - Round 7 - Lydden Hill",
+      "creator": "5 Nations British Rallycross Championship",
+      "license": "Creative Commons Attribution (verified on download via --match-filter)",
+      "media_type": "video",
+      "duration_sec": 370,
+      "page_url": "https://www.youtube.com/watch?v=k7q0BZlFhQQ",
+      "query": "supercar racing track motorsport",
+      "domain": "vehicle"
+    },
+    {
+      "source_id": "yt_cc:AACbt51CGBw",
+      "video_id": "AACbt51CGBw",
+      "provider": "yt_cc",
+      "title": "Supercar Final - 5 Nations BRX 2021 - Knockhill R4",
+      "creator": "5 Nations British Rallycross Championship",
+      "license": "Creative Commons Attribution license (reuse allowed)",
+      "media_type": "video",
+      "duration_sec": 346,
+      "page_url": "https://www.youtube.com/watch?v=AACbt51CGBw",
+      "query": "supercar racing track motorsport",
+      "domain": "vehicle",
+      "downloaded": {
+        "local_file": "ytcc_AACbt51CGBw.mp4",
+        "size_bytes": 3985117,
+        "sha256": "8c86fd54900e063edb28abc9bb0dd0159d7be8746343c29add315821d0a0590e",
+        "verified_license": "Creative Commons Attribution license (reuse allowed)",
+        "creator": "5 Nations British Rallycross Championship",
+        "title": "Supercar Final - 5 Nations BRX 2021 - Knockhill R4",
+        "duration_sec": 346
+      }
+    },
+    {
+      "source_id": "yt_cc:Gb_oH1Yqrv0",
+      "video_id": "Gb_oH1Yqrv0",
+      "provider": "yt_cc",
+      "title": "Secret Supercar Club Meet - 2020 SCD Hyper Cars, Super Cars & Race Cars",
+      "creator": "King & Titan Racing",
+      "license": "Creative Commons Attribution license (reuse allowed)",
+      "media_type": "video",
+      "duration_sec": 243,
+      "page_url": "https://www.youtube.com/watch?v=Gb_oH1Yqrv0",
+      "query": "supercar racing track motorsport",
+      "domain": "vehicle",
+      "downloaded": {
+        "local_file": "ytcc_Gb_oH1Yqrv0.mp4",
+        "size_bytes": 3539082,
+        "sha256": "bf482d1c6cd56555b91be6897be96472b7f0240f447fad8651299f7986813e18",
+        "verified_license": "Creative Commons Attribution license (reuse allowed)",
+        "creator": "King & Titan Racing",
+        "title": "Secret Supercar Club Meet - 2020 SCD Hyper Cars, Super Cars & Race Cars",
+        "duration_sec": 242
+      }
+    },
+    {
+      "source_id": "yt_cc:rpBT9nRxe44",
+      "video_id": "rpBT9nRxe44",
+      "provider": "yt_cc",
+      "title": "Supercar race drama, action and more - Highlights - Day 1 - Knockhill 2021",
+      "creator": "5 Nations British Rallycross Championship",
+      "license": "Creative Commons Attribution (verified on download via --match-filter)",
+      "media_type": "video",
+      "duration_sec": 600,
+      "page_url": "https://www.youtube.com/watch?v=rpBT9nRxe44",
+      "query": "supercar racing track motorsport",
+      "domain": "vehicle"
+    },
+    {
+      "source_id": "yt_cc:YR7SvYyX_Pg",
+      "video_id": "YR7SvYyX_Pg",
+      "provider": "yt_cc",
+      "title": "More top-class Lydden Hill Supercar racing anyone?",
+      "creator": "5 Nations British Rallycross Championship",
+      "license": "Creative Commons Attribution (verified on download via --match-filter)",
+      "media_type": "video",
+      "duration_sec": 220,
+      "page_url": "https://www.youtube.com/watch?v=YR7SvYyX_Pg",
+      "query": "supercar racing track motorsport",
+      "domain": "vehicle"
+    },
+    {
+      "source_id": "yt_cc:-eCpImupjLw",
+      "video_id": "-eCpImupjLw",
+      "provider": "yt_cc",
+      "title": "Supercar Final - Round 2 2021 - Lydden Hill",
+      "creator": "5 Nations British Rallycross Championship",
+      "license": "Creative Commons Attribution (verified on download via --match-filter)",
+      "media_type": "video",
+      "duration_sec": 308,
+      "page_url": "https://www.youtube.com/watch?v=-eCpImupjLw",
+      "query": "supercar racing track motorsport",
+      "domain": "vehicle"
+    }
+  ]
+}

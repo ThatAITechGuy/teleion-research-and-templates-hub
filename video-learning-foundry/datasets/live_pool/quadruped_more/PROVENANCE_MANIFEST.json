@@ -1,0 +1,132 @@
+{
+  "schema_version": "2.0.0",
+  "query": "wolf deer wildlife running forest",
+  "domain": "quadruped",
+  "sources_requested": [
+    "yt_cc"
+  ],
+  "total_items": 6,
+  "downloaded_videos": 2,
+  "errors": [],
+  "yt_dlp_cc_command_template": [
+    "uv",
+    "run",
+    "--with",
+    "yt-dlp",
+    "yt-dlp",
+    "https://www.youtube.com/results?search_query=wolf+deer+wildlife+running+forest&sp=EgIwAQ%253D%253D",
+    "--playlist-end",
+    "16",
+    "--match-filter",
+    "license ~= '(?i)creative commons' & duration >= 4 & duration <= 900 & !is_live",
+    "--max-downloads",
+    "4",
+    "-f",
+    "best[height<=720][ext=mp4]/bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/best[height<=720]",
+    "--merge-output-format",
+    "mp4",
+    "--write-info-json",
+    "--restrict-filenames",
+    "--no-warnings",
+    "-o",
+    "datasets/yt_cc/ytcc_%(id)s.%(ext)s"
+  ],
+  "items": [
+    {
+      "source_id": "yt_cc:onWpH7yOA_M",
+      "video_id": "onWpH7yOA_M",
+      "provider": "yt_cc",
+      "title": "Deer Herd In Forest In Winter",
+      "creator": "Gary Crowder",
+      "license": "Creative Commons Attribution license (reuse allowed)",
+      "media_type": "video",
+      "duration_sec": 29,
+      "page_url": "https://www.youtube.com/watch?v=onWpH7yOA_M",
+      "query": "wolf deer wildlife running forest",
+      "domain": "quadruped",
+      "downloaded": {
+        "local_file": "ytcc_onWpH7yOA_M.mp4",
+        "size_bytes": 10669743,
+        "sha256": "d4eb0b1cdbee52a52c7514dc24380a99f328463505908433b7b5d9e5e5c4cef8",
+        "verified_license": "Creative Commons Attribution license (reuse allowed)",
+        "creator": "Gary Crowder",
+        "title": "Deer Herd In Forest In Winter",
+        "duration_sec": 28
+      }
+    },
+    {
+      "source_id": "yt_cc:Y_qKaD-H2IY",
+      "video_id": "Y_qKaD-H2IY",
+      "provider": "yt_cc",
+      "title": "Beautiful Reindeer in forest",
+      "creator": "Prachujya SARMA",
+      "license": "Creative Commons Attribution license (reuse allowed)",
+      "media_type": "video",
+      "duration_sec": 27,
+      "page_url": "https://www.youtube.com/watch?v=Y_qKaD-H2IY",
+      "query": "wolf deer wildlife running forest",
+      "domain": "quadruped",
+      "downloaded": {
+        "local_file": "ytcc_Y_qKaD-H2IY.mp4",
+        "size_bytes": 4721622,
+        "sha256": "5fd5c042522bc01e96e0dc3aca0bb3add6e5c4e2e6e934a43d52d3aafea3735c",
+        "verified_license": "Creative Commons Attribution license (reuse allowed)",
+        "creator": "Prachujya SARMA",
+        "title": "Beautiful Reindeer in forest",
+        "duration_sec": 27
+      }
+    },
+    {
+      "source_id": "yt_cc:FaxzU2NShq0",
+      "video_id": "FaxzU2NShq0",
+      "provider": "yt_cc",
+      "title": "Wolf Stock footage | Wild animals videos",
+      "creator": "Stock Videos-Copyright Free",
+      "license": "Creative Commons Attribution (verified on download via --match-filter)",
+      "media_type": "video",
+      "duration_sec": 16,
+      "page_url": "https://www.youtube.com/watch?v=FaxzU2NShq0",
+      "query": "wolf deer wildlife running forest",
+      "domain": "quadruped"
+    },
+    {
+      "source_id": "yt_cc:auhNjbs--5A",
+      "video_id": "auhNjbs--5A",
+      "provider": "yt_cc",
+      "title": "Deer Roe Nature Animal | deer animal | Wildlife Animals Video | Animal Discovery |",
+      "creator": "Animal Of King",
+      "license": "Creative Commons Attribution (verified on download via --match-filter)",
+      "media_type": "video",
+      "duration_sec": 67,
+      "page_url": "https://www.youtube.com/watch?v=auhNjbs--5A",
+      "query": "wolf deer wildlife running forest",
+      "domain": "quadruped"
+    },
+    {
+      "source_id": "yt_cc:1i1wEabm63A",
+      "video_id": "1i1wEabm63A",
+      "provider": "yt_cc",
+      "title": "Slow Motion Running Deer | Baby Deer Running #wildlife #shortshots",
+      "creator": "Short Shots",
+      "license": "Creative Commons Attribution (verified on download via --match-filter)",
+      "media_type": "video",
+      "duration_sec": 15,
+      "page_url": "https://www.youtube.com/watch?v=1i1wEabm63A",
+      "query": "wolf deer wildlife running forest",
+      "domain": "quadruped"
+    },
+    {
+      "source_id": "yt_cc:dG9RqkcqiJw",
+      "video_id": "dG9RqkcqiJw",
+      "provider": "yt_cc",
+      "title": "Wolf out for a Walk.mts",
+      "creator": "Mark Peck",
+      "license": "Creative Commons Attribution (verified on download via --match-filter)",
+      "media_type": "video",
+      "duration_sec": 75,
+      "page_url": "https://www.youtube.com/watch?v=dG9RqkcqiJw",
+      "query": "wolf deer wildlife running forest",
+      "domain": "quadruped"
+    }
+  ]
+}

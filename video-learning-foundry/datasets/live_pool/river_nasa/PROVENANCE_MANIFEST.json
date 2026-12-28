@@ -1,0 +1,107 @@
+{
+  "schema_version": "2.0.0",
+  "query": "flowing mountain river stream water",
+  "domain": "rain_water",
+  "sources_requested": [
+    "yt_cc",
+    "nasa"
+  ],
+  "total_items": 4,
+  "downloaded_videos": 2,
+  "errors": [],
+  "yt_dlp_cc_command_template": [
+    "uv",
+    "run",
+    "--with",
+    "yt-dlp",
+    "yt-dlp",
+    "https://www.youtube.com/results?search_query=flowing+mountain+river+stream+water&sp=EgIwAQ%253D%253D",
+    "--playlist-end",
+    "16",
+    "--match-filter",
+    "license ~= '(?i)creative commons' & duration >= 4 & duration <= 900 & !is_live",
+    "--max-downloads",
+    "4",
+    "-f",
+    "best[height<=720][ext=mp4]/bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/best[height<=720]",
+    "--merge-output-format",
+    "mp4",
+    "--write-info-json",
+    "--restrict-filenames",
+    "--no-warnings",
+    "-o",
+    "datasets/yt_cc/ytcc_%(id)s.%(ext)s"
+  ],
+  "items": [
+    {
+      "source_id": "yt_cc:aUqxObnXiHY",
+      "video_id": "aUqxObnXiHY",
+      "provider": "yt_cc",
+      "title": "4K Beautiful Mountain River Flowing Sound.",
+      "creator": "RV4K",
+      "license": "Creative Commons Attribution license (reuse allowed)",
+      "media_type": "video",
+      "duration_sec": 10,
+      "page_url": "https://www.youtube.com/watch?v=aUqxObnXiHY",
+      "query": "flowing mountain river stream water",
+      "domain": "rain_water",
+      "downloaded": {
+        "local_file": "ytcc_aUqxObnXiHY.mp4",
+        "size_bytes": 8134638,
+        "sha256": "0c329fdebe86ee5ad9b68848c9b4ed6aee12f349b39643331513e5a44b9fc90e",
+        "verified_license": "Creative Commons Attribution license (reuse allowed)",
+        "creator": "RV4K",
+        "title": "4K Beautiful Mountain River Flowing Sound.",
+        "duration_sec": 10
+      }
+    },
+    {
+      "source_id": "yt_cc:0Qk8ED0mm9s",
+      "video_id": "0Qk8ED0mm9s",
+      "provider": "yt_cc",
+      "title": "Nature world: beautiful small fast mountain river a flowing water",
+      "creator": "Nature Hari world ",
+      "license": "Creative Commons Attribution license (reuse allowed)",
+      "media_type": "video",
+      "duration_sec": 11,
+      "page_url": "https://www.youtube.com/watch?v=0Qk8ED0mm9s",
+      "query": "flowing mountain river stream water",
+      "domain": "rain_water",
+      "downloaded": {
+        "local_file": "ytcc_0Qk8ED0mm9s.mp4",
+        "size_bytes": 11213677,
+        "sha256": "1596ee9037c6f39b2cd8afe2267501c73faf0d63c33088bee9459b593549f7fc",
+        "verified_license": "Creative Commons Attribution license (reuse allowed)",
+        "creator": "Nature Hari world ",
+        "title": "Nature world: beautiful small fast mountain river a flowing water",
+        "duration_sec": 11
+      }
+    },
+    {
+      "source_id": "yt_cc:wskM3ojl4fk",
+      "video_id": "wskM3ojl4fk",
+      "provider": "yt_cc",
+      "title": "Nature Sounds - Small Mountain Stream - Water Flowing - Relaxation - Relaxing - Ambient",
+      "creator": "our-beautiful-planet.com",
+      "license": "Creative Commons Attribution (verified on download via --match-filter)",
+      "media_type": "video",
+      "duration_sec": 850,
+      "page_url": "https://www.youtube.com/watch?v=wskM3ojl4fk",
+      "query": "flowing mountain river stream water",
+      "domain": "rain_water"
+    },
+    {
+      "source_id": "yt_cc:0NOV7Oq-bGw",
+      "video_id": "0NOV7Oq-bGw",
+      "provider": "yt_cc",
+      "title": "Green Noise Mountain River Flow for Deep Sleep! #nature #relax",
+      "creator": "Energy Healing",
+      "license": "Creative Commons Attribution (verified on download via --match-filter)",
+      "media_type": "video",
+      "duration_sec": 267,
+      "page_url": "https://www.youtube.com/watch?v=0NOV7Oq-bGw",
+      "query": "flowing mountain river stream water",
+      "domain": "rain_water"
+    }
+  ]
+}
