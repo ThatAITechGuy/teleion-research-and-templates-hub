@@ -1,0 +1,22 @@
+name: Verify Awesome Catalog
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run catalog unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Live-verify all repository URLs
+        run: python3 scripts/verify_catalog.py --live

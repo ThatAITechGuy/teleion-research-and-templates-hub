@@ -1,0 +1,11 @@
+{
+  "catalog": "awesome-gemini-videos",
+  "checked_utc": "2026-12-28T15:26:34+00:00",
+  "entry_count": 25,
+  "schema_errors": [],
+  "readme_errors": [],
+  "live_checked": 25,
+  "live_passed": 25,
+  "live_failures": [],
+  "ok": true
+}

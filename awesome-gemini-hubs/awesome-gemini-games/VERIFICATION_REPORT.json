@@ -1,0 +1,11 @@
+{
+  "catalog": "awesome-gemini-games",
+  "checked_utc": "2026-12-28T15:26:52+00:00",
+  "entry_count": 29,
+  "schema_errors": [],
+  "readme_errors": [],
+  "live_checked": 29,
+  "live_passed": 29,
+  "live_failures": [],
+  "ok": true
+}

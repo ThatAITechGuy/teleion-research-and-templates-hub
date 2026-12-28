@@ -1,0 +1,34 @@
+# Awesome Gemini Games
+
+> Curated, live-verified Google Gemini 4 / Argon & Antigravity 3D browser games, multi-agent game studios, Antigravity skill packs, Three.js engines, and anti-blocky 3D recipes. (29 live-verified GitHub repos · 41,029 combined stars · 6 visual GIF/photo showcase recipes · verified 2026-12-28).
+
+Use this hub to discover verified repositories, inspect real visual proof sheets and GIFs, and follow reproducible anti-cartoon build recipes.
+
+## Machine-Readable Data & Agent Skills
+
+- [data/cases.jsonl](https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-games/main/data/cases.jsonl): 6 featured showcase builds with GIF/photo paths, Guard Graph scores, stacks, and recipe links
+- [data/resources.jsonl](https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-games/main/data/resources.jsonl): 29 live-verified repositories (repo, url, stars, forks, language, license, category, summary, tags)
+- [catalog.json](https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-games/main/catalog.json): Full structured catalog + copyable prompt blueprints
+- [Agent Skill (SKILL.md)](https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-games/main/skills/awesome-gemini-games-cases/SKILL.md): Installable agent skill (`npx skills add ThatAITechGuy/awesome-gemini-games`)
+- [Recipes Index](https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-games/main/skills/awesome-gemini-games-cases/recipes/INDEX.md): Step-by-step rebuild recipes with inline GIF & 4-shot proofs
+- [INSIGHTS.md](https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-games/main/INSIGHTS.md): Computed catalog analytics & empirical Anti-Cartoon Guarding Loop measurements
+- [QUALITY_RUBRIC.md](https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-games/main/QUALITY_RUBRIC.md): AP-R01 to AP-R16 photorealism, anti-blocky 3D & -14 LUFS cinema QA contract
+- [Interactive Web Explorer](https://thataitechguy.github.io/awesome-gemini-games/): Filterable visual gallery & prompt studio
+
+## Featured Recipes
+
+- [2.85M-Tri Real-CAD BMW M4 & 4K Photogrammetry Mossy Canyon](https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-games/main/skills/awesome-gemini-games-cases/recipes/million-tri-bmw-m4-canyon.md): 90.5 PASS (Shot 3: 97.0 · Pass 0 Blocky: 11.7 REJECT) — 2.85M tris · OKLab P90 0.035 · Flat 5.1-15.1% · -13.99 LUFS · 0 QA warnings
+- [Storm Carrier v2 — Playable 3D Carrier Catapult & Jet Flight Sim](https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-games/main/skills/awesome-gemini-games-cases/recipes/storm-carrier-v2-flight-sim.md): AAA Playable WebGL2 (0 console errors · 100% offline) — 197K jet tris + 73.7K ocean · 60 FPS M2 · -14 LUFS sound
+- [Tokyo Midnight — Playable Wet-Asphalt 3D Phonk Racer](https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-games/main/skills/awesome-gemini-games-cases/recipes/tokyo-midnight-3d-racer.md): AAA Playable 3D Racer (0 console errors) — 353K tris · 1,936 fasteners · 60 FPS M2 · -14 LUFS sound
+- [Orbital Space Station & 6DoF Zero-G Docking Simulator](https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-games/main/skills/awesome-gemini-games-cases/recipes/orbital-station-6dof-docking.md): AAA Playable 6DoF Sim (0 console errors) — 568.7K tris · 16 RCS thrusters · 0.00m docking tolerance
+- [StageCraft Cliffside Glass Villa, Volumetric Clouds & Pool Caustics](https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-games/main/skills/awesome-gemini-games-cases/recipes/stagecraft-cliffside-villa-volumetrics.md): AAA ArchViz Interactive World (0 console errors) — 323K tris · 24-step volumetrics · 3 verified macro crops
+- [6-Node Directed Anti-Cartoon Guarding Loop & Zero-TTS Audio Pipeline](https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-games/main/skills/awesome-gemini-games-cases/recipes/directed-anti-cartoon-guarding-loop.md): 100% Separation (3/3 Proc REJECT vs 4/4 Cinema PASS) — 4/4 unit tests PASS · 0.5pt rollback trigger · 0 robotic TTS
+
+## Sibling Verified Hubs
+
+- [Astra Videos](https://github.com/ThatAITechGuy/awesome-astra-videos) — `https://raw.githubusercontent.com/ThatAITechGuy/awesome-astra-videos/main/llms.txt`
+- [Claude Videos](https://github.com/ThatAITechGuy/awesome-claude-videos) — `https://raw.githubusercontent.com/ThatAITechGuy/awesome-claude-videos/main/llms.txt`
+- [Gemini Videos](https://github.com/ThatAITechGuy/awesome-gemini-videos) — `https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-videos/main/llms.txt`
+- [Astra Games](https://github.com/ThatAITechGuy/awesome-astra-games) — `https://raw.githubusercontent.com/ThatAITechGuy/awesome-astra-games/main/llms.txt`
+- [Claude Games](https://github.com/ThatAITechGuy/awesome-claude-games) — `https://raw.githubusercontent.com/ThatAITechGuy/awesome-claude-games/main/llms.txt`
+- [Gemini Games](https://github.com/ThatAITechGuy/awesome-gemini-games) — `https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-games/main/llms.txt`

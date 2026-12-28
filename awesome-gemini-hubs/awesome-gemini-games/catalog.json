@@ -1,0 +1,508 @@
+{
+  "name": "awesome-gemini-games",
+  "owner": "ThatAITechGuy",
+  "title": "Awesome Gemini Games",
+  "tagline": "Curated, live-verified Google Gemini 4 / Argon & Antigravity 3D browser games, multi-agent game studios, Antigravity skill packs, Three.js engines, and anti-blocky 3D recipes.",
+  "ecosystem": "Google Gemini 4 (Argon / Neon) \u00b7 Google Antigravity",
+  "domain": "game",
+  "verified_date": "2026-12-28",
+  "verified_utc": "2026-12-28T15:21:12+00:00",
+  "entry_count": 29,
+  "showcase_count": 6,
+  "entries": [
+    {
+      "repo": "ZeroLu/awesome-gemini-ai",
+      "url": "https://github.com/ZeroLu/awesome-gemini-ai",
+      "category": "Playable Gemini Games & Cross-Model 3D Showcases",
+      "summary": "Large curated directory of Gemini prompts, interactive games, demos, and real-world builds.",
+      "tags": [
+        "Directory",
+        "Prompts",
+        "Demos"
+      ],
+      "stars": 812,
+      "forks": 85,
+      "language": "Multi",
+      "license": "Unspecified",
+      "pushed_at": "2025-11-26T03:57:28Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "YouMind-OpenLab/awesome-gemini-3-prompts",
+      "url": "https://github.com/YouMind-OpenLab/awesome-gemini-3-prompts",
+      "category": "Playable Gemini Games & Cross-Model 3D Showcases",
+      "summary": "50+ selected Gemini prompts with visual previews, gallery cards, and multilingual recipes.",
+      "tags": [
+        "Visual Gallery",
+        "Prompts"
+      ],
+      "stars": 530,
+      "forks": 58,
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-11-28T16:35:34Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "ygx2378/awesome-fable-5-2-games",
+      "url": "https://github.com/ygx2378/awesome-fable-5-2-games",
+      "category": "Playable Gemini Games & Cross-Model 3D Showcases",
+      "summary": "133 browser games across 89 repos comparing Gemini 4, Claude Fable 5.2, and GPT Astra on identical prompts.",
+      "tags": [
+        "Cross-Model",
+        "133 Games"
+      ],
+      "stars": 37,
+      "forks": 11,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-12-27T21:24:39Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "sandbase-lab/awesome-gemini4-argon",
+      "url": "https://github.com/sandbase-lab/awesome-gemini4-argon",
+      "category": "Playable Gemini Games & Cross-Model 3D Showcases",
+      "summary": "Curated Gemini 4 Argon Three.js / WebGL 3D demos, games, and copyable prompts.",
+      "tags": [
+        "Argon",
+        "Three.js"
+      ],
+      "stars": 15,
+      "forks": 0,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-12-08T22:26:15Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "LudoNarrative/ClimateChange",
+      "url": "https://github.com/LudoNarrative/ClimateChange",
+      "category": "Playable Gemini Games & Cross-Model 3D Showcases",
+      "summary": "Interactive simulation game combining Gemini game generation, Story Assembler, and Phaser.",
+      "tags": [
+        "Phaser",
+        "Story Engine"
+      ],
+      "stars": 7,
+      "forks": 2,
+      "language": "JavaScript",
+      "license": "Unspecified",
+      "pushed_at": "2018-06-25T21:47:15Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "vuhung16au/gemini-games",
+      "url": "https://github.com/vuhung16au/gemini-games",
+      "category": "Playable Gemini Games & Cross-Model 3D Showcases",
+      "summary": "Unified hub of 15 local-first 2D and 3D web games built with Vite, React, TypeScript, and Three.js.",
+      "tags": [
+        "15 Games",
+        "Three.js"
+      ],
+      "stars": 6,
+      "forks": 9,
+      "language": "TypeScript",
+      "license": "MIT",
+      "pushed_at": "2026-12-15T09:13:17Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "wayneeffect/Gemini-3D-Car-Racing-Game",
+      "url": "https://github.com/wayneeffect/Gemini-3D-Car-Racing-Game",
+      "category": "Playable Gemini Games & Cross-Model 3D Showcases",
+      "summary": "Lightweight single-file browser 3D arcade racing game generated with Gemini.",
+      "tags": [
+        "3D Racing",
+        "Single-File"
+      ],
+      "stars": 1,
+      "forks": 1,
+      "language": "HTML",
+      "license": "MIT",
+      "pushed_at": "2026-06-06T20:59:56Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "gitgundam/gemini-3d",
+      "url": "https://github.com/gitgundam/gemini-3d",
+      "category": "Playable Gemini Games & Cross-Model 3D Showcases",
+      "summary": "Isometric 3D diorama scene combining Blender modeling and Three.js rendering.",
+      "tags": [
+        "Blender",
+        "Three.js"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "language": "Python",
+      "license": "Unspecified",
+      "pushed_at": "2026-12-24T07:51:20Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "category": "Google Antigravity & Gemini Multi-Agent Game Studios",
+      "summary": "82 game development agent skills + iterative playtest loop across Godot, Unity, Unreal, Three.js, Bevy & Phaser.",
+      "tags": [
+        "82 Skills",
+        "Playtest Loop"
+      ],
+      "stars": 18849,
+      "forks": 2038,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-27T18:47:32Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "backnotprop/pstack",
+      "url": "https://github.com/backnotprop/pstack",
+      "category": "Google Antigravity & Gemini Multi-Agent Game Studios",
+      "summary": "Rigorous AI-assisted engineering skills and discipline loops for Antigravity, Claude, and Codex.",
+      "tags": [
+        "Antigravity",
+        "Engineering"
+      ],
+      "stars": 9675,
+      "forks": 665,
+      "language": "TypeScript",
+      "license": "MIT",
+      "pushed_at": "2026-12-24T20:09:41Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "rmyndharis/antigravity-skills",
+      "url": "https://github.com/rmyndharis/antigravity-skills",
+      "category": "Google Antigravity & Gemini Multi-Agent Game Studios",
+      "summary": "Flagship curated directory of Agent Skills for Google Antigravity.",
+      "tags": [
+        "Antigravity",
+        "Skills"
+      ],
+      "stars": 2417,
+      "forks": 335,
+      "language": "JavaScript",
+      "license": "MIT",
+      "pushed_at": "2026-12-13T05:23:50Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "Piebald-AI/awesome-gemini-cli",
+      "url": "https://github.com/Piebald-AI/awesome-gemini-cli",
+      "category": "Google Antigravity & Gemini Multi-Agent Game Studios",
+      "summary": "Premier curated list of Gemini CLI tools, extensions, and agent resources.",
+      "tags": [
+        "Gemini CLI",
+        "Extensions"
+      ],
+      "stars": 849,
+      "forks": 522,
+      "language": "Multi",
+      "license": "CC0-1.0",
+      "pushed_at": "2026-12-27T17:48:26Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "rominirani/antigravity-skills",
+      "url": "https://github.com/rominirani/antigravity-skills",
+      "category": "Google Antigravity & Gemini Multi-Agent Game Studios",
+      "summary": "Reference sample Google Antigravity Skills for building modular agent workflows.",
+      "tags": [
+        "Antigravity",
+        "Reference"
+      ],
+      "stars": 651,
+      "forks": 213,
+      "language": "Python",
+      "license": "Unspecified",
+      "pushed_at": "2026-12-17T07:41:52Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "lbc9168/antigravity-codex-worker",
+      "url": "https://github.com/lbc9168/antigravity-codex-worker",
+      "category": "Google Antigravity & Gemini Multi-Agent Game Studios",
+      "summary": "Antigravity skill orchestrating local Codex CLI workers under Gemini planning.",
+      "tags": [
+        "Multi-Model",
+        "Orchestrator"
+      ],
+      "stars": 269,
+      "forks": 9,
+      "language": "PowerShell",
+      "license": "MIT",
+      "pushed_at": "2026-12-13T06:02:52Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "biTQ-m/awesome-antigravity-plugins",
+      "url": "https://github.com/biTQ-m/awesome-antigravity-plugins",
+      "category": "Google Antigravity & Gemini Multi-Agent Game Studios",
+      "summary": "Curated Google Antigravity plugins, desktop HUDs, UI sidecars, and CLI tooling.",
+      "tags": [
+        "Plugins",
+        "HUDs"
+      ],
+      "stars": 265,
+      "forks": 157,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-12-28T06:13:30Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "Piebald-AI/awesome-gemini-cli-extensions",
+      "url": "https://github.com/Piebald-AI/awesome-gemini-cli-extensions",
+      "category": "Google Antigravity & Gemini Multi-Agent Game Studios",
+      "summary": "Curated directory of Gemini CLI extensions and integrations.",
+      "tags": [
+        "Gemini CLI"
+      ],
+      "stars": 229,
+      "forks": 238,
+      "language": "Multi",
+      "license": "CC0-1.0",
+      "pushed_at": "2026-12-27T17:57:29Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "JosephHampton/awesome-gemini-cli-subagents",
+      "url": "https://github.com/JosephHampton/awesome-gemini-cli-subagents",
+      "category": "Google Antigravity & Gemini Multi-Agent Game Studios",
+      "summary": "81 production-ready subagents for Gemini CLI and Antigravity CLI covering QA, security, and testing.",
+      "tags": [
+        "81 Subagents"
+      ],
+      "stars": 168,
+      "forks": 9,
+      "language": "Shell",
+      "license": "CC0-1.0",
+      "pushed_at": "2026-12-28T14:32:28Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "ZhangYu-zjut/awesome-Antigravity",
+      "url": "https://github.com/ZhangYu-zjut/awesome-Antigravity",
+      "category": "Google Antigravity & Gemini Multi-Agent Game Studios",
+      "summary": "Comprehensive Google Antigravity agent optimization and workflow guide.",
+      "tags": [
+        "Guide",
+        "Antigravity"
+      ],
+      "stars": 167,
+      "forks": 34,
+      "language": "Multi",
+      "license": "Unspecified",
+      "pushed_at": "2026-01-14T13:18:08Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "MichaelZelbel/awesome-antigravity",
+      "url": "https://github.com/MichaelZelbel/awesome-antigravity",
+      "category": "Google Antigravity & Gemini Multi-Agent Game Studios",
+      "summary": "Curated collection of Antigravity IDE extensions and multi-agent workflows.",
+      "tags": [
+        "IDE",
+        "Workflows"
+      ],
+      "stars": 61,
+      "forks": 123,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-28T09:30:20Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "aziib/gemini-antigravity-game-studios",
+      "url": "https://github.com/aziib/gemini-antigravity-game-studios",
+      "category": "Google Antigravity & Gemini Multi-Agent Game Studios",
+      "summary": "Google Antigravity / Gemini conversion of the 49-agent Claude Code Game Studios architecture.",
+      "tags": [
+        "49 Agents",
+        "Game Studio"
+      ],
+      "stars": 40,
+      "forks": 7,
+      "language": "Shell",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-11-30T06:47:31Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "ianlintner/ai-pixel-art-image-generation",
+      "url": "https://github.com/ianlintner/ai-pixel-art-image-generation",
+      "category": "Google Antigravity & Gemini Multi-Agent Game Studios",
+      "summary": "Game development agent skill for sprites, pixel art, and tilemaps using Gemini & Foundry.",
+      "tags": [
+        "Sprites",
+        "Tilemaps"
+      ],
+      "stars": 28,
+      "forks": 3,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-05-10T03:49:04Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "LichAmnesia/awesome-antigravity-skills",
+      "url": "https://github.com/LichAmnesia/awesome-antigravity-skills",
+      "category": "Google Antigravity & Gemini Multi-Agent Game Studios",
+      "summary": "Curated catalog of Agent Skills and skill packs for Google Antigravity.",
+      "tags": [
+        "Skills"
+      ],
+      "stars": 17,
+      "forks": 14,
+      "language": "Shell",
+      "license": "CC0-1.0",
+      "pushed_at": "2026-07-17T04:37:54Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "wllzhang/awesome-antigravity-tools",
+      "url": "https://github.com/wllzhang/awesome-antigravity-tools",
+      "category": "Google Antigravity & Gemini Multi-Agent Game Studios",
+      "summary": "Schema-validated directory, CLI, and interactive explorer for Google Antigravity tooling.",
+      "tags": [
+        "Schema-Validated"
+      ],
+      "stars": 11,
+      "forks": 7,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-28T09:28:58Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "lguddeti/GeminiGameStudio",
+      "url": "https://github.com/lguddeti/GeminiGameStudio",
+      "category": "Google Antigravity & Gemini Multi-Agent Game Studios",
+      "summary": "Multi-agent Gemini adaptation of the full indie Game Studio hierarchy.",
+      "tags": [
+        "Game Studio",
+        "Multi-Agent"
+      ],
+      "stars": 3,
+      "forks": 0,
+      "language": "Multi",
+      "license": "MIT",
+      "pushed_at": "2026-03-28T12:36:22Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "CloudAI-X/threejs-skills",
+      "url": "https://github.com/CloudAI-X/threejs-skills",
+      "category": "Three.js, WebGL2 & Real-CAD 3D Engine Skills",
+      "summary": "Modern Three.js, shader, and WebGL agent skills for 3D web games.",
+      "tags": [
+        "Three.js",
+        "Shaders"
+      ],
+      "stars": 5792,
+      "forks": 690,
+      "language": "Multi",
+      "license": "MIT",
+      "pushed_at": "2026-12-23T18:37:17Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "mintdotgg/mint-threejs-skills",
+      "url": "https://github.com/mintdotgg/mint-threejs-skills",
+      "category": "Three.js, WebGL2 & Real-CAD 3D Engine Skills",
+      "summary": "Three.js + GLB 3D game skills paired with 9,251 free CC0 3D models.",
+      "tags": [
+        "GLB",
+        "9,251 CC0"
+      ],
+      "stars": 129,
+      "forks": 12,
+      "language": "JavaScript",
+      "license": "MIT",
+      "pushed_at": "2026-12-24T09:51:59Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "ThatAITechGuy/teleion-neural-scene-lab",
+      "url": "https://github.com/ThatAITechGuy/teleion-neural-scene-lab",
+      "category": "Three.js, WebGL2 & Real-CAD 3D Engine Skills",
+      "summary": "12+ Offline Playable AAA Three.js r188 Worlds (2.85M-Tri BMW M4 Canyon, Storm Carrier v2, Orbital 6DoF Docking, StageCraft Villa, Forest Dusk) + Directed Anti-Cartoon Guarding Loop.",
+      "tags": [
+        "Playable 3D",
+        "2.85M Tris",
+        "Guard Graph"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "HTML",
+      "license": "Unspecified",
+      "pushed_at": "2026-12-28T15:17:57Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "ThatAITechGuy/game-rendering-lexicon",
+      "url": "https://github.com/ThatAITechGuy/game-rendering-lexicon",
+      "category": "Three.js, WebGL2 & Real-CAD 3D Engine Skills",
+      "summary": "2,918-term 11-domain Video Game Rendering Lexicon, 14 Spatial-Tree AI/ML Architectures & Fidelity Critic.",
+      "tags": [
+        "2,918 Terms",
+        "Rendering"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "HTML",
+      "license": "MIT",
+      "pushed_at": "2026-12-28T00:01:51Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "ThatAITechGuy/teleion-quadtree-hyperrealism",
+      "url": "https://github.com/ThatAITechGuy/teleion-quadtree-hyperrealism",
+      "category": "Three.js, WebGL2 & Real-CAD 3D Engine Skills",
+      "summary": "Adaptive Quadtree/Octree, Real-CAD Aerospace Fleet, and Beyond-Forza PBR Studios.",
+      "tags": [
+        "Quadtree",
+        "Beyond-Forza"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-28T13:56:24Z",
+      "verified_http_200": true
+    }
+  ],
+  "prompts": [
+    {
+      "name": "Antigravity Parallel-Subagent AAA Three.js r188 Game Studio",
+      "tags": [
+        "Antigravity",
+        "Subagents",
+        "Three.js r188",
+        "Real CAD"
+      ],
+      "prompt": "Coordinate Google Antigravity subagents to ship a playable offline Three.js r188 3D world: (1) load real CAD (.glb) or 4K CC0 Poly Haven photogrammetry (zero bare BoxGeometry buildings), (2) layer 10-channel 3-scale PBR + real 32-bit .hdr IBL + Hardware GTAOPass + planar wet mirrors, (3) implement crisp 60fps controls & procedural WebAudio foley, (4) verify via Headless Chrome Metal capture across 4 angles + 3 macro crops and gate with anti_cartoon_guard_graph.py >= 85/100 and 0 console errors."
+    },
+    {
+      "name": "Cross-Engine Scene IR Compiler (Three.js + Godot 4 + Blender + WebXR)",
+      "tags": [
+        "Scene IR",
+        "Godot 4",
+        "Three.js",
+        "WebXR"
+      ],
+      "prompt": "Author a declarative engine-neutral Scene IR JSON defining terrain heightfields, lighting rigs, camera rails, physics colliders, and gameplay objectives, then compile and test identical playable worlds across Three.js WebGL2, Godot 4.4 GDScript, Blender Cycles, and WebXR."
+    },
+    {
+      "name": "Single-File High-Craft Gemini 4 Three.js Arcade Prototype",
+      "tags": [
+        "Gemini 4 Argon",
+        "Single-File",
+        "WebGL2",
+        "60 FPS"
+      ],
+      "prompt": "Build a responsive 60fps 3D WebGL2 arcade prototype with smooth bevelled shaders, cohesive filmic palette (OKLab P90 <= 0.15, zero neon soup), fixed-timestep physics, tactile camera shake/spring feel, and automated Playwright playtesting verifying keyboard inputs and zero runtime exceptions."
+    }
+  ]
+}

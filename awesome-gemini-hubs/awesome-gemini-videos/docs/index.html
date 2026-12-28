@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Awesome Gemini Videos — Visual Gallery, Recipes & Live-Verified Directory</title>
+  <style>
+    :root {
+      --bg: #090d16; --panel: #111827; --border: #1f2937;
+      --text: #f3f4f6; --muted: #9ca3af; --accent: #38bdf8;
+      --good: #10b981; --chip: #1e293b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top right, #111c33 0%, var(--bg) 52%);
+      color: var(--text); line-height: 1.5;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 28px 20px 72px; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .nav-pill {
+      text-decoration: none; color: #cbd5e1; background: var(--panel); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    }
+    .nav-pill.active, .nav-pill:hover { border-color: var(--accent); color: #fff; background: #16243a; }
+    h1 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 42px); letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); max-width: 820px; margin: 0 0 20px; font-size: 15.5px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .stat {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 16px; font-size: 13px; color: #cbd5e1;
+    }
+    .stat b { color: var(--good); font-size: 16px; margin-right: 4px; }
+    .section-title { margin: 34px 0 14px; font-size: 21px; display: flex; align-items: center; gap: 10px; }
+    .showcase-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .sc-card {
+      background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .sc-card img { width: 100%; height: 210px; object-fit: cover; display: block; background: #020617; }
+    .sc-body { padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .sc-title { font-weight: 700; font-size: 15.5px; color: #f8fafc; }
+    .sc-badge { display: inline-block; font-size: 11.5px; font-weight: 700; color: #6ee7b7; background: #064e3b; padding: 2px 8px; border-radius: 6px; width: fit-content; }
+    .sc-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; font-size: 12.5px; }
+    .sc-links a { color: #7dd3fc; text-decoration: none; font-weight: 600; }
+    .sc-links a:hover { text-decoration: underline; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    input, select {
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 14px; font-size: 14px;
+    }
+    input { flex: 1 1 280px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 15px; }
+    .card {
+      background: rgba(17, 24, 39, 0.92); border: 1px solid var(--border); border-radius: 12px;
+      padding: 17px; display: flex; flex-direction: column; gap: 9px; transition: border-color .15s;
+    }
+    .card:hover { border-color: var(--accent); }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .repo-link { color: #7dd3fc; font-weight: 700; text-decoration: none; word-break: break-word; font-size: 15px; }
+    .repo-link:hover { text-decoration: underline; }
+    .stars {
+      background: #1e293b; color: #fbbf24; font-weight: 700; font-size: 12px;
+      padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .cat { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #94a3b8; }
+    .desc { font-size: 13.5px; color: #d1d5db; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { background: var(--chip); color: #93c5fd; font-size: 11px; padding: 2px 8px; border-radius: 6px; }
+    .prompt-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin-bottom: 12px;
+    }
+    .prompt-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .copy-btn {
+      background: #1d4ed8; color: #fff; border: none; border-radius: 6px; padding: 6px 12px;
+      cursor: pointer; font-size: 12px; font-weight: 600;
+    }
+    .copy-btn:hover { background: #2563eb; }
+    pre {
+      margin: 0; white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px; color: #e2e8f0; background: #0b1120; padding: 12px; border-radius: 8px;
+      border: 1px solid #1e293b;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav"><a class="nav-pill " href="https://thataitechguy.github.io/awesome-astra-videos/" target="_blank" rel="noopener">Astra Videos</a> <a class="nav-pill " href="https://thataitechguy.github.io/awesome-claude-videos/" target="_blank" rel="noopener">Claude Videos</a> <a class="nav-pill active" href="https://thataitechguy.github.io/awesome-gemini-videos/" target="_blank" rel="noopener">Gemini Videos</a> <a class="nav-pill " href="https://thataitechguy.github.io/awesome-astra-games/" target="_blank" rel="noopener">Astra Games</a> <a class="nav-pill " href="https://thataitechguy.github.io/awesome-claude-games/" target="_blank" rel="noopener">Claude Games</a> <a class="nav-pill " href="https://thataitechguy.github.io/awesome-gemini-games/" target="_blank" rel="noopener">Gemini Games</a></nav>
+    <h1>Awesome Gemini Videos</h1>
+    <p class="subtitle">Curated, live-verified Google Gemini 4 / Argon, Veo, Google Flow MCP, and Antigravity videos, real-CAD Three.js cinema, step-by-step recipes, and anti-cartoon QA guardrails.</p>
+    <div class="stats" id="stats"></div>
+
+    <h2 class="section-title">Visual Showcase — Animated GIFs, 4-Shot Proofs &amp; Rebuild Recipes</h2>
+    <div class="showcase-grid" id="showcases"></div>
+
+    <h2 class="section-title">Live-Verified Community Repositories</h2>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search repositories, engines, skills, tags..." />
+      <select id="cat"><option value="">All Categories</option></select>
+      <select id="sort">
+        <option value="stars">Sort: Most Stars</option>
+        <option value="name">Sort: A -&gt; Z</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+
+    <h2 class="section-title">Copyable Anti-Cartoon &amp; Production Prompt Blueprints</h2>
+    <div id="prompts"></div>
+  </div>
+  <script>
+    const DATA = {"name": "awesome-gemini-videos", "owner": "ThatAITechGuy", "title": "Awesome Gemini Videos", "tagline": "Curated, live-verified Google Gemini 4 / Argon, Veo, Google Flow MCP, and Antigravity videos, real-CAD Three.js cinema, step-by-step recipes, and anti-cartoon QA guardrails.", "ecosystem": "Google Gemini 4 (Argon / Neon) · Veo · Antigravity", "domain": "video", "verified_date": "2026-12-28", "verified_utc": "2026-12-28T15:21:12+00:00", "entry_count": 25, "showcase_count": 5, "entries": [{"repo": "vunokfertoas/gemini-prompts", "url": "https://github.com/vunokfertoas/gemini-prompts", "category": "Gemini 4 / Argon Video Showcases & Prompt Vaults", "summary": "Prompt and agent skill pack tailored for Gemini video and code generation workflows.", "tags": ["Prompts", "Skills", "Video"], "stars": 202, "forks": 10, "language": "Python", "license": "NOASSERTION", "pushed_at": "2026-12-28T04:35:02Z", "verified_http_200": true}, {"repo": "Evolink-AI/awesome-gemini-omni-1.2-flash-API-guide-and-prompt", "url": "https://github.com/Evolink-AI/awesome-gemini-omni-1.2-flash-API-guide-and-prompt", "category": "Gemini 4 / Argon Video Showcases & Prompt Vaults", "summary": "Curated Gemini Omni prompts, API guide, and video examples covering generation, editing, and camera control.", "tags": ["Gemini Omni", "Camera Control"], "stars": 147, "forks": 15, "language": "Multi", "license": "NOASSERTION", "pushed_at": "2026-11-19T15:13:14Z", "verified_http_200": true}, {"repo": "yihui-dev/awesome-gemini4-argon-videos", "url": "https://github.com/yihui-dev/awesome-gemini4-argon-videos", "category": "Gemini 4 / Argon Video Showcases & Prompt Vaults", "summary": "304+ Gemini 4 Argon creations with original videos, creator credits, and shared prompts.", "tags": ["304 Videos", "Argon", "Prompts"], "stars": 41, "forks": 3, "language": "Python", "license": "MIT", "pushed_at": "2026-10-16T15:03:20Z", "verified_http_200": true}, {"repo": "sandbase-lab/awesome-gemini4-argon", "url": "https://github.com/sandbase-lab/awesome-gemini4-argon", "category": "Gemini 4 / Argon Video Showcases & Prompt Vaults", "summary": "Curated Gemini 4 Argon Three.js, WebGL, and programmatic videos paired with copyable prompts.", "tags": ["Argon", "Three.js", "Prompts"], "stars": 15, "forks": 0, "language": "Python", "license": "NOASSERTION", "pushed_at": "2026-12-08T22:26:15Z", "verified_http_200": true}, {"repo": "LeaddeOpenLab/awesome-gemini4-video-prompts", "url": "https://github.com/LeaddeOpenLab/awesome-gemini4-video-prompts", "category": "Gemini 4 / Argon Video Showcases & Prompt Vaults", "summary": "Gemini 4 video production prompts with original source attribution, previews, and required stacks.", "tags": ["Gemini 4", "Prompts"], "stars": 8, "forks": 2, "language": "CSS", "license": "MIT", "pushed_at": "2026-10-21T04:12:45Z", "verified_http_200": true}, {"repo": "RobinaMirbahar/A-Gemini-Veo-3-Whimsical-Short", "url": "https://github.com/RobinaMirbahar/A-Gemini-Veo-3-Whimsical-Short", "category": "Gemini 4 / Argon Video Showcases & Prompt Vaults", "summary": "Complete 1-minute animated short film created end-to-end with Google Gemini and Veo 3.", "tags": ["Veo 3", "Short Film"], "stars": 6, "forks": 0, "language": "Multi", "license": "MIT", "pushed_at": "2026-11-18T06:51:09Z", "verified_http_200": true}, {"repo": "miyakejima/google-flow-mcp", "url": "https://github.com/miyakejima/google-flow-mcp", "category": "Google Flow MCP, Veo Studios & Video Generation Tools", "summary": "Generate and download Google Flow videos and images directly from Antigravity, Codex, and MCP agents.", "tags": ["Google Flow", "MCP", "Veo"], "stars": 57, "forks": 11, "language": "TypeScript", "license": "MIT", "pushed_at": "2026-11-29T01:53:08Z", "verified_http_200": true}, {"repo": "LanceHE6/agy-google-flow", "url": "https://github.com/LanceHE6/agy-google-flow", "category": "Google Flow MCP, Veo Studios & Video Generation Tools", "summary": "Drive Google Flow natively inside Google Antigravity via an integrated MCP App workbench.", "tags": ["Antigravity", "Google Flow"], "stars": 35, "forks": 3, "language": "JavaScript", "license": "Unspecified", "pushed_at": "2026-12-28T13:04:16Z", "verified_http_200": true}, {"repo": "SamurAIGPT/veo4-video-generator", "url": "https://github.com/SamurAIGPT/veo4-video-generator", "category": "Google Flow MCP, Veo Studios & Video Generation Tools", "summary": "Open-source Next.js SaaS studio for Veo text-to-video and image-to-video generation.", "tags": ["Veo 4", "Next.js"], "stars": 34, "forks": 24, "language": "JavaScript", "license": "Unspecified", "pushed_at": "2026-10-22T18:29:41Z", "verified_http_200": true}, {"repo": "nathanfhh/nbp-web-gen", "url": "https://github.com/nathanfhh/nbp-web-gen", "category": "Google Flow MCP, Veo Studios & Video Generation Tools", "summary": "AI image and video studio powered by Google Gemini and Veo 3.1.", "tags": ["Veo 3.1", "Web Studio"], "stars": 16, "forks": 3, "language": "JavaScript", "license": "Apache-2.0", "pushed_at": "2026-12-28T08:59:19Z", "verified_http_200": true}, {"repo": "Aryan185/ComfyUI-ExternalAPI-Helpers", "url": "https://github.com/Aryan185/ComfyUI-ExternalAPI-Helpers", "category": "Google Flow MCP, Veo Studios & Video Generation Tools", "summary": "ComfyUI workflow nodes connecting Gemini, Veo, Imagen, and FLUX APIs.", "tags": ["ComfyUI", "Veo", "Imagen"], "stars": 14, "forks": 2, "language": "Python", "license": "Unspecified", "pushed_at": "2026-12-17T11:07:41Z", "verified_http_200": true}, {"repo": "molkex/mcp-flow-google", "url": "https://github.com/molkex/mcp-flow-google", "category": "Google Flow MCP, Veo Studios & Video Generation Tools", "summary": "MCP server bridging Google Flow Veo video and Nano Banana image generation into coding agents.", "tags": ["MCP", "Veo", "Nano Banana"], "stars": 10, "forks": 0, "language": "Multi", "license": "NOASSERTION", "pushed_at": "2026-12-20T20:59:55Z", "verified_http_200": true}, {"repo": "AI-Marketing-Hub/google-flow-brain", "url": "https://github.com/AI-Marketing-Hub/google-flow-brain", "category": "Google Flow MCP, Veo Studios & Video Generation Tools", "summary": "Google Flow filmmaking agent with 9 production skills and a structured studio vault.", "tags": ["Filmmaking", "9 Skills"], "stars": 10, "forks": 4, "language": "Python", "license": "MIT", "pushed_at": "2026-12-09T15:05:44Z", "verified_http_200": true}, {"repo": "LKarxa/veo-3.1-desktop", "url": "https://github.com/LKarxa/veo-3.1-desktop", "category": "Google Flow MCP, Veo Studios & Video Generation Tools", "summary": "Cross-platform Wails + React desktop studio for Google Gemini Veo 3.1 video creation.", "tags": ["Desktop App", "Veo 3.1"], "stars": 10, "forks": 1, "language": "Go", "license": "Unspecified", "pushed_at": "2025-11-09T23:41:01Z", "verified_http_200": true}, {"repo": "ByteLandTechnology/flow-mcp", "url": "https://github.com/ByteLandTechnology/flow-mcp", "category": "Google Flow MCP, Veo Studios & Video Generation Tools", "summary": "Google Flow MCP server for Veo video and Imagen media workflows.", "tags": ["MCP", "Flow"], "stars": 9, "forks": 6, "language": "Rust", "license": "MIT", "pushed_at": "2026-12-23T10:49:46Z", "verified_http_200": true}, {"repo": "Mohcen56/ytb-research-skills", "url": "https://github.com/Mohcen56/ytb-research-skills", "category": "Gemini Multimodal Video Understanding & Antigravity Video Skills", "summary": "Antigravity and Claude Code skills for deep YouTube video research, transcripts, hooks, and structural breakdowns.", "tags": ["Antigravity", "Video Analysis"], "stars": 197, "forks": 35, "language": "Python", "license": "MIT", "pushed_at": "2026-12-12T11:01:42Z", "verified_http_200": true}, {"repo": "nroadley/Creating-Oneshot-Hero-Landing-Pages", "url": "https://github.com/nroadley/Creating-Oneshot-Hero-Landing-Pages", "category": "Gemini Multimodal Video Understanding & Antigravity Video Skills", "summary": "Antigravity agent skill for building Omni video-driven parallax hero sequences.", "tags": ["Antigravity", "Parallax Video"], "stars": 147, "forks": 13, "language": "Multi", "license": "MIT", "pushed_at": "2026-08-14T20:05:19Z", "verified_http_200": true}, {"repo": "8toy/antigravity-skills", "url": "https://github.com/8toy/antigravity-skills", "category": "Gemini Multimodal Video Understanding & Antigravity Video Skills", "summary": "42 AI agent skills covering 100 film styles, 16 animation patterns, and visual storytelling.", "tags": ["42 Skills", "100 Film Styles"], "stars": 116, "forks": 50, "language": "Rust", "license": "MIT", "pushed_at": "2026-12-26T05:38:22Z", "verified_http_200": true}, {"repo": "trippedout/gemini-video-scrubber", "url": "https://github.com/trippedout/gemini-video-scrubber", "category": "Gemini Multimodal Video Understanding & Antigravity Video Skills", "summary": "Interactive multimodal video understanding scrubber demonstrating Gemini frame-level analysis.", "tags": ["Video Scrubbing", "Multimodal"], "stars": 32, "forks": 7, "language": "TypeScript", "license": "Apache-2.0", "pushed_at": "2024-05-24T15:57:27Z", "verified_http_200": true}, {"repo": "rohunvora/video-to-claude", "url": "https://github.com/rohunvora/video-to-claude", "category": "Gemini Multimodal Video Understanding & Antigravity Video Skills", "summary": "Skill leveraging Gemini native video understanding to pass visual timelines to coding agents.", "tags": ["Gemini Vision", "Skill"], "stars": 11, "forks": 3, "language": "HTML", "license": "Unspecified", "pushed_at": "2026-01-10T05:52:09Z", "verified_http_200": true}, {"repo": "mrzhangguoguo/gemini-video-analysis-skill", "url": "https://github.com/mrzhangguoguo/gemini-video-analysis-skill", "category": "Gemini Multimodal Video Understanding & Antigravity Video Skills", "summary": "Gemini-native video analysis skill emitting transcripts, storyboards, keyframes, and HTML reports.", "tags": ["Storyboards", "Keyframes"], "stars": 9, "forks": 1, "language": "Multi", "license": "MIT", "pushed_at": "2026-06-26T11:17:26Z", "verified_http_200": true}, {"repo": "Meir770ar/agentic-video-maker", "url": "https://github.com/Meir770ar/agentic-video-maker", "category": "Gemini Multimodal Video Understanding & Antigravity Video Skills", "summary": "Self-correcting critique-loop AI video pipeline from brief to script, visuals, and finished cut.", "tags": ["Critique Loop", "Pipeline"], "stars": 7, "forks": 3, "language": "Shell", "license": "MIT", "pushed_at": "2026-05-12T10:01:18Z", "verified_http_200": true}, {"repo": "ThatAITechGuy/teleion-neural-scene-lab", "url": "https://github.com/ThatAITechGuy/teleion-neural-scene-lab", "category": "Open-Source Antigravity / Gemini Real-CAD Cinema & Guarding Loops", "summary": "ARRI-Alexa / Kodak 2383 Real-CAD & 4K Photogrammetry Three.js r188 Cinema Studios (Wet-Noir Coupe, Skunk Works SR-71/F-22, 830K-Tri Forest Dusk, 2.85M-Tri BMW M4) + Directed Anti-Cartoon Guarding Loop.", "tags": ["Three.js r188", "2.85M Tris", "Guard Graph"], "stars": 0, "forks": 0, "language": "HTML", "license": "Unspecified", "pushed_at": "2026-12-28T15:17:57Z", "verified_http_200": true}, {"repo": "ThatAITechGuy/teleion-quadtree-hyperrealism", "url": "https://github.com/ThatAITechGuy/teleion-quadtree-hyperrealism", "category": "Open-Source Antigravity / Gemini Real-CAD Cinema & Guarding Loops", "summary": "29-Method Adaptive Quadtree & 3D/4D Octree Hyperrealism Suite, Real-Photo Setpoint Harness & Full-3D Cinema.", "tags": ["Quadtree", "Octree", "Real-Photo QA"], "stars": 0, "forks": 0, "language": "Python", "license": "MIT", "pushed_at": "2026-12-28T13:56:24Z", "verified_http_200": true}, {"repo": "ThatAITechGuy/teleion-research-and-templates-hub", "url": "https://github.com/ThatAITechGuy/teleion-research-and-templates-hub", "category": "Open-Source Antigravity / Gemini Real-CAD Cinema & Guarding Loops", "summary": "Universal Variation Factory (24 Looks, 12 Biomes, 12 Procedural Audio Engines, 6 Story Profiles) + 10 sanitized Antigravity skills.", "tags": ["Variation Factory", "10 Skills"], "stars": 0, "forks": 0, "language": "Python", "license": "MIT", "pushed_at": "2026-12-28T14:37:00Z", "verified_http_200": true}], "prompts": [{"name": "Antigravity + Gemini 4 Real-CAD & 4K Photogrammetry Three.js Cinema", "tags": ["Antigravity", "Three.js r188", "2.85M Tris", "Kodak 2383"], "prompt": "Inside Google Antigravity, build an offline WebGL2 / Three.js r188 14-second cinema film (1280x720 @ 30fps) using real CAD (.glb) and 4K CC0 Poly Haven photogrammetry (zero blocky primitive meshes). Serve assets read-only via ephemeral HTTP (0 B copied), attach RGBA16F RenderPass -> Hardware GTAOPass -> restrained UnrealBloomPass (threshold >= 1.55, strength <= 0.16) -> ACESFilmic -> Kodak 2383 LUT, synthesize -14 LUFS NumPy DSP audio (zero robotic TTS), inspect 4 shots + 3 macro crops via read_file, and gate with anti_cartoon_guard_graph.py >= 85/100."}, {"name": "Google Flow / Veo + Multimodal Storyboard & Critique Loop", "tags": ["Google Flow MCP", "Veo 3.1/4", "Multimodal QA", "Storyboards"], "prompt": "Orchestrate a multi-shot video pipeline using Google Flow / Veo MCP tools paired with Gemini multimodal video understanding: generate a dated 6-beat shot list with exact lens focal length & continuity anchors, render shots, inspect every generated clip with Gemini frame-level critique for physics or temporal drift, re-roll failing shots, and master final audio to -14 LUFS / <= -1.0 dBTP with H.264 yuv420p +faststart."}, {"name": "Gemini Multimodal Video Breakdown -> Reproducible Motion Study", "tags": ["Gemini Vision", "Keyframes", "Remotion / WebGL", "No Slop"], "prompt": "Analyze a reference real-world video with Gemini native video understanding to extract shot pacing, color palette (OKLab chroma bounds), camera focal length, and foley rhythm. Compile those quantitative setpoints into a deterministic virtual-clock HTML5/WebGL motion study and verify frame-by-frame fidelity."}], "showcases": [{"id": "million-tri-bmw-m4-canyon", "title": "2.85M-Tri Real-CAD BMW M4 & 4K Photogrammetry Mossy Canyon", "stack": ["Three.js r188", "Real CAD (m4.glb)", "4K Photogrammetry", "Hardware GTAO", "Kodak 2383", "-14 LUFS"], "guard_score": "90.5 PASS (Shot 3: 97.0 · Pass 0 Blocky: 11.7 REJECT)", "metrics": "2.85M tris · OKLab P90 0.035 · Flat 5.1-15.1% · -13.99 LUFS · 0 QA warnings", "how_made": "2,852,448 real non-primitive triangles (BMW M4 CAD + 4K Poly Haven mossy boulders, 162K-tri pine roots, 2K ferns, 320x320 displaced wet canyon road), 10-channel weathering, planar Reflector puddles, and rain-in-pines NumPy DSP score.", "gif_url": "https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-videos/main/media/MillionTri_M4_Cinema_Loop.gif", "sheet_url": "https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-videos/main/media/MillionTri_M4_4Shot_Cinema.jpg", "recipe_url": "https://github.com/ThatAITechGuy/awesome-gemini-videos/blob/main/skills/awesome-gemini-videos-cases/recipes/million-tri-bmw-m4-canyon.md", "repo_url": "https://github.com/ThatAITechGuy/teleion-neural-scene-lab/tree/main/observatory/cinema_real_assets/million_tri_m4_cinema"}, {"id": "photogrammetry-forest-stream-dusk", "title": "830K-Tri Photogrammetry Pacific Northwest Forest Stream & Brass Lantern", "stack": ["Three.js r188", "Poly Haven 4K Scans", "mossy_forest_2k.hdr", "DoF + GTAO", "Kodak 2383"], "guard_score": "93.4 PASS (0.0% blocky on hero macro)", "metrics": "830,390 tris · OKLab P90 0.049 · Entropy 7.13b · -14.11 LUFS · 0 QA warnings", "how_made": "100% real CC0 Poly Haven photogrammetry (weathered brass Lantern_01, oxidized Barrel_01, 240 wet cobbles, 199 alpha-sliced fern fronds, 240x240 displaced stream bed) lit by 2400K kerosene wick flame + 210-droplet NumPy brook & cello score.", "gif_url": "https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-videos/main/media/Photogrammetry_Forest_Dusk_Loop.gif", "sheet_url": "https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-videos/main/media/Photogrammetry_Forest_Dusk_4Shot_Cinema.jpg", "recipe_url": "https://github.com/ThatAITechGuy/awesome-gemini-videos/blob/main/skills/awesome-gemini-videos-cases/recipes/photogrammetry-forest-stream-dusk.md", "repo_url": "https://github.com/ThatAITechGuy/teleion-neural-scene-lab/tree/main/observatory/cinema_real_assets/photogrammetry_forest_dusk"}, {"id": "skunkworks-real-cad-hangar", "title": "Skunk Works Bay 04 Real-CAD SR-71A Blackbird & F-22A Stealth Hangar", "stack": ["Three.js r188", "SR-71 + F-22 CAD", "Dual .hdr IBL", "NASA Real-Photo Setpoints", "Kodak 2383"], "guard_score": "90.9 PASS (climbed from 65.9 REJECT in Pass 1)", "metrics": "353,774 tris · OKLab P90 0.038 · Entropy 7.06b · -14.00 LUFS · 0 QA warnings", "how_made": "353,774-tri dual stealth hangar with brushed titanium micro-normal, 2,552 instanced fasteners, 84 iris exhaust petals, 3D Mojave desert ridge outside blast doors, and 6-pass visual ratchet verified against live NASA photography.", "gif_url": "https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-videos/main/media/SkunkWorks_RealCAD_Loop.gif", "sheet_url": "https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-videos/main/media/SkunkWorks_RealCAD_4Shot_Cinema.jpg", "recipe_url": "https://github.com/ThatAITechGuy/awesome-gemini-videos/blob/main/skills/awesome-gemini-videos-cases/recipes/skunkworks-real-cad-hangar.md", "repo_url": "https://github.com/ThatAITechGuy/teleion-neural-scene-lab/tree/main/observatory/cinema_real_assets/skunkworks_real_cad"}, {"id": "wet-noir-real-cad-coupe", "title": "Wet-Noir Real-CAD Coupe in Brutalist Rain Colonnade", "stack": ["Three.js r188", "coupe.glb (193K verts)", "shanghai_bund_2k.hdr", "Planar Reflector", "CS-80 Brass"], "guard_score": "88.9 PASS (climbed from 67.0 Pass 1)", "metrics": "193,734 verts · OKLab P90 0.036 · Entropy 6.81b · -14.04 LUFS · 0 QA warnings", "how_made": "Dual 32-bit HDRIs (shanghai_bund_2k for paint reflections + metro_noord_1k for neutral concrete), 1024x1024 MSAA linear-HDR planar puddle Reflector with concentric raindrop ripples, radial-scored rotors, and Hans Zimmer-inspired NumPy brass.", "gif_url": "https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-videos/main/media/WetNoir_RealCAD_Coupe_Loop.gif", "sheet_url": "https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-videos/main/media/WetNoir_RealCAD_Coupe_4Shot_Cinema.jpg", "recipe_url": "https://github.com/ThatAITechGuy/awesome-gemini-videos/blob/main/skills/awesome-gemini-videos-cases/recipes/wet-noir-real-cad-coupe.md", "repo_url": "https://github.com/ThatAITechGuy/teleion-neural-scene-lab/tree/main/observatory/cinema_real_assets/wet_noir_coupe"}, {"id": "directed-anti-cartoon-guarding-loop", "title": "6-Node Directed Anti-Cartoon Guarding Loop & Zero-TTS Audio Pipeline", "stack": ["Python CV DAG", "OKLab Chroma", "1/f^beta PSD", "Flat-Region Detector", "Atomic Rollback"], "guard_score": "100% Separation (3/3 Proc REJECT vs 4/4 Cinema PASS)", "metrics": "4/4 unit tests PASS · 0.5pt rollback trigger · 0 robotic TTS", "how_made": "Deterministic 6-node verification graph separating blocky procedural baselines (57.9-66.2 REJECT) from real-CAD / 4K photogrammetry cinema (88.9-97.0 PASS), coupled with 2-pass FFmpeg -14 LUFS mastering and append-only JSONL ledgers.", "gif_url": "https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-videos/main/media/AntiCartoon_Guarding_Loop_Graph_Dashboard.png", "sheet_url": "https://raw.githubusercontent.com/ThatAITechGuy/awesome-gemini-videos/main/media/MillionTri_M4_GuardPass_Progression.jpg", "recipe_url": "https://github.com/ThatAITechGuy/awesome-gemini-videos/blob/main/skills/awesome-gemini-videos-cases/recipes/directed-anti-cartoon-guarding-loop.md", "repo_url": "https://github.com/ThatAITechGuy/teleion-neural-scene-lab/tree/main/observatory/cinema_real_assets"}]};
+    const qEl = document.getElementById('q');
+    const catEl = document.getElementById('cat');
+    const sortEl = document.getElementById('sort');
+    const gridEl = document.getElementById('grid');
+    const scEl = document.getElementById('showcases');
+    const statsEl = document.getElementById('stats');
+    const promptsEl = document.getElementById('prompts');
+
+    const cats = [...new Set(DATA.entries.map(e => e.category))];
+    cats.forEach(c => {
+      const o = document.createElement('option'); o.value = c; o.textContent = c; catEl.appendChild(o);
+    });
+
+    const totalStars = DATA.entries.reduce((a, b) => a + (b.stars || 0), 0);
+    statsEl.innerHTML = `
+      <div class="stat"><b>${DATA.entries.length}</b> Verified Live Repos</div>
+      <div class="stat"><b>${totalStars.toLocaleString()}</b> Combined GitHub Stars</div>
+      <div class="stat"><b>${DATA.showcases.length}</b> Visual GIF/Photo Recipes</div>
+      <div class="stat"><b>100%</b> HTTP 200 (${DATA.verified_date})</div>
+    `;
+
+    scEl.innerHTML = DATA.showcases.map(s => `
+      <article class="sc-card">
+        <a href="${s.recipe_url}" target="_blank" rel="noopener"><img src="${s.gif_url}" alt="${s.title}" loading="lazy" /></a>
+        <div class="sc-body">
+          <div class="sc-title">${s.title}</div>
+          <span class="sc-badge">${s.guard_score}</span>
+          <div class="desc">${s.how_made}</div>
+          <div class="tags">${s.stack.slice(0,4).map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          <div class="sc-links">
+            <a href="${s.recipe_url}" target="_blank" rel="noopener">📖 Recipe</a>
+            <a href="${s.sheet_url}" target="_blank" rel="noopener">🖼️ 4-Shot Photo</a>
+            <a href="${s.repo_url}" target="_blank" rel="noopener">💻 Source</a>
+          </div>
+        </div>
+      </article>
+    `).join('');
+
+    function render() {
+      const q = qEl.value.trim().toLowerCase();
+      const c = catEl.value;
+      const s = sortEl.value;
+      let items = DATA.entries.filter(e => {
+        if (c && e.category !== c) return false;
+        if (!q) return true;
+        return (e.repo + ' ' + e.summary + ' ' + e.category + ' ' + (e.tags || []).join(' ')).toLowerCase().includes(q);
+      });
+      items.sort((a, b) => s === 'stars' ? (b.stars - a.stars) : a.repo.localeCompare(b.repo));
+      gridEl.innerHTML = items.map(e => `
+        <article class="card">
+          <div class="cat">${e.category}</div>
+          <div class="card-head">
+            <a class="repo-link" href="${e.url}" target="_blank" rel="noopener">${e.repo}</a>
+            <span class="stars">&#9733; ${e.stars.toLocaleString()}</span>
+          </div>
+          <div class="desc">${e.summary}</div>
+          <div class="tags">${(e.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        </article>
+      `).join('');
+    }
+
+    promptsEl.innerHTML = (DATA.prompts || []).map((p, idx) => `
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <strong>${p.name}</strong>
+          <button class="copy-btn" onclick="copyPrompt(${idx}, this)">Copy Prompt</button>
+        </div>
+        <pre id="prompt-${idx}">${p.prompt}</pre>
+      </div>
+    `).join('');
+
+    window.copyPrompt = (idx, btn) => {
+      navigator.clipboard.writeText(DATA.prompts[idx].prompt).then(() => {
+        btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy Prompt', 1400);
+      });
+    };
+
+    qEl.addEventListener('input', render);
+    catEl.addEventListener('change', render);
+    sortEl.addEventListener('change', render);
+    render();
+  </script>
+</body>
+</html>

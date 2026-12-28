@@ -1,0 +1,454 @@
+{
+  "name": "awesome-gemini-videos",
+  "owner": "ThatAITechGuy",
+  "title": "Awesome Gemini Videos",
+  "tagline": "Curated, live-verified Google Gemini 4 / Argon, Veo, Google Flow MCP, and Antigravity videos, real-CAD Three.js cinema, step-by-step recipes, and anti-cartoon QA guardrails.",
+  "ecosystem": "Google Gemini 4 (Argon / Neon) \u00b7 Veo \u00b7 Antigravity",
+  "domain": "video",
+  "verified_date": "2026-12-28",
+  "verified_utc": "2026-12-28T15:21:12+00:00",
+  "entry_count": 25,
+  "showcase_count": 5,
+  "entries": [
+    {
+      "repo": "vunokfertoas/gemini-prompts",
+      "url": "https://github.com/vunokfertoas/gemini-prompts",
+      "category": "Gemini 4 / Argon Video Showcases & Prompt Vaults",
+      "summary": "Prompt and agent skill pack tailored for Gemini video and code generation workflows.",
+      "tags": [
+        "Prompts",
+        "Skills",
+        "Video"
+      ],
+      "stars": 202,
+      "forks": 10,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-12-28T04:35:02Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "Evolink-AI/awesome-gemini-omni-1.2-flash-API-guide-and-prompt",
+      "url": "https://github.com/Evolink-AI/awesome-gemini-omni-1.2-flash-API-guide-and-prompt",
+      "category": "Gemini 4 / Argon Video Showcases & Prompt Vaults",
+      "summary": "Curated Gemini Omni prompts, API guide, and video examples covering generation, editing, and camera control.",
+      "tags": [
+        "Gemini Omni",
+        "Camera Control"
+      ],
+      "stars": 147,
+      "forks": 15,
+      "language": "Multi",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-11-19T15:13:14Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "yihui-dev/awesome-gemini4-argon-videos",
+      "url": "https://github.com/yihui-dev/awesome-gemini4-argon-videos",
+      "category": "Gemini 4 / Argon Video Showcases & Prompt Vaults",
+      "summary": "304+ Gemini 4 Argon creations with original videos, creator credits, and shared prompts.",
+      "tags": [
+        "304 Videos",
+        "Argon",
+        "Prompts"
+      ],
+      "stars": 41,
+      "forks": 3,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-10-16T15:03:20Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "sandbase-lab/awesome-gemini4-argon",
+      "url": "https://github.com/sandbase-lab/awesome-gemini4-argon",
+      "category": "Gemini 4 / Argon Video Showcases & Prompt Vaults",
+      "summary": "Curated Gemini 4 Argon Three.js, WebGL, and programmatic videos paired with copyable prompts.",
+      "tags": [
+        "Argon",
+        "Three.js",
+        "Prompts"
+      ],
+      "stars": 15,
+      "forks": 0,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-12-08T22:26:15Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "LeaddeOpenLab/awesome-gemini4-video-prompts",
+      "url": "https://github.com/LeaddeOpenLab/awesome-gemini4-video-prompts",
+      "category": "Gemini 4 / Argon Video Showcases & Prompt Vaults",
+      "summary": "Gemini 4 video production prompts with original source attribution, previews, and required stacks.",
+      "tags": [
+        "Gemini 4",
+        "Prompts"
+      ],
+      "stars": 8,
+      "forks": 2,
+      "language": "CSS",
+      "license": "MIT",
+      "pushed_at": "2026-10-21T04:12:45Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "RobinaMirbahar/A-Gemini-Veo-3-Whimsical-Short",
+      "url": "https://github.com/RobinaMirbahar/A-Gemini-Veo-3-Whimsical-Short",
+      "category": "Gemini 4 / Argon Video Showcases & Prompt Vaults",
+      "summary": "Complete 1-minute animated short film created end-to-end with Google Gemini and Veo 3.",
+      "tags": [
+        "Veo 3",
+        "Short Film"
+      ],
+      "stars": 6,
+      "forks": 0,
+      "language": "Multi",
+      "license": "MIT",
+      "pushed_at": "2026-11-18T06:51:09Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "miyakejima/google-flow-mcp",
+      "url": "https://github.com/miyakejima/google-flow-mcp",
+      "category": "Google Flow MCP, Veo Studios & Video Generation Tools",
+      "summary": "Generate and download Google Flow videos and images directly from Antigravity, Codex, and MCP agents.",
+      "tags": [
+        "Google Flow",
+        "MCP",
+        "Veo"
+      ],
+      "stars": 57,
+      "forks": 11,
+      "language": "TypeScript",
+      "license": "MIT",
+      "pushed_at": "2026-11-29T01:53:08Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "LanceHE6/agy-google-flow",
+      "url": "https://github.com/LanceHE6/agy-google-flow",
+      "category": "Google Flow MCP, Veo Studios & Video Generation Tools",
+      "summary": "Drive Google Flow natively inside Google Antigravity via an integrated MCP App workbench.",
+      "tags": [
+        "Antigravity",
+        "Google Flow"
+      ],
+      "stars": 35,
+      "forks": 3,
+      "language": "JavaScript",
+      "license": "Unspecified",
+      "pushed_at": "2026-12-28T13:04:16Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "SamurAIGPT/veo4-video-generator",
+      "url": "https://github.com/SamurAIGPT/veo4-video-generator",
+      "category": "Google Flow MCP, Veo Studios & Video Generation Tools",
+      "summary": "Open-source Next.js SaaS studio for Veo text-to-video and image-to-video generation.",
+      "tags": [
+        "Veo 4",
+        "Next.js"
+      ],
+      "stars": 34,
+      "forks": 24,
+      "language": "JavaScript",
+      "license": "Unspecified",
+      "pushed_at": "2026-10-22T18:29:41Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "nathanfhh/nbp-web-gen",
+      "url": "https://github.com/nathanfhh/nbp-web-gen",
+      "category": "Google Flow MCP, Veo Studios & Video Generation Tools",
+      "summary": "AI image and video studio powered by Google Gemini and Veo 3.1.",
+      "tags": [
+        "Veo 3.1",
+        "Web Studio"
+      ],
+      "stars": 16,
+      "forks": 3,
+      "language": "JavaScript",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-28T08:59:19Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "Aryan185/ComfyUI-ExternalAPI-Helpers",
+      "url": "https://github.com/Aryan185/ComfyUI-ExternalAPI-Helpers",
+      "category": "Google Flow MCP, Veo Studios & Video Generation Tools",
+      "summary": "ComfyUI workflow nodes connecting Gemini, Veo, Imagen, and FLUX APIs.",
+      "tags": [
+        "ComfyUI",
+        "Veo",
+        "Imagen"
+      ],
+      "stars": 14,
+      "forks": 2,
+      "language": "Python",
+      "license": "Unspecified",
+      "pushed_at": "2026-12-17T11:07:41Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "molkex/mcp-flow-google",
+      "url": "https://github.com/molkex/mcp-flow-google",
+      "category": "Google Flow MCP, Veo Studios & Video Generation Tools",
+      "summary": "MCP server bridging Google Flow Veo video and Nano Banana image generation into coding agents.",
+      "tags": [
+        "MCP",
+        "Veo",
+        "Nano Banana"
+      ],
+      "stars": 10,
+      "forks": 0,
+      "language": "Multi",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-12-20T20:59:55Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "AI-Marketing-Hub/google-flow-brain",
+      "url": "https://github.com/AI-Marketing-Hub/google-flow-brain",
+      "category": "Google Flow MCP, Veo Studios & Video Generation Tools",
+      "summary": "Google Flow filmmaking agent with 9 production skills and a structured studio vault.",
+      "tags": [
+        "Filmmaking",
+        "9 Skills"
+      ],
+      "stars": 10,
+      "forks": 4,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-09T15:05:44Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "LKarxa/veo-3.1-desktop",
+      "url": "https://github.com/LKarxa/veo-3.1-desktop",
+      "category": "Google Flow MCP, Veo Studios & Video Generation Tools",
+      "summary": "Cross-platform Wails + React desktop studio for Google Gemini Veo 3.1 video creation.",
+      "tags": [
+        "Desktop App",
+        "Veo 3.1"
+      ],
+      "stars": 10,
+      "forks": 1,
+      "language": "Go",
+      "license": "Unspecified",
+      "pushed_at": "2025-11-09T23:41:01Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "ByteLandTechnology/flow-mcp",
+      "url": "https://github.com/ByteLandTechnology/flow-mcp",
+      "category": "Google Flow MCP, Veo Studios & Video Generation Tools",
+      "summary": "Google Flow MCP server for Veo video and Imagen media workflows.",
+      "tags": [
+        "MCP",
+        "Flow"
+      ],
+      "stars": 9,
+      "forks": 6,
+      "language": "Rust",
+      "license": "MIT",
+      "pushed_at": "2026-12-23T10:49:46Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "Mohcen56/ytb-research-skills",
+      "url": "https://github.com/Mohcen56/ytb-research-skills",
+      "category": "Gemini Multimodal Video Understanding & Antigravity Video Skills",
+      "summary": "Antigravity and Claude Code skills for deep YouTube video research, transcripts, hooks, and structural breakdowns.",
+      "tags": [
+        "Antigravity",
+        "Video Analysis"
+      ],
+      "stars": 197,
+      "forks": 35,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-12T11:01:42Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "nroadley/Creating-Oneshot-Hero-Landing-Pages",
+      "url": "https://github.com/nroadley/Creating-Oneshot-Hero-Landing-Pages",
+      "category": "Gemini Multimodal Video Understanding & Antigravity Video Skills",
+      "summary": "Antigravity agent skill for building Omni video-driven parallax hero sequences.",
+      "tags": [
+        "Antigravity",
+        "Parallax Video"
+      ],
+      "stars": 147,
+      "forks": 13,
+      "language": "Multi",
+      "license": "MIT",
+      "pushed_at": "2026-08-14T20:05:19Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "8toy/antigravity-skills",
+      "url": "https://github.com/8toy/antigravity-skills",
+      "category": "Gemini Multimodal Video Understanding & Antigravity Video Skills",
+      "summary": "42 AI agent skills covering 100 film styles, 16 animation patterns, and visual storytelling.",
+      "tags": [
+        "42 Skills",
+        "100 Film Styles"
+      ],
+      "stars": 116,
+      "forks": 50,
+      "language": "Rust",
+      "license": "MIT",
+      "pushed_at": "2026-12-26T05:38:22Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "trippedout/gemini-video-scrubber",
+      "url": "https://github.com/trippedout/gemini-video-scrubber",
+      "category": "Gemini Multimodal Video Understanding & Antigravity Video Skills",
+      "summary": "Interactive multimodal video understanding scrubber demonstrating Gemini frame-level analysis.",
+      "tags": [
+        "Video Scrubbing",
+        "Multimodal"
+      ],
+      "stars": 32,
+      "forks": 7,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "pushed_at": "2024-05-24T15:57:27Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "rohunvora/video-to-claude",
+      "url": "https://github.com/rohunvora/video-to-claude",
+      "category": "Gemini Multimodal Video Understanding & Antigravity Video Skills",
+      "summary": "Skill leveraging Gemini native video understanding to pass visual timelines to coding agents.",
+      "tags": [
+        "Gemini Vision",
+        "Skill"
+      ],
+      "stars": 11,
+      "forks": 3,
+      "language": "HTML",
+      "license": "Unspecified",
+      "pushed_at": "2026-01-10T05:52:09Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "mrzhangguoguo/gemini-video-analysis-skill",
+      "url": "https://github.com/mrzhangguoguo/gemini-video-analysis-skill",
+      "category": "Gemini Multimodal Video Understanding & Antigravity Video Skills",
+      "summary": "Gemini-native video analysis skill emitting transcripts, storyboards, keyframes, and HTML reports.",
+      "tags": [
+        "Storyboards",
+        "Keyframes"
+      ],
+      "stars": 9,
+      "forks": 1,
+      "language": "Multi",
+      "license": "MIT",
+      "pushed_at": "2026-06-26T11:17:26Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "Meir770ar/agentic-video-maker",
+      "url": "https://github.com/Meir770ar/agentic-video-maker",
+      "category": "Gemini Multimodal Video Understanding & Antigravity Video Skills",
+      "summary": "Self-correcting critique-loop AI video pipeline from brief to script, visuals, and finished cut.",
+      "tags": [
+        "Critique Loop",
+        "Pipeline"
+      ],
+      "stars": 7,
+      "forks": 3,
+      "language": "Shell",
+      "license": "MIT",
+      "pushed_at": "2026-05-12T10:01:18Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "ThatAITechGuy/teleion-neural-scene-lab",
+      "url": "https://github.com/ThatAITechGuy/teleion-neural-scene-lab",
+      "category": "Open-Source Antigravity / Gemini Real-CAD Cinema & Guarding Loops",
+      "summary": "ARRI-Alexa / Kodak 2383 Real-CAD & 4K Photogrammetry Three.js r188 Cinema Studios (Wet-Noir Coupe, Skunk Works SR-71/F-22, 830K-Tri Forest Dusk, 2.85M-Tri BMW M4) + Directed Anti-Cartoon Guarding Loop.",
+      "tags": [
+        "Three.js r188",
+        "2.85M Tris",
+        "Guard Graph"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "HTML",
+      "license": "Unspecified",
+      "pushed_at": "2026-12-28T15:17:57Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "ThatAITechGuy/teleion-quadtree-hyperrealism",
+      "url": "https://github.com/ThatAITechGuy/teleion-quadtree-hyperrealism",
+      "category": "Open-Source Antigravity / Gemini Real-CAD Cinema & Guarding Loops",
+      "summary": "29-Method Adaptive Quadtree & 3D/4D Octree Hyperrealism Suite, Real-Photo Setpoint Harness & Full-3D Cinema.",
+      "tags": [
+        "Quadtree",
+        "Octree",
+        "Real-Photo QA"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-28T13:56:24Z",
+      "verified_http_200": true
+    },
+    {
+      "repo": "ThatAITechGuy/teleion-research-and-templates-hub",
+      "url": "https://github.com/ThatAITechGuy/teleion-research-and-templates-hub",
+      "category": "Open-Source Antigravity / Gemini Real-CAD Cinema & Guarding Loops",
+      "summary": "Universal Variation Factory (24 Looks, 12 Biomes, 12 Procedural Audio Engines, 6 Story Profiles) + 10 sanitized Antigravity skills.",
+      "tags": [
+        "Variation Factory",
+        "10 Skills"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-28T14:37:00Z",
+      "verified_http_200": true
+    }
+  ],
+  "prompts": [
+    {
+      "name": "Antigravity + Gemini 4 Real-CAD & 4K Photogrammetry Three.js Cinema",
+      "tags": [
+        "Antigravity",
+        "Three.js r188",
+        "2.85M Tris",
+        "Kodak 2383"
+      ],
+      "prompt": "Inside Google Antigravity, build an offline WebGL2 / Three.js r188 14-second cinema film (1280x720 @ 30fps) using real CAD (.glb) and 4K CC0 Poly Haven photogrammetry (zero blocky primitive meshes). Serve assets read-only via ephemeral HTTP (0 B copied), attach RGBA16F RenderPass -> Hardware GTAOPass -> restrained UnrealBloomPass (threshold >= 1.55, strength <= 0.16) -> ACESFilmic -> Kodak 2383 LUT, synthesize -14 LUFS NumPy DSP audio (zero robotic TTS), inspect 4 shots + 3 macro crops via read_file, and gate with anti_cartoon_guard_graph.py >= 85/100."
+    },
+    {
+      "name": "Google Flow / Veo + Multimodal Storyboard & Critique Loop",
+      "tags": [
+        "Google Flow MCP",
+        "Veo 3.1/4",
+        "Multimodal QA",
+        "Storyboards"
+      ],
+      "prompt": "Orchestrate a multi-shot video pipeline using Google Flow / Veo MCP tools paired with Gemini multimodal video understanding: generate a dated 6-beat shot list with exact lens focal length & continuity anchors, render shots, inspect every generated clip with Gemini frame-level critique for physics or temporal drift, re-roll failing shots, and master final audio to -14 LUFS / <= -1.0 dBTP with H.264 yuv420p +faststart."
+    },
+    {
+      "name": "Gemini Multimodal Video Breakdown -> Reproducible Motion Study",
+      "tags": [
+        "Gemini Vision",
+        "Keyframes",
+        "Remotion / WebGL",
+        "No Slop"
+      ],
+      "prompt": "Analyze a reference real-world video with Gemini native video understanding to extract shot pacing, color palette (OKLab chroma bounds), camera focal length, and foley rhythm. Compile those quantitative setpoints into a deterministic virtual-clock HTML5/WebGL motion study and verify frame-by-frame fidelity."
+    }
+  ]
+}
