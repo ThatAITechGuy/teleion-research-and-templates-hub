@@ -1,0 +1,696 @@
+{
+  "ok": true,
+  "service": "teleion-labs-index",
+  "schema_id": "teleion.master_index.v1",
+  "updated_utc": "2026-12-31",
+  "organization": "Teleion Labs Incorporated",
+  "summary": "Plain-text master directory of all live Teleion Labs surfaces, capabilities, machine-readable endpoints, MCP servers, feed slugs, and use cases for people and AI assistants.",
+  "offer": {
+    "org_brain_definition": "An Org Brain is a combined graph and vector database that supercharges your bots and agents for more value, faster answers, and smarter responses.",
+    "pricing": "10-day free trial, no card required. Then $49 a month, customer support, 30-day refund, no questions asked.",
+    "start_url": "https://teleionlabs.com/brain",
+    "pricing_url": "https://teleionlabs.com/pricing",
+    "support_url": "https://teleionlabs.com/support",
+    "integrate_url": "https://teleionlabs.com/integrate",
+    "solutions_url": "https://teleionlabs.com/solutions"
+  },
+  "surfaces": [
+    {
+      "host": "teleionlabs.com",
+      "url": "https://teleionlabs.com/",
+      "status": "LIVE",
+      "purpose": "Main company homepage, Brain overview, Teams overview (/teams/), pricing (/pricing), industry overview (/solutions), AI connection guide (/integrate), and human support (/support)."
+    },
+    {
+      "host": "index.teleionlabs.com",
+      "url": "https://index.teleionlabs.com/",
+      "status": "LIVE",
+      "purpose": "This plain-text master capability, surface, endpoint, and use-case directory (also available as JSON at /index.json)."
+    },
+    {
+      "host": "brain.teleionlabs.com",
+      "url": "https://brain.teleionlabs.com/",
+      "status": "LIVE",
+      "purpose": "Teleion Brain workspace for supercharging your bots and agents across ChatGPT, Claude, Codex, Grok Bot, and MCP clients. Private MCP endpoint: https://app.teleionlabs.com/mcp/v1 (Bearer auth)."
+    },
+    {
+      "host": "feeds.teleionlabs.com",
+      "url": "https://feeds.teleionlabs.com/",
+      "status": "LIVE",
+      "purpose": "Public topic feeds curated for people and AI agents across 41 clean single-topic collections (https://feeds.teleionlabs.com/topics)."
+    },
+    {
+      "host": "intel.teleionlabs.com",
+      "url": "https://intel.teleionlabs.com/",
+      "status": "LIVE",
+      "purpose": "Source-verified public intelligence database and MCP server (POST https://intel.teleionlabs.com/mcp) storing rated tools, warnings, papers, recipes, and primary links."
+    },
+    {
+      "host": "teams.teleionlabs.com",
+      "url": "https://teams.teleionlabs.com/",
+      "status": "LIVE",
+      "purpose": "Visual team project boards with 14 pre-generated starter templates (each rated 0 to 100 across 10 dimensions), Agent Index (/agent-index), Daily Muse Prompts (/muse-prompts), Anti-Overalerting Feed Router (/feed-router), and Self-Learning Engram Setup (/engram-setup)."
+    },
+    {
+      "host": "git.teleionlabs.com",
+      "url": "https://git.teleionlabs.com/",
+      "status": "LIVE",
+      "purpose": "Unified GitHub remake powered by Forgejo (real git clone/push, branches, PRs, issues, releases, Git LFS) + built-in R2 Pages playable 3D/WASM sandbox (/_pages) & MCP publish server (POST /mcp)."
+    },
+    {
+      "host": "share.teleionlabs.com",
+      "url": "https://share.teleionlabs.com/",
+      "status": "LIVE",
+      "purpose": "Direct R2 CDN & artifact viewer sharing the exact same SHA-256 content-addressed storage bucket (teleion-share-artifacts) and isolated playable sandbox (https://teleion-labs-share.ta-amps.workers.dev/run/{id}/) as git.teleionlabs.com/_pages."
+    }
+  ],
+  "machine_endpoints": [
+    {
+      "method": "GET",
+      "url": "https://index.teleionlabs.com/",
+      "format": "text/plain",
+      "auth": "public",
+      "desc": "Master plain-text directory of all Teleion Labs surfaces and capabilities."
+    },
+    {
+      "method": "GET",
+      "url": "https://index.teleionlabs.com/index.json",
+      "format": "application/json",
+      "auth": "public",
+      "desc": "Structured JSON version of this master index."
+    },
+    {
+      "method": "POST",
+      "url": "https://app.teleionlabs.com/mcp/v1",
+      "format": "MCP JSON-RPC 2.0",
+      "auth": "Bearer token",
+      "desc": "Private Teleion Org Brain MCP server for company bots and agents."
+    },
+    {
+      "method": "POST",
+      "url": "https://intel.teleionlabs.com/mcp",
+      "format": "MCP JSON-RPC 2.0",
+      "auth": "public read / Bearer write",
+      "desc": "Public Teleion Intel MCP server for searching and submitting source-verified bits."
+    },
+    {
+      "method": "GET",
+      "url": "https://feeds.teleionlabs.com/topics",
+      "format": "HTML / RSS / JSON",
+      "auth": "public",
+      "desc": "Live public topic directory across clean single-topic feeds."
+    },
+    {
+      "method": "GET",
+      "url": "https://teams.teleionlabs.com/templates.json",
+      "format": "application/json",
+      "auth": "public",
+      "desc": "14 pre-generated project board templates with 10-dimension 0-to-100 ratings."
+    },
+    {
+      "method": "GET",
+      "url": "https://teams.teleionlabs.com/agent-index.json",
+      "format": "application/json",
+      "auth": "public",
+      "desc": "10-dimension 0-to-100 rated showcases (Wet Pixels + 9 Teleion 3D/game/motion stacks), 9 hashtag watchlists, and 1,327-prompt session audit."
+    },
+    {
+      "method": "GET",
+      "url": "https://teams.teleionlabs.com/hashtags.json",
+      "format": "application/json",
+      "auth": "public",
+      "desc": "9 curated social and GitHub hashtag watchlists plus the Muse Hashtag Scout prompt."
+    },
+    {
+      "method": "GET",
+      "url": "https://teams.teleionlabs.com/muse-prompts.json",
+      "format": "application/json",
+      "auth": "public",
+      "desc": "12 daily specialized Muse scout prompts and 12 next-wave Intel system ideas."
+    },
+    {
+      "method": "GET",
+      "url": "https://teams.teleionlabs.com/feed-router.json",
+      "format": "application/json",
+      "auth": "public",
+      "desc": "4-tier anti-overalerting attention budget (hard daily interrupt cap + cooldown), 10 user personas, and 7 indexing axes."
+    },
+    {
+      "method": "GET",
+      "url": "https://teams.teleionlabs.com/engram-setup.json",
+      "format": "application/json",
+      "auth": "public",
+      "desc": "5 bilateral setup prompts and local codebase n-gram / engram heuristic architecture."
+    },
+    {
+      "method": "GET",
+      "url": "https://share.teleionlabs.com/api/artifacts",
+      "format": "application/json",
+      "auth": "public",
+      "desc": "List hosted files, code snippets, 3D assets, and playable WebGL2/HTML artifacts."
+    },
+    {
+      "method": "POST",
+      "url": "https://share.teleionlabs.com/api/publish",
+      "format": "application/json",
+      "auth": "Bearer token",
+      "desc": "Upload single files or multi-file Three.js/HTML bundles to Cloudflare R2 CDN."
+    },
+    {
+      "method": "GET",
+      "url": "https://git.teleionlabs.com/api/v1/repos/search",
+      "format": "application/json",
+      "auth": "public / token write",
+      "desc": "Forgejo REST API v1 for repos, commits, issues, PRs, and releases (real git clone/push at https://git.teleionlabs.com/{owner}/{repo}.git)."
+    },
+    {
+      "method": "POST",
+      "url": "https://git.teleionlabs.com/mcp",
+      "format": "MCP JSON-RPC 2.0",
+      "auth": "public read / Bearer publish",
+      "desc": "Unified MCP server on git.teleionlabs.com backed by shared SHA-256 R2 CAS for publishing code, files, and playable 3D/WASM Pages."
+    },
+    {
+      "method": "GET",
+      "url": "https://git.teleionlabs.com/_pages",
+      "format": "HTML / JSON",
+      "auth": "public",
+      "desc": "Built-in R2 Pages & artifact drops gallery linked to the isolated playable sandbox."
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "Org Brain Graph + Vector MCP",
+      "maturity": 92,
+      "usability": 95,
+      "desc": "Connect ChatGPT, Claude, Codex, Grok Bot, or custom agents to one combined graph and vector database for faster, smarter answers."
+    },
+    {
+      "name": "Visual Team Project Boards & 14 Starter Templates",
+      "maturity": 92,
+      "usability": 96,
+      "desc": "Zero-cookie interactive Kanban boards with JSON, Markdown, and Beads JSONL export for 2027 hackathons, SaaS launches, 3D games, local business promos, and NGOs."
+    },
+    {
+      "name": "Source-Verified Public Intel & 41 Single-Topic Feeds",
+      "maturity": 90,
+      "usability": 95,
+      "desc": "228+ live-verified public bits scored 0 to 100 across 10 dimensions covering AI agents, game dev, Three.js, Steam, compilers, OS kernels, captions, local business, and public good."
+    },
+    {
+      "name": "Origin-Isolated File, Code & Playable 3D Artifact CDN",
+      "maturity": 90,
+      "usability": 95,
+      "desc": "Cloudflare R2 content-addressed hosting for files, code, GLB meshes, and playable HTML/Three.js/WebGL2 demos executing strictly on an isolated sandbox domain."
+    },
+    {
+      "name": "Anti-Overalerting Agent Feed Attention Router",
+      "maturity": 91,
+      "usability": 94,
+      "desc": "Routes incoming feed items across Interrupt Now (hard 2/day cap + 4h cooldown), Daily Digest, Weekly Rollup, and Silent Graph Index."
+    },
+    {
+      "name": "Self-Learning Local Codebase Engrams",
+      "maturity": 88,
+      "usability": 93,
+      "desc": "Extracts privacy-safe manifest n-grams locally, reinforces useful signals, suppresses noise, and tunes feed search heuristics without uploading source code."
+    },
+    {
+      "name": "Multi-Language 18-Style Kinetic Caption Foundry",
+      "maturity": 92,
+      "usability": 96,
+      "desc": "Deterministic caption engine supporting 18 visual styles across 12 languages (LTR, RTL Arabic/Hebrew, CJK, Devanagari, Cyrillic) exporting .ASS, .VTT, .SRT, Remotion JSON, and FFmpeg burn-in commands."
+    },
+    {
+      "name": "3D Procedural Worlds, WebGL2 Shaders & Asset QA",
+      "maturity": 86,
+      "usability": 94,
+      "desc": "64-byte neural-seed terrains, 6 live GLSL ES 3.00 shaders, 6-map OpenPBR synthesis, and exact Moller Tri-Tri .glb mesh auto-repair."
+    },
+    {
+      "name": "Daily Muse Fleet Scout Prompts & Hashtag Radar",
+      "maturity": 91,
+      "usability": 96,
+      "desc": "12 specialized daily scout prompts plus 9 curated social and GitHub hashtag watchlists keeping Intel fresh with primary-source citations."
+    },
+    {
+      "name": "Compiled Blood v0.0.28 Native Deterministic Kernels",
+      "maturity": 80,
+      "usability": 90,
+      "desc": "25 native Blood crates (board graph, attention router, engram heuristics, neural-field codec, volumetric mesh) with 80/80 VM and native tests passing."
+    },
+    {
+      "name": "Physical Realism & Anti-Cartoon Optics Kit (AP-R01..R22 + Guard v2/v3)",
+      "maturity": 90,
+      "usability": 96,
+      "desc": "Production WebGL2/Three.js optics core (AR grazing dampening, Beer-Lambert solid glass refraction, blurred dielectric sheen, thin-film Airy interference, soft-knee ceiling <= 0.90) paired with dual Python + pure-Blood Wasm pixel critics across 4 non-monoculture daylight/exterior/editorial/wet-noir styles."
+    },
+    {
+      "name": "Dual-Core Rust + Blood v0.0.28 Zero-Import Wasm Stack & Clean-Room MIT Engine SDK",
+      "maturity": 88,
+      "usability": 95,
+      "desc": "22 zero-import Blood v0.0.28 Wasm engines (physics, 3D software rasterizer, raycaster, path tracer, Catmull-Clark SubD, Surface Nets SDF, pixel critic, audio DSP, relational formulas, FIPS SHA-256) paired with native Rust ARM64 infrastructure binaries (SQLite relational base + OCI container runner) and the clean-room MIT @teleionlabs/blood-engine dual software/WebGL2 SDK."
+    },
+    {
+      "name": "Combinatorial Vertex Super-Graph, Blueprint AI Selector & Watertight STL/SFX Forge",
+      "maturity": 89,
+      "usability": 94,
+      "desc": "Deterministic 2D parametric blueprint SDF to 3D combinatorial vertex super-graph pruned by a compiled Blood 2-layer MLP + simulated annealing into zero-naked-edge binary .STL/.OBJ manifolds, paired with 48 kHz procedural Blood SFX and Blender 5.3 Metal asset databases."
+    },
+    {
+      "name": "Multi-Modal 6-Style Video, B-Roll, Camelot Music & Voiced Cinema Factories",
+      "maturity": 91,
+      "usability": 95,
+      "desc": "Automated offline creative factories uniting 6-style stylized video processing, local semantic B-roll matching, Camelot harmonic DJ-mix/mashup mastering (-14/-16 LUFS, sub-120 Hz mono correlation >= 0.95), and neural-voiced triple-caption (SRT/VTT/ASS) cinema reels with hard bans on robotic TTS."
+    },
+    {
+      "name": "Cross-Agent 8-Namespace Tag Registry & 1-Command Collision-Free Fork Protocol",
+      "maturity": 94,
+      "usability": 98,
+      "desc": "Machine-readable catalog indexing 216+ kits, 22 zero-import Wasm engines, and native Rust tools across 8 orthogonal tag namespaces (75 tags) with a 1-command zero-copy scaffolder that lets ChatGPT/Astra, Codex, Claude, Gemini, and Antigravity fork verified variants without touching parent directories."
+    },
+    {
+      "name": "Sub-25 MiB Browser-Native 3D Action-Adventure & Multi-Realm Portal Architecture",
+      "maturity": 86,
+      "usability": 95,
+      "desc": "Zero-CDN offline-capable HTML + Three.js + zero-import Blood Wasm game architecture demonstrating 4-realm portal transitions, 6-DOF fleet dogfighting, adaptive procedural WebAudio, under 25 MiB."
+    }
+  ],
+  "use_cases": [
+    "Business Owners & Ops Teams: Connect your bots and agents to Teleion Brain for faster answers and smarter responses at one flat price ($49/mo).",
+    "AI Coding Agents (Claude Code, Codex, ChatGPT, Grok Bot): Query index.teleionlabs.com, teams.teleionlabs.com/agent-index.json, and intel.teleionlabs.com/mcp before coding to avoid verified CLI, billing, and codec gotchas.",
+    "Indie Game Developers (Three.js, Godot, Pixel Art, Steam): Pull Wet Pixels lighting checklists, Three.js glTF/Rapier/meshoptimizer stacks, Steam Deck Proton/Gamescope guides, and Steam Next Fest starter boards.",
+    "3D Artists & Shader Engineers: Inspect live WebGL2 procedural shaders, neural-seed biomes, OpenPBR texture packs, and automated .glb clipping repair pipelines.",
+    "Video Creators & Multi-Channel Studios: Generate styled .ASS, .VTT, .SRT, and Remotion JSON captions across 12 languages (including RTL Arabic/Hebrew and CJK) and master clips at yuv420p and -14 LUFS.",
+    "Startup Founders & SaaS Engineers: Use the SaaS Launch and Stripe Billing/Cloudflare Ops Hardening boards to ship first outside customers safely without runaway cloud spend or refund rebilling bugs.",
+    "Hackathon & Research Teams: Start Google PLE, AI Game Jam 2027, Sampura AI Judge RFP, or Gamedev.js 2027 with pre-generated Kanban boards, replay gates, and eval feeds.",
+    "Artifact & Demo Sharing: Publish playable Three.js prototypes, shader playgrounds, Python/Rust/Blood code snippets, or .glb models to share.teleionlabs.com and embed one clean URL anywhere.",
+    "Systems, Compiler & Kernel Engineers: Track LLVM/MLIR, Cranelift, Egglog e-graphs, Blood v0.0.28 remixes, Linux io_uring, eBPF, Asterinas, and SIMD optimization techniques.",
+    "Local Brick-and-Mortar Businesses: Run USPS EDDM postcard campaigns, Google Business Profile audits, GIS carrier-route selection, and wholesale/surplus bulk sourcing boards.",
+    "NGOs, Civic Tech & Public Good Teams: Connect KoboToolbox offline surveys, HOTOSM/QGIS maps, Splink data cleaning, municipal council trackers, and open UN SDG dashboards.",
+    "Photoreal 3D & ArchViz Engineers: Drop in the AP-R01..R22 physical optics core and Guard v2/v3 critics (Python + zero-import Wasm) to eliminate plastic CGI glare, neon cartoon chroma, mirror-chrome floors, and dark-room monoculture across overcast daylight, golden hour, editorial, and wet-noir scenes.",
+    "Browser Game & Engine Builders: Adopt the clean-room MIT @teleionlabs/blood-engine SDK (dual pure-Wasm software rasterizer + hardware WebGL2 command stream, bit-exact deterministic replay, zero Wasm imports) to ship sub-25 MiB games on git.teleionlabs.com/_pages and share.teleionlabs.com.",
+    "3D Printing, CAD & Technical Artists: Generate watertight manifold .STL/.OBJ parts from 2D parametric blueprints via combinatorial vertex super-graphs and compiled MLP pruning, or batch-export Blender 5.3 Metal Asset Libraries with multi-angle Cycles datasets.",
+    "Music, Podcast & Cinema Producers: Run Camelot harmonic mashup/DJ mixers, compiled Blood 48 kHz procedural SFX/phonk synthesizers, and neural-voiced triple-caption broadcast pipelines verified for +faststart moov placement, bt709 yuv420p, and EBU R128 loudness.",
+    "Multi-Agent Engineering Fleets (ChatGPT/Astra, Codex, Claude, Gemini, Antigravity): Query the 8-namespace tag taxonomy and run 1-command zero-copy forks with built-in HTTP 206 servers, provenance manifests, and automated antipattern/sanitizer gates.",
+    "Local-First Systems & Edge Infra Teams: Pair zero-dependency Rust ARM64 CLI engines (SQLite WAL relational bases, OCI container specs, FIPS SHA-256 verification) with zero-import Blood Wasm business-logic cores for deterministic browser-and-server execution."
+  ],
+  "feed_slugs_41": [
+    "ai-agent-boards",
+    "ai-agent-harnesses",
+    "ai-evals",
+    "agent-starter-kits",
+    "arxiv-ai-papers",
+    "blood-language-remixes",
+    "bulk-buying",
+    "caption-styles-and-engines",
+    "captions-and-subtitles",
+    "compilers-and-ir",
+    "competitors-and-market-intel",
+    "dev-gotchas-and-breaking-changes",
+    "game-marketing-and-trailers",
+    "game-publishers-and-companies",
+    "gis-data",
+    "hackathons",
+    "local-business",
+    "local-government-actions",
+    "model-architectures",
+    "new-programming-languages",
+    "ngos-and-public-good",
+    "open-source-rebuilds",
+    "os-kernels-and-low-level",
+    "physical-advertising",
+    "solutions-dirty-data",
+    "solutions-high-memory",
+    "solutions-slow-game-engines",
+    "speech-to-texture-3d",
+    "state-and-policy-intel",
+    "steam-indie-games",
+    "text-to-speech",
+    "threejs-browser-games",
+    "tiktok-growth",
+    "un-sdgs-open-data",
+    "verified-cli-recipes",
+    "video-game-styles-and-art",
+    "youtube-growth",
+    "ai-memory-and-graphs",
+    "developer-tooling",
+    "open-datasets",
+    "security-and-sandboxing"
+  ],
+  "public_architecture_kits": [
+    {
+      "id": "kit-physical-realism-optics-v3",
+      "title": "Physical Realism & Anti-Cartoon Optics Kit (AP-R01..R22 + Guard v2/v3)",
+      "license": "MIT",
+      "surfaces": [
+        "index.teleionlabs.com",
+        "teams.teleionlabs.com/agent-index.json",
+        "git.teleionlabs.com/_pages",
+        "share.teleionlabs.com"
+      ],
+      "target_feeds": [
+        "threejs-browser-games",
+        "video-game-styles-and-art",
+        "solutions-slow-game-engines"
+      ],
+      "summary": "Reusable WebGL2 optics layer (anti-reflective grazing dampening, Beer-Lambert solid glass refraction, roughness-blurred wet asphalt, thin-film Airy iridescence, soft-knee ceiling) plus Guard v2/v3 Python + zero-import Wasm pixel critics across 4 non-monoculture design styles.",
+      "verification_contract": "Guard v2/v3 parity <= 0.07, OKLab P90 <= 0.145, flat-blocky <= 18%, 0 external CDNs, 0 backdrop-filter over WebGL canvas."
+    },
+    {
+      "id": "kit-dual-core-rust-blood-wasm-sdk",
+      "title": "Dual-Core Rust + Blood v0.0.28 Zero-Import Wasm Stack & @teleionlabs/blood-engine SDK",
+      "license": "MIT",
+      "surfaces": [
+        "index.teleionlabs.com",
+        "teams.teleionlabs.com/agent-index.json",
+        "git.teleionlabs.com",
+        "share.teleionlabs.com"
+      ],
+      "target_feeds": [
+        "blood-language-remixes",
+        "new-programming-languages",
+        "open-source-rebuilds",
+        "compilers-and-ir"
+      ],
+      "summary": "22 compiled zero-import Blood v0.0.28 Wasm kernels, 2 native ARM64 Rust 1.100.1 infra binaries (SQLite relational base + OCI container/DAG runner), and the clean-room MIT @teleionlabs/blood-engine SDK featuring both a pure-Wasm zero-GPU software rasterizer and a hardware WebGL2 backend.",
+      "verification_contract": "WebAssembly.Module.imports === 0 on all 22 Wasm engines, blood check/test/lint 0, deterministic 64-bit replay hash parity, 0 unsafe Rust blocks."
+    },
+    {
+      "id": "kit-combinatorial-vertex-ai-stl-sfx",
+      "title": "Combinatorial Vertex Super-Graph, Blueprint AI Selector & Watertight STL/SFX Forge",
+      "license": "MIT",
+      "surfaces": [
+        "index.teleionlabs.com",
+        "teams.teleionlabs.com/agent-index.json",
+        "git.teleionlabs.com/_pages",
+        "share.teleionlabs.com"
+      ],
+      "target_feeds": [
+        "speech-to-texture-3d",
+        "solutions-slow-game-engines",
+        "video-game-styles-and-art"
+      ],
+      "summary": "Interactive 2D blueprint SDF to 3D super-graph generator pruned by a compiled Blood 2-layer MLP + simulated annealing into watertight manifold .STL/.OBJ parts (0 naked/non-manifold edges), alongside 48 kHz Blood SFX synthesis and Blender 5.3 Asset Library exporters.",
+      "verification_contract": "Half-edge manifold audit: 0 naked edges, 0 non-manifold edges, Z_min == 0.000 mm, audio peak <= -1.5 dBFS, 0 robotic TTS."
+    },
+    {
+      "id": "kit-multimodal-cinema-audio-factories",
+      "title": "Multi-Modal Video, B-Roll, Camelot Music & Neural-Voiced Triple-Caption Factories",
+      "license": "MIT",
+      "surfaces": [
+        "index.teleionlabs.com",
+        "teams.teleionlabs.com/agent-index.json",
+        "intel.teleionlabs.com",
+        "share.teleionlabs.com"
+      ],
+      "target_feeds": [
+        "caption-styles-and-engines",
+        "captions-and-subtitles",
+        "text-to-speech",
+        "youtube-growth"
+      ],
+      "summary": "End-to-end deterministic media factories combining 6-style video stylization, local B-roll indexing, Camelot key/BPM harmonic audio mixing, neural voice narration (zero robotic TTS), triple SRT/VTT/ASS captions, and EBU R128 broadcast MP4 verification.",
+      "verification_contract": "h264 yuv420p bt709, +faststart moov < mdat, -14/-16 LUFS, True Peak <= -1.5 dBFS, sub-120 Hz mono correlation >= 0.95."
+    },
+    {
+      "id": "kit-cross-agent-tag-and-fork-protocol",
+      "title": "Cross-Agent 8-Namespace Tag Registry & 1-Command Collision-Free Fork Protocol",
+      "license": "MIT",
+      "surfaces": [
+        "index.teleionlabs.com",
+        "teams.teleionlabs.com/agent-index.json",
+        "git.teleionlabs.com",
+        "intel.teleionlabs.com"
+      ],
+      "target_feeds": [
+        "ai-agent-harnesses",
+        "agent-starter-kits",
+        "developer-tooling",
+        "ai-agent-boards"
+      ],
+      "summary": "Standardized 8-namespace tag taxonomy (#domain/*, #runtime/*, #style/*, #optics/*, #variation-axes/*, #fork-policy/*, #agent-origin/*, #output/*) plus a 1-command zero-copy fork scaffolder with provenance manifests, HTTP 206 servers, and built-in QA verification.",
+      "verification_contract": "216 indexed entries across 75 tags, 12/12 fork safety/refusal self-tests passing, zero copied heavy binaries, zero home-path leaks."
+    },
+    {
+      "id": "kit-browser-3d-action-architecture",
+      "title": "Sub-25 MiB Browser-Native 3D Action-Adventure Architecture",
+      "license": "MIT",
+      "surfaces": [
+        "index.teleionlabs.com",
+        "teams.teleionlabs.com/agent-index.json",
+        "git.teleionlabs.com/_pages",
+        "share.teleionlabs.com"
+      ],
+      "target_feeds": [
+        "threejs-browser-games",
+        "steam-indie-games",
+        "game-marketing-and-trailers",
+        "video-game-styles-and-art"
+      ],
+      "summary": "Complete < 25 MiB browser game architecture demonstrated by Multi-Realm Portal Exploration and Colonial Viper Fleet Defense.",
+      "verification_contract": "Bundle size <= 25 MiB, zero external CDNs, HTTP 206 asset streaming, deterministic Wasm simulation, Guard v2 >= 90 / Guard v3 compliant."
+    }
+  ],
+  "interactive_sandbox_showcases": [
+    {
+      "id": "blood-multirealm-portal-game",
+      "title": "Teleion Multi-Realm Portal Exploration Game (Blood v0.0.28 Wasm + Optics v3)",
+      "category": "Playable 3D Game",
+      "size_mib": 0.16,
+      "entrypoint": "Teleion-Multi-Realm-Portal-Game.html",
+      "wasm_engines": [
+        "blood_multirealm_game.wasm"
+      ],
+      "publish_targets": [
+        "git.teleionlabs.com/_pages",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "threejs-browser-games",
+        "blood-language-remixes",
+        "video-game-styles-and-art"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "blood-viper-fleet-game",
+      "title": "Colonial Viper Launch & Fleet Defense 3D Arcade (Blood Wasm + Guard v2 94.33)",
+      "category": "Playable 3D Game",
+      "size_mib": 10.36,
+      "entrypoint": "Colonial-Viper-Launch-Game.html",
+      "wasm_engines": [
+        "blood_viper_engine.wasm"
+      ],
+      "publish_targets": [
+        "git.teleionlabs.com/_pages",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "threejs-browser-games",
+        "blood-language-remixes",
+        "game-marketing-and-trailers"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "blood-engine-studio-sdk",
+      "title": "@teleionlabs/blood-engine MIT SDK & 3-Pane Dual Software/WebGL2 Studio",
+      "category": "Game Engine SDK & Editor",
+      "size_mib": 1.1,
+      "entrypoint": "Blood-Engine-Studio.html",
+      "wasm_engines": [
+        "blood_unity_engine.wasm",
+        "blood_gl.wasm"
+      ],
+      "publish_targets": [
+        "git.teleionlabs.com",
+        "git.teleionlabs.com/_pages",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "open-source-rebuilds",
+        "blood-language-remixes",
+        "threejs-browser-games"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "blood-zero-gpu-animation-capstone",
+      "title": "100% Pure-Blood Zero-GPU 3D Physics + Software Rasterizer 15s Animation Viewer",
+      "category": "Zero-GPU Wasm Capstone",
+      "size_mib": 6.63,
+      "entrypoint": "Blood-ZeroGPU-Capstone-Viewer.html",
+      "wasm_engines": [
+        "blood_unity_engine.wasm",
+        "blood_gl.wasm",
+        "blood_phonk_synth.wasm"
+      ],
+      "publish_targets": [
+        "git.teleionlabs.com/_pages",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "blood-language-remixes",
+        "solutions-slow-game-engines",
+        "compilers-and-ir"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "combinatorial-vertex-blueprint-studio",
+      "title": "Combinatorial Vertex Super-Graph & Compiled Blood MLP Blueprint Studio",
+      "category": "3D CAD & AI Selector Studio",
+      "size_mib": 0.69,
+      "entrypoint": "Combinatorial-Vertex-Blueprint-Studio.html",
+      "wasm_engines": [
+        "blood_vertex_ai_selector.wasm"
+      ],
+      "publish_targets": [
+        "git.teleionlabs.com/_pages",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "model-architectures",
+        "blood-language-remixes",
+        "speech-to-texture-3d"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "blood-3d-print-stl-sfx-forge",
+      "title": "Parametric Watertight .STL/.OBJ & 48 kHz Procedural Game SFX Forge (Guard v2 94.68)",
+      "category": "3D Printing & Audio Forge",
+      "size_mib": 12.24,
+      "entrypoint": "Teleion-3DPrint-STL-and-SFX-Forge.html",
+      "wasm_engines": [
+        "blood_stl_sfx_forge.wasm"
+      ],
+      "publish_targets": [
+        "git.teleionlabs.com/_pages",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "speech-to-texture-3d",
+        "blood-language-remixes",
+        "developer-tooling"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "blender-asset-db-and-dump-browser",
+      "title": "Blender 5.3 Cycles Metal Asset DB (.blend/.GLB/.STL) & 24-Frame Dump Browser",
+      "category": "3D Asset Database Viewer",
+      "size_mib": 10.18,
+      "entrypoint": "Blender-Asset-DB-and-Dump-Browser.html",
+      "wasm_engines": [],
+      "publish_targets": [
+        "git.teleionlabs.com/_pages",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "open-datasets",
+        "video-game-styles-and-art",
+        "speech-to-texture-3d"
+      ],
+      "license": "CC0-1.0 / MIT"
+    },
+    {
+      "id": "four-style-photoreal-design-studio",
+      "title": "Four-Style Physical Realism & Non-Monoculture Optics Studio (AP-R17..R22)",
+      "category": "Optics & Look-Dev Showcase",
+      "size_mib": 0.13,
+      "entrypoint": "Four-Style-Photoreal-Design-Studio.html",
+      "wasm_engines": [],
+      "publish_targets": [
+        "git.teleionlabs.com/_pages",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "video-game-styles-and-art",
+        "threejs-browser-games",
+        "solutions-slow-game-engines"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "guard-v3-physical-realism-critic",
+      "title": "Guard v3 Physical Realism Pixel Critic (Python + 26.7 KB Blood Wasm, AP-R17..R22)",
+      "category": "Visual QA & Evaluation Kernel",
+      "size_mib": 0.14,
+      "entrypoint": "guard_v3_physical_realism.py",
+      "wasm_engines": [
+        "blood_guard_v3.wasm"
+      ],
+      "publish_targets": [
+        "git.teleionlabs.com",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "ai-evals",
+        "blood-language-remixes",
+        "video-game-styles-and-art"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "blood-polygon-and-pixel-kernel",
+      "title": "Pure-Blood Catmull-Clark SubD, Surface Nets SDF & 3.3x Faster Guard v2 Wasm Kernel",
+      "category": "Geometry & Pixel Kernel",
+      "size_mib": 0.54,
+      "entrypoint": "blood_polygon_pixel_bridge.mjs",
+      "wasm_engines": [
+        "blood_polygon_pixel.wasm"
+      ],
+      "publish_targets": [
+        "git.teleionlabs.com",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "blood-language-remixes",
+        "solutions-slow-game-engines",
+        "compilers-and-ir"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "blood-infra-and-base-cores",
+      "title": "Dual-Core Blood Wasm Relational Formula Engine + FIPS SHA-256 / OCI DAG Kernel",
+      "category": "Systems & Infra Wasm Cores",
+      "size_mib": 0.19,
+      "entrypoint": "test_blood_infra_and_base.mjs",
+      "wasm_engines": [
+        "blood_base_core.wasm",
+        "blood_box_core.wasm"
+      ],
+      "publish_targets": [
+        "git.teleionlabs.com",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "open-source-rebuilds",
+        "security-and-sandboxing",
+        "blood-language-remixes"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "cross-agent-tag-and-fork-kit",
+      "title": "Teleion Cross-Agent 8-Namespace Tag Registry (216 Entries) & 1-Command Fork CLI",
+      "category": "Cross-Agent Harness & Registry",
+      "size_mib": 0.34,
+      "entrypoint": "fork_teleion_variant.py",
+      "wasm_engines": [],
+      "publish_targets": [
+        "git.teleionlabs.com",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "ai-agent-harnesses",
+        "agent-starter-kits",
+        "developer-tooling"
+      ],
+      "license": "MIT"
+    }
+  ]
+}

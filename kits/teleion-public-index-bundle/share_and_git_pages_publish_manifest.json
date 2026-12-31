@@ -1,0 +1,344 @@
+{
+  "ok": true,
+  "schema_id": "teleion.share_and_git_pages_manifest.v1",
+  "updated_utc": "2026-12-31",
+  "organization": "Teleion Labs Incorporated",
+  "deployment_policy": {
+    "max_bundle_mib": 25.0,
+    "external_cdns_allowed": false,
+    "backdrop_filter_over_canvas_allowed": false,
+    "wasm_imports_required": 0,
+    "sandbox_origin": "https://teleion-labs-share.ta-amps.workers.dev/run/{id}/",
+    "share_publish_endpoint": "https://share.teleionlabs.com/api/publish",
+    "share_list_endpoint": "https://share.teleionlabs.com/api/artifacts",
+    "git_pages_gallery": "https://git.teleionlabs.com/_pages",
+    "git_mcp_endpoint": "https://git.teleionlabs.com/mcp",
+    "r2_cas_bucket": "teleion-share-artifacts",
+    "local_worker_repo_status": "not_found_locally_awaiting_repo_pointer_for_live_deploy"
+  },
+  "summary": {
+    "bundle_count": 12,
+    "combined_size_mib": 42.7,
+    "max_observed_bundle_mib": 12.24,
+    "zero_import_wasm_engines_referenced": 11,
+    "valid_feed_slug_pool_size": 41,
+    "distinct_feeds_mapped": [
+      "agent-starter-kits",
+      "ai-agent-harnesses",
+      "ai-evals",
+      "blood-language-remixes",
+      "compilers-and-ir",
+      "developer-tooling",
+      "game-marketing-and-trailers",
+      "model-architectures",
+      "open-datasets",
+      "open-source-rebuilds",
+      "security-and-sandboxing",
+      "solutions-slow-game-engines",
+      "speech-to-texture-3d",
+      "threejs-browser-games",
+      "video-game-styles-and-art"
+    ]
+  },
+  "bundles": [
+    {
+      "id": "blood-multirealm-portal-game",
+      "title": "Teleion Multi-Realm Portal Exploration Game (Blood v0.0.28 Wasm + Optics v3)",
+      "category": "Playable 3D Game",
+      "size_mib": 0.16,
+      "entrypoint": "Teleion-Multi-Realm-Portal-Game.html",
+      "wasm_engines": [
+        "blood_multirealm_game.wasm"
+      ],
+      "wasm_imports": 0,
+      "zero_cdn": true,
+      "zero_backdrop_filter": true,
+      "http_206_verified": true,
+      "publish_targets": [
+        "git.teleionlabs.com/_pages",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "threejs-browser-games",
+        "blood-language-remixes",
+        "video-game-styles-and-art"
+      ],
+      "license": "MIT",
+      "status": "prebaton-verified-ready-for-sandbox"
+    },
+    {
+      "id": "blood-viper-fleet-game",
+      "title": "Colonial Viper Launch & Fleet Defense 3D Arcade (Blood Wasm + Guard v2 94.33)",
+      "category": "Playable 3D Game",
+      "size_mib": 10.36,
+      "entrypoint": "Colonial-Viper-Launch-Game.html",
+      "wasm_engines": [
+        "blood_viper_engine.wasm"
+      ],
+      "wasm_imports": 0,
+      "zero_cdn": true,
+      "zero_backdrop_filter": true,
+      "http_206_verified": true,
+      "publish_targets": [
+        "git.teleionlabs.com/_pages",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "threejs-browser-games",
+        "blood-language-remixes",
+        "game-marketing-and-trailers"
+      ],
+      "license": "MIT",
+      "status": "chrome-metal-verified-ready"
+    },
+    {
+      "id": "blood-engine-studio-sdk",
+      "title": "@teleionlabs/blood-engine MIT SDK & 3-Pane Dual Software/WebGL2 Studio",
+      "category": "Game Engine SDK & Editor",
+      "size_mib": 1.1,
+      "entrypoint": "Blood-Engine-Studio.html",
+      "wasm_engines": [
+        "blood_unity_engine.wasm",
+        "blood_gl.wasm"
+      ],
+      "wasm_imports": 0,
+      "zero_cdn": true,
+      "zero_backdrop_filter": true,
+      "http_206_verified": true,
+      "publish_targets": [
+        "git.teleionlabs.com",
+        "git.teleionlabs.com/_pages",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "open-source-rebuilds",
+        "blood-language-remixes",
+        "threejs-browser-games"
+      ],
+      "license": "MIT",
+      "status": "chrome-metal-verified-ready"
+    },
+    {
+      "id": "blood-zero-gpu-animation-capstone",
+      "title": "100% Pure-Blood Zero-GPU 3D Physics + Software Rasterizer 15s Animation Viewer",
+      "category": "Zero-GPU Wasm Capstone",
+      "size_mib": 6.63,
+      "entrypoint": "Blood-ZeroGPU-Capstone-Viewer.html",
+      "wasm_engines": [
+        "blood_unity_engine.wasm",
+        "blood_gl.wasm",
+        "blood_phonk_synth.wasm"
+      ],
+      "wasm_imports": 0,
+      "zero_cdn": true,
+      "zero_backdrop_filter": true,
+      "http_206_verified": true,
+      "publish_targets": [
+        "git.teleionlabs.com/_pages",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "blood-language-remixes",
+        "solutions-slow-game-engines",
+        "compilers-and-ir"
+      ],
+      "license": "MIT",
+      "status": "chrome-verified-ready"
+    },
+    {
+      "id": "combinatorial-vertex-blueprint-studio",
+      "title": "Combinatorial Vertex Super-Graph & Compiled Blood MLP Blueprint Studio",
+      "category": "3D CAD & AI Selector Studio",
+      "size_mib": 0.69,
+      "entrypoint": "Combinatorial-Vertex-Blueprint-Studio.html",
+      "wasm_engines": [
+        "blood_vertex_ai_selector.wasm"
+      ],
+      "wasm_imports": 0,
+      "zero_cdn": true,
+      "zero_backdrop_filter": true,
+      "http_206_verified": true,
+      "publish_targets": [
+        "git.teleionlabs.com/_pages",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "model-architectures",
+        "blood-language-remixes",
+        "speech-to-texture-3d"
+      ],
+      "license": "MIT",
+      "status": "prebaton-verified-ready-for-sandbox"
+    },
+    {
+      "id": "blood-3d-print-stl-sfx-forge",
+      "title": "Parametric Watertight .STL/.OBJ & 48 kHz Procedural Game SFX Forge (Guard v2 94.68)",
+      "category": "3D Printing & Audio Forge",
+      "size_mib": 12.24,
+      "entrypoint": "Teleion-3DPrint-STL-and-SFX-Forge.html",
+      "wasm_engines": [
+        "blood_stl_sfx_forge.wasm"
+      ],
+      "wasm_imports": 0,
+      "zero_cdn": true,
+      "zero_backdrop_filter": true,
+      "http_206_verified": true,
+      "publish_targets": [
+        "git.teleionlabs.com/_pages",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "speech-to-texture-3d",
+        "blood-language-remixes",
+        "developer-tooling"
+      ],
+      "license": "MIT",
+      "status": "chrome-metal-verified-ready"
+    },
+    {
+      "id": "blender-asset-db-and-dump-browser",
+      "title": "Blender 5.3 Cycles Metal Asset DB (.blend/.GLB/.STL) & 24-Frame Dump Browser",
+      "category": "3D Asset Database Viewer",
+      "size_mib": 10.18,
+      "entrypoint": "Blender-Asset-DB-and-Dump-Browser.html",
+      "wasm_engines": [],
+      "wasm_imports": 0,
+      "zero_cdn": true,
+      "zero_backdrop_filter": true,
+      "http_206_verified": true,
+      "publish_targets": [
+        "git.teleionlabs.com/_pages",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "open-datasets",
+        "video-game-styles-and-art",
+        "speech-to-texture-3d"
+      ],
+      "license": "CC0-1.0 / MIT",
+      "status": "chrome-metal-verified-ready"
+    },
+    {
+      "id": "four-style-photoreal-design-studio",
+      "title": "Four-Style Physical Realism & Non-Monoculture Optics Studio (AP-R17..R22)",
+      "category": "Optics & Look-Dev Showcase",
+      "size_mib": 0.13,
+      "entrypoint": "Four-Style-Photoreal-Design-Studio.html",
+      "wasm_engines": [],
+      "wasm_imports": 0,
+      "zero_cdn": true,
+      "zero_backdrop_filter": true,
+      "http_206_verified": true,
+      "publish_targets": [
+        "git.teleionlabs.com/_pages",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "video-game-styles-and-art",
+        "threejs-browser-games",
+        "solutions-slow-game-engines"
+      ],
+      "license": "MIT",
+      "status": "prebaton-verified-ready-for-sandbox"
+    },
+    {
+      "id": "guard-v3-physical-realism-critic",
+      "title": "Guard v3 Physical Realism Pixel Critic (Python + 26.7 KB Blood Wasm, AP-R17..R22)",
+      "category": "Visual QA & Evaluation Kernel",
+      "size_mib": 0.14,
+      "entrypoint": "guard_v3_physical_realism.py",
+      "wasm_engines": [
+        "blood_guard_v3.wasm"
+      ],
+      "wasm_imports": 0,
+      "zero_cdn": true,
+      "zero_backdrop_filter": true,
+      "http_206_verified": true,
+      "publish_targets": [
+        "git.teleionlabs.com",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "ai-evals",
+        "blood-language-remixes",
+        "video-game-styles-and-art"
+      ],
+      "license": "MIT",
+      "status": "verified-ready"
+    },
+    {
+      "id": "blood-polygon-and-pixel-kernel",
+      "title": "Pure-Blood Catmull-Clark SubD, Surface Nets SDF & 3.3x Faster Guard v2 Wasm Kernel",
+      "category": "Geometry & Pixel Kernel",
+      "size_mib": 0.54,
+      "entrypoint": "blood_polygon_pixel_bridge.mjs",
+      "wasm_engines": [
+        "blood_polygon_pixel.wasm"
+      ],
+      "wasm_imports": 0,
+      "zero_cdn": true,
+      "zero_backdrop_filter": true,
+      "http_206_verified": true,
+      "publish_targets": [
+        "git.teleionlabs.com",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "blood-language-remixes",
+        "solutions-slow-game-engines",
+        "compilers-and-ir"
+      ],
+      "license": "MIT",
+      "status": "verified-ready"
+    },
+    {
+      "id": "blood-infra-and-base-cores",
+      "title": "Dual-Core Blood Wasm Relational Formula Engine + FIPS SHA-256 / OCI DAG Kernel",
+      "category": "Systems & Infra Wasm Cores",
+      "size_mib": 0.19,
+      "entrypoint": "test_blood_infra_and_base.mjs",
+      "wasm_engines": [
+        "blood_base_core.wasm",
+        "blood_box_core.wasm"
+      ],
+      "wasm_imports": 0,
+      "zero_cdn": true,
+      "zero_backdrop_filter": true,
+      "http_206_verified": true,
+      "publish_targets": [
+        "git.teleionlabs.com",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "open-source-rebuilds",
+        "security-and-sandboxing",
+        "blood-language-remixes"
+      ],
+      "license": "MIT",
+      "status": "verified-ready"
+    },
+    {
+      "id": "cross-agent-tag-and-fork-kit",
+      "title": "Teleion Cross-Agent 8-Namespace Tag Registry (216 Entries) & 1-Command Fork CLI",
+      "category": "Cross-Agent Harness & Registry",
+      "size_mib": 0.34,
+      "entrypoint": "fork_teleion_variant.py",
+      "wasm_engines": [],
+      "wasm_imports": 0,
+      "zero_cdn": true,
+      "zero_backdrop_filter": true,
+      "http_206_verified": true,
+      "publish_targets": [
+        "git.teleionlabs.com",
+        "share.teleionlabs.com/api/publish"
+      ],
+      "target_feeds": [
+        "ai-agent-harnesses",
+        "agent-starter-kits",
+        "developer-tooling"
+      ],
+      "license": "MIT",
+      "status": "verified-ready"
+    }
+  ]
+}

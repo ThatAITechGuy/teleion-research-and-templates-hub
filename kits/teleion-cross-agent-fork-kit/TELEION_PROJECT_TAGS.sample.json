@@ -1,0 +1,43 @@
+{
+  "schema_version": "teleion.project_tags.v1",
+  "generated_utc": "2026-12-31T20:55:00Z",
+  "path_convention": "Relative paths resolve against the fork-kit directory; $HOME paths resolve against user home.",
+  "tag_counts": {
+    "#agent-origin/antigravity": 2,
+    "#domain/optics-qa": 1,
+    "#domain/visual-3d": 2,
+    "#fork-policy/fork-safe-zero-copy": 2,
+    "#optics/ap-r17-ar-glare-free": 1,
+    "#optics/cinema-core-v3": 1,
+    "#output/interactive-html": 2,
+    "#runtime/threejs-r188": 1,
+    "#style/tactile-editorial": 1,
+    "#variation-axes/4-idiom-lighting": 2
+  },
+  "projects": [
+    {
+      "id": "sample_optical_studio",
+      "kind": "project",
+      "phase": "sample",
+      "title": "Portable Sample Optical Studio (Starter Parent)",
+      "path": "./sample_parent",
+      "exists": true,
+      "status": "verified",
+      "entry": "index.html",
+      "tags": [
+        "#agent-origin/antigravity",
+        "#domain/optics-qa",
+        "#domain/visual-3d",
+        "#fork-policy/fork-safe-zero-copy",
+        "#optics/ap-r17-ar-glare-free",
+        "#optics/cinema-core-v3",
+        "#output/interactive-html",
+        "#runtime/threejs-r188",
+        "#style/tactile-editorial",
+        "#variation-axes/4-idiom-lighting"
+      ],
+      "highlights": "Minimal portable parent for cross-agent fork self-tests",
+      "tag_confidence": "curated"
+    }
+  ]
+}

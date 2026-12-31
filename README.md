@@ -65,3 +65,9 @@ cd teleion-research-and-templates-hub
 ## Safety & Verification
 
 Every newly published module (`variation-factory/`, `skills/`, `agy-skills/`, `omnilayer-look-studio/`, `docs/`, `graph/`, `index.html`, `README.md`) is verified with `sanitizer.py --strict-paths --max-mb 1.8 --no-prune` (zero secrets, zero personal emails, zero hardcoded `/Users/` paths, zero oversized blobs).
+## Added Kits
+
+- [`kits/teleion-cross-agent-fork-kit/`](kits/teleion-cross-agent-fork-kit/README.md) — 8-namespace AI agent project tag taxonomy (`TAG_TAXONOMY.md`), 1-command collision-free zero-copy fork scaffolder (`fork_teleion_variant.py`), sample registry, and drop-in pickup packs for Astra, Codex, Claude, Gemini, and Antigravity.
+- [`kits/teleion-public-index-bundle/`](kits/teleion-public-index-bundle/TELEION_PUBLIC_GENERALIZATION_PLAYBOOK.md) — Generalized public index bundle (`generalized_index_merged.json`, `generalized_index_plain.txt`, `generalized_llms_txt_addendum.txt`, `agent_index_showcases_addendum.json`, `share_and_git_pages_publish_manifest.json`, playbook, and bundle validator).
+
+- **Teleion Labs 8-Surface Audit & Intel Bit-Remix Playbook:** [`kits/teleion-surface-audit-and-remix-playbook/`](kits/teleion-surface-audit-and-remix-playbook/) — Live 8-surface audit, Top 15 upgrades, 8 repeatable Intel bit-remix frameworks, additive `muse-prompts.json` remix patch (`muse-13..18`), and zero-dep scanner/remixer CLI.

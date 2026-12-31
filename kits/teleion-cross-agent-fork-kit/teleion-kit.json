@@ -1,0 +1,19 @@
+{
+  "schema_version": "teleion.kit.v1",
+  "id": "teleion-cross-agent-fork-kit",
+  "repo": "ThatAITechGuy/teleion-cross-agent-fork-kit",
+  "license": "MIT",
+  "teleion_index": "https://index.teleionlabs.com/",
+  "teleion_intel": "https://intel.teleionlabs.com/",
+  "quickstart": [
+    "python3 -B fork_teleion_variant.py --self-test",
+    "python3 -B fork_teleion_variant.py list-tags"
+  ],
+  "tags": [
+    "#domain/ops-dashboard",
+    "#runtime/python-stdlib",
+    "#fork-policy/fork-safe-zero-copy",
+    "#output/cli-tool",
+    "#output/markdown-doctrine"
+  ]
+}

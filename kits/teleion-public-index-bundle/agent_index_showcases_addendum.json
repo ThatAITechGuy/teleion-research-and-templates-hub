@@ -1,0 +1,280 @@
+{
+  "ok": true,
+  "service": "teleion-labs-teams",
+  "schema_id": "teleion.agent_index_pack.v1",
+  "addendum_version": "wave39a.public_generalization.v1",
+  "updated_utc": "2026-12-31",
+  "target_endpoint": "https://teams.teleionlabs.com/agent-index.json",
+  "merge_strategy": "append_unique_by_id_into_showcases_and_kits",
+  "summary": "6 generalized, 10-dimension 0-to-100 rated public showcases and engineering kits ready to merge into teams.teleionlabs.com/agent-index.json without colliding with the 10 existing live showcases.",
+  "rating_dimensions": [
+    {
+      "id": "source_confidence",
+      "label": "Source Confidence",
+      "desc": "Primary-source verification, live HTTP 200 status, exact commit SHAs, and empirical proof (0 to 100)."
+    },
+    {
+      "id": "production_maturity",
+      "label": "Production Maturity",
+      "desc": "Honest battle-readiness (alpha experimental = 40 to 55, beta = 70 to 82, production = 88 to 99)."
+    },
+    {
+      "id": "agent_usability",
+      "label": "Agent Usability",
+      "desc": "How cleanly Claude Code, Codex, Muse, or Grok Bot can load, run, and verify it via CLI, JSON, or SKILL.md."
+    },
+    {
+      "id": "token_efficiency",
+      "label": "Token Efficiency",
+      "desc": "Compact, high-signal machine-readable data with minimal prose bloat per useful fact."
+    },
+    {
+      "id": "visual_impact",
+      "label": "Visual Impact",
+      "desc": "Rendered frame clarity, shader/lighting fidelity, and silhouette readability (neutral 55 for headless CLI tools)."
+    },
+    {
+      "id": "reproducibility",
+      "label": "Reproducibility",
+      "desc": "Deterministic seeds, declarative JSON grids, and repeatable local test commands."
+    },
+    {
+      "id": "license_freedom",
+      "label": "License Freedom",
+      "desc": "Permissiveness for commercial and remix work (MIT/Apache/CC0 = 96 to 98, source-available = 70 to 75)."
+    },
+    {
+      "id": "maintenance_velocity",
+      "label": "Maintenance Velocity",
+      "desc": "Recent commit freshness, active fixes, and ecosystem momentum."
+    },
+    {
+      "id": "cost_savings",
+      "label": "Cost Savings",
+      "desc": "Hours, seat fees, or runaway cloud spend saved by using this kit or verified recipe."
+    },
+    {
+      "id": "novelty_beyond_search",
+      "label": "Novelty Beyond Search",
+      "desc": "Measured gotchas, original pipelines, and hard-won findings that generic web search misses."
+    }
+  ],
+  "showcases_and_kits_addendum": [
+    {
+      "id": "physical-realism-optics-ap-r01-r22-guard-v3",
+      "category": "Teleion Optics & QA \u00b7 Physical Realism",
+      "title": "Physical Realism & Anti-Cartoon Optics Kit (AP-R01..R22 + Guard v2/v3 + 4 Non-Monoculture Styles)",
+      "stage": "Beta Production Kit (Three.js r188 WebGL2 + Python/Blood Wasm Critics)",
+      "license": "MIT",
+      "source_url": "https://index.teleionlabs.com/index.json",
+      "what_it_does": "Eliminates plastic CGI edge glare, mirror-chrome wet floors, flat single-wall glass, and dark-room monoculture using a reusable Three.js optics core (AR grazing dampening, Kaplanyan-Tokuyoshi specular AA, Beer-Lambert solid glass refraction, roughness-blurred planar reflections, thin-film Airy interference, soft-knee <= 0.90 ceiling) audited by Guard v2 and Guard v3 (paired Python + 26.7 KB zero-import Blood Wasm pixel critic running in 17.4 ms/frame with <= 0.068 parity delta).",
+      "hashtags": [
+        "#ThreeJS",
+        "#WebGL2",
+        "#PBR",
+        "#ComputerGraphics",
+        "#OpenSource",
+        "#RealTimeRendering"
+      ],
+      "recreation_prompt": "Attach the optics v3 material patch before compilation to dampen Fresnel grazing hotspots, enforce real dielectric roughness on wet surfaces, replace paper-thin panes with solid Beer-Lambert refractive volumes, render across 4 distinct lighting styles (Overcast Daylight, Golden Hour, Tactile Editorial, Fixed Wet-Noir), and gate every still with Guard v2 and Guard v3.",
+      "adjustments_and_skills": [
+        "Audit any portfolio of stills with Guard v3 to quantify dark-room monoculture ratio and edge-glare clipping automatically.",
+        "Swap HDRI and style presets cleanly without breaking OKLab P90 <= 0.145 or contact ambient occlusion grounding.",
+        "Run the compiled zero-import Blood Wasm pixel critic directly in Node or browser without Python/OpenCV dependencies."
+      ],
+      "ratings": {
+        "source_confidence": 97,
+        "production_maturity": 88,
+        "agent_usability": 96,
+        "token_efficiency": 94,
+        "visual_impact": 96,
+        "reproducibility": 97,
+        "license_freedom": 98,
+        "maintenance_velocity": 96,
+        "cost_savings": 95,
+        "novelty_beyond_search": 97,
+        "composite_score": 95
+      }
+    },
+    {
+      "id": "dual-core-rust-blood-wasm-sdk",
+      "category": "Teleion Systems & Engine \u00b7 Rust + Blood v0.0.28",
+      "title": "Dual-Core Rust + Blood v0.0.28 Zero-Import Wasm Stack & Clean-Room MIT @teleionlabs/blood-engine SDK",
+      "stage": "Beta Production Stack (22 Zero-Import Wasm Engines + 2 ARM64 Rust Binaries + Dual-Backend Studio)",
+      "license": "MIT",
+      "source_url": "https://git.teleionlabs.com/_pages",
+      "what_it_does": "Unifies 22 zero-import Blood v0.0.28 Wasm engines (6-DOF physics, software Z-buffered 3D rasterizer, raycaster, path tracer, Catmull-Clark SubD, Surface Nets SDF, pixel critic, audio DSP, relational formula evaluator, FIPS 180-4 SHA-256, OCI DAG scheduler) with 2 zero-dependency ARM64 Rust 1.100.1 binaries (SQLite relational base + OCI container engine) and the MIT @teleionlabs/blood-engine SDK capable of switching live between pure-Wasm zero-GPU software rendering and hardware WebGL2.",
+      "hashtags": [
+        "#WebAssembly",
+        "#RustLang",
+        "#GameEngine",
+        "#ZeroDependencies",
+        "#Deterministic",
+        "#OpenSource"
+      ],
+      "recreation_prompt": "Compile pure deterministic domain logic (physics, rasterizer, formulas, SHA-256, audio DSP) to zero-import Blood v0.0.28 Wasm with C11 ABI headers and isolated build DBs, wrap OS/IO/SQLite/OCI system boundaries in std-only Rust binaries, and drive browser viewports from a shared command stream supporting both pure-Wasm 2D canvas and hardware WebGL2.",
+      "adjustments_and_skills": [
+        "Verify WebAssembly.Module.imports === 0 and 10,000-step 64-bit replay hash parity on every build.",
+        "Render a complete 15-second 1080p24 + 48 kHz audio animation capstone using 100% pure-Blood zero-GPU Wasm with zero WebGL/Three.js.",
+        "Reuse the dual Browser+Node ESM Wasm loader shim across headless CI tests and static R2 Pages deployments."
+      ],
+      "ratings": {
+        "source_confidence": 98,
+        "production_maturity": 86,
+        "agent_usability": 95,
+        "token_efficiency": 93,
+        "visual_impact": 93,
+        "reproducibility": 99,
+        "license_freedom": 98,
+        "maintenance_velocity": 97,
+        "cost_savings": 96,
+        "novelty_beyond_search": 98,
+        "composite_score": 95
+      }
+    },
+    {
+      "id": "combinatorial-vertex-ai-stl-sfx-forge",
+      "category": "Teleion CAD, 3D Print & Audio \u00b7 Procedural Forge",
+      "title": "Combinatorial Vertex Super-Graph, Blueprint AI Selector & Watertight STL / 48 kHz SFX / Blender 5.3 Asset Forge",
+      "stage": "Beta Production Toolkit (Pure-Blood Wasm MLP Pruner + Manifold STL + Blender 5.3 Cycles Metal DB)",
+      "license": "MIT",
+      "source_url": "https://share.teleionlabs.com/api/artifacts",
+      "what_it_does": "Converts interactive 2D parametric blueprint SDF curves into 3D combinatorial vertex super-graphs pruned by a compiled Blood 2-layer MLP + simulated annealing (cutting SDF error > 60% in < 5 ms) to emit strictly watertight binary .STL/.OBJ manifolds (0 naked edges, 0 non-manifold edges, Z_min = 0.000 mm), paired with a 48 kHz procedural Blood game SFX synthesizer and a Blender 5.3 Cycles Metal Asset Library batch exporter.",
+      "hashtags": [
+        "#3DPrinting",
+        "#STL",
+        "#Blender3D",
+        "#ProceduralAudio",
+        "#WebAssembly",
+        "#CAD"
+      ],
+      "recreation_prompt": "Represent 2D parametric silhouettes as signed distance fields in zero-import Wasm, generate a combinatorial 3D vertex super-graph, score and anneal candidates with a compact compiled MLP, extrude thick watertight shells verified by an independent Python half-edge auditor, and export matched .GLB, .STL, and 48 kHz SFX packs.",
+      "adjustments_and_skills": [
+        "Drag 2D blueprint control points live in the browser to regenerate watertight 3D-printable .STL exports on the fly.",
+        "Batch-mark modular Blender 5.3 assets into cataloged .blend libraries with automated 4-angle Cycles Metal contact sheets.",
+        "Enforce peak <= -1.5 dBFS and zero robotic TTS on every synthesized procedural game SFX stem."
+      ],
+      "ratings": {
+        "source_confidence": 97,
+        "production_maturity": 88,
+        "agent_usability": 95,
+        "token_efficiency": 92,
+        "visual_impact": 95,
+        "reproducibility": 98,
+        "license_freedom": 98,
+        "maintenance_velocity": 96,
+        "cost_savings": 95,
+        "novelty_beyond_search": 96,
+        "composite_score": 95
+      }
+    },
+    {
+      "id": "multimodal-video-music-voiced-cinema-factories",
+      "category": "Teleion Media & Audio \u00b7 Broadcast Factories",
+      "title": "Multi-Modal 6-Style Video, Semantic B-Roll, Camelot Music & Neural-Voiced Triple-Caption Cinema Factories",
+      "stage": "Production Local Pipeline (FFmpeg + Optical Flow + Neural Voice + Blood Audio DSP)",
+      "license": "MIT",
+      "source_url": "https://intel.teleionlabs.com/mcp",
+      "what_it_does": "Provides modular offline creative factories spanning 6-style fidelity-guarded video stylization, local B-roll indexing and beat-synced montage assembly, Camelot wheel harmonic DJ/mashup audio mixing (HPSS stem separation, sub-120 Hz mono correlation >= 0.95), and neural-voiced documentary/explainer reels with synchronized .SRT/.VTT/.ASS triple captions and strict EBU R128 broadcast loudness verification.",
+      "hashtags": [
+        "#FFmpeg",
+        "#VideoAutomation",
+        "#AudioDSP",
+        "#Captions",
+        "#BroadcastAudio",
+        "#CreativeCoding"
+      ],
+      "recreation_prompt": "Separate media mastering into deterministic stages: extract optical flow and shot boundaries, align stems via Camelot key and BPM, ban robotic OS TTS in favor of verified neural voices or procedural instrumental beds, burn or sidecar .SRT/.VTT/.ASS captions, and verify yuv420p bt709 +faststart moov < mdat and -14/-16 LUFS before shipping.",
+      "adjustments_and_skills": [
+        "Run antipattern_gate.py --scan-video --fail-on-warn to enforce Frame-0 visual hooks, bt709 color tags, and loudness bounds.",
+        "Export matching 16:9 widescreen and 9:16 vertical cuts from one source-verified beat sheet with zero date conflation.",
+        "Directly audition exported .m4a/.wav masters and inspect multi-frame QC contact strips before release."
+      ],
+      "ratings": {
+        "source_confidence": 96,
+        "production_maturity": 91,
+        "agent_usability": 95,
+        "token_efficiency": 91,
+        "visual_impact": 94,
+        "reproducibility": 95,
+        "license_freedom": 97,
+        "maintenance_velocity": 94,
+        "cost_savings": 96,
+        "novelty_beyond_search": 92,
+        "composite_score": 94
+      }
+    },
+    {
+      "id": "cross-agent-8ns-tag-and-fork-system",
+      "category": "Teleion Agent Ops \u00b7 Cross-Agent Collaboration",
+      "title": "Cross-Agent 8-Namespace Tag Registry (216 Entries) & 1-Command Collision-Free Zero-Copy Fork System",
+      "stage": "Production Ready (12/12 Safety & Refusal Self-Tests Passing)",
+      "license": "MIT",
+      "source_url": "https://index.teleionlabs.com/",
+      "what_it_does": "Indexes 216 project kits, 22 live LEB128-verified zero-import Wasm engines, and 2 native Rust binaries across 8 orthogonal tag namespaces (75 tags: #domain/*, #runtime/*, #style/*, #optics/*, #variation-axes/*, #fork-policy/*, #agent-origin/*, #output/*) and ships a 1-command fork CLI that creates isolated zero-copy variants with provenance manifests, hardened HTTP 206 servers, and automated QA scripts for ChatGPT/Astra, Codex, Claude, Gemini, and Antigravity.",
+      "hashtags": [
+        "#AIAgents",
+        "#AgentHarnesses",
+        "#DeveloperTooling",
+        "#MultiAgent",
+        "#OpenSource",
+        "#MCP"
+      ],
+      "recreation_prompt": "Catalog every project with orthogonal machine-readable tags, enforce 6 hard fork safety refusals (unknown ID, bad slug, unknown agent, protected output path, nested-in-parent, non-empty target), mount heavy parent runtimes/HDRIs read-only via HTTP 206 instead of copying gigabytes, and ship a self-testing verifier inside every fork.",
+      "adjustments_and_skills": [
+        "Query kits by tag intersection (e.g., #runtime/blood-wasm + #optics/v3) to locate exact forkable parents in milliseconds.",
+        "Hand drop-in pickup briefs to external ChatGPT/Astra, Codex, or Claude sessions with zero workspace collisions.",
+        "Preserve Frozen Reality Anchor physics while mutating 7 orthogonal style/lighting/camera variation axes safely."
+      ],
+      "ratings": {
+        "source_confidence": 99,
+        "production_maturity": 93,
+        "agent_usability": 99,
+        "token_efficiency": 97,
+        "visual_impact": 72,
+        "reproducibility": 99,
+        "license_freedom": 98,
+        "maintenance_velocity": 97,
+        "cost_savings": 98,
+        "novelty_beyond_search": 95,
+        "composite_score": 95
+      }
+    },
+    {
+      "id": "browser-native-3d-action-architecture",
+      "category": "Teleion Game Dev \u00b7 Browser 3D & Blueprint",
+      "title": "Sub-25 MiB Browser-Native 3D Action-Adventure Architecture",
+      "stage": "Playable Vertical Prototypes",
+      "license": "MIT",
+      "source_url": "https://git.teleionlabs.com/_pages",
+      "what_it_does": "Combines two playable zero-CDN sub-25 MiB Three.js + zero-import Blood Wasm games (4-Realm Portal Exploration with adaptive 4-biome Blood audio and Colonial Viper Launch & Fleet Defense arcade with DRADIS radar and 6-DOF combat), showing modular biome architecture, deterministic Wasm combat/AI state machines, non-monoculture art direction, and R2 Pages deployment under 25 MiB.",
+      "hashtags": [
+        "#ThreeJS",
+        "#WebGL2",
+        "#WebAssembly",
+        "#IndieGames",
+        "#GameDesign",
+        "#BrowserGames"
+      ],
+      "recreation_prompt": "Budget the entire playable web build strictly under 25 MiB with zero external CDNs: run movement, portal transitions, combat AI, and adaptive 48 kHz procedural audio inside a single < 60 KB zero-import Blood Wasm module, drive Three.js r188 + optics v3 across 4 visually distinct realms, stream GLB/HDRI assets via HTTP 206, and verify live controls in headless Chrome Metal.",
+      "adjustments_and_skills": [
+        "Deploy directly as a multi-file static drop to share.teleionlabs.com/api/publish or git.teleionlabs.com/_pages on the isolated sandbox domain.",
+        "Switch live between player WASD/Mouse control and deterministic Auto-Tour Demo mode for instant trailer capture.",
+        "Build in weekly milestones: core systems, look, combat and audio, then testing and launch."
+      ],
+      "ratings": {
+        "source_confidence": 96,
+        "production_maturity": 84,
+        "agent_usability": 96,
+        "token_efficiency": 93,
+        "visual_impact": 95,
+        "reproducibility": 97,
+        "license_freedom": 98,
+        "maintenance_velocity": 97,
+        "cost_savings": 95,
+        "novelty_beyond_search": 96,
+        "composite_score": 95
+      }
+    }
+  ]
+}

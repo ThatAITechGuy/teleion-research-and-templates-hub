@@ -1,0 +1,16 @@
+# teleion-cross-agent-fork-kit
+> Portable 8-namespace project tag taxonomy, 1-command collision-free zero-copy fork CLI (`fork_teleion_variant.py`), and drop-in pickup briefings for ChatGPT Astra 6.3, Codex CLI, Claude, Gemini, and Antigravity.
+
+- License: MIT (Python 3 stdlib only, zero external dependencies)
+- Teleion Master Index: https://index.teleionlabs.com/
+- Teleion Public Intel: https://intel.teleionlabs.com/
+
+## Entry Points
+- fork_teleion_variant.py: `list-tags`, `query`, `inspect`, `fork`, `--self-test`
+- TAG_TAXONOMY.md: Complete 8-namespace capability tag specification
+- TELEION_PROJECT_TAGS.sample.json: Portable starter registry
+- agent_prompts/01_CHATGPT_GPT_ASTRA_6_3_PICKUP_AND_FORK.md: ChatGPT Astra 6.3 pickup + 20 fork briefs
+- agent_prompts/02_CODEX_CLI_PICKUP_AND_FORK.md: Codex CLI pickup & host guardrails
+- agent_prompts/03_CLAUDE_GEMINI_ANTIGRAVITY_FORK.md: Claude / Gemini / Antigravity pickup
+- agent_prompts/04_VARIATION_AND_REALISM_RECIPES.md: Frozen Reality Anchor + 7 Mutable Variation Axes
+- docs/TELEION_PUBLIC_GENERALIZATION_PLAYBOOK.md: Multi-surface Teleion Labs publishing playbook

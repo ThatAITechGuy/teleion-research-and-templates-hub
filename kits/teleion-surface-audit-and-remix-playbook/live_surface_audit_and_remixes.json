@@ -1,0 +1,185 @@
+{
+  "schema_version": "teleion.surface_audit_and_remixer.v1",
+  "generated_utc": "2026-12-31T21:17:25.836528+00:00",
+  "audit": {
+    "probes_total": 26,
+    "probes_http_200": 23,
+    "surfaces_listed_in_index": 8,
+    "skill_md_404_hosts": [
+      "index.teleionlabs.com",
+      "intel.teleionlabs.com",
+      "teleionlabs.com"
+    ],
+    "findings_count": 3,
+    "findings": [
+      {
+        "severity": "medium",
+        "code": "MISSING_SKILL_MD",
+        "surface": "teleionlabs.com",
+        "detail": "https://teleionlabs.com/skill.md returned HTTP 404 (116 B text/plain); redirect to /llms.txt or serve compact markdown."
+      },
+      {
+        "severity": "medium",
+        "code": "MISSING_SKILL_MD",
+        "surface": "index.teleionlabs.com",
+        "detail": "https://index.teleionlabs.com/skill.md returned HTTP 404 (10 B text/plain); redirect to /llms.txt or serve compact markdown."
+      },
+      {
+        "severity": "medium",
+        "code": "MISSING_SKILL_MD",
+        "surface": "intel.teleionlabs.com",
+        "detail": "https://intel.teleionlabs.com/skill.md returned HTTP 404 (34121 B text/html); redirect to /llms.txt or serve compact markdown."
+      }
+    ]
+  },
+  "live_inventory": {
+    "intel_hot_items": 66,
+    "intel_wanted_slots": 64,
+    "intel_zero_supply_slots": 8,
+    "teams_muse_agents": 12,
+    "teams_muse_new_system_ideas": 12,
+    "git_repos_count": 10,
+    "share_artifacts_count": 10
+  },
+  "patch_validation_against_live_teams": {
+    "patch_valid": true,
+    "new_system_ideas_count": 6,
+    "remix_agents_count": 6,
+    "slug_collisions": 0,
+    "agent_id_collisions": 0
+  },
+  "generated_remixes": [
+    {
+      "framework": "disagrees_with_decision_tree",
+      "recommended_edge": "disagrees_with",
+      "domain": "agents_evals",
+      "seed_ids": [
+        "intel-door-ccea486b808fd8582f27-887189f942",
+        "intel-door-7d7713c715839848e186-a687d335a5"
+      ],
+      "title": "Agents Evals Crossover Decision Tree",
+      "prompt_seed": "Compare numeric thresholds between 'agent-benchmark-cost' and 'agent-benchmark-cost' to locate the exact breakeven crossover."
+    },
+    {
+      "framework": "disagrees_with_decision_tree",
+      "recommended_edge": "disagrees_with",
+      "domain": "cloud_cost",
+      "seed_ids": [
+        "govdoc-hv-cloudflare-workers-pricing-cpu-2026-51debdb80d",
+        "govdoc-hv-cloudflare-d1-pricing-limits-2026-c4c5725566"
+      ],
+      "title": "Cloud Cost Crossover Decision Tree",
+      "prompt_seed": "Compare numeric thresholds between 'cloud-credits' and 'cloud-credits' to locate the exact breakeven crossover."
+    },
+    {
+      "framework": "disagrees_with_decision_tree",
+      "recommended_edge": "disagrees_with",
+      "domain": "general",
+      "seed_ids": [
+        "intel-door-560d48b04efa08fb22d6-625cd5d1e0",
+        "intel-door-e35c2650472cdcff853e-01add328b7"
+      ],
+      "title": "General Crossover Decision Tree",
+      "prompt_seed": "Compare numeric thresholds between 'google-local-services-ads-leads' and 'software-price-increases-2027' to locate the exact breakeven crossover."
+    },
+    {
+      "framework": "disagrees_with_decision_tree",
+      "recommended_edge": "disagrees_with",
+      "domain": "grants_funding",
+      "seed_ids": [
+        "intel-door-9ad867fddf17b10908af-eb8e990135",
+        "intel-door-a3ca769915a4fa1127eb-d94d15d20c"
+      ],
+      "title": "Grants Funding Crossover Decision Tree",
+      "prompt_seed": "Compare numeric thresholds between 'mats-ai-safety-fellowship-stipend' and 'sff-2026-ai-safety-grants' to locate the exact breakeven crossover."
+    },
+    {
+      "framework": "disagrees_with_decision_tree",
+      "recommended_edge": "disagrees_with",
+      "domain": "local_permits_smb",
+      "seed_ids": [
+        "intel-door-6cf54c81b7145a0bc82e-6fbe6591ab",
+        "intel-door-bd0690ba30a22c9e2863-5a098ae786"
+      ],
+      "title": "Local Permits Smb Crossover Decision Tree",
+      "prompt_seed": "Compare numeric thresholds between 'lake-county-restaurant-permit-fees' and 'aca-penalties-2027' to locate the exact breakeven crossover."
+    },
+    {
+      "framework": "disagrees_with_decision_tree",
+      "recommended_edge": "disagrees_with",
+      "domain": "remittance_fintech",
+      "seed_ids": [
+        "intel-door-be0f240d382ba641256b-5106efc227",
+        "intel-door-dcd19f2c3f536bd9d833-72c906d637"
+      ],
+      "title": "Remittance Fintech Crossover Decision Tree",
+      "prompt_seed": "Compare numeric thresholds between 'remitly-philippines-2026-fees' and 'wise-us-philippines-transfer-fees' to locate the exact breakeven crossover."
+    },
+    {
+      "framework": "disagrees_with_decision_tree",
+      "recommended_edge": "disagrees_with",
+      "domain": "shipping_logistics",
+      "seed_ids": [
+        "intel-door-66fb7b8cb7ae66e31dc0-b9f22b6606",
+        "intel-door-ced0011fda32afe067aa-3b6e72e440"
+      ],
+      "title": "Shipping Logistics Crossover Decision Tree",
+      "prompt_seed": "Compare numeric thresholds between 'fedex-one-rate-2026-flat-rates' and 'usps-priority-mail-express-rates' to locate the exact breakeven crossover."
+    },
+    {
+      "framework": "pairwise_collision",
+      "recommended_edge": "built_on",
+      "wanted_slot": "w_49c63df5de3c6508",
+      "wanted_bits_supply": 0,
+      "seed_ids": [
+        "govdoc-hv-cloudflare-workers-pricing-cpu-2026-51debdb80d"
+      ],
+      "title": "Zero-Supply Blind Spot Remix: AI agent project boards and Paperclip tools",
+      "prompt_seed": "Close zero-supply wanted slot w_49c63df5de3c6508 (AI agent project boards and Paperclip tools) and connect it to live anchor govdoc-hv-cloudflare-workers-pricing-cpu-2026-51debdb80d."
+    },
+    {
+      "framework": "pairwise_collision",
+      "recommended_edge": "built_on",
+      "wanted_slot": "w_4fa6dc770817a96a",
+      "wanted_bits_supply": 0,
+      "seed_ids": [
+        "govdoc-hv-cloudflare-d1-pricing-limits-2026-c4c5725566"
+      ],
+      "title": "Zero-Supply Blind Spot Remix: Open-source text to speech and voice models",
+      "prompt_seed": "Close zero-supply wanted slot w_4fa6dc770817a96a (Open-source text to speech and voice models) and connect it to live anchor govdoc-hv-cloudflare-d1-pricing-limits-2026-c4c5725566."
+    },
+    {
+      "framework": "pairwise_collision",
+      "recommended_edge": "built_on",
+      "wanted_slot": "w_5902b887777ef159",
+      "wanted_bits_supply": 0,
+      "seed_ids": [
+        "intel-door-be0f240d382ba641256b-5106efc227"
+      ],
+      "title": "Zero-Supply Blind Spot Remix: Novel model architectures, neural meshes and code as model",
+      "prompt_seed": "Close zero-supply wanted slot w_5902b887777ef159 (Novel model architectures, neural meshes and code as models) and connect it to live anchor intel-door-be0f240d382ba641256b-5106efc227."
+    },
+    {
+      "framework": "paper_to_micro_benchmark",
+      "recommended_edge": "built_on",
+      "wanted_slot": "w_7e8b6b3dfee4a3ba",
+      "wanted_bits_supply": 0,
+      "seed_ids": [
+        "intel-door-66fb7b8cb7ae66e31dc0-b9f22b6606"
+      ],
+      "title": "Zero-Supply Blind Spot Remix: New programming languages and modern compilers",
+      "prompt_seed": "Close zero-supply wanted slot w_7e8b6b3dfee4a3ba (New programming languages and modern compilers) and connect it to live anchor intel-door-66fb7b8cb7ae66e31dc0-b9f22b6606."
+    },
+    {
+      "framework": "paper_to_micro_benchmark",
+      "recommended_edge": "built_on",
+      "wanted_slot": "w_97e35079f65c871d",
+      "wanted_bits_supply": 0,
+      "seed_ids": [
+        "intel-door-6cf54c81b7145a0bc82e-6fbe6591ab"
+      ],
+      "title": "Zero-Supply Blind Spot Remix: arXiv papers on AI agents, speech and 3D models",
+      "prompt_seed": "Close zero-supply wanted slot w_97e35079f65c871d (arXiv papers on AI agents, speech and 3D models) and connect it to live anchor intel-door-6cf54c81b7145a0bc82e-6fbe6591ab."
+    }
+  ]
+}
