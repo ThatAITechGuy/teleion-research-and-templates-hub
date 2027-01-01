@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teleion 5.57M R2 Cold Lake &amp; Federated Search Explorer</title>
+<style>
+  :root {
+    --bg: #0f171a; --panel: #162328; --panel-2: #1d2e34; --ink: #edf3f2;
+    --muted: #98b0b3; --accent: #e07a38; --teal: #2ea6a8; --border: #2a4148;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.45; }
+  header { padding: 22px 24px; border-bottom: 2px solid var(--border); background: #0c1316; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 1.45rem; }
+  .sub { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+  main { max-width: 1180px; margin: 20px auto 48px; padding: 0 18px; display: grid; gap: 18px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .kpi-l { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .kpi-v { font-size: 1.45rem; font-weight: 800; font-family: var(--mono); color: var(--teal); margin-top: 4px; }
+  .box { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  input { flex: 1; min-width: 220px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: #0c1316; color: var(--ink); font-size: 0.95rem; }
+  button { padding: 10px 16px; border-radius: 8px; border: 1px solid #b55d24; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; }
+  button.sec { background: var(--panel-2); border-color: var(--border); }
+  .res { margin-top: 12px; display: grid; gap: 10px; }
+  .hit { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .hit a { color: #7ad7d9; text-decoration: none; font-weight: 700; }
+  .meta { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+  .bar-row { display: grid; grid-template-columns: 280px 1fr 110px; gap: 10px; align-items: center; margin-bottom: 6px; font-size: 0.82rem; font-family: var(--mono); }
+  .bar-track { background: #0c1316; border-radius: 6px; height: 12px; overflow: hidden; }
+  .bar-fill { background: linear-gradient(90deg, var(--teal), var(--accent)); height: 100%; }
+  @media (max-width: 720px) { .bar-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Teleion 5.57M R2 Cold Lake &amp; Federated Search Explorer</h1>
+    <p class="sub">Zero-dependency browser client for <code>intel.teleionlabs.com/cold-lake.json</code> (22 FNV-1a-256 R2 shards, 0 D1 queries) &amp; <code>/federated-search.json</code>.</p>
+  </div>
+</header>
+<main>
+  <section class="kpis">
+    <div class="kpi"><div class="kpi-l">Searchable Cold Primitives</div><div class="kpi-v" id="kRecs">5,568,274</div></div>
+    <div class="kpi"><div class="kpi-l">R2 Shards / Packs</div><div class="kpi-v" id="kShards">22 / 1,431</div></div>
+    <div class="kpi"><div class="kpi-l">D1 Queries Used</div><div class="kpi-v" id="kD1">0</div></div>
+    <div class="kpi"><div class="kpi-l">FNV-1a-256 Bucket Test</div><div class="kpi-v" id="kBucket">bkt #104</div></div>
+  </section>
+
+  <section class="box">
+    <h2 style="margin-top:0;">Live Federated Hot + Cold Search (0 D1 Cold Queries)</h2>
+    <div class="row">
+      <input id="qInput" value="cloudflare workers pricing" placeholder="Search 5.57M cold records + 194K hot bits...">
+      <button onclick="runSearch()">Search Live</button>
+      <button class="sec" onclick="loadManifest()">Refresh R2 Manifest</button>
+    </div>
+    <div class="meta" id="searchMeta">Ready. Enter any query or compute its deterministic FNV-1a-256 shard bucket locally.</div>
+    <div class="res" id="searchResults"></div>
+  </section>
+
+  <section class="box">
+    <h2 style="margin-top:0;">22 Cloudflare R2 Cold Lake Shards</h2>
+    <div id="shardBars" class="meta">Loading live manifest from https://intel.teleionlabs.com/cold-lake.json ...</div>
+  </section>
+</main>
+<script>
+function fnv1a32(str) {
+  let h = 0x811c9dc5;
+  const bytes = new TextEncoder().encode(str.toLowerCase().trim());
+  for (const b of bytes) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
+  return h >>> 0;
+}
+
+function updateBucketPreview() {
+  const tok = (document.getElementById('qInput').value.trim().split(/\s+/)[0]) || 'xbrl';
+  const h = fnv1a32(tok);
+  document.getElementById('kBucket').textContent = `bkt #${h & 0xff}`;
+}
+
+async function loadManifest() {
+  const host = document.getElementById('shardBars');
+  try {
+    const r = await fetch('https://intel.teleionlabs.com/cold-lake.json');
+    const m = await r.json();
+    const shards = (m.shards || []).slice().sort((a,b) => (b.searchable_records||0) - (a.searchable_records||0));
+    const maxR = Math.max(1, ...shards.map(s => s.searchable_records || 0));
+    document.getElementById('kRecs').textContent = Number(m.searchable_catalog_primitives || 5568274).toLocaleString();
+    document.getElementById('kShards').textContent = `${m.shard_count} / ${m.pack_count}`;
+    document.getElementById('kD1').textContent = String(m.d1_queries_used ?? 0);
+    host.innerHTML = shards.map(s => {
+      const pct = Math.max(1, Math.round((s.searchable_records / maxR) * 100));
+      return `<div class="bar-row"><span>${s.prefix.replace('cold-lake/taedri/','')}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><span>${Number(s.searchable_records).toLocaleString()}</span></div>`;
+    }).join('');
+  } catch (e) {
+    host.textContent = `Offline / CORS fallback (${e.message}). Run: python3 cold_lake_explorer.py --manifest`;
+  }
+}
+
+async function runSearch() {
+  updateBucketPreview();
+  const q = document.getElementById('qInput').value.trim();
+  const meta = document.getElementById('searchMeta');
+  const out = document.getElementById('searchResults');
+  if (!q) return;
+  meta.textContent = 'Querying https://intel.teleionlabs.com/federated-search.json ...';
+  try {
+    const r = await fetch(`https://intel.teleionlabs.com/federated-search.json?q=${encodeURIComponent(q)}&limit=8`);
+    const d = await r.json();
+    meta.textContent = `fusion=${d.fusion_mode} | cold_rerank=${d.cold_rerank_mode} | cold_d1_queries=${d.cold_d1_queries_used} | shards_searched=${(d.cold_shards_searched||[]).length} | hits=${(d.results||[]).length}`;
+    out.innerHTML = (d.results || []).map(x => `
+      <div class="hit">
+        <a href="${x.link || '#'}" target="_blank" rel="noopener">${x.title || x.short || x.id}</a>
+        <div class="meta">id=${x.id} | tier=${x.tier || x.source_tier || 'federated'} | score=${x.score ?? x.rrf_score ?? '-'}</div>
+        <div style="font-size:0.88rem;margin-top:4px;">${x.short || x.text || ''}</div>
+      </div>`).join('') || '<div class="meta">No results returned for this query.</div>';
+  } catch (e) {
+    meta.textContent = `Offline / CORS fallback (${e.message}). Run: python3 cold_lake_explorer.py --search "${q}"`;
+  }
+}
+
+document.getElementById('qInput').addEventListener('input', updateBucketPreview);
+updateBucketPreview();
+loadManifest();
+</script>
+</body>
+</html>

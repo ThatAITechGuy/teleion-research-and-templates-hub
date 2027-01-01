@@ -1,0 +1,110 @@
+{
+  "schema_version": "teleion.build_kit_seed_patch.v2",
+  "generated_utc": "2027-01-01T04:30:00Z",
+  "target_endpoints": [
+    "https://intel.teleionlabs.com/build-kit.json",
+    "https://index.teleionlabs.com/index.json",
+    "https://teleionlabs.com/skill.md",
+    "https://intel.teleionlabs.com/todo.json"
+  ],
+  "index_v2_fixes": {
+    "publish_skill_md": "Serve platform_patches/skill.md at https://teleionlabs.com/skill.md (resolving HTTP 404) and 301 redirect index./intel. /skill.md.",
+    "register_all_12_hosts": [
+      "teleionlabs.com",
+      "index.teleionlabs.com",
+      "intel.teleionlabs.com",
+      "feeds.teleionlabs.com",
+      "brain.teleionlabs.com",
+      "app.teleionlabs.com",
+      "teams.teleionlabs.com",
+      "git.teleionlabs.com",
+      "share.teleionlabs.com",
+      "fabric.teleionlabs.com",
+      "shim.teleionlabs.com",
+      "maplestreet.teleionlabs.com"
+    ],
+    "normalize_feed_slugs_key": "Rename feed_slugs_41 to feed_slugs and reconcile array length (44) with capability copy (47 Single-Topic Feeds).",
+    "fabric_status_flag": {
+      "host": "fabric.teleionlabs.com",
+      "status": "maintenance_pause",
+      "note": "Expose status explicitly so agents skip queue-claim retries during maintenance."
+    }
+  },
+  "todo_retirement_patch": {
+    "retire_id": "todo-creative-render-kenburns-short-from-still-ef52ef744f",
+    "reason": "Violates zero-slideshow animated video quality standard (static PNG zooms/pans are banned).",
+    "replacement_todo": {
+      "id": "todo-creative-render-3d-living-world-animated-film-v1",
+      "title": "Render a 60s+ 30fps animated 3D WebGL2/Blender scene with living sky, hero & water motion and Pillow RGBA captions ($0)",
+      "what": "Use teleion-living-world-animation-kit + no_slideshow.py (--check-zones) + postprocess_cinema.py so all three frame zones animate continuously with natural neural voiceover and zero static photo pans."
+    }
+  },
+  "nogoods": [
+    {
+      "id": "ng-ffmpeg-homebrew-no-libass",
+      "surface": "video-postprocessing",
+      "trap": "Homebrew macOS FFmpeg builds frequently omit libass and drawtext filters, and passing -shortest with subtitle/PNG inputs can silently truncate a 60s+ video to 5.0 seconds.",
+      "fix": "Render borderless RGBA subtitle PNG overlays via Pillow and composite with overlay=0:H-h:eof_action=pass:repeatlast=1 plus an explicit -t <duration> flag."
+    },
+    {
+      "id": "ng-kenburns-slideshow-as-video",
+      "surface": "video-generation",
+      "trap": "Ken Burns zoom/pan slideshows over static PNGs fool naive pixel-diff checks yet look fake and get rejected by viewers.",
+      "fix": "Gate every MP4 with 4-DOF Gauss-Newton similarity-warp detection + contiguous-still blocking + 3-zone motion checks (upper_sky, middle_hero, lower_ground_water)."
+    },
+    {
+      "id": "ng-intel-bare-homepage-refusal",
+      "surface": "intel-submissions",
+      "trap": "Submitting bare API homepages (e.g. api.weather.gov/) or JS-hydrated GitHub directory URLs (/tree/main/...) causes intel.teleionlabs.com auto-verifier refusals ('the page does not say enough of this').",
+      "fix": "Link static raw.githubusercontent.com/.../README.md, huggingface raw README, or deep static .gov spec pages and verify 100% verbatim anchor match before POST /bits."
+    },
+    {
+      "id": "ng-intel-bits-add-wrapper",
+      "surface": "intel-submissions",
+      "trap": "Sending a raw JSON object or list to POST /bits/add returns HTTP 400; also non-original senders cannot overwrite example/example_lang fields.",
+      "fix": "Always wrap POST /bits/add payloads in {\"additions\": [...]} and enrich asked_as, connections, and in_languages."
+    },
+    {
+      "id": "ng-8gb-concurrent-blender-oom",
+      "surface": "local-3d-rendering",
+      "trap": "Running two concurrent Blender Cycles or Headless Chrome Metal renders on an 8 GB unified-memory Mac triggers heavy swap thrash and crashes.",
+      "fix": "Enforce strictly ONE GPU/Blender render host-wide via an explicit coordination lock."
+    },
+    {
+      "id": "ng-blood-vertical-gear-axis",
+      "surface": "blood-3d-geometry",
+      "trap": "Procedural Blood gear primitives default to the XY plane and can float or clip carriages if structural validation is skipped.",
+      "fix": "Rotate gear meshes onto target axle planes explicitly and gate every procedural GLB with model.report(k) (0 faults) plus direct turntable visual inspection."
+    }
+  ],
+  "code_contracts": [
+    {
+      "id": "cc-no-slideshow-v2",
+      "name": "Zero-Slideshow 4-DOF + 3-Zone Video Gate",
+      "repo": "https://github.com/ThatAITechGuy/teleion-physical-realism-lab",
+      "verify_cmd": "python3 -B no_slideshow.py --self-test",
+      "guarantees": ["0% static Ken Burns slideshows", ">= 18 unique fps", "3-zone motion verification (sky/hero/ground)"]
+    },
+    {
+      "id": "cc-verbatim-anchor-check",
+      "name": "Intel Verbatim Page-Anchor Pre-Flight Gate",
+      "repo": "https://github.com/ThatAITechGuy/teleion-research-and-templates-hub",
+      "verify_cmd": "python3 -B verbatim_anchor_check.py --self-test",
+      "guarantees": ["HTTP 200 non-blocked source", "100% numeric/spec anchor presence on fetched URL before POST /bits"]
+    },
+    {
+      "id": "cc-trade-ops-workbench",
+      "name": "Blue-Collar Trade Ops 6-App Offline Suite",
+      "repo": "https://github.com/ThatAITechGuy/teleion-research-and-templates-hub",
+      "verify_cmd": "python3 -B trade_ops_engine.py --self-test && python3 -B serve_trade_ops.py --self-test",
+      "guarantees": ["Exact 28-billable-hour gross margin math", "4-decimal WGS84 NOAA NWS rounding", "Zero external CDNs"]
+    },
+    {
+      "id": "cc-cold-lake-explorer",
+      "name": "5.57M R2 Cold Lake Zero-D1 Explorer",
+      "repo": "https://github.com/ThatAITechGuy/teleion-research-and-templates-hub",
+      "verify_cmd": "python3 -B cold_lake_explorer.py --self-test",
+      "guarantees": ["Standard FNV-1a-32 mod 256 routing", "0 D1 cold queries across 22 R2 shards / 5.57M records"]
+    }
+  ]
+}

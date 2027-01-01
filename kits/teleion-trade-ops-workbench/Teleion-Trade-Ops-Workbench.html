@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teleion Blue-Collar Trade Ops Workbench — 6 Instant Field Tools</title>
+<style>
+  :root {
+    --bg: #f4efe6;
+    --surface: #fffdf9;
+    --surface-2: #ede5d8;
+    --ink: #182326;
+    --muted: #556368;
+    --accent: #b84a1c;
+    --accent-2: #16595b;
+    --good: #1f6e43;
+    --warn: #a6540d;
+    --danger: #9e2a2b;
+    --border: #d5c9b8;
+    --radius: 12px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.45; }
+  header {
+    background: linear-gradient(135deg, #102a2e 0%, #19444a 60%, #243b40 100%);
+    color: #f7f3eb; padding: 22px 24px; border-bottom: 4px solid var(--accent);
+  }
+  .head-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+  h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
+  .sub { margin: 4px 0 0; color: #d5e2e0; font-size: 0.92rem; }
+  .cta-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    padding: 9px 14px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { filter: brightness(0.97); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: #933812; }
+  .btn-teal { background: var(--accent-2); color: #fff; border-color: #0e4142; }
+  main { max-width: 1240px; margin: 18px auto 48px; padding: 0 18px; }
+  .shop-strip {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px;
+  }
+  .shop-strip label { font-size: 0.82rem; font-weight: 700; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+  .shop-strip input { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem; background: #fff; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tab {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+    padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 0.86rem; cursor: pointer;
+  }
+  .tab.active { background: var(--accent-2); color: #fff; border-color: #0e4142; }
+  .panel { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .panel.active { display: block; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .field label { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+  .field input, .field textarea, .field select {
+    padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; font-family: inherit;
+  }
+  .kpi-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+  .kpi-val { font-size: 1.55rem; font-weight: 800; font-family: var(--mono); margin-top: 4px; }
+  .kpi-val.danger { color: var(--danger); }
+  .kpi-val.good { color: var(--good); }
+  .card { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: #fff; }
+  .card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: var(--surface-2); }
+  .badge.good { background: #dff2e6; color: var(--good); }
+  .badge.warn { background: #fae6d4; color: var(--warn); }
+  pre.out {
+    background: #172124; color: #ebf2f0; padding: 14px; border-radius: 10px; font-family: var(--mono);
+    font-size: 0.82rem; white-space: pre-wrap; overflow-x: auto; margin: 10px 0 0;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 10px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  th { background: var(--surface-2); }
+  .print-card { border: 2px solid #182326; border-radius: 10px; padding: 16px; background: #fff; margin-top: 12px; }
+  .note { font-size: 0.84rem; color: var(--muted); margin-top: 8px; }
+  @media print {
+    header, .shop-strip, .tabs, .no-print { display: none !important; }
+    body { background: #fff; }
+    .panel { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div>
+      <h1>Teleion Blue-Collar Trade Ops Workbench</h1>
+      <p class="sub">6 zero-login, offline-first calculators &amp; field SOP generators built for HVAC, Plumbing, Electrical, Roofing &amp; Landscaping shops.</p>
+    </div>
+    <div class="cta-bar no-print">
+      <button class="btn btn-primary" onclick="exportOrgBrainJSON()">Export Org Brain JSON</button>
+      <button class="btn" onclick="window.print()">Print Active Card</button>
+      <a class="btn btn-teal" href="https://brain.teleionlabs.com/" target="_blank" rel="noopener">Save in $49/mo Org Brain &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="shop-strip no-print">
+    <label>Shop Name <input id="shopName" value="Maple Street Heating &amp; Air" oninput="recalcAll()"></label>
+    <label>Target Gross Margin % <input id="targetMargin" type="number" value="50" min="10" max="85" oninput="recalcAll()"></label>
+    <label>Shop Break-Even $/Billable Hr <input id="sharedBreakEven" type="number" value="140" readonly></label>
+    <div class="note">Zero cookies, zero tracking, zero external CDNs. Runs 100% locally in your browser.</div>
+  </section>
+
+  <nav class="tabs no-print">
+    <button class="tab active" onclick="openTab('t1', this)">1. Markup vs Margin Audit</button>
+    <button class="tab" onclick="openTab('t2', this)">2. 90s Rain-Delay Rescheduler</button>
+    <button class="tab" onclick="openTab('t3', this)">3. Change-Order Shield</button>
+    <button class="tab" onclick="openTab('t4', this)">4. Good / Better / Best Menu</button>
+    <button class="tab" onclick="openTab('t5', this)">5. Dead-Estimate Reviver</button>
+    <button class="tab" onclick="openTab('t6', this)">6. EN/ES Truck-Door SOP</button>
+  </nav>
+
+  <!-- TOOL 1 -->
+  <section id="t1" class="panel active">
+    <h2>1. Markup vs. Margin &amp; 28-Billable-Hour Labor Floor Auditor</h2>
+    <p class="note">Most trade shops accidentally mark up 50% (which only yields 33.3% gross margin) and divide overhead by 40 hours instead of ~28 real billable hours/truck/week.</p>
+    <div class="grid-2">
+      <div>
+        <div class="field"><label>Parts &amp; Materials Cost ($)</label><input id="mParts" type="number" value="200" oninput="calcMargin()"></div>
+        <div class="field"><label>Job Billable Hours</label><input id="mHours" type="number" step="0.25" value="4" oninput="calcMargin()"></div>
+        <div class="field"><label>Tech Base Hourly Wage ($/hr)</label><input id="mWage" type="number" value="32" oninput="calcMargin()"></div>
+        <div class="field"><label>Payroll Burden % (FICA, WC, Truck, Fuel)</label><input id="mBurden" type="number" value="25" oninput="calcMargin()"></div>
+        <div class="field"><label>Weekly Fixed Shop Overhead / Truck ($)</label><input id="mOverhead" type="number" value="2800" oninput="calcMargin()"></div>
+        <div class="field"><label>Realistic Billable Hours / Truck / Week</label><input id="mBillable" type="number" value="28" oninput="calcMargin()"></div>
+        <div class="field"><label>Your Current Quote ($ — leave 0 to test naive 50% markup)</label><input id="mQuote" type="number" value="0" oninput="calcMargin()"></div>
+      </div>
+      <div>
+        <div class="grid-3">
+          <div class="kpi-box"><div class="kpi-label">True Break-Even / Hr</div><div class="kpi-val" id="kBreakEven">$140.00</div></div>
+          <div class="kpi-box"><div class="kpi-label">True Direct Job Cost</div><div class="kpi-val" id="kCost">$760.00</div></div>
+          <div class="kpi-box"><div class="kpi-label">Target-Margin Price</div><div class="kpi-val good" id="kRecPrice">$1,520.00</div></div>
+          <div class="kpi-box"><div class="kpi-label">Evaluated Quote Margin</div><div class="kpi-val" id="kActualMargin">33.3%</div></div>
+          <div class="kpi-box"><div class="kpi-label">Hidden Leak / Job</div><div class="kpi-val danger" id="kLeakJob">$380.00</div></div>
+          <div class="kpi-box"><div class="kpi-label">Leak Across 250 Jobs/Yr</div><div class="kpi-val danger" id="kLeakYr">$95,000</div></div>
+        </div>
+        <pre class="out" id="mSummary"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOL 2 -->
+  <section id="t2" class="panel">
+    <h2>2. 90-Second Rain-Delay Route Rescheduler (NOAA api.weather.gov Wired)</h2>
+    <p class="note">Polls NOAA National Weather Service RFC 7946 GeoJSON with the exact 4-decimal WGS 84 coordinate rule (~30 ft precision, $0 API key) and builds instant EN/ES customer SMS messages.</p>
+    <div class="grid-2">
+      <div>
+        <div class="field"><label>Shop Latitude, Longitude (rounded to 4 decimals for NWS)</label><input id="wCoords" value="40.3356, -75.9269"></div>
+        <div class="cta-bar no-print" style="margin-bottom:10px;">
+          <button class="btn btn-teal" onclick="fetchNwsForecast()">Check Live NOAA Forecast ($0)</button>
+          <span id="wStatus" class="badge">Ready (works offline too)</span>
+        </div>
+        <pre class="out" id="wForecast">Click "Check Live NOAA Forecast" or enter rain/makeup days below to build bilingual route SMS messages offline.</pre>
+        <div class="field" style="margin-top:12px;"><label>Rain-Out Day</label><input id="rRainDay" value="Thursday" oninput="calcRain()"></div>
+        <div class="field"><label>Makeup Day</label><input id="rMakeupDay" value="Friday" oninput="calcRain()"></div>
+      </div>
+      <div>
+        <div class="field">
+          <label>Route Stops (one per line: Customer | Time Window | en or es)</label>
+          <textarea id="rStops" rows="6" oninput="calcRain()">Oak St Dental Clinic | 8:00-10:00 AM | en
+Familia Rivera | 10:00-12:00 PM | es
+Henderson Property Mgmt | 1:00-3:00 PM | en
+Lopez Auto Body | 3:00-5:00 PM | es</textarea>
+        </div>
+        <div id="rCards"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOL 3 -->
+  <section id="t3" class="panel">
+    <h2>3. Change-Order Scope-Creep Shield ("While You Are Here" Add-On Lock)</h2>
+    <div class="grid-2">
+      <div>
+        <div class="field"><label>Job / Ticket ID</label><input id="coId" value="402" oninput="calcCO()"></div>
+        <div class="field"><label>Customer Name</label><input id="coCust" value="Miller Residence" oninput="calcCO()"></div>
+        <div class="field"><label>Requested Add-On Scope</label><textarea id="coDesc" rows="3" oninput="calcCO()">Install condensate pan float safety switch and clear primary PVC drain line</textarea></div>
+        <div class="field"><label>Extra Parts Cost ($)</label><input id="coParts" type="number" value="28" oninput="calcCO()"></div>
+        <div class="field"><label>Extra Tech Hours</label><input id="coHrs" type="number" step="0.25" value="0.5" oninput="calcCO()"></div>
+      </div>
+      <div>
+        <div class="print-card" id="coCard"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOL 4 -->
+  <section id="t4" class="panel">
+    <h2>4. Good / Better / Best Flat-Rate Repair Menu (15 Trade Presets)</h2>
+    <div class="field no-print">
+      <label>Select Preset Trade Job (or adjust cost below)</label>
+      <select id="gbbPreset" onchange="pickPreset()"></select>
+    </div>
+    <div class="grid-2 no-print">
+      <div class="field"><label>Job Title</label><input id="gbbTitle" oninput="calcGBB()"></div>
+      <div class="field"><label>Direct Cost Base ($)</label><input id="gbbCost" type="number" oninput="calcGBB()"></div>
+    </div>
+    <div class="grid-3" id="gbbCards" style="margin-top:12px;"></div>
+    <table id="gbbTable"></table>
+  </section>
+
+  <!-- TOOL 5 -->
+  <section id="t5" class="panel">
+    <h2>5. Dead-Estimate $0 Revenue Reviver (3-Touch Follow-Up Kit)</h2>
+    <div class="grid-2">
+      <div>
+        <div class="field"><label>Customer Name</label><input id="revCust" value="Pat Jordan" oninput="calcReviver()"></div>
+        <div class="field"><label>Quoted Job</label><input id="revJob" value="50-Gal Gas Water Heater Replacement" oninput="calcReviver()"></div>
+        <div class="field"><label>Original Quote Amount ($)</label><input id="revAmt" type="number" value="2150" oninput="calcReviver()"></div>
+        <div class="field"><label>Open Unconverted Estimates in Past 12 Months</label><input id="revCount" type="number" value="50" oninput="calcReviver()"></div>
+      </div>
+      <div>
+        <div class="kpi-box" style="margin-bottom:12px;">
+          <div class="kpi-label">Conservative 15% Revival Pipeline ($0 Ad Spend)</div>
+          <div class="kpi-val good" id="revPipe">$16,125</div>
+        </div>
+        <div id="revSeq"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOL 6 -->
+  <section id="t6" class="panel">
+    <h2>6. Bilingual EN / ES Truck-Door Laminated SOP Card Generator</h2>
+    <div class="grid-2 no-print">
+      <div class="field"><label>SOP Title (English)</label><input id="sopEn" value="Morning Truck Dispatch &amp; Job-Site Closeout" oninput="calcSOP()"></div>
+      <div class="field"><label>SOP Title (Spanish)</label><input id="sopEs" value="Despacho Matutino y Cierre de Trabajo" oninput="calcSOP()"></div>
+    </div>
+    <div class="field no-print">
+      <label>Checklist Steps (one per line: English | Spanish)</label>
+      <textarea id="sopSteps" rows="6" oninput="calcSOP()">Verify ladder straps, refrigerant bottles, and rear latches locked | Verificar correas de escalera, tanques y puertas traseras cerradas
+Snap BEFORE photo of work area and electrical disconnect | Tomar foto ANTES del area de trabajo y desconexion electrica
+Present Good/Better/Best price before opening tools | Presentar opciones Bueno/Mejor/Optimo antes de empezar
+Get written Change-Order text approval for any add-on | Obtener aprobacion escrita de Orden de Cambio para cualquier extra
+Take AFTER photo, sweep workspace, and ask for a review | Tomar foto DESPUES, limpiar el area y pedir resena</textarea>
+    </div>
+    <div class="print-card" id="sopPrint"></div>
+  </section>
+</main>
+
+<script>
+const PRESETS = [
+  {trade:"HVAC", job:"Capacitor + Contactor Tune-Up", cost:118},
+  {trade:"HVAC", job:"Blower Motor Replacement", cost:365},
+  {trade:"HVAC", job:"Condensate Drain Clear + Float Switch", cost:110},
+  {trade:"Plumbing", job:"50-Gal Gas Water Heater Swap", cost:940},
+  {trade:"Plumbing", job:"Main Sewer Line Camera + Augering", cost:195},
+  {trade:"Plumbing", job:"Pressure Reducing Valve (PRV) Replacement", cost:225},
+  {trade:"Electrical", job:"200A Panel Surge + Breaker Audit", cost:280},
+  {trade:"Electrical", job:"Level-2 EV Charger Circuit Install", cost:490},
+  {trade:"Roofing", job:"Pipe Boot & Flashing Leak Seal Pack", cost:165},
+  {trade:"Roofing", job:"Ridge Vent + Shingle Storm Patch", cost:310},
+  {trade:"Lawn/Landscape", job:"Spring Aeration + Overseed (1/4 Acre)", cost:145},
+  {trade:"Lawn/Landscape", job:"Drainage French Drain Run (30 ft)", cost:520},
+  {trade:"Garage Door", job:"Dual Torsion Spring + Roller Rebuild", cost:210},
+  {trade:"Appliance", job:"Commercial Cooler Evaporator Fan + Seal", cost:240},
+  {trade:"Carpentry", job:"Exterior Pre-Hung Door + Weatherstrip", cost:390}
+];
+
+function openTab(id, el) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+
+function fmt(n) { return '$' + Number(n).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}); }
+
+function calcMargin() {
+  const parts = +document.getElementById('mParts').value || 0;
+  const hrs = +document.getElementById('mHours').value || 0;
+  const wage = +document.getElementById('mWage').value || 0;
+  const burden = +document.getElementById('mBurden').value || 0;
+  const overhead = +document.getElementById('mOverhead').value || 0;
+  const billable = Math.max(1, +document.getElementById('mBillable').value || 28);
+  const targetM = Math.min(85, Math.max(10, +document.getElementById('targetMargin').value || 50));
+  const quoteIn = +document.getElementById('mQuote').value || 0;
+
+  const loaded = wage * (1 + burden / 100);
+  const ohHr = overhead / billable;
+  const beHr = loaded + ohHr;
+  document.getElementById('sharedBreakEven').value = beHr.toFixed(2);
+  const cost = parts + hrs * beHr;
+  const rec = cost / (1 - targetM / 100);
+  const naive = cost * (1 + targetM / 100);
+  const evalP = quoteIn > 0 ? quoteIn : naive;
+  const actualM = evalP > 0 ? ((evalP - cost) / evalP) * 100 : 0;
+  const leak = Math.max(0, rec - evalP);
+
+  document.getElementById('kBreakEven').textContent = fmt(beHr);
+  document.getElementById('kCost').textContent = fmt(cost);
+  document.getElementById('kRecPrice').textContent = fmt(rec);
+  document.getElementById('kActualMargin').textContent = actualM.toFixed(1) + '%';
+  document.getElementById('kLeakJob').textContent = fmt(leak);
+  document.getElementById('kLeakYr').textContent = '$' + Math.round(leak * 250).toLocaleString();
+  document.getElementById('mSummary').textContent =
+    `Loaded tech wage: ${fmt(loaded)}/hr + Overhead (${fmt(overhead)} / ${billable} billable hrs = ${fmt(ohHr)}/hr) = ${fmt(beHr)}/hr floor.\n` +
+    `Naive ${targetM}% markup price: ${fmt(naive)} (only ${((naive-cost)/naive*100).toFixed(1)}% real gross margin).\n` +
+    `True ${targetM}% gross margin price: ${fmt(rec)} -> recovering ${fmt(leak)} per job.`;
+  calcCO();
+}
+
+async function fetchNwsForecast() {
+  const status = document.getElementById('wStatus');
+  const out = document.getElementById('wForecast');
+  const parts = document.getElementById('wCoords').value.split(',').map(s => parseFloat(s.trim()));
+  if (parts.length !== 2 || Number.isNaN(parts[0]) || Number.isNaN(parts[1])) {
+    status.textContent = 'Enter lat, lon';
+    return;
+  }
+  const lat = parts[0].toFixed(4), lon = parts[1].toFixed(4);
+  const url = `https://api.weather.gov/points/${lat},${lon}`;
+  status.textContent = 'Fetching NOAA NWS...';
+  try {
+    const r1 = await fetch(url, {headers: {'Accept': 'application/geo+json'}});
+    if (!r1.ok) throw new Error('HTTP ' + r1.status);
+    const j1 = await r1.json();
+    const fcUrl = j1.properties && j1.properties.forecast;
+    const r2 = await fetch(fcUrl, {headers: {'Accept': 'application/geo+json'}});
+    const j2 = await r2.json();
+    const periods = (j2.properties && j2.properties.periods || []).slice(0, 6);
+    out.textContent = `NOAA Point: ${url}\n` + periods.map(p => `${p.name}: ${p.temperature}${p.temperatureUnit} — ${p.shortForecast}`).join('\n');
+    status.textContent = 'Live NOAA 200 OK';
+    status.className = 'badge good';
+  } catch (e) {
+    out.textContent = `Offline / CORS fallback (${e.message}). Endpoint prepared with 4-decimal NWS precision:\n${url}\nYou can still copy all bilingual reschedule texts on the right immediately.`;
+    status.textContent = 'Offline Mode Ready';
+    status.className = 'badge warn';
+  }
+}
+
+function calcRain() {
+  const shop = document.getElementById('shopName').value || 'Our Crew';
+  const rainDay = document.getElementById('rRainDay').value || 'Thursday';
+  const makeup = document.getElementById('rMakeupDay').value || 'Friday';
+  const lines = document.getElementById('rStops').value.split('\n').map(s => s.trim()).filter(Boolean);
+  const host = document.getElementById('rCards');
+  host.innerHTML = lines.map((ln, i) => {
+    const [cust='Customer', win='Morning', lang='en'] = ln.split('|').map(x => x.trim());
+    const sms = lang.toLowerCase() === 'es'
+      ? `Hola ${cust}, somos ${shop}. Por lluvia fuerte el ${rainDay}, movimos su visita (${win}) al ${makeup} en el mismo horario. Responda OK para confirmar.`
+      : `Hi ${cust}, this is ${shop}. Due to rain on ${rainDay}, we shifted your ${win} slot to ${makeup} (same window). Reply OK to confirm or TIME for another slot.`;
+    return `<div class="card" style="margin-bottom:8px;"><span class="badge">${i+1}. ${cust} (${lang.toUpperCase()})</span><p style="margin:6px 0 0;font-size:0.88rem;">${sms}</p></div>`;
+  }).join('');
+}
+
+function calcCO() {
+  const shop = document.getElementById('shopName').value || 'Shop';
+  const id = document.getElementById('coId').value || '001';
+  const cust = document.getElementById('coCust').value || 'Customer';
+  const desc = document.getElementById('coDesc').value || '';
+  const parts = +document.getElementById('coParts').value || 0;
+  const hrs = +document.getElementById('coHrs').value || 0;
+  const be = +document.getElementById('sharedBreakEven').value || 140;
+  const m = Math.min(85, Math.max(10, +document.getElementById('targetMargin').value || 50));
+  const cost = parts + hrs * be;
+  const price = cost / (1 - m / 100);
+  document.getElementById('coCard').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>${shop} — WRITTEN CHANGE ORDER #CO-${id}</strong>
+      <span class="badge good">Margin Locked: ${m}%</span>
+    </div>
+    <p><strong>Customer:</strong> ${cust}</p>
+    <p><strong>Additional Scope:</strong> ${desc}</p>
+    <p><strong>Flat Add-On Price:</strong> <span style="font-size:1.3rem;font-weight:800;font-family:var(--mono);">${fmt(price)}</span> (internal cost ${fmt(cost)})</p>
+    <p class="note">Authorization: Customer approves this add-on outside the original estimate. Work begins only upon signature or SMS "APPROVE CO-${id}".</p>
+    <div style="margin-top:14px;border-top:1px dashed #666;padding-top:8px;font-size:0.84rem;">Customer Signature / SMS Timestamp: ___________________________ Date: __________</div>
+  `;
+}
+
+function initPresets() {
+  const sel = document.getElementById('gbbPreset');
+  sel.innerHTML = PRESETS.map((p, i) => `<option value="${i}">[${p.trade}] ${p.job} (Base Cost $${p.cost})</option>`).join('');
+  pickPreset();
+}
+
+function pickPreset() {
+  const p = PRESETS[+document.getElementById('gbbPreset').value || 0];
+  document.getElementById('gbbTitle').value = `${p.trade}: ${p.job}`;
+  document.getElementById('gbbCost').value = p.cost;
+  calcGBB();
+}
+
+function calcGBB() {
+  const title = document.getElementById('gbbTitle').value;
+  const cost = +document.getElementById('gbbCost').value || 100;
+  const m = Math.min(85, Math.max(10, +document.getElementById('targetMargin').value || 52));
+  const good = cost / (1 - m / 100), better = good * 1.28, best = good * 1.68;
+  const tiers = [
+    {name:'GOOD', price:good, w:'1-Year Parts & Labor', d:'Code-compliant direct fix restoring safe operation today.'},
+    {name:'BETTER (Most Popular)', price:better, w:'3-Year Parts & Labor', d:'Fix + wear-component upgrade + full safety & pressure/amp test.'},
+    {name:'BEST', price:best, w:'5-Year Priority Warranty', d:'Commercial-grade assembly + annual tune-up + front-of-line dispatch.'}
+  ];
+  document.getElementById('gbbCards').innerHTML = tiers.map(t => `
+    <div class="card">
+      <span class="badge good">${t.name}</span>
+      <h3>${title}</h3>
+      <div class="kpi-val">${fmt(t.price)}</div>
+      <p style="margin:6px 0;"><strong>${t.w}</strong></p>
+      <p class="note">${t.d}</p>
+    </div>`).join('');
+  document.getElementById('gbbTable').innerHTML =
+    '<tr><th>Trade</th><th>Preset Job</th><th>Good</th><th>Better</th><th>Best</th></tr>' +
+    PRESETS.map(p => {
+      const g = p.cost / (1 - m / 100);
+      return `<tr><td>${p.trade}</td><td>${p.job}</td><td>${fmt(g)}</td><td>${fmt(g*1.28)}</td><td>${fmt(g*1.68)}</td></tr>`;
+    }).join('');
+}
+
+function calcReviver() {
+  const shop = document.getElementById('shopName').value || 'Our Shop';
+  const cust = document.getElementById('revCust').value || 'Customer';
+  const job = document.getElementById('revJob').value || 'your project';
+  const amt = +document.getElementById('revAmt').value || 0;
+  const cnt = +document.getElementById('revCount').value || 0;
+  document.getElementById('revPipe').textContent = '$' + Math.round(amt * cnt * 0.15).toLocaleString();
+  const touches = [
+    {t:'Day 1 — Low-Friction Check-In', b:`Hi ${cust}, quick check-in from ${shop} on the $${amt.toLocaleString()} quote for ${job}. Did you already get that squared away, or want us to hold a morning slot next week?`},
+    {t:'Day 5 — Smaller Starter Option', b:`Hi ${cust}, if budget or timing was the snag on ${job}, we can also split it into a smaller starter repair first. Happy to text a 2-line option if helpful — ${shop}.`},
+    {t:'Day 12 — Polite Close-Out', b:`Hi ${cust}, closing out open quotes from earlier this season so we don't bug you. Reply anytime if ${job} comes back up and we'll pull your specs right up — ${shop}.`}
+  ];
+  document.getElementById('revSeq').innerHTML = touches.map(x => `<div class="card" style="margin-bottom:8px;"><strong>${x.t}</strong><p style="margin:6px 0 0;font-size:0.88rem;">${x.b}</p></div>`).join('');
+}
+
+function calcSOP() {
+  const shop = document.getElementById('shopName').value || 'Shop';
+  const en = document.getElementById('sopEn').value;
+  const es = document.getElementById('sopEs').value;
+  const rows = document.getElementById('sopSteps').value.split('\n').map(s => s.trim()).filter(Boolean).map((ln, i) => {
+    const [a='', b=''] = ln.split('|').map(x => x.trim());
+    return `<tr><td><strong>${i+1}</strong></td><td>&#9744; ${a}</td><td>&#9744; ${b}</td></tr>`;
+  }).join('');
+  document.getElementById('sopPrint').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>${shop} — LAMINATED TRUCK-DOOR SOP CARD</strong>
+      <span class="badge">Print &amp; Laminate</span>
+    </div>
+    <table><tr><th>#</th><th>${en}</th><th>${es}</th></tr>${rows}</table>
+  `;
+}
+
+function exportOrgBrainJSON() {
+  const bundle = {
+    schema_version: 'teleion.trade_ops_org_brain_export.v1',
+    generated_utc: new Date().toISOString(),
+    company_name: document.getElementById('shopName').value,
+    org_brain_destination: 'https://brain.teleionlabs.com/',
+    target_margin_pct: +document.getElementById('targetMargin').value,
+    break_even_hr: +document.getElementById('sharedBreakEven').value,
+    presets_count: PRESETS.length,
+    sop_en: document.getElementById('sopEn').value,
+    sop_es: document.getElementById('sopEs').value
+  };
+  const blob = new Blob([JSON.stringify(bundle, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'teleion-trade-ops-org-brain-export.json';
+  a.click();
+}
+
+function recalcAll() { calcMargin(); calcRain(); calcCO(); calcGBB(); calcReviver(); calcSOP(); }
+initPresets();
+recalcAll();
+</script>
+</body>
+</html>
